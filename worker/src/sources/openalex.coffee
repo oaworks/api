@@ -74,17 +74,17 @@ P.src.openalex.works.find = (doi, openalex, pmcid, pmid, refresh) ->
     if found and (typeof refresh isnt 'number' or not found.retrievedAt or (Date.now() - refresh) <= found.retrievedAt)
       return found
 
-  if doi
-    res = await @fetch ('https://api.openalex.org/works/https://doi.org/' + doi + '?mailto=' + (@S.mail?.to ? 'sysadmin@oa.works') + (if @S.src.openalex?.apikey then '&api_key=' + @S.src.openalex.apikey else '')), {rate: ['openalex', 80]}
-  if not res and openalex
-    res = await @fetch ('https://api.openalex.org/works/' + openalex + '?mailto=' + (@S.mail?.to ? 'sysadmin@oa.works') + (if @S.src.openalex?.apikey then '&api_key=' + @S.src.openalex.apikey else '')), {rate: ['openalex', 80]}
-  if not res and pmid
-    res = await @fetch ('https://api.openalex.org/works/pmid:' + pmid + '?mailto=' + (@S.mail?.to ? 'sysadmin@oa.works') + (if @S.src.openalex?.apikey then '&api_key=' + @S.src.openalex.apikey else '')), {rate: ['openalex', 80]}
+  res = await @src.openalex.works._fetch('https://doi.org/' + doi) if doi
+  res = await @src.openalex.works._fetch(openalex) if not res and openalex
+  res = await @src.openalex.works._fetch('pmid:' + pmid) if not res and pmid
 
   if typeof res is 'object' and res.id
     found = await @src.openalex.works._format res
     await @src.openalex.works found
   return found
+
+P.src.openalex.works._fetch = (id) ->
+  return @fetch ('https://api.openalex.org/works/' + id + '?mailto=' + (@S.mail?.to ? 'sysadmin@oa.works') + (if @S.src.openalex?.apikey then '&api_key=' + @S.src.openalex.apikey else '')), {rate: ['openalex', 80]}
 
 P.src.openalex.works.doi = (doi, refresh) ->
   refresh = @refresh if not refresh? and @fn is 'src.openalex.works.doi'

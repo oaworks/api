@@ -95,14 +95,10 @@ P.src.epmc.search = (qrystr, from, size) ->
   qrystr = 'DOI:' + qrystr if qrystr.startsWith('10.') and not qrystr.includes(' ') and qrystr.split('/').length >= 2
   qrystr = 'PMCID:PMC' + qrystr.toLowerCase().replace('pmc','') if typeof qrystr is 'string' and not qrystr.startsWith('PMCID:') and qrystr.toLowerCase().startsWith('pmc') and not qrystr.includes ' '
   qrystr = 'PMCID:PMC' + qrystr if typeof qrystr is 'number'
-  # removed sort_date:y from query due to https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
-  url = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=' + qrystr + '&resulttype=core&format=json'
-  url += '&pageSize=' + size if size? #can handle 1000, have not tried more, docs do not say
-  url += '&cursorMark=' + from if from?
   ret = {}
   return ret if _srcCacheOnly 'epmc', 'search', qrystr
   try
-    res = await @fetch url, rate: ['ebi', 8]
+    res = await @src.epmc.search._fetch qrystr, from, size
     ret.total = res.hitCount
     ret.data = res.resultList?.result ? []
     ret.cursor = res.nextCursorMark
@@ -113,6 +109,13 @@ P.src.epmc.search = (qrystr, from, size) ->
       r.checkedStamped = false if _epmcDamp()
     @waitUntil @src.epmc ret.data
   return ret
+
+P.src.epmc.search._fetch = (query, cursor, size) ->
+  # removed sort_date:y from query due to https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
+  url = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=' + query + '&resulttype=core&format=json'
+  url += '&pageSize=' + size if size? # can handle 1000, have not tried more, docs do not say
+  url += '&cursorMark=' + cursor if cursor?
+  return @fetch url, rate: ['ebi', 8]
 
 P.src.epmc.doi = (ident, refresh, year) ->
   refresh ?= @refresh if not ident
@@ -236,15 +239,21 @@ P.src.epmc.xml = (pmcid, rec, refresh) ->
 
     return if _srcCacheOnly 'epmc', 'xml', pmcid # the NCBI fallback below is part of this path, so it is skipped too
     if rec?
-      ft = await @fetch 'https://www.ebi.ac.uk/europepmc/webservices/rest/' + pmcid + '/fullTextXML', rate: ['ebi', 8]
+      ft = await @src.epmc.xml._fetchFromEbi pmcid
     if typeof ft isnt 'string' or not ft.length
-      ft = await @fetch 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=' + pmcid, rate: ['ncbi', 3]
+      ft = await @src.epmc.xml._fetchFromNcbi pmcid
 
     if typeof ft is 'string' and ft.length
       try await fs.writeFile @S.directory + '/epmc/fulltext/' + pmcid + '.xml', ft
       return ft
 
   return
+
+P.src.epmc.xml._fetchFromEbi = (pmcid) ->
+  return @fetch 'https://www.ebi.ac.uk/europepmc/webservices/rest/' + pmcid + '/fullTextXML', rate: ['ebi', 8]
+
+P.src.epmc.xml._fetchFromNcbi = (pmcid) ->
+  return @fetch 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=' + pmcid, rate: ['ncbi', 3]
 
 
 

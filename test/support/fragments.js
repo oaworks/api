@@ -22,5 +22,8 @@ export const loadFragments = (files, { settings = {}, secrets = {}, globals = {}
 export const bindTo = (context, functions) =>
   Object.fromEntries(Object.entries(functions).map(([name, value]) => [
     name,
-    typeof value === 'function' ? value.bind(context) : value && typeof value === 'object' ? bindTo(context, value) : value,
+    typeof value === 'function' ? bindFunction(context, value) : value && typeof value === 'object' ? bindTo(context, value) : value,
   ]))
+
+// Binds a function along with the functions set on it, such as a source's _fetch client.
+export const bindFunction = (context, fn) => Object.assign(fn.bind(context), bindTo(context, fn))

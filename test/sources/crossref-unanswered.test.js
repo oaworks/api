@@ -46,7 +46,7 @@ const load = (answers) => {
       orgs: { supplements: vi.fn(async () => {}) },
     },
   }
-  for (const name of ['doi', '_format', 'published']) crossrefIndex[name] = P.src.crossref.works[name].bind(ctx)
+  for (const name of ['doi', '_fetch', '_format', 'published']) crossrefIndex[name] = P.src.crossref.works[name].bind(ctx)
   ctx.report.works.process = P.report.works.process.bind(ctx)
   ctx.report._handle_queue = P.report._handle_queue.bind(ctx)
   ctx.report._handle_processed = P.report._handle_processed.bind(ctx)

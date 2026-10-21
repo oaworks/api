@@ -1,6 +1,6 @@
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadFragments } from '../support/fragments.js'
+import { bindFunction, loadFragments } from '../support/fragments.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -17,7 +17,7 @@ const load = () => {
   const index = vi.fn(async () => undefined) // nothing held in src_epmc
   const store = {}
   const ctx = { params: {}, S: {}, fetch, waitUntil: () => {}, date: async () => `${YEAR}-11-30`, src: { epmc: index } }
-  for (const name of ['search', 'doi', 'pmc']) index[name] = P.src.epmc[name].bind(ctx)
+  for (const name of ['search', 'doi', 'pmc']) index[name] = bindFunction(ctx, P.src.epmc[name])
   index.notinepmc = vi.fn(async (rec) => {
     if (typeof rec === 'string') return store[rec.replace(/\//g, '_').toLowerCase()]
     store[rec.id.replace(/\//g, '_').toLowerCase()] = rec

@@ -1,6 +1,6 @@
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadFragments } from '../support/fragments.js'
+import { bindFunction, loadFragments } from '../support/fragments.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -27,7 +27,7 @@ const load = ({ cacheOnly, cached, notinepmc, file } = {}) => {
   // @src.epmc is the index: called with a query it answers from cached, called with a record it saves it.
   const index = vi.fn(async (q) => typeof q === 'string' && cached ? { hits: { total: 1, hits: [{ _source: cached }] } } : undefined)
   const ctx = { params: {}, S: { directory: '/data' }, fetch, waitUntil: () => {}, date: async () => `${YEAR}-11-30`, src: { epmc: index } }
-  for (const name of ['search', 'doi', 'pmc', 'licence', 'xml']) index[name] = P.src.epmc[name].bind(ctx)
+  for (const name of ['search', 'doi', 'pmc', 'licence', 'xml']) index[name] = bindFunction(ctx, P.src.epmc[name])
   index.notinepmc = vi.fn(async (rec) => typeof rec === 'string' ? notinepmc : undefined)
   const events = (name) => lines.filter((line) => line['event.name'] === name)
   return { ctx, fetch, fs, index, events }

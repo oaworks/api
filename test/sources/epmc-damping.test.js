@@ -1,7 +1,7 @@
 import nodeCrypto, { createHash } from 'node:crypto'
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadFragments } from '../support/fragments.js'
+import { bindFunction, loadFragments } from '../support/fragments.js'
 
 // IE-97: Europe PMC damping. Written before the code, from work/427/epmc-damping-onepager.md (nOAh records).
 // Contract under test:
@@ -56,7 +56,7 @@ const load = ({ now, damp = { light: 7, heavy: 28 }, cached, notin, file, found 
     saved.push(...[].concat(rec ?? q))
   })
   const ctx = { params: {}, S: { directory: '/data' }, fetch, waitUntil: () => {}, date: async () => `${YEAR}-06-01`, src: { epmc: index } }
-  for (const name of ['search', 'doi', 'pmc', 'licence', 'xml']) index[name] = P.src.epmc[name].bind(ctx)
+  for (const name of ['search', 'doi', 'pmc', 'licence', 'xml']) index[name] = bindFunction(ctx, P.src.epmc[name])
   const notinWrites = []
   index.notinepmc = vi.fn(async (rec) => {
     if (typeof rec === 'string') return notin
