@@ -1,6 +1,6 @@
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadFragments } from '../support/fragments.js'
+import { bindFunction, loadFragments } from '../support/fragments.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -48,7 +48,7 @@ const contextFor = (P, overrides = {}) => {
     },
     ...overrides,
   }
-  ctx.report.works.process = P.report.works.process.bind(ctx)
+  ctx.report.works.process = bindFunction(ctx, P.report.works.process)
   ctx.report._handle_queue = P.report._handle_queue.bind(ctx)
   ctx.report._handle_processed = P.report._handle_processed.bind(ctx)
   return ctx

@@ -26,10 +26,10 @@ One folder per stage, and one folder per input work inside it:
 
 ```
 test/enrichers/<stage>/<doi_slug>/
-  input.json          # the record before this stage, plus any previous report_works record
+  input.json          # a description of the case, and the record before this stage
   cassette.json       # third-party HTTP for this stage
   calls.json          # every call the stage made to a fake, in order
-  expected.json       # the record after this stage, with time-dependent fields removed
+  expected.json       # the record after this stage, and any source record the stage returns
 test/seeds/           # index fixtures shared between tests
 ```
 

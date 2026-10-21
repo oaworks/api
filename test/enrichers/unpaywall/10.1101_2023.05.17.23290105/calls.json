@@ -1,0 +1,358 @@
+[
+  {
+    "call": "src.oadoi",
+    "args": [
+      "10.1101/2023.05.17.23290105"
+    ]
+  },
+  {
+    "call": "src.oadoi",
+    "args": [
+      {
+        "best_oa_location": {
+          "endpoint_id": null,
+          "host_type": "repository",
+          "is_best": true,
+          "license": "cc-by-nc-nd",
+          "oa_date": "2023-05-24",
+          "pmh_id": null,
+          "repository_institution": null,
+          "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "url_for_landing_page": "https://doi.org/10.1101/2023.05.17.23290105",
+          "url_for_pdf": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "version": "acceptedVersion"
+        },
+        "data_standard": 2,
+        "doi": "10.1101/2023.05.17.23290105",
+        "doi_url": "https://doi.org/10.1101/2023.05.17.23290105",
+        "first_oa_location": {
+          "endpoint_id": null,
+          "host_type": "repository",
+          "is_best": true,
+          "license": "cc-by-nc-nd",
+          "oa_date": "2023-05-24",
+          "pmh_id": null,
+          "repository_institution": null,
+          "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "url_for_landing_page": "https://doi.org/10.1101/2023.05.17.23290105",
+          "url_for_pdf": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "version": "acceptedVersion"
+        },
+        "genre": "posted-content",
+        "has_repository_copy": true,
+        "is_oa": true,
+        "is_paratext": false,
+        "journal_is_in_doaj": false,
+        "journal_is_oa": false,
+        "journal_issn_l": null,
+        "journal_issns": null,
+        "journal_name": "medRxiv",
+        "oa_locations": [
+          {
+            "endpoint_id": null,
+            "host_type": "repository",
+            "is_best": true,
+            "license": "cc-by-nc-nd",
+            "oa_date": "2023-05-24",
+            "pmh_id": null,
+            "repository_institution": null,
+            "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+            "url_for_landing_page": "https://doi.org/10.1101/2023.05.17.23290105",
+            "url_for_pdf": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+            "version": "acceptedVersion"
+          },
+          {
+            "endpoint_id": "ac9de7698155b820de7",
+            "host_type": "repository",
+            "is_best": false,
+            "license": "cc-by-nc-nd",
+            "oa_date": "2023-05-24",
+            "pmh_id": "oai:pubmedcentral.nih.gov:10246130",
+            "repository_institution": "National Institutes of Health",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10246130/pdf/nihpp-2023.05.17.23290105v1.pdf",
+            "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/10246130",
+            "url_for_pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10246130/pdf/nihpp-2023.05.17.23290105v1.pdf",
+            "version": "submittedVersion"
+          },
+          {
+            "endpoint_id": "442b8c34bc093721559",
+            "host_type": "repository",
+            "is_best": false,
+            "license": "cc-by-nc-nd",
+            "oa_date": "2023-05-24",
+            "pmh_id": "oai:research-information.bris.ac.uk:openaire_cris_publications/f41b6b8e-f53f-49e3-81d6-18d89e8f5218",
+            "repository_institution": "University of Bristol",
+            "url": "https://hdl.handle.net/1983/f41b6b8e-f53f-49e3-81d6-18d89e8f5218",
+            "url_for_landing_page": "https://hdl.handle.net/1983/f41b6b8e-f53f-49e3-81d6-18d89e8f5218",
+            "url_for_pdf": null,
+            "version": "submittedVersion"
+          }
+        ],
+        "oa_locations_embargoed": [],
+        "oa_status": "green",
+        "published_date": "2023-05-24",
+        "publisher": "openRxiv",
+        "title": "Within-host SARS-CoV-2 viral kinetics informed by complex life course exposures reveals different intrinsic properties of Omicron and Delta variants",
+        "updated": "2026-08-21T15:25:14Z",
+        "year": 2023,
+        "z_authors": [
+          {
+            "author_position": "first",
+            "is_corresponding": true,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "Timothy W. Russell"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility, London, UK",
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Hermaleigh Townsley"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "Sam Abbott"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "European Molecular Biology Laboratory-European Bioinformatics Institute, Cambridge, UK",
+              "European Molecular Biology Laboratory-European Bioinformatics Institute"
+            ],
+            "raw_author_name": "Joel Hellewell"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Edward J Carr"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Lancaster University, Bailrigg, Lancaster",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine",
+              "Lancaster University"
+            ],
+            "raw_author_name": "Lloyd Chapman"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "Rachael Pung"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "Billy J. Quilty"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "David Hodgson"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Ashley S Fowler"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Lorin Adams"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Christopher Bailey"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Harriet V Mears"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Ruth Harvey"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Bobbi Clayton"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Nicola O’Reilly"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "University College London, Gower Street, London",
+              "The Francis Crick Institute",
+              "University College London"
+            ],
+            "raw_author_name": "Yenting Ngai"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Jerome Nicod"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "Steve Gamblin"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility, London, UK",
+              "University College London, Gower Street, London",
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility",
+              "University College London"
+            ],
+            "raw_author_name": "Bryan Williams"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "University College London, Gower Street, London",
+              "The Francis Crick Institute",
+              "University College London"
+            ],
+            "raw_author_name": "Sonia Gandhi"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "University College London, Gower Street, London",
+              "The Francis Crick Institute",
+              "University College London"
+            ],
+            "raw_author_name": "Charles Swanton"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Genotype-to-Phenotype UK National Virology Consortium (G2P-UK)",
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "University College London, Gower Street, London",
+              "The Francis Crick Institute",
+              "University College London"
+            ],
+            "raw_author_name": "Rupert Beale"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Genotype-to-Phenotype UK National Virology Consortium (G2P-UK)",
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "The Francis Crick Institute"
+            ],
+            "raw_author_name": "David LV Bauer"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility, London, UK",
+              "The Francis Crick Institute, 1 Midland Road, London, UK",
+              "University College London, Gower Street, London",
+              "National Institute for Health Research (NIHR) University College London Hospitals (UCLH) Biomedical Research Centre and NIHR UCLH Clinical Research Facility",
+              "The Francis Crick Institute",
+              "University College London"
+            ],
+            "raw_author_name": "Emma C Wall"
+          },
+          {
+            "author_position": "last",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine, London, UK",
+              "Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene & Tropical Medicine"
+            ],
+            "raw_author_name": "Adam Kucharski"
+          }
+        ],
+        "_id": "10.1101_2023.05.17.23290105"
+      }
+    ]
+  }
+]

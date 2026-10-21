@@ -1,0 +1,12 @@
+{
+  "description": "Article with a PubMed repository copy: PMID comes from the repository URL",
+  "rec": {
+    "DOI": "10.1016/j.envres.2025.122570",
+    "published_year": 2025,
+    "issn": [
+      "0013-9351"
+    ],
+    "journal": "Environmental Research",
+    "publisher": "Elsevier BV"
+  }
+}

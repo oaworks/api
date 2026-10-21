@@ -684,45 +684,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     rec.DOI = cr.toLowerCase() if not rec.DOI and typeof cr is 'string'
     rec.PMCID = givenpmcid if givenpmcid and not rec.PMCID
 
-    if rec.DOI
-      oadoi = await @src.oadoi.doi rec.DOI, (if rec.published_year and rec.published_year > 2023 then 4838400000 else undefined) # adding the refresh here to force some 2025 updates to anything over 8 weeks old but prob don't do long term because of rate limits
-      rec.oadoi = oadoi?
-      for loc in oadoi?.oa_locations ? []
-        if loc.host_type is 'publisher'
-          rec.publisher_license ?= loc.license
-          rec.publisher_url_for_pdf ?= loc.url_for_pdf
-          rec.publisher_version ?= loc.version
-        if loc.host_type is 'repository'
-          if loc.url and loc.url.toLowerCase().includes 'pmc'
-            if not rec.PMCID
-              pp = loc.url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('?')[0].split('#')[0].split('.')[0].replace(/[^0-9]/g, '')
-              rec.PMCID = 'PMC' + pp if pp.length and not isNaN parseInt pp
-          if not rec.repository_url or not rec.repository_url.includes('pmc') or (not rec.repository_url.includes('ncbi.') and loc.url and loc.url.includes('ncbi.'))
-            for ok in ['license', 'url_for_pdf', 'url', 'version']
-              rec['repository_' + ok] = loc[ok] if loc[ok]
-      if rec.repository_url and rec.repository_url.toLowerCase().includes 'europepmc.'
-        try
-          maybepmcid = rec.repository_url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
-          rec.PMCID = 'PMC' + maybepmcid if not rec.PMCID and typeof maybepmcid is 'string' and maybepmcid.length and not isNaN parseInt maybepmcid
-        rec.repository_url_in_pmc = true
-      if rec.repository_url and rec.repository_url.toLowerCase().includes 'ncbi.'
-        try
-          maybepmid = rec.repository_url.toLowerCase().replace(/\/$/g, '').split('ncbi.').pop().split('/').pop().split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
-          rec.PMID = maybepmid if not rec.PMID and typeof maybepmid is 'string' and maybepmid.length and not isNaN parseInt maybepmid
-        rec.repository_url_in_pmc = true
-      if oadoi?
-        rec.best_oa_location_url = oadoi.best_oa_location?.url
-        rec.best_oa_location_url_for_pdf = oadoi.best_oa_location?.url_for_pdf
-        rec.oa_status = oadoi.oa_status
-        rec.has_repository_copy = oadoi.has_repository_copy
-        rec.has_oa_locations_embargoed = if oadoi.oa_locations_embargoed? and oadoi.oa_locations_embargoed.length then true else false
-        rec.title = oadoi.title
-        rec.issn = oadoi.journal_issns.split(',') if not rec.issn and typeof oadoi.journal_issns is 'string' and oadoi.journal_issns.length
-        rec.journal ?= oadoi.journal_name
-        rec.publisher ?= oadoi.publisher
-        rec.published_date = oadoi.published_date if oadoi.published_date
-        rec.published_year = oadoi.year if oadoi.year
-        rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
+    oadoi = await @report.works.process._unpaywall rec
 
     rec.supplements = []
     rec.orgs = []
@@ -897,6 +859,48 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
           try await @report.queued queued.toLowerCase(), ''
     return
 P.report.works.process._log = false
+
+P.report.works.process._unpaywall = (rec) ->
+  return if not rec.DOI
+  oadoi = await @src.oadoi.doi rec.DOI, (if rec.published_year and rec.published_year > 2023 then 4838400000 else undefined) # adding the refresh here to force some 2025 updates to anything over 8 weeks old but prob don't do long term because of rate limits
+  rec.oadoi = oadoi?
+  for loc in oadoi?.oa_locations ? []
+    if loc.host_type is 'publisher'
+      rec.publisher_license ?= loc.license
+      rec.publisher_url_for_pdf ?= loc.url_for_pdf
+      rec.publisher_version ?= loc.version
+    if loc.host_type is 'repository'
+      if loc.url and loc.url.toLowerCase().includes 'pmc'
+        if not rec.PMCID
+          pp = loc.url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('?')[0].split('#')[0].split('.')[0].replace(/[^0-9]/g, '')
+          rec.PMCID = 'PMC' + pp if pp.length and not isNaN parseInt pp
+      if not rec.repository_url or not rec.repository_url.includes('pmc') or (not rec.repository_url.includes('ncbi.') and loc.url and loc.url.includes('ncbi.'))
+        for ok in ['license', 'url_for_pdf', 'url', 'version']
+          rec['repository_' + ok] = loc[ok] if loc[ok]
+  if rec.repository_url and rec.repository_url.toLowerCase().includes 'europepmc.'
+    try
+      maybepmcid = rec.repository_url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
+      rec.PMCID = 'PMC' + maybepmcid if not rec.PMCID and typeof maybepmcid is 'string' and maybepmcid.length and not isNaN parseInt maybepmcid
+    rec.repository_url_in_pmc = true
+  if rec.repository_url and rec.repository_url.toLowerCase().includes 'ncbi.'
+    try
+      maybepmid = rec.repository_url.toLowerCase().replace(/\/$/g, '').split('ncbi.').pop().split('/').pop().split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
+      rec.PMID = maybepmid if not rec.PMID and typeof maybepmid is 'string' and maybepmid.length and not isNaN parseInt maybepmid
+    rec.repository_url_in_pmc = true
+  if oadoi?
+    rec.best_oa_location_url = oadoi.best_oa_location?.url
+    rec.best_oa_location_url_for_pdf = oadoi.best_oa_location?.url_for_pdf
+    rec.oa_status = oadoi.oa_status
+    rec.has_repository_copy = oadoi.has_repository_copy
+    rec.has_oa_locations_embargoed = if oadoi.oa_locations_embargoed? and oadoi.oa_locations_embargoed.length then true else false
+    rec.title = oadoi.title
+    rec.issn = oadoi.journal_issns.split(',') if not rec.issn and typeof oadoi.journal_issns is 'string' and oadoi.journal_issns.length
+    rec.journal ?= oadoi.journal_name
+    rec.publisher ?= oadoi.publisher
+    rec.published_date = oadoi.published_date if oadoi.published_date
+    rec.published_year = oadoi.year if oadoi.year
+    rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
+  return oadoi
 
 
 

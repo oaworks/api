@@ -1,0 +1,817 @@
+[
+  {
+    "call": "src.oadoi",
+    "args": [
+      "10.1016/j.envres.2025.122570"
+    ]
+  },
+  {
+    "call": "src.oadoi",
+    "args": [
+      {
+        "best_oa_location": {
+          "endpoint_id": null,
+          "host_type": "publisher",
+          "is_best": true,
+          "license": "cc-by",
+          "oa_date": "2025-08-12",
+          "pmh_id": null,
+          "repository_institution": null,
+          "url": "https://doi.org/10.1016/j.envres.2025.122570",
+          "url_for_landing_page": "https://doi.org/10.1016/j.envres.2025.122570",
+          "url_for_pdf": null,
+          "version": "publishedVersion"
+        },
+        "data_standard": 2,
+        "doi": "10.1016/j.envres.2025.122570",
+        "doi_url": "https://doi.org/10.1016/j.envres.2025.122570",
+        "first_oa_location": {
+          "endpoint_id": null,
+          "host_type": "publisher",
+          "is_best": true,
+          "license": "cc-by",
+          "oa_date": "2025-08-12",
+          "pmh_id": null,
+          "repository_institution": null,
+          "url": "https://doi.org/10.1016/j.envres.2025.122570",
+          "url_for_landing_page": "https://doi.org/10.1016/j.envres.2025.122570",
+          "url_for_pdf": null,
+          "version": "publishedVersion"
+        },
+        "genre": "journal-article",
+        "has_repository_copy": true,
+        "is_oa": true,
+        "is_paratext": false,
+        "journal_is_in_doaj": false,
+        "journal_is_oa": false,
+        "journal_issn_l": "0013-9351",
+        "journal_issns": "0013-9351,1096-0953",
+        "journal_name": "Environmental Research",
+        "oa_locations": [
+          {
+            "endpoint_id": null,
+            "host_type": "publisher",
+            "is_best": true,
+            "license": "cc-by",
+            "oa_date": "2025-08-12",
+            "pmh_id": null,
+            "repository_institution": null,
+            "url": "https://doi.org/10.1016/j.envres.2025.122570",
+            "url_for_landing_page": "https://doi.org/10.1016/j.envres.2025.122570",
+            "url_for_pdf": null,
+            "version": "publishedVersion"
+          },
+          {
+            "endpoint_id": "ac9de7698155b820de7",
+            "host_type": "repository",
+            "is_best": false,
+            "license": "cc-by",
+            "oa_date": "2025-08-12",
+            "pmh_id": "oai:pubmedcentral.nih.gov:13166104",
+            "repository_institution": "National Institutes of Health",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40812702/",
+            "url_for_landing_page": "https://pubmed.ncbi.nlm.nih.gov/40812702/",
+            "url_for_pdf": null,
+            "version": "submittedVersion"
+          }
+        ],
+        "oa_locations_embargoed": [],
+        "oa_status": "hybrid",
+        "published_date": "2025-08-12",
+        "publisher": "Elsevier BV",
+        "title": "Household air pollution and blood pressure among adult women participants of the Household Air Pollution Intervention Network Trial: An exposure-response analysis",
+        "updated": "2026-09-11T13:22:54Z",
+        "year": 2025,
+        "z_authors": [
+          {
+            "author_position": "first",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of California, Berkeley, CA, USA. Electronic address: ajaypillarisetti@berkeley.edu",
+              "University of California, Berkeley CA, USA. Electronic address: ajaypillarisetti@berkeley.edu"
+            ],
+            "raw_author_name": "Ajay Pillarisetti"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "World Health Organization, Geneva, Switzerland"
+            ],
+            "raw_author_name": "Wenlu Ye"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Colorado State University, Fort Collins, CO, USA",
+              "Colorado State University, Fort Collins CO, USA"
+            ],
+            "raw_author_name": "Jennifer L. Peel"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Howard Chang"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Washington University in St. Louis, St. Louis, MO, USA",
+              "Washington University in St. Louis, St. Louis MO, USA"
+            ],
+            "raw_author_name": "Lindsay J. Underhill"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Sri Ramachandra Institute for Higher Education and Research, Chennai, India"
+            ],
+            "raw_author_name": "Kalpana Balakrishnan"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Universidad del Valle de Guatemala, Guatemala City, Guatemala"
+            ],
+            "raw_author_name": "Anaité Díaz-Artiga"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of Georgia, Athens, GA, USA",
+              "University of Georgia, Athens GA, USA"
+            ],
+            "raw_author_name": "John P. McCracken"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of Liverpool, Liverpool, UK"
+            ],
+            "raw_author_name": "Ghislaine Rosa"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Lisa M. Thompson"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Sri Ramachandra Institute for Higher Education and Research, Chennai, India"
+            ],
+            "raw_author_name": "Vigneswari Aravindalochanan"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Dana Boyd Barr"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Yunyun Chen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "PRISMA, Lima, Peru"
+            ],
+            "raw_author_name": "Marilú Chiang"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Colorado State University, Fort Collins, CO, USA",
+              "Colorado State University, Fort Collins CO, USA"
+            ],
+            "raw_author_name": "Maggie L. Clark"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Washington University in St. Louis, St. Louis, MO, USA",
+              "Washington University in St. Louis, St. Louis MO, USA"
+            ],
+            "raw_author_name": "Victor Davila-Roman"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Shirin Jabbarzadeh"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Berkeley Air Monitoring Group, Berkeley, CA, USA",
+              "Berkeley Air Monitoring Group, Berkeley CA, USA"
+            ],
+            "raw_author_name": "Michael A. Johnson"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Harvard T.H. Chan School of Public Health, Boston, MA, USA",
+              "Harvard T.H. Chan School of Public Health, Boston MA, USA"
+            ],
+            "raw_author_name": "Miles A. Kirby"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Amy E. Lovvorn"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of Georgia, Athens, GA, USA",
+              "University of Georgia, Athens GA, USA"
+            ],
+            "raw_author_name": "Luke P. Naeher"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Eagle Research Center, Kigali, Rwanda"
+            ],
+            "raw_author_name": "Florien Ndagijimana"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Berkeley Air Monitoring Group, Berkeley, CA, USA",
+              "Berkeley Air Monitoring Group, Berkeley CA, USA"
+            ],
+            "raw_author_name": "Ricardo Piedrahita"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Sri Ramachandra Institute for Higher Education and Research, Chennai, India"
+            ],
+            "raw_author_name": "Naveen Puttaswamy"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Lance A. Waller"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Jiantong Wang"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Johns Hopkins University, Baltimore, MD, USA",
+              "Johns Hopkins University, Baltimore MD, USA"
+            ],
+            "raw_author_name": "Kendra N. Williams"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Johns Hopkins University, Baltimore, MD, USA",
+              "Johns Hopkins University, Baltimore MD, USA"
+            ],
+            "raw_author_name": "Laura Nicolaou"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Johns Hopkins University, Baltimore, MD, USA",
+              "Johns Hopkins University, Baltimore MD, USA"
+            ],
+            "raw_author_name": "William Checkley"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Thomas F. Clasen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Fogarty International Center, NIH, Bethesda, MD, USA",
+              "Fogarty International Center, NIH, Bethesda MD, USA"
+            ],
+            "raw_author_name": "Joshua P. Rosenthal"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA",
+              "Emory University, Atlanta GA, USA"
+            ],
+            "raw_author_name": "Kyle Steenland"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Sri Ramachandra Institute for Higher Education and Research, Chennai, India"
+            ],
+            "raw_author_name": "Vigneswari Aravindalochanan"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Sri Ramachandra Institute for Higher Education and Research, Chennai, India"
+            ],
+            "raw_author_name": "Kalpana Balakrishnan"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Gloriose Bankundiye"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Dana Boyd Barr"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Vanessa Burrowes"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Alejandra Bussalleu"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Devan Campbell"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Eduardo Canuz"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Adly Castañaza"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Howard H. Chang"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Johns Hopkins University, Baltimore, MD, USA"
+            ],
+            "raw_author_name": "William Checkley"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Yunyun Chen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "PRISMA, Lima, Peru"
+            ],
+            "raw_author_name": "Marilú Chiang"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Colorado State University, Fort Collins, CO, USA"
+            ],
+            "raw_author_name": "Maggie L. Clark"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Thomas F. Clasen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Rachel Craik"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Mary Crocker"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Washington University in St. Louis, St. Louis, MO, USA"
+            ],
+            "raw_author_name": "Victor G. Davila-Roman"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Lisa de las Fuentes"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Oscar De León"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Universidad del Valle de Guatemala, Guatemala City, Guatemala"
+            ],
+            "raw_author_name": "Anaité Diaz-Artiga"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Ephrem Dusabimana"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Lisa Elon"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Juan Gabriel Espinoza"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Irma Sayury Pineda Fuentes"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Sarada Garg"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Ahana Ghosh"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Dina Goodman"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Savannah Gupton"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Sarah Hamid"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Stella Hartinger"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Steven A. Harvey"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Mayari Hengstermann"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Ian Hennessee"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Phabiola Herrera"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Shakir Hossen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Marjorie Howard"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Penelope P. Howards"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Lindsay Jaacks"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Shirin Jabbarzadeh"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Berkeley Air Monitoring Group, Berkeley, CA, USA"
+            ],
+            "raw_author_name": "Michael A. Johnson"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Katherine Kearns"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Harvard T.H. Chan School of Public Health, Boston, MA, USA"
+            ],
+            "raw_author_name": "Miles A. Kirby"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Jacob Kremer"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Margaret A. Laws"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Pattie Lenzen"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Jiawen Liao"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Emory University, Atlanta, GA, USA"
+            ],
+            "raw_author_name": "Amy E. Lovvorn"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Jane Mbabazi"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Eric McCollum"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of Georgia, Athens, GA, USA"
+            ],
+            "raw_author_name": "John P. McCracken"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Julia N. McPeek"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Rachel Meyers"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "J. Jaime Miranda"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Erick Mollinedo"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Libny Monroy"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Lawrence Moulton"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Alexie Mukeshimana"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Krishnendu Mukhopadhyay"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Bernard Mutariyani"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "University of Georgia, Athens, GA, USA"
+            ],
+            "raw_author_name": "Luke Naeher"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Abidan Nambajimana"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Durairaj Natesan"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Eagle Research Center, Kigali, Rwanda"
+            ],
+            "raw_author_name": "Florien Ndagijimana"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [
+              "Johns Hopkins University, Baltimore, MD, USA"
+            ],
+            "raw_author_name": "Laura Nicolaou"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Azhar Nizam"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Jean de Dieu Ntivuguruzwa"
+          },
+          {
+            "author_position": "middle",
+            "is_corresponding": false,
+            "raw_affiliation_strings": [],
+            "raw_author_name": "Aris Papageorghiou"
+          }
+        ],
+        "_id": "10.1016_j.envres.2025.122570"
+      }
+    ]
+  }
+]

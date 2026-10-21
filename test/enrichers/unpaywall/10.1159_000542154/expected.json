@@ -1,0 +1,173 @@
+{
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "published_year": 2024,
+    "issn": [
+      "1661-7800",
+      "1661-7819"
+    ],
+    "journal": "Neonatology",
+    "publisher": "S. Karger AG",
+    "oadoi": true,
+    "publisher_license": "cc-by-nc",
+    "publisher_url_for_pdf": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+    "publisher_version": "publishedVersion",
+    "repository_license": "cc-by-nc",
+    "repository_url_for_pdf": "https://ecommons.aku.edu/context/ighd/article/1011/viewcontent/000542154.pdf",
+    "repository_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11875417",
+    "repository_version": "submittedVersion",
+    "PMCID": "PMC11875417",
+    "PMID": "11875417",
+    "repository_url_in_pmc": true,
+    "best_oa_location_url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+    "best_oa_location_url_for_pdf": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+    "oa_status": "hybrid",
+    "has_repository_copy": true,
+    "has_oa_locations_embargoed": false,
+    "title": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries",
+    "published_date": "2024-11-26",
+    "oadoi_is_oa": true
+  },
+  "oadoi": {
+    "best_oa_location": {
+      "endpoint_id": null,
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by-nc",
+      "oa_date": "2024-11-26",
+      "pmh_id": null,
+      "repository_institution": null,
+      "url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+      "url_for_landing_page": "https://doi.org/10.1159/000542154",
+      "url_for_pdf": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+      "version": "publishedVersion"
+    },
+    "data_standard": 2,
+    "doi": "10.1159/000542154",
+    "doi_url": "https://doi.org/10.1159/000542154",
+    "first_oa_location": {
+      "endpoint_id": null,
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by-nc",
+      "oa_date": "2024-11-26",
+      "pmh_id": null,
+      "repository_institution": null,
+      "url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+      "url_for_landing_page": "https://doi.org/10.1159/000542154",
+      "url_for_pdf": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+      "version": "publishedVersion"
+    },
+    "genre": "journal-article",
+    "has_repository_copy": true,
+    "is_oa": true,
+    "is_paratext": false,
+    "journal_is_in_doaj": false,
+    "journal_is_oa": false,
+    "journal_issn_l": "1661-7800",
+    "journal_issns": "1661-7800,1661-7819",
+    "journal_name": "Neonatology",
+    "oa_locations": [
+      {
+        "endpoint_id": null,
+        "host_type": "publisher",
+        "is_best": true,
+        "license": "cc-by-nc",
+        "oa_date": "2024-11-26",
+        "pmh_id": null,
+        "repository_institution": null,
+        "url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+        "url_for_landing_page": "https://doi.org/10.1159/000542154",
+        "url_for_pdf": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+        "version": "publishedVersion"
+      },
+      {
+        "endpoint_id": "2e4578fa1552f3e7aa6",
+        "host_type": "repository",
+        "is_best": false,
+        "license": "cc-by-nc",
+        "oa_date": "2024-11-26",
+        "pmh_id": "oai:ecommons.aku.edu:ighd-1011",
+        "repository_institution": "Aga Khan University",
+        "url": "https://ecommons.aku.edu/context/ighd/article/1011/viewcontent/000542154.pdf",
+        "url_for_landing_page": "https://ecommons.aku.edu/ighd/12",
+        "url_for_pdf": "https://ecommons.aku.edu/context/ighd/article/1011/viewcontent/000542154.pdf",
+        "version": "submittedVersion"
+      },
+      {
+        "endpoint_id": "ac9de7698155b820de7",
+        "host_type": "repository",
+        "is_best": false,
+        "license": "cc-by-nc",
+        "oa_date": "2024-11-26",
+        "pmh_id": "oai:pubmedcentral.nih.gov:11875417",
+        "repository_institution": "National Institutes of Health",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11875417",
+        "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/11875417",
+        "url_for_pdf": null,
+        "version": "submittedVersion"
+      }
+    ],
+    "oa_locations_embargoed": [],
+    "oa_status": "hybrid",
+    "published_date": "2024-11-26",
+    "publisher": "S. Karger AG",
+    "title": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries",
+    "updated": "2026-08-26T18:58:27Z",
+    "year": 2024,
+    "z_authors": [
+      {
+        "author_position": "first",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+        ],
+        "raw_author_name": "Maha Azhar"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+        ],
+        "raw_author_name": "Rahima Yasin"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+        ],
+        "raw_author_name": "Sawera Hanif"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+        ],
+        "raw_author_name": "Sharib Afzal Bughio"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Division of Women and Child Health, The Aga Khan University, Karachi, Pakistan",
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+        ],
+        "raw_author_name": "Jai K. Das"
+      },
+      {
+        "author_position": "last",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Center for Global Child Health, Hospital for Sick Children, Toronto, Ontario, Canada",
+          "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+          "Center for Global Child Health, Hospital for Sick Children, Toronto, ON, Canada"
+        ],
+        "raw_author_name": "Zulfiqar A. Bhutta"
+      }
+    ],
+    "_id": "10.1159_000542154"
+  }
+}
