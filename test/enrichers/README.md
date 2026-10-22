@@ -43,3 +43,9 @@ test/seeds/           # index fixtures shared between tests
 ## Re-recording
 
 `NOCK_BACK_MODE=update npx vitest run test/enrichers/<stage>` re-records every cassette for that stage against the live APIs. To refresh an expected output, delete `expected.json` and record again. Upstream data changes, so review the diff before committing.
+
+## Suspected bugs
+
+Some cases expect the behaviour we believe is correct where we suspect a bug, so they fail until the code is fixed or the expectation is corrected. Their description ends with `(suspected bug: …)`.
+
+- `unpaywall/10.1159_000542154` and `unpaywall/10.1101_2023.05.17.23290105`: any `ncbi.` repository URL is parsed as a PubMed URL, so a PMC URL produces a wrong `PMID` (the PMC number, or `2023` from a file name).

@@ -1,5 +1,5 @@
 {
-  "description": "Preprint with no ISSN on the record",
+  "description": "Preprint with no ISSN on the record and a PMC repository copy, which gives no PMID (suspected bug: PMC URLs are parsed as PubMed URLs)",
   "rec": {
     "DOI": "10.1101/2023.05.17.23290105",
     "published_year": 2023,
