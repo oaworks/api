@@ -52,3 +52,4 @@ Some cases expect the behaviour we believe is correct where we suspect a bug, so
 - `europepmc/10.1126_science.adk9893`: the data availability statement is found twice, the second time cut short with trailing markup (`<xref rid=SD2 …`), so the duplicate check misses it.
 - `crossref/10.12688_gatesopenres.15189.3`: `replaces` is reset for each replaced version Crossref lists, so only the last is kept.
 - `crossref/10.12688_wellcomeopenres.18598.2`: re-keying the replaced version's supplements isn't awaited, so the old rows are deleted but the re-keyed rows are never saved.
+- `test/sources/openalex-format.test.js`: `src.openalex.works._format` floors every concept score, so the fractions OpenAlex returns (0 to 1) all become 0, and the works stage stores every concept score as 0.

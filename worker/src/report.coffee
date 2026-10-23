@@ -604,31 +604,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     refresh = await @report.works.process._crossref rec, cr, exists, refresh, replaced
 
-    if openalex?
-      try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
-      rec.openalx = JSON.parse JSON.stringify openalex
-      delete rec.openalx[dodgy] for dodgy in ['topics', 'primary_topic', 'keywords', 'concepts', 'domains', 'fields', 'subfields'] # avoid data type changes on openalex that caused save fails due to mapping mismatch
-      rec.publisher_license_v2 = rec.openalx.primary_location?.license # primary location is NOT always present
-      for ll in (rec.openalx.locations ? [])
-        rec.publisher_license_v2 = ll.license if ll.license and (not rec.publisher_license_v2 or ll.license.length < rec.publisher_license_v2) and ll.source?.type is 'journal'
-        rec.repository_license_v2 = ll.license if ll.license and (not rec.repository_license_v2 or ll.license.length < rec.repository_license_v2) and ll.source?.type is 'repository'
-      rec.openalex = openalex.id.split('/').pop() if openalex.id
-      rec.DOI = openalex.ids.doi.split('doi.org/').pop().toLowerCase() if not rec.DOI and openalex.ids?.doi?
-      rec.PMID = openalex.ids.pmid.split('/').pop() if openalex.ids?.pmid
-      rec.PMCID = 'PMC' + openalex.ids.pmcid.split('/').pop().toLowerCase().replace('pmc', '') if not rec.PMCID and openalex.ids?.pmcid
-      rec.title = openalex.title if openalex.title
-      rec[ok] = openalex[ok] for ok in ['authorships', 'concepts', 'cited_by_count', 'type', 'is_paratext', 'is_retracted']
-      rec.published_date = openalex.publication_date if openalex.publication_date
-      rec.published_year = openalex.publication_year if openalex.publication_year
-      rec.issn = openalex.host_venue.issn if openalex.host_venue?.issn and openalex.host_venue.issn.length
-      rec.biblio = openalex.biblio if openalex.biblio
-      rec['referenced_works'] = openalex['referenced_works'].length if openalex['referenced_works']
-      for c in rec.concepts ? []
-        delete c.wikidata
-        try c.score = Math.floor(c.score * 100)
-      for a in rec.authorships ? []
-        delete i.type for i in a.institutions ? []
-        a.author.orcid_number = a.author.orcid.split('/').pop() if a.author?.orcid and a.author.orcid.includes 'orcid.org/'
+    refresh = await @report.works.process._openalex rec, openalex, exists, refresh
 
     rec.DOI = cr.toLowerCase() if not rec.DOI and typeof cr is 'string'
     rec.PMCID = givenpmcid if givenpmcid and not rec.PMCID
@@ -835,6 +811,34 @@ P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
   if replaced # if this was passed in by a secondary call to process
     rec.replaces ?= []
     rec.replaces.push DOI: replaced, type: 'relation'
+  return refresh
+
+P.report.works.process._openalex = (rec, openalex, exists, refresh) ->
+  return refresh if not openalex?
+  try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
+  rec.openalx = JSON.parse JSON.stringify openalex
+  delete rec.openalx[dodgy] for dodgy in ['topics', 'primary_topic', 'keywords', 'concepts', 'domains', 'fields', 'subfields'] # avoid data type changes on openalex that caused save fails due to mapping mismatch
+  rec.publisher_license_v2 = rec.openalx.primary_location?.license # primary location is NOT always present
+  for ll in (rec.openalx.locations ? [])
+    rec.publisher_license_v2 = ll.license if ll.license and (not rec.publisher_license_v2 or ll.license.length < rec.publisher_license_v2) and ll.source?.type is 'journal'
+    rec.repository_license_v2 = ll.license if ll.license and (not rec.repository_license_v2 or ll.license.length < rec.repository_license_v2) and ll.source?.type is 'repository'
+  rec.openalex = openalex.id.split('/').pop() if openalex.id
+  rec.DOI = openalex.ids.doi.split('doi.org/').pop().toLowerCase() if not rec.DOI and openalex.ids?.doi?
+  rec.PMID = openalex.ids.pmid.split('/').pop() if openalex.ids?.pmid
+  rec.PMCID = 'PMC' + openalex.ids.pmcid.split('/').pop().toLowerCase().replace('pmc', '') if not rec.PMCID and openalex.ids?.pmcid
+  rec.title = openalex.title if openalex.title
+  rec[ok] = openalex[ok] for ok in ['authorships', 'concepts', 'cited_by_count', 'type', 'is_paratext', 'is_retracted']
+  rec.published_date = openalex.publication_date if openalex.publication_date
+  rec.published_year = openalex.publication_year if openalex.publication_year
+  rec.issn = openalex.host_venue.issn if openalex.host_venue?.issn and openalex.host_venue.issn.length
+  rec.biblio = openalex.biblio if openalex.biblio
+  rec['referenced_works'] = openalex['referenced_works'].length if openalex['referenced_works']
+  for c in rec.concepts ? []
+    delete c.wikidata
+    try c.score = Math.floor(c.score * 100)
+  for a in rec.authorships ? []
+    delete i.type for i in a.institutions ? []
+    a.author.orcid_number = a.author.orcid.split('/').pop() if a.author?.orcid and a.author.orcid.includes 'orcid.org/'
   return refresh
 
 P.report.works.process._unpaywall = (rec) ->
