@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, it, vi } from 'vitest'
 import { createContext } from '../support/app.js'
 import { withCassette } from '../support/cassette.js'
-import { emptyMirrors, expectToMatchFile, stageCases, useFixedClock } from '../support/stages.js'
+import { emptyIndexes, expectToMatchFile, stageCases, useFixedClock } from '../support/stages.js'
 
 describe('Europe PMC stage', () => {
   beforeEach(useFixedClock)
@@ -10,7 +10,7 @@ describe('Europe PMC stage', () => {
   for (const testCase of stageCases('europepmc')) {
     it(testCase.input.description, async () => {
       const app = await createContext()
-      const calls = emptyMirrors(app, ['src.epmc', 'src.epmc.notinepmc'])
+      const calls = emptyIndexes(app, ['src.epmc', 'src.epmc.notinepmc'])
       const { rec, epmc, refresh, everything_asked } = structuredClone(testCase.input)
 
       const found = await withCassette(testCase.cassette, () => app.report.works.process._europepmc(rec, epmc, refresh, everything_asked))

@@ -50,7 +50,7 @@ Each step is its own commit (conventional commits).
 
 Mirror indexes (`src_*`) are filled two ways: by bulk loaders that run in the background, and as a read-through cache when a lookup misses. In enricher tests:
 
-- **Read-through mirrors always miss**, so the cassette is the only source of upstream data. Every call to them, reads included, is recorded to `calls.json` instead of reaching OpenSearch, so test order never matters.
+- **Read-through mirrors always miss**, so the cassette is the only source of upstream data. Every call to them, reads included, is recorded to `calls.json` instead of reaching OpenSearch, so test order never matters. Other indexes a stage reads or changes (such as `report_works`) are faked the same way, seeded with records where a case needs them.
 - **Mirrors searched as datasets** (permissions, PubMed) are seeded from files in `test/seeds/` into a real OpenSearch.
 - **The Europe PMC full-text cache is on disk** (`S.directory/epmc/fulltext/`), so tests point `S.directory` at an empty temporary folder.
 - **Freshness rules** (hit, stale, miss, cached "not found", `refresh`) get their own tests with a fake clock and a fake client, without cassettes.

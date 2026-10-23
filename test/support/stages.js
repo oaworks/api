@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url'
 import { expect, vi } from 'vitest'
 
 const recording = ['record', 'update'].includes(process.env.NOCK_BACK_MODE)
+const enrichersDir = fileURLToPath(new URL('../enrichers', import.meta.url))
 
 export const useFixedClock = () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-10-22T00:00:00Z'))
 }
-const enrichersDir = fileURLToPath(new URL('../enrichers', import.meta.url))
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 
@@ -30,20 +30,34 @@ export const stageCases = (stage) => {
     })
 }
 
-// Every call to these mirrors is recorded and finds nothing, so the cassette is the only source of upstream data.
-export const emptyMirrors = (app, names) => {
+// The same test P._wrapper uses to tell a record key from a query.
+const isKey = (args) => args.length === 1 && typeof args[0] === 'string' && !/[\s*~?="]/.test(args[0])
+const idOf = (key) => key.replace(/\//g, '_').toLowerCase()
+
+const fakeIndex = (calls, name, records) => async (...args) => {
+  calls.push({ call: name, args })
+  if (isKey(args)) return records.find((record) => record._id === idOf(args[0]))
+}
+
+const fakeScroll = (calls, rowsByIndex) => async function* (...args) {
+  calls.push({ call: 'index._for', args })
+  yield* rowsByIndex[args[0]] ?? []
+}
+
+// Replaces index functions with fakes that record every call. A key read finds a seeded record by _id;
+// every other call (searches, writes, deletes) finds nothing. 'index._for' scrolls yield the rows seeded for the index name.
+export const fakeIndexes = (app, seeds) => {
   const calls = []
-  for (const name of names) {
+  for (const [name, seed] of Object.entries(seeds)) {
     const keys = name.split('.')
     const parent = keys.slice(0, -1).reduce((node, key) => node[key], app)
-    const mirror = parent[keys.at(-1)]
-    const empty = async (...args) => {
-      calls.push({ call: name, args })
-    }
-    parent[keys.at(-1)] = Object.assign(empty, mirror)
+    const fake = name === 'index._for' ? fakeScroll(calls, seed) : fakeIndex(calls, name, seed)
+    parent[keys.at(-1)] = Object.assign(fake, parent[keys.at(-1)])
   }
   return calls
 }
+
+export const emptyIndexes = (app, names) => fakeIndexes(app, Object.fromEntries(names.map((name) => [name, []])))
 
 // Values go through JSON as they would on their way into OpenSearch, which drops undefined fields.
 export const expectToMatchFile = (actual, file) => {
