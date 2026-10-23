@@ -1,0 +1,142 @@
+{
+  "rec": {
+    "crossref": {
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            1,
+            29
+          ]
+        ],
+        "date-time": "2025-01-29T08:42:58Z",
+        "timestamp": 1738140178000
+      }
+    },
+    "DOI": "10.1038/s44264-024-00039-9",
+    "published_year": "2024",
+    "published_date": "2024-12-31",
+    "issn": [
+      "2731-9202"
+    ],
+    "subject": [],
+    "subtitle": [],
+    "volume": "2",
+    "issue": "1",
+    "publisher": "Springer Science and Business Media LLC",
+    "funder": [
+      {
+        "DOI": "10.13039/501100015815",
+        "name": "CGIAR",
+        "id": [
+          {
+            "id": "10.13039/501100015815",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      }
+    ],
+    "assertion": [
+      {
+        "value": "5 June 2024",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "2 December 2024",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "31 December 2024",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "28 January 2025",
+        "order": 4,
+        "name": "change_date",
+        "label": "Change Date",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "Correction",
+        "order": 5,
+        "name": "change_type",
+        "label": "Change Type",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "A Correction to this paper has been published:",
+        "order": 6,
+        "name": "change_details",
+        "label": "Change Details",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "https://doi.org/10.1038/s44264-025-00049-1",
+        "URL": "https://doi.org/10.1038/s44264-025-00049-1",
+        "order": 7,
+        "name": "change_details",
+        "label": "Change Details",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "The authors declare no competing interests.",
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ],
+    "relation": {
+      "correction": [
+        {
+          "id-type": "doi",
+          "id": "10.1038/s44264-025-00049-1",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "submitted_date": "2024-06-05",
+    "accepted_date": "2024-12-02",
+    "title": "Yield gap decomposition: quantifying factors limiting soybean yield in Southern Africa",
+    "journal": "npj Sustainable Agriculture",
+    "reference-count": 66,
+    "crossref_license_url_tdm": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+    "publisher_license_crossref": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+    "crossref_license_url_vor": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+    "crossref_is_oa": true
+  },
+  "refresh": true
+}

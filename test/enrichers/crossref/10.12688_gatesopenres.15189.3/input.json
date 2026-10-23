@@ -1,0 +1,825 @@
+{
+  "description": "New version of two earlier versions, which are both listed as replaced (suspected bug: only the last is kept)",
+  "rec": {},
+  "cr": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          20
+        ]
+      ],
+      "date-time": "2026-10-20T21:25:40Z",
+      "timestamp": 1792531540947,
+      "version": "4.5.0"
+    },
+    "update-to": [
+      {
+        "DOI": "10.12688/gatesopenres.15189.1",
+        "type": "new_version",
+        "label": "New version",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              21
+            ]
+          ],
+          "date-time": "2024-11-21T00:00:00Z",
+          "timestamp": 1732147200000
+        }
+      },
+      {
+        "DOI": "10.12688/gatesopenres.15189.2",
+        "type": "new_version",
+        "label": "New version",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              21
+            ]
+          ],
+          "date-time": "2024-11-21T00:00:00Z",
+          "timestamp": 1732147200000
+        }
+      }
+    ],
+    "reference-count": 41,
+    "publisher": "F1000 Research Ltd",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              21
+            ]
+          ],
+          "date-time": "2024-11-21T00:00:00Z",
+          "timestamp": 1732147200000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "INV-003302"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "INV-003302"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000865",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "gatesopenresearch.org"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Gates Open Res"
+    ],
+    "abstract": "Faced with declining donor funding for HIV, low- and middle-income countries must identify efficient and cost-effective ways to integrate HIV prevention programs into public health systems for long-term sustainability. In Zambia, donor support to the voluntary medical male circumcision (VMMC) program, which previously funded non-governmental organizations as implementing partners, is increasingly being directed through government structures instead. We developed a framework to understand how the behaviors of individual decision-makers within the government could be barriers to this transition. We interviewed key stakeholders from the national, provincial, and district levels of the Ministry of Health, and from donors and partners funding and implementing Zambia’s VMMC program, exploring the decisions required to attain a sustainable VMMC program and the behavioral dynamics involved at personal and institutional levels. Using pattern identification and theme matching to analyze the content of the responses, we derived three core decision-making phases in the transition to a sustainable VMMC program: 1) developing an alternative funding strategy, 2) developing a policy for early-infant (0–2 months) and early-adolescent (15–17 years) male circumcision, which is crucial to sustainable HIV prevention; and 3) identifying integrated and efficient implementation models. We formulated a framework showing how, in each phase, a range of behavioral dynamics can form barriers that hinder effective decision-making among stakeholders at the same level (e.g., national ministries and donors) or across levels (e.g., national, provincial and district). Our research methodology and the resulting framework offer a systematic approach for in-depth investigations into organizational decision-making in public health programs, as well as development programs beyond VMMC and HIV prevention. It provides the insights necessary to map organizational development and policy-making transition plans to sustainability, by explaining tangible factors such as organizational processes and systems, as well as intangibles such as the behaviors of policymakers and institutional actors.",
+    "DOI": "10.12688/gatesopenres.15189.3",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          21
+        ]
+      ],
+      "date-time": "2024-11-21T10:35:10Z",
+      "timestamp": 1732185310000
+    },
+    "page": "18",
+    "update-policy": "https://doi.org/10.12688/gatesopenres.crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Developing a framework for understanding policy decision-making behaviors in the transition of an HIV prevention program towards sustainability: a case study from Zambia’s voluntary medical male circumcision program"
+    ],
+    "prefix": "10.12688",
+    "volume": "8",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3258-6643",
+        "authenticated-orcid": false,
+        "given": "Nishan",
+        "family": "Gantayat",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Nishan Gantayat"
+      },
+      {
+        "given": "James",
+        "family": "Baer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "James Baer"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3908-8463",
+        "authenticated-orcid": false,
+        "given": "Alok",
+        "family": "Gangaramany",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Alok Gangaramany"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4839-2213",
+        "authenticated-orcid": false,
+        "given": "Steve",
+        "family": "Kretschmer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Steve Kretschmer"
+      },
+      {
+        "given": "Rasi",
+        "family": "Surana",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Rasi Surana"
+      },
+      {
+        "given": "Alick",
+        "family": "Samona",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Alick Samona"
+      },
+      {
+        "given": "Njekwa",
+        "family": "Mukamba",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Njekwa Mukamba"
+      },
+      {
+        "given": "Bright",
+        "family": "Jere",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Bright Jere"
+      },
+      {
+        "given": "Tina",
+        "family": "Chinsenga",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Tina Chinsenga"
+      },
+      {
+        "given": "Ram",
+        "family": "Prasad",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Ram Prasad"
+      },
+      {
+        "given": "Stephen",
+        "family": "Goetschius",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Stephen Goetschius"
+      },
+      {
+        "given": "Saransh",
+        "family": "Sharma",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ],
+        "name": "Saransh Sharma"
+      }
+    ],
+    "member": "2560",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          21
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "ref-1",
+        "article-title": "Donor Government Funding for HIV in low- and middle-income countries in 2021.",
+        "author": "E Lief",
+        "year": "2022"
+      },
+      {
+        "key": "ref-2",
+        "article-title": "HIV financing gap widening"
+      },
+      {
+        "key": "ref-3",
+        "article-title": "New data on male circumcision and HIV prevention: policy and programme implications conclusions and recommendations.",
+        "year": "2007"
+      },
+      {
+        "key": "ref-4",
+        "article-title": "Voluntary Medical Male Circumcision: remarkable progress in the scale-up of Voluntary Medical Male Circumcision as an HIV prevention intervention in 15 Eastern and Southern African countries.",
+        "year": "2019"
+      },
+      {
+        "key": "ref-5",
+        "doi-asserted-by": "publisher",
+        "first-page": "e244-e255",
+        "DOI": "10.1016/S2214-109X(22)00515-0",
+        "article-title": "Cost-effectiveness of voluntary Medical Male Circumcision for HIV prevention across Sub-Saharan Africa: results from five independent models.",
+        "volume": "11",
+        "author": "L Bansi-Matharu",
+        "year": "2023",
+        "journal-title": "Lancet Glob Health."
+      },
+      {
+        "key": "ref-6",
+        "doi-asserted-by": "publisher",
+        "first-page": "10-31",
+        "DOI": "10.1016/j.eclinm.2019.04.006",
+        "article-title": "Cost-effectiveness of HIV prevention interventions in Sub-Saharan Africa: a systematic review.",
+        "volume": "10",
+        "author": "S Sarkar",
+        "year": "2019",
+        "journal-title": "EClinicalMedicine."
+      },
+      {
+        "key": "ref-7",
+        "article-title": "Transition and sustainability plan for the Zambia VMMC programme.",
+        "year": "2019"
+      },
+      {
+        "key": "ref-8",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1596/0-8213-1614-1",
+        "article-title": "Case studies of project sustainability: implications for policy and operations from Asian experience.",
+        "author": "M Bamberger",
+        "year": "1990"
+      },
+      {
+        "key": "ref-9",
+        "article-title": "Sustainability of development programs: a compendium of donor experience.",
+        "year": "1988"
+      },
+      {
+        "key": "ref-10",
+        "article-title": "PEPFAR 2016 annual report to congress",
+        "year": "2016"
+      },
+      {
+        "key": "ref-11",
+        "doi-asserted-by": "publisher",
+        "first-page": "681-690",
+        "DOI": "10.1001/journalofethics.2016.18.7.ecas3-1607",
+        "article-title": "Changing donor funding and the challenges of integrated HIV treatment.",
+        "volume": "18",
+        "author": "N Nattrass",
+        "year": "2016",
+        "journal-title": "AMA J Ethics."
+      },
+      {
+        "key": "ref-12",
+        "doi-asserted-by": "publisher",
+        "first-page": "104-111",
+        "DOI": "10.1093/heapol/czp055",
+        "article-title": "Integration of targeted health interventions into health systems: a conceptual framework for analysis.",
+        "volume": "25",
+        "author": "R Atun",
+        "year": "2010",
+        "journal-title": "Health Policy Plan."
+      },
+      {
+        "key": "ref-13",
+        "doi-asserted-by": "publisher",
+        "first-page": "57-71",
+        "DOI": "10.1007/BF02737075",
+        "article-title": "A framework for assessing program institutionalization.",
+        "volume": "2",
+        "author": "R Goodman",
+        "year": "1989",
+        "journal-title": "Knowledge in Society."
+      },
+      {
+        "key": "ref-14",
+        "doi-asserted-by": "publisher",
+        "first-page": "525-536",
+        "DOI": "10.1177/000276427902200507",
+        "article-title": "Decentralization of government agencies: what does it accomplish?",
+        "volume": "22",
+        "author": "R Yin",
+        "year": "1979",
+        "journal-title": "Am Behav Sci."
+      },
+      {
+        "key": "ref-15",
+        "doi-asserted-by": "publisher",
+        "first-page": "87-108",
+        "DOI": "10.1093/her/13.1.87",
+        "article-title": "Planning for the sustainability of community-based health programs: conceptual frameworks and future directions for research, practice and policy.",
+        "volume": "13",
+        "author": "M Shediac-Rizkallah",
+        "year": "1998",
+        "journal-title": "Health Educ Res."
+      },
+      {
+        "key": "ref-16",
+        "article-title": "Funding for HIV and AIDS.",
+        "year": "2015"
+      },
+      {
+        "key": "ref-17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/1744-8603-9-57",
+        "article-title": "From scaling up to sustainability in HIV: potential lessons for moving forward.",
+        "volume": "9",
+        "author": "L Hirschhorn",
+        "year": "2013",
+        "journal-title": "Global Health."
+      },
+      {
+        "key": "ref-18",
+        "article-title": "The U.S. & The Global Fund to Fight AIDS, Tuberculosis and Malaria.",
+        "year": "2023"
+      },
+      {
+        "key": "ref-19",
+        "doi-asserted-by": "publisher",
+        "first-page": "1385-1387",
+        "DOI": "10.1056/NEJMp1310982",
+        "article-title": "PEPFAR in transition—implications for HIV care in South Africa.",
+        "volume": "369",
+        "author": "I Katz",
+        "year": "2013",
+        "journal-title": "N Engl J Med."
+      },
+      {
+        "key": "ref-20",
+        "doi-asserted-by": "publisher",
+        "first-page": "1265-1273",
+        "DOI": "10.1377/hlthaff.2012.0646",
+        "article-title": "How the Avahan HIV prevention program transitioned from the Gates Foundation to the government of India.",
+        "volume": "32",
+        "author": "S Sgaier",
+        "year": "2013",
+        "journal-title": "Health Aff (Millwood)."
+      },
+      {
+        "key": "ref-21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pmed.1002075",
+        "article-title": "Transitioning to country ownership of HIV programs in Rwanda.",
+        "volume": "13",
+        "author": "A Binagwaho",
+        "year": "2016",
+        "journal-title": "PLoS Med."
+      },
+      {
+        "key": "ref-22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0011522",
+        "article-title": "Strengthening health systems at facility-level: feasibility of integrating antiretroviral therapy into primary health care services in Lusaka, Zambia.",
+        "volume": "5",
+        "author": "S Topp",
+        "year": "2010",
+        "journal-title": "PLoS One."
+      },
+      {
+        "key": "ref-23",
+        "doi-asserted-by": "publisher",
+        "first-page": "782-93",
+        "DOI": "10.1001/jama.296.7.782",
+        "article-title": "Rapid scale-up of antiretroviral therapy at primary care sites in Zambia: feasibility and early outcomes.",
+        "volume": "296",
+        "author": "J Stringer",
+        "year": "2006",
+        "journal-title": "JAMA."
+      },
+      {
+        "key": "ref-24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/2049-3258-71-22",
+        "article-title": "Reflections on tuberculosis diagnosis and treatment outcomes in Ghana.",
+        "volume": "71",
+        "author": "J Amo-Adjei",
+        "year": "2013",
+        "journal-title": "Arch Public Health."
+      },
+      {
+        "key": "ref-25",
+        "doi-asserted-by": "publisher",
+        "first-page": "895-902",
+        "DOI": "10.1080/09540120903499196",
+        "article-title": "Motivation and sustainability of care facilitators engaged in a community home-based HIV/AIDS program in Masvingo Province, Zimbabwe.",
+        "volume": "22",
+        "author": "E Osawa",
+        "year": "2010",
+        "journal-title": "AIDS Care."
+      },
+      {
+        "key": "ref-26",
+        "doi-asserted-by": "publisher",
+        "first-page": "141-148",
+        "DOI": "10.1007/s13142-013-0237-9",
+        "article-title": "Translation and sustainability of an HIV prevention intervention in Lusaka, Zambia.",
+        "volume": "4",
+        "author": "S Vamos",
+        "year": "2014",
+        "journal-title": "Transl Behav Med."
+      },
+      {
+        "key": "ref-27",
+        "doi-asserted-by": "crossref",
+        "first-page": "43-60",
+        "DOI": "10.1002/smj.4250020105",
+        "article-title": "On strategic management decision processes.",
+        "volume": "2",
+        "author": "L Fahey",
+        "year": "1981",
+        "journal-title": "Strateg Manag J."
+      },
+      {
+        "key": "ref-28",
+        "doi-asserted-by": "publisher",
+        "first-page": "61-70",
+        "DOI": "10.5465/amr.1983.4287661",
+        "article-title": "A model of the interaction of strategic behavior, corporate context, and the concept of strategy.",
+        "volume": "8",
+        "author": "R Burgelman",
+        "year": "1983",
+        "journal-title": "Acad Manage Rev."
+      },
+      {
+        "key": "ref-29",
+        "article-title": "A behavioral theory of the firm.",
+        "author": "R Cyert",
+        "year": "1963"
+      },
+      {
+        "key": "ref-30",
+        "doi-asserted-by": "publisher",
+        "first-page": "303-317",
+        "DOI": "10.1016/j.jebo.2002.10.006",
+        "article-title": "The legacy of herbert simon in game theory.",
+        "volume": "53",
+        "author": "E Sent",
+        "year": "2004",
+        "journal-title": "J Econ Behav Organ."
+      },
+      {
+        "key": "ref-31",
+        "doi-asserted-by": "publisher",
+        "first-page": "496-511",
+        "DOI": "10.1257/jel.51.2.496",
+        "article-title": "Bounded-Rationality models: tasks to become intellectually competitive.",
+        "volume": "51",
+        "author": "R Harstad",
+        "year": "2013",
+        "journal-title": "J Econ Lit."
+      },
+      {
+        "key": "ref-32",
+        "doi-asserted-by": "publisher",
+        "first-page": "1123-1137",
+        "DOI": "10.1287/orsc.1100.0621",
+        "article-title": "Organizational learning: from experience to knowledge.",
+        "volume": "22",
+        "author": "L Argote",
+        "year": "2011",
+        "journal-title": "Organ Sci."
+      },
+      {
+        "key": "ref-33",
+        "doi-asserted-by": "publisher",
+        "first-page": "88-115",
+        "DOI": "10.1287/orsc.2.1.88",
+        "article-title": "Organizational learning: the contributing processes and the literatures.",
+        "volume": "2",
+        "author": "G Huber",
+        "year": "1991",
+        "journal-title": "Organ Sci."
+      },
+      {
+        "key": "ref-34",
+        "doi-asserted-by": "publisher",
+        "first-page": "319-338",
+        "DOI": "10.1146/annurev.so.14.080188.001535",
+        "article-title": "Organizational learning.",
+        "volume": "14",
+        "author": "B Levitt",
+        "year": "1988",
+        "journal-title": "Annu Rev Sociol."
+      },
+      {
+        "key": "ref-35",
+        "doi-asserted-by": "publisher",
+        "first-page": "88-99",
+        "DOI": "10.1287/orsc.7.1.88",
+        "article-title": "Ugly duckling no more: pasts and futures of organizational learning research.",
+        "volume": "7",
+        "author": "A Miner",
+        "year": "1996",
+        "journal-title": "Organ Sci."
+      },
+      {
+        "key": "ref-36",
+        "doi-asserted-by": "publisher",
+        "first-page": "23-46",
+        "DOI": "10.1257/0895330027247",
+        "article-title": "Evolutionary Theorizing in Economics.",
+        "volume": "16",
+        "author": "R Nelson",
+        "year": "2002",
+        "journal-title": "J Econ Perspect."
+      },
+      {
+        "key": "ref-37",
+        "doi-asserted-by": "publisher",
+        "first-page": "1-23",
+        "DOI": "10.1002/j.2158-1592.2005.tb00192.x",
+        "article-title": "Modeling the relationship between Firm IT capability, collaboration, and performance.",
+        "volume": "26",
+        "author": "N Sanders",
+        "year": "2005",
+        "journal-title": "J Bus Logist."
+      },
+      {
+        "key": "ref-38",
+        "article-title": "Cultural learning and cultural creation.",
+        "author": "T Behne",
+        "year": "2008",
+        "journal-title": "APA PsycNet."
+      },
+      {
+        "key": "ref-39",
+        "article-title": "National Operation Plan for the Scale Up of Voluntary Medical Male Circumcision (VMMC) IN ZAMBIA (2016-2020).",
+        "year": "2018"
+      },
+      {
+        "key": "ref-40",
+        "article-title": "National operational plan for a sustained Voluntary Medical Male Circumcision programme in Zambia, 2021–2025.",
+        "year": "2021"
+      },
+      {
+        "key": "ref-41",
+        "article-title": "Guidelines August 2020 preventing HIV through safe Voluntary Medical Male Circumcision for adolescent boys and men in generalised HIV epidemics recommendations and key considerations.",
+        "year": "2020"
+      }
+    ],
+    "container-title": [
+      "Gates Open Research"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3/pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3/iparadigms",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          21
+        ]
+      ],
+      "date-time": "2024-11-21T10:35:13Z",
+      "timestamp": 1732185313000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          21
+        ]
+      ]
+    },
+    "references-count": 41,
+    "URL": "https://doi.org/10.12688/gatesopenres.15189.3",
+    "relation": {
+      "has-version": [
+        {
+          "id-type": "doi",
+          "id": "10.12688/gatesopenres.15189.2",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.12688/gatesopenres.15189.1",
+          "asserted-by": "subject"
+        }
+      ],
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.21956/gatesopenres.17697.r38501",
+          "asserted-by": "object"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.21956/gatesopenres.17697.r39438",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "2572-4754"
+    ],
+    "issn-type": [
+      {
+        "value": "2572-4754",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": "2024-11-21",
+    "assertion": [
+      {
+        "value": "Indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3#article-reports",
+        "order": 0,
+        "name": "referee-status",
+        "label": "Referee status",
+        "group": {
+          "name": "current-referee-status",
+          "label": "Current Referee Status"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.17435.r37149, Edinah Mudimu, University of South Africa, Pretoria, Gauteng, 19 Jul 2024, version 2, indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v2#referee-response-37149",
+        "order": 0,
+        "name": "referee-response-37149",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.16533.r36106, Elijah Odoyo-June, Center for Global Health, Kisumu, 19 Jul 2024, version 1, 2 approved with reservations",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v1#referee-response-36106",
+        "order": 1,
+        "name": "referee-response-36106",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.17435.r38091, Robin Schaefer, Forum for Collaborative Research, University of California Berkeley, Berkeley, California, 17 Sep 2024, version 2, indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v2#referee-response-38091",
+        "order": 2,
+        "name": "referee-response-38091",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "This work was supported by the Bill and Melinda Gates Foundation (INV-003302). The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+        "order": 3,
+        "name": "grant-information",
+        "label": "Grant Information"
+      },
+      {
+        "value": "This is an open access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+        "order": 0,
+        "name": "copyright-info",
+        "label": "Copyright"
+      }
+    ],
+    "_id": "10.12688_gatesopenres.15189.3",
+    "licence": "cc-by-4.0",
+    "is_oa": true,
+    "year": "2024",
+    "publishedAt": 1732147200000,
+    "retrievedAt": 1792752128453
+  }
+}

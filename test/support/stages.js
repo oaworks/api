@@ -34,14 +34,28 @@ export const stageCases = (stage) => {
 const isKey = (args) => args.length === 1 && typeof args[0] === 'string' && !/[\s*~?="]/.test(args[0])
 const idOf = (key) => key.replace(/\//g, '_').toLowerCase()
 
+// Real index calls are network I/O, so fakes yield to the event loop too: code that forgets to await one behaves as in production.
+const ioDelay = () => new Promise((resolve) => setImmediate(resolve))
+
 const fakeIndex = (calls, name, records) => async (...args) => {
   calls.push({ call: name, args })
+  await ioDelay()
   if (isKey(args)) return records.find((record) => record._id === idOf(args[0]))
+}
+
+const matcher = (query) => {
+  const [, field, value] = query.match(/^([\w.]+)\.keyword:"([^"]*)"$/) ?? []
+  if (!field) throw new Error(`The fake index._for cannot evaluate the query ${query}`)
+  return (row) => row[field] === value
 }
 
 const fakeScroll = (calls, rowsByIndex) => async function* (...args) {
   calls.push({ call: 'index._for', args })
-  yield* rowsByIndex[args[0]] ?? []
+  const matches = matcher(args[1])
+  for (const row of rowsByIndex[args[0]] ?? []) {
+    await ioDelay()
+    if (matches(row)) yield structuredClone(row)
+  }
 }
 
 // Replaces index functions with fakes that record every call. A key read finds a seeded record by _id;

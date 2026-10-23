@@ -1,0 +1,28 @@
+[
+  {
+    "call": "report.works",
+    "args": [
+      "10.12688/gatesopenres.15189.1"
+    ]
+  },
+  {
+    "call": "index._for",
+    "args": [
+      "paradigm_b_report_orgs_supplements",
+      "DOI.keyword:\"10.12688/gatesopenres.15189.1\""
+    ]
+  },
+  {
+    "call": "report.works",
+    "args": [
+      "10.12688/gatesopenres.15189.2"
+    ]
+  },
+  {
+    "call": "index._for",
+    "args": [
+      "paradigm_b_report_orgs_supplements",
+      "DOI.keyword:\"10.12688/gatesopenres.15189.2\""
+    ]
+  }
+]

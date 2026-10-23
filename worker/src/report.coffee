@@ -602,58 +602,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
     openalex = undefined if typeof openalex is 'string' or not openalex?.id
 
-    if typeof cr is 'object' and cr.DOI
-      refresh = true if exists?.updated and cr.indexed?.timestamp and exists.updated < cr.indexed.timestamp
-      rec.crossref ?= {}
-      rec.crossref.deposited = cr.deposited
-      rec.DOI = cr.DOI.toLowerCase()
-      rec.published_year = cr.year
-      rec.published_date = cr.published
-      rec.issn = cr.ISSN
-      rec[crv] = cr[crv] for crv in ['subject', 'subtitle', 'volume', 'issue', 'publisher', 'funder', 'subtype', 'assertion', 'relation']
-      for ass in (cr.assertion ? [])
-        assl = (ass.label ? '').toLowerCase()
-        if assl.includes('accepted') and assl.split(' ').length < 3
-          ad = await @dateparts ass.value
-          if ad?.date
-            if ad.timestamp
-              rec.accepted_date ?= ad.date
-            else
-              rec.bad_accepted_date ?= 'bad date ' + ad.date
-        if assl.includes 'received'
-          sd = await @dateparts ass.value
-          if sd?.date
-            if sd.timestamp
-              rec.submitted_date ?= sd.date
-            else
-              rec.bad_submitted_date ?= 'bad date ' + sd.date
-      delete f['doi-asserted-by'] for f in rec.funder ? []
-      rec.title = cr.title[0] if cr.title and typeof cr.title isnt 'string' and cr.title.length
-      rec.journal = cr['container-title'][0] if cr['container-title'] and cr['container-title'].length
-      rec['reference-count'] = cr['reference-count'] if cr['reference-count']?
-      for lc in cr.license ? []
-        if lc['content-version'] in ['am', 'vor', 'tdm', 'unspecified']
-          rec['crossref_license_url_' + lc['content-version']] = lc.URL
-          rec.publisher_license_crossref = lc.URL if not rec.publisher_license_crossref or rec.publisher_license_crossref.length < lc.URL.length
-      rec.crossref_is_oa = if not cr.is_oa? then false else cr.is_oa
-
-      brd = []
-      _rsup = (sup, ud) =>
-        sup.DOI = cr.DOI
-        sup.replaced = ud
-        await @report.orgs.supplements sup.osdid, ''
-        sup._id = sup.osdid = sup.osdid.split('_10.')[0] + '_' + sup.DOI.replace(/[\u{0080}-\u{FFFF}]/gu, '').toLowerCase().replace(/\//g, '_').replace(/ /g, '_')
-        brd.push sup
-      for ud in (cr['update-to'] ? [])
-        if ud.DOI and ud.DOI.length and ud.DOI isnt cr.DOI and ud.type and ud.type.toLowerCase() not in ['erratum', 'correction'] # some new version statements are for the same DOI, so no point changing anything
-          rec.replaces = []
-          rec.replaces.push DOI: ud.DOI, type: ud.type, updated: ud.updated?.timestamp
-          await @report.works(ud.DOI, '') if ude = await @report.works ud.DOI
-          _rsup(sup, ud.DOI) for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', 'DOI.keyword:"' + ud.DOI + '"'
-      await @report.orgs.supplements(brd) if brd.length
-      if replaced # if this was passed in by a secondary call to process
-        rec.replaces ?= []
-        rec.replaces.push DOI: replaced, type: 'relation'
+    refresh = await @report.works.process._crossref rec, cr, exists, refresh, replaced
 
     if openalex?
       try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
@@ -832,6 +781,61 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
           try await @report.queued queued.toLowerCase(), ''
     return
 P.report.works.process._log = false
+
+P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
+  return refresh if typeof cr isnt 'object' or not cr.DOI
+  refresh = true if exists?.updated and cr.indexed?.timestamp and exists.updated < cr.indexed.timestamp
+  rec.crossref ?= {}
+  rec.crossref.deposited = cr.deposited
+  rec.DOI = cr.DOI.toLowerCase()
+  rec.published_year = cr.year
+  rec.published_date = cr.published
+  rec.issn = cr.ISSN
+  rec[crv] = cr[crv] for crv in ['subject', 'subtitle', 'volume', 'issue', 'publisher', 'funder', 'subtype', 'assertion', 'relation']
+  for ass in (cr.assertion ? [])
+    assl = (ass.label ? '').toLowerCase()
+    if assl.includes('accepted') and assl.split(' ').length < 3
+      ad = await @dateparts ass.value
+      if ad?.date
+        if ad.timestamp
+          rec.accepted_date ?= ad.date
+        else
+          rec.bad_accepted_date ?= 'bad date ' + ad.date
+    if assl.includes 'received'
+      sd = await @dateparts ass.value
+      if sd?.date
+        if sd.timestamp
+          rec.submitted_date ?= sd.date
+        else
+          rec.bad_submitted_date ?= 'bad date ' + sd.date
+  delete f['doi-asserted-by'] for f in rec.funder ? []
+  rec.title = cr.title[0] if cr.title and typeof cr.title isnt 'string' and cr.title.length
+  rec.journal = cr['container-title'][0] if cr['container-title'] and cr['container-title'].length
+  rec['reference-count'] = cr['reference-count'] if cr['reference-count']?
+  for lc in cr.license ? []
+    if lc['content-version'] in ['am', 'vor', 'tdm', 'unspecified']
+      rec['crossref_license_url_' + lc['content-version']] = lc.URL
+      rec.publisher_license_crossref = lc.URL if not rec.publisher_license_crossref or rec.publisher_license_crossref.length < lc.URL.length
+  rec.crossref_is_oa = if not cr.is_oa? then false else cr.is_oa
+
+  brd = []
+  _rsup = (sup, ud) =>
+    sup.DOI = cr.DOI
+    sup.replaced = ud
+    await @report.orgs.supplements sup.osdid, ''
+    sup._id = sup.osdid = sup.osdid.split('_10.')[0] + '_' + sup.DOI.replace(/[\u{0080}-\u{FFFF}]/gu, '').toLowerCase().replace(/\//g, '_').replace(/ /g, '_')
+    brd.push sup
+  for ud in (cr['update-to'] ? [])
+    if ud.DOI and ud.DOI.length and ud.DOI isnt cr.DOI and ud.type and ud.type.toLowerCase() not in ['erratum', 'correction'] # some new version statements are for the same DOI, so no point changing anything
+      rec.replaces = []
+      rec.replaces.push DOI: ud.DOI, type: ud.type, updated: ud.updated?.timestamp
+      await @report.works(ud.DOI, '') if ude = await @report.works ud.DOI
+      _rsup(sup, ud.DOI) for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', 'DOI.keyword:"' + ud.DOI + '"'
+  await @report.orgs.supplements(brd) if brd.length
+  if replaced # if this was passed in by a secondary call to process
+    rec.replaces ?= []
+    rec.replaces.push DOI: replaced, type: 'relation'
+  return refresh
 
 P.report.works.process._unpaywall = (rec) ->
   return if not rec.DOI

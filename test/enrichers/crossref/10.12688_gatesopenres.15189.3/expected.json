@@ -1,0 +1,152 @@
+{
+  "rec": {
+    "crossref": {
+      "deposited": {
+        "date-parts": [
+          [
+            2024,
+            11,
+            21
+          ]
+        ],
+        "date-time": "2024-11-21T10:35:13Z",
+        "timestamp": 1732185313000
+      }
+    },
+    "DOI": "10.12688/gatesopenres.15189.3",
+    "published_year": "2024",
+    "published_date": "2024-11-21",
+    "issn": [
+      "2572-4754"
+    ],
+    "subject": [],
+    "subtitle": [],
+    "volume": "8",
+    "publisher": "F1000 Research Ltd",
+    "funder": [
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "award": [
+          "INV-003302"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "INV-003302"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000865",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "assertion": [
+      {
+        "value": "Indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v3#article-reports",
+        "order": 0,
+        "name": "referee-status",
+        "label": "Referee status",
+        "group": {
+          "name": "current-referee-status",
+          "label": "Current Referee Status"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.17435.r37149, Edinah Mudimu, University of South Africa, Pretoria, Gauteng, 19 Jul 2024, version 2, indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v2#referee-response-37149",
+        "order": 0,
+        "name": "referee-response-37149",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.16533.r36106, Elijah Odoyo-June, Center for Global Health, Kisumu, 19 Jul 2024, version 1, 2 approved with reservations",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v1#referee-response-36106",
+        "order": 1,
+        "name": "referee-response-36106",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/gatesopenres.17435.r38091, Robin Schaefer, Forum for Collaborative Research, University of California Berkeley, Berkeley, California, 17 Sep 2024, version 2, indexed",
+        "URL": "https://gatesopenresearch.org/articles/8-18/v2#referee-response-38091",
+        "order": 2,
+        "name": "referee-response-38091",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "This work was supported by the Bill and Melinda Gates Foundation (INV-003302). The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+        "order": 3,
+        "name": "grant-information",
+        "label": "Grant Information"
+      },
+      {
+        "value": "This is an open access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+        "order": 0,
+        "name": "copyright-info",
+        "label": "Copyright"
+      }
+    ],
+    "relation": {
+      "has-version": [
+        {
+          "id-type": "doi",
+          "id": "10.12688/gatesopenres.15189.2",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.12688/gatesopenres.15189.1",
+          "asserted-by": "subject"
+        }
+      ],
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.21956/gatesopenres.17697.r38501",
+          "asserted-by": "object"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.21956/gatesopenres.17697.r39438",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "title": "Developing a framework for understanding policy decision-making behaviors in the transition of an HIV prevention program towards sustainability: a case study from Zambia’s voluntary medical male circumcision program",
+    "journal": "Gates Open Research",
+    "reference-count": 41,
+    "crossref_license_url_tdm": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher_license_crossref": "https://creativecommons.org/licenses/by/4.0/",
+    "crossref_is_oa": true,
+    "replaces": [
+      {
+        "DOI": "10.12688/gatesopenres.15189.1",
+        "type": "new_version",
+        "updated": 1732147200000
+      },
+      {
+        "DOI": "10.12688/gatesopenres.15189.2",
+        "type": "new_version",
+        "updated": 1732147200000
+      }
+    ]
+  }
+}

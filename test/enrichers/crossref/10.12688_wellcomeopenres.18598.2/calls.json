@@ -1,0 +1,44 @@
+[
+  {
+    "call": "report.works",
+    "args": [
+      "10.12688/wellcomeopenres.18598.1"
+    ]
+  },
+  {
+    "call": "report.works",
+    "args": [
+      "10.12688/wellcomeopenres.18598.1",
+      ""
+    ]
+  },
+  {
+    "call": "index._for",
+    "args": [
+      "paradigm_b_report_orgs_supplements",
+      "DOI.keyword:\"10.12688/wellcomeopenres.18598.1\""
+    ]
+  },
+  {
+    "call": "report.orgs.supplements",
+    "args": [
+      "example_funder_grantid_cw__example_10.12688_wellcomeopenres.18598.1",
+      ""
+    ]
+  },
+  {
+    "call": "report.orgs.supplements",
+    "args": [
+      [
+        {
+          "_id": "example_funder_grantid_cw__example_10.12688_wellcomeopenres.18598.2",
+          "osdid": "example_funder_grantid_cw__example_10.12688_wellcomeopenres.18598.2",
+          "org": "Example Funder",
+          "sheets": "grantid_cw__example",
+          "DOI": "10.12688/wellcomeopenres.18598.2",
+          "replaced": "10.12688/wellcomeopenres.18598.1"
+        }
+      ]
+    ]
+  }
+]

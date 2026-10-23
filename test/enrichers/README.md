@@ -50,3 +50,5 @@ Some cases expect the behaviour we believe is correct where we suspect a bug, so
 
 - `unpaywall/10.1159_000542154` and `unpaywall/10.1101_2023.05.17.23290105`: any `ncbi.` repository URL is parsed as a PubMed URL, so a PMC URL produces a wrong `PMID` (the PMC number, or `2023` from a file name).
 - `europepmc/10.1126_science.adk9893`: the data availability statement is found twice, the second time cut short with trailing markup (`<xref rid=SD2 …`), so the duplicate check misses it.
+- `crossref/10.12688_gatesopenres.15189.3`: `replaces` is reset for each replaced version Crossref lists, so only the last is kept.
+- `crossref/10.12688_wellcomeopenres.18598.2`: re-keying the replaced version's supplements isn't awaited, so the old rows are deleted but the re-keyed rows are never saved.

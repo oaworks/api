@@ -1,0 +1,1159 @@
+{
+  "description": "New version of an earlier version: the earlier work is deleted and its supplement is re-keyed to the new DOI (suspected bug: the re-keyed supplement is never saved)",
+  "rec": {},
+  "cr": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          17
+        ]
+      ],
+      "date-time": "2026-05-17T14:50:30Z",
+      "timestamp": 1779029430044,
+      "version": "3.51.4"
+    },
+    "update-to": [
+      {
+        "DOI": "10.12688/wellcomeopenres.18598.1",
+        "type": "new_version",
+        "label": "New version",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2023,
+              9,
+              19
+            ]
+          ],
+          "date-time": "2023-09-19T00:00:00Z",
+          "timestamp": 1695081600000
+        }
+      }
+    ],
+    "reference-count": 57,
+    "publisher": "F1000 Research Ltd",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              9,
+              19
+            ]
+          ],
+          "date-time": "2023-09-19T00:00:00Z",
+          "timestamp": 1695081600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000265",
+        "name": "Medical Research Council",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "MR/T002816/1"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "MR/T002816/1"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000265",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "OPP1017641"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "OPP1017641"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000865",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000027",
+        "name": "National Institute on Alcohol Abuse and Alcoholism",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "R21AA023887"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R21AA023887"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000027",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000027",
+        "name": "National Institute on Alcohol Abuse and Alcoholism",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "R01AA026834-01"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R01AA026834-01"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000027",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100004440",
+        "name": "Wellcome",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "221372"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "221372"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100004440",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "name": "University of Bristol Pro Vice-Chancellor (PVC) -Research and Enterprise Strategic Research Fund"
+      },
+      {
+        "name": "Academy of Medical Sciences Newton Advanced Fellowship",
+        "award": [
+          "NAF002/1001"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "NAF002/1001"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SA Medical Research Council"
+      },
+      {
+        "DOI": "10.13039/501100001321",
+        "name": "National Research Foundation",
+        "doi-asserted-by": "crossref",
+        "id": [
+          {
+            "id": "10.13039/501100001321",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "name": "US Brain and Behaviour Foundation Independent Investigator Grant",
+        "award": [
+          "24467"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "24467"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "University of Bristol Quality-related Research Global Challenges Research Fund (QRGCRF) Strategy funded by Research England"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "wellcomeopenresearch.org"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Wellcome Open Res"
+    ],
+    "abstract": "\n                    Background\n                    : Research has highlighted high rates of exposure to violence among South African youth. However, work to date has been largely cross-sectional, focused on violence exposure during the adolescence period, and has been limited to specific types of violence exposure. We examined violence exposure in South African preschool children between 3 and 6 years of age, capturing both direct and indirect forms of violence, and tested for potential sex differences across the several types of exposures.\n                  \n                  \n                    Methods\n                    : Lifetime direct and indirect exposure to domestic and community violence was measured by parental report when children were 3.5 years (N = 530), 4.5 years (N = 749) and 6 years of age (N= 417) in a South African birth cohort located in a peri-urban community.\n                  \n                  \n                    Results\n                    : There are three main findings. First, a large proportion of children (72%-75%) were reported as having been exposed to some form of direct or indirect violent experience in their homes or communities from a young age. Second, there was significant polyvictimization,  with 49% of the children being exposed to more than one type of violence by age 6. Third, by 4.5 years of age, there was evidence that boys were more likely than girls to be exposed to domestic victimisation (28% vs. 17%)\n                    \n                    and polyvictimization (38% vs. 28%).\n                  \n                  \n                    Conclusions\n                    : These findings highlight the high levels of violence exposure in young South African children, particularly among boys, and the need for prevention at both the community and individual levels.\n                  ",
+    "DOI": "10.12688/wellcomeopenres.18598.2",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          19
+        ]
+      ],
+      "date-time": "2023-09-19T08:40:06Z",
+      "timestamp": 1695112806000
+    },
+    "page": "36",
+    "update-policy": "https://doi.org/10.12688/wellcomeopenres.crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 7,
+    "title": [
+      "Early Childhood Violence Exposure Patterns in The Drakenstein Child Health Study (DCHS)"
+    ],
+    "prefix": "10.12688",
+    "volume": "8",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7034-9484",
+        "authenticated-orcid": false,
+        "given": "Lucinda",
+        "family": "Tsunga",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Lucinda Tsunga"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6056-2078",
+        "authenticated-orcid": false,
+        "given": "Marilyn",
+        "family": "Lake",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Marilyn Lake"
+      },
+      {
+        "given": "Sarah L.",
+        "family": "Halligan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Sarah L. Halligan"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7459-3919",
+        "authenticated-orcid": false,
+        "given": "Susan",
+        "family": "Malcolm-Smith",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Susan Malcolm-Smith"
+      },
+      {
+        "given": "Nadia",
+        "family": "Hoffman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Nadia Hoffman"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6199-5644",
+        "authenticated-orcid": false,
+        "given": "Jon",
+        "family": "Heron",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Jon Heron"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9046-759X",
+        "authenticated-orcid": false,
+        "given": "Heather",
+        "family": "Zar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Heather Zar"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7741-9470",
+        "authenticated-orcid": false,
+        "given": "Abigail",
+        "family": "Fraser",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Abigail Fraser"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0276-9660",
+        "authenticated-orcid": false,
+        "given": "Kirsten",
+        "family": "Donald",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Kirsten Donald"
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7218-7810",
+        "authenticated-orcid": false,
+        "given": "Dan J.",
+        "family": "Stein",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "name": "Dan J. Stein"
+      }
+    ],
+    "member": "2560",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          19
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "ref-1",
+        "doi-asserted-by": "publisher",
+        "first-page": "235-245",
+        "DOI": "10.1111/j.1469-7610.2004.00351.x",
+        "article-title": "When more is not better: The role of cumulative risk in child behavior outcomes.",
+        "volume": "46",
+        "author": "K Appleyard",
+        "year": "2005",
+        "journal-title": "J Child Psychol Psychiatry."
+      },
+      {
+        "key": "ref-2",
+        "doi-asserted-by": "publisher",
+        "first-page": "423-426",
+        "DOI": "10.1007/s40653-021-00386-6",
+        "article-title": "Gender Differences in Children’s Exposure to Domestic Violence in Nigeria.",
+        "volume": "15",
+        "author": "R Asagba",
+        "year": "2021",
+        "journal-title": "J Child Adolesc Trauma."
+      },
+      {
+        "key": "ref-3",
+        "doi-asserted-by": "publisher",
+        "first-page": "182",
+        "DOI": "10.1186/1471-244X-13-182",
+        "article-title": "Trauma and posttraumatic stress disorder in South Africa: analysis from the South African Stress and Health Study.",
+        "volume": "13",
+        "author": "L Atwoli",
+        "year": "2013",
+        "journal-title": "BMC Psychiatry."
+      },
+      {
+        "key": "ref-4",
+        "doi-asserted-by": "publisher",
+        "first-page": "336-348",
+        "DOI": "10.1016/j.chiabu.2018.08.020",
+        "article-title": "Maltreatment in childhood and intimate partner violence: A latent class growth analysis in a South African pregnancy cohort.",
+        "volume": "86",
+        "author": "W Barnett",
+        "year": "2018",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-5",
+        "first-page": "3-9",
+        "article-title": "Dictating the local balance of power: Election-related violence in South Africa.",
+        "volume": "2009",
+        "author": "D Bruce",
+        "year": "2009",
+        "journal-title": "SA Crime Quarterly."
+      },
+      {
+        "key": "ref-6",
+        "article-title": "The violent nature of crime in South Africa: a concept paper for the Justice, Crime Prevention and Security Cluster.",
+        "author": "D Bruce",
+        "year": "2007",
+        "journal-title": "Braam-fontein: Centre for the Study of Violence and Reconciliation (CSVR)."
+      },
+      {
+        "key": "ref-7",
+        "doi-asserted-by": "publisher",
+        "first-page": "195-201",
+        "DOI": "10.1016/j.comppsych.2007.09.002",
+        "article-title": "Psychometric properties of the Multidimensional Scale of Perceived Social Support in youth.",
+        "volume": "49",
+        "author": "B Bruwer",
+        "year": "2008",
+        "journal-title": "Compr Psychiatry."
+      },
+      {
+        "key": "ref-8",
+        "article-title": "What a difference sex and gender make: a gender, sex and health research casebook.",
+        "author": "S Coen",
+        "year": "2012"
+      },
+      {
+        "key": "ref-60",
+        "doi-asserted-by": "publisher",
+        "first-page": "521-533",
+        "DOI": "10.1017/S0954579415000139",
+        "article-title": "Childhood maltreatment and its effect on neurocognitive functioning: Timing and chronicity matter.",
+        "volume": "27",
+        "author": "R Cowell",
+        "year": "2015",
+        "journal-title": "Dev Psychopathol."
+      },
+      {
+        "key": "ref-9",
+        "first-page": "1-3",
+        "article-title": "Survey examines South Africa’s attitude towards corporal punishment.",
+        "volume": "19",
+        "author": "A Dawes",
+        "year": "2005",
+        "journal-title": "Article."
+      },
+      {
+        "key": "ref-50",
+        "doi-asserted-by": "publisher",
+        "first-page": "171-183",
+        "DOI": "10.1177/1077559513497420",
+        "article-title": "Neuropsychological Findings in Pediatric Maltreatment: Relationship of PTSD, Dissociative Symptoms, and Abuse/Neglect Indices to Neurocognitive Outcomes.",
+        "volume": "18",
+        "author": "M De Bellis",
+        "year": "2013",
+        "journal-title": "Child Maltreat."
+      },
+      {
+        "key": "ref-10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjpo-2018-000282",
+        "article-title": "Drakenstein Child Health Study (DCHS): investigating determinants of early child development and cognition.",
+        "volume": "2",
+        "author": "K Donald",
+        "year": "2018",
+        "journal-title": "BMJ Paediatr Open."
+      },
+      {
+        "key": "ref-61",
+        "doi-asserted-by": "publisher",
+        "first-page": "283-295",
+        "DOI": "10.1016/j.jaac.2019.02.022",
+        "article-title": "Time-Dependent Effects of Exposure to Physical and Sexual Violence on Psychopathology Symptoms in Late Childhood: In Search of Sensitive Periods in Development.",
+        "volume": "59",
+        "author": "E Dunn",
+        "year": "2020",
+        "journal-title": "J Am Acad Child Adolesc Psychiatry."
+      },
+      {
+        "key": "ref-11",
+        "doi-asserted-by": "publisher",
+        "first-page": "11602-11629",
+        "DOI": "10.1177/0886260519898425",
+        "article-title": "Factors That Protect Children From Community Violence: Applying the INSPIRE Model to a Sample of South African Children.",
+        "volume": "36",
+        "author": "N Falconer",
+        "year": "2021",
+        "journal-title": "J Interpers Violence."
+      },
+      {
+        "key": "ref-12",
+        "doi-asserted-by": "publisher",
+        "first-page": "1431",
+        "DOI": "10.3390/ijerph14111431",
+        "article-title": "The economic burden of violence against children in South Africa.",
+        "volume": "14",
+        "author": "X Fang",
+        "year": "2017",
+        "journal-title": "Int J Environ Res Public Health."
+      },
+      {
+        "key": "ref-13",
+        "doi-asserted-by": "publisher",
+        "first-page": "193-199",
+        "DOI": "10.1016/j.comppsych.2008.09.001",
+        "article-title": "Posttraumatic stress disorder symptoms in adolescents: Risk factors versus resilience moderation.",
+        "volume": "50",
+        "author": "D Fincham",
+        "year": "2009",
+        "journal-title": "Compr Psychiatry."
+      },
+      {
+        "key": "ref-14",
+        "doi-asserted-by": "publisher",
+        "first-page": "746-754",
+        "DOI": "10.1001/jamapediatrics.2015.0676",
+        "article-title": "Prevalence of Childhood Exposure to Violence, Crime, and Abuse: Results From the National Survey of Children's Exposure to Violence.",
+        "volume": "169",
+        "author": "D Finkelhor",
+        "year": "2015",
+        "journal-title": "JAMA Pediatr."
+      },
+      {
+        "key": "ref-51",
+        "doi-asserted-by": "publisher",
+        "first-page": "1866394",
+        "DOI": "10.1080/20008198.2020.1866394",
+        "article-title": "Polyvictimization and developmental trauma in childhood.",
+        "volume": "12",
+        "author": "J Ford",
+        "year": "2021",
+        "journal-title": "Eur J Psychotraumatol."
+      },
+      {
+        "key": "ref-15",
+        "doi-asserted-by": "publisher",
+        "first-page": "227-259",
+        "DOI": "10.1017/S0954579409000145",
+        "article-title": "Community violence: A meta-analysis on the effect of exposure and mental health outcomes of children and adolescents.",
+        "volume": "21",
+        "author": "P Fowler",
+        "year": "2009a",
+        "journal-title": "Dev Psychopathol."
+      },
+      {
+        "key": "ref-43",
+        "doi-asserted-by": "publisher",
+        "first-page": "227-259",
+        "DOI": "10.1017/S0954579409000145",
+        "article-title": "Community violence: A meta-analysis on the effect of exposure and mental health outcomes of children and adolescents.",
+        "volume": "21",
+        "author": "P Fowler",
+        "year": "2009b",
+        "journal-title": "Dev Psychopathol."
+      },
+      {
+        "key": "ref-16",
+        "doi-asserted-by": "publisher",
+        "first-page": "871-886",
+        "DOI": "10.1007/s10802-015-0086-8",
+        "article-title": "Developmental patterns of adverse childhood experiences and current symptoms and impairment in youth referred for trauma-specific services.",
+        "volume": "44",
+        "author": "D Grasso",
+        "year": "2016",
+        "journal-title": "J Abnorm Child Psychol."
+      },
+      {
+        "key": "ref-17",
+        "doi-asserted-by": "publisher",
+        "first-page": "487-495",
+        "DOI": "10.1007/s10995-014-1528-6",
+        "article-title": "Prevalence, rates and correlates of intimate partner violence among South African women during pregnancy and the postpartum period.",
+        "volume": "19",
+        "author": "A Groves",
+        "year": "2015",
+        "journal-title": "Matern Child Health J."
+      },
+      {
+        "key": "ref-18",
+        "doi-asserted-by": "publisher",
+        "first-page": "104589",
+        "DOI": "10.1016/j.chiabu.2020.104589",
+        "article-title": "Polyvictimization and psychopathology among children and adolescents: A systematic review of studies using the Juvenile Victimization Questionnaire.",
+        "volume": "107",
+        "author": "I Haahr-Pedersen",
+        "year": "2020a",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-45",
+        "doi-asserted-by": "publisher",
+        "first-page": "104589",
+        "DOI": "10.1016/j.chiabu.2020.104589",
+        "article-title": "Polyvictimization and psychopathology among children and adolescents: A systematic review of studies using the Juvenile Victimization Questionnaire.",
+        "volume": "107",
+        "author": "I Haahr-Pedersen",
+        "year": "2020b",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chiabu.2020.104589",
+        "article-title": "Polyvictimization and psychopathology among children and adolescents: A systematic review of studies using the Juvenile Victimization Questionnaire.",
+        "volume": "107",
+        "author": "I Haahr-Pedersen",
+        "year": "2020c",
+        "journal-title": "Child Abuse and Neglect."
+      },
+      {
+        "key": "ref-44",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chiabu.2020.104589",
+        "article-title": "Polyvictimization and psychopathology among children and adolescents: A systematic review of studies using the Juvenile Victimization Questionnaire.",
+        "volume": "107",
+        "author": "I Haahr-Pedersen",
+        "year": "2020c",
+        "journal-title": "Child Abuse and Neglect."
+      },
+      {
+        "key": "ref-62",
+        "doi-asserted-by": "publisher",
+        "first-page": "329-347",
+        "DOI": "10.1146/annurev.publhealth.012809.103538",
+        "article-title": "How experience gets under the skin to create gradients in developmental health.",
+        "volume": "31",
+        "author": "C Hertzman",
+        "year": "2010",
+        "journal-title": "Annu Rev Public Health."
+      },
+      {
+        "key": "ref-20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1542/peds.2015-4079",
+        "article-title": "Global Prevalence of Past-year Violence Against Children: A Systematic Review and Minimum Estimates.",
+        "volume": "137",
+        "author": "S Hillis",
+        "year": "2016",
+        "journal-title": "Pediatrics."
+      },
+      {
+        "key": "ref-21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3402/ejpt.v7.29099",
+        "article-title": "Perpetuating the cycle of violence in South African low-income communities: attraction to violence in young men exposed to continuous threat.",
+        "volume": "7",
+        "author": "M Hinsberger",
+        "year": "2016",
+        "journal-title": "Eur J Psychotraumatol."
+      },
+      {
+        "key": "ref-22",
+        "doi-asserted-by": "publisher",
+        "first-page": "112-124",
+        "DOI": "10.1037/a0032487",
+        "article-title": "Exposure to violence across multiple sites among young South African adolescents.",
+        "volume": "19",
+        "author": "D Kaminer",
+        "year": "2013a",
+        "journal-title": "Peace and Conflict."
+      },
+      {
+        "key": "ref-23",
+        "doi-asserted-by": "publisher",
+        "first-page": "112",
+        "DOI": "10.1037/a0032487",
+        "article-title": "Exposure to violence across multiple sites among young South African adolescents.",
+        "volume": "19",
+        "author": "D Kaminer",
+        "year": "2013b",
+        "journal-title": "Peace and Conflict: Journal of Peace Psychology."
+      },
+      {
+        "key": "ref-42",
+        "doi-asserted-by": "publisher",
+        "first-page": "112",
+        "DOI": "10.1037/a0032487",
+        "article-title": "Exposure to violence across multiple sites among young South African adolescents.",
+        "volume": "19",
+        "author": "D Kaminer",
+        "year": "2013c",
+        "journal-title": "Peace and Conflict: Journal of Peace Psychology,"
+      },
+      {
+        "key": "ref-24",
+        "doi-asserted-by": "publisher",
+        "first-page": "320-330",
+        "DOI": "10.1016/j.chiabu.2012.12.011",
+        "article-title": "Gender patterns in the contribution of different types of violence to posttraumatic stress symptoms among South African urban youth.",
+        "volume": "37",
+        "author": "D Kaminer",
+        "year": "2013d",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-25",
+        "doi-asserted-by": "publisher",
+        "first-page": "320-330",
+        "DOI": "10.1016/j.chiabu.2012.12.011",
+        "article-title": "Gender patterns in the contribution of different types of violence to posttraumatic stress symptoms among South African urban youth.",
+        "volume": "37",
+        "author": "D Kaminer",
+        "year": "2013e",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-26",
+        "doi-asserted-by": "publisher",
+        "first-page": "1083-1088",
+        "DOI": "10.1016/S0140-6736(02)11133-0",
+        "article-title": "The world report on violence and health.",
+        "volume": "360",
+        "author": "E Krug",
+        "year": "2002",
+        "journal-title": "Lancet."
+      },
+      {
+        "key": "ref-54",
+        "doi-asserted-by": "publisher",
+        "first-page": "323-342",
+        "DOI": "10.1177/1524838016659489",
+        "article-title": "Polyvictimization among children and adolescents in low- and lower-middle-income countries: A systematic review and meta-analysis.",
+        "volume": "19",
+        "author": "M Le",
+        "year": "2018",
+        "journal-title": "Trauma Violence Abuse."
+      },
+      {
+        "key": "ref-27",
+        "doi-asserted-by": "publisher",
+        "first-page": "81-93",
+        "DOI": "10.1080/13548506.2016.1273533",
+        "article-title": "The frequency and predictors of poly-victimisation of South African children and the role of schools in its prevention.",
+        "volume": "22",
+        "author": "L Leoschut",
+        "year": "2017",
+        "journal-title": "Psychol Health Med."
+      },
+      {
+        "key": "ref-28",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.avb.2020.101507",
+        "article-title": "Corporal punishment, discipline and social norms: A systematic review in low- and middle-income countries.",
+        "volume": "55",
+        "author": "M Lokot",
+        "year": "2020",
+        "journal-title": "Aggress Violent Beh."
+      },
+      {
+        "key": "ref-63",
+        "doi-asserted-by": "publisher",
+        "first-page": "641-653",
+        "DOI": "10.1111/cch.12227",
+        "article-title": "A systematic review of the emotional, behavioural and cognitive features exhibited by school-aged children experiencing neglect or emotional abuse.",
+        "volume": "41",
+        "author": "S Maguire",
+        "year": "2015",
+        "journal-title": "Child Care Health Dev."
+      },
+      {
+        "key": "ref-29",
+        "doi-asserted-by": "publisher",
+        "first-page": "562-568",
+        "DOI": "10.2471/BLT.12.117036",
+        "article-title": "The epidemiology of child homicides in South Africa.",
+        "volume": "91",
+        "author": "S Mathews",
+        "year": "2013",
+        "journal-title": "Bull World Health Organ."
+      },
+      {
+        "key": "ref-30",
+        "first-page": "26-34",
+        "article-title": "Violence against children in South Africa: Developing a prevention agenda.",
+        "volume": "1",
+        "author": "S Mathews",
+        "year": "2014",
+        "journal-title": "South African Child Gauge."
+      },
+      {
+        "key": "ref-31",
+        "doi-asserted-by": "publisher",
+        "first-page": "1828-1840",
+        "DOI": "10.1016/j.socscimed.2008.01.025",
+        "article-title": "Social determinants of psychological distress in a nationally-representative sample of South African adults.",
+        "volume": "66",
+        "author": "L Myer",
+        "year": "2008",
+        "journal-title": "Soc Sci Med."
+      },
+      {
+        "key": "ref-64",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pmed.1001349",
+        "article-title": "The Long-Term Health Consequences of Child Physical Abuse, Emotional Abuse, and Neglect: A Systematic Review and Meta-Analysis.",
+        "volume": "9",
+        "author": "R Norman",
+        "year": "2012",
+        "journal-title": "PLoS Med."
+      },
+      {
+        "key": "ref-32",
+        "doi-asserted-by": "publisher",
+        "first-page": "1011-1022",
+        "DOI": "10.1016/S0140-6736(09)60948-X",
+        "article-title": "Violence and injuries in South Africa: prioritising an agenda for prevention.",
+        "volume": "374",
+        "author": "M Seedat",
+        "year": "2009",
+        "journal-title": "Lancet."
+      },
+      {
+        "key": "ref-70",
+        "doi-asserted-by": "publisher",
+        "first-page": "115-125",
+        "DOI": "10.1037/h0087690",
+        "article-title": "Preschool children’s exposure to violence: Relation of behavior problems to parent and child reports.",
+        "volume": "70",
+        "author": "A Shahinfar",
+        "year": "2000",
+        "journal-title": "Am J Orthopsychiatry."
+      },
+      {
+        "key": "ref-33",
+        "doi-asserted-by": "publisher",
+        "first-page": "589-601",
+        "DOI": "10.1016/j.chiabu.2007.07.010",
+        "article-title": "The effects of community violence on children in Cape Town, South Africa.",
+        "volume": "32",
+        "author": "N Shields",
+        "year": "2008",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-34",
+        "first-page": "215-22",
+        "article-title": "Translation and cross-cultural adaptation of a mental health battery in an African setting.",
+        "volume": "6",
+        "author": "J Smit",
+        "year": "2006",
+        "journal-title": "Afr Health Sci."
+      },
+      {
+        "key": "ref-65",
+        "article-title": "Trend analysis report 2020/ 2021",
+        "year": "2021"
+      },
+      {
+        "key": "ref-35",
+        "article-title": "Crime statistics of Republic of South Africa.",
+        "year": "2021"
+      },
+      {
+        "key": "ref-36",
+        "doi-asserted-by": "publisher",
+        "first-page": "257-264",
+        "DOI": "10.1192/bjpo.bp.117.004861",
+        "article-title": "Exposure to violence and mental health of adolescents: South African Health and Well-being Study.",
+        "volume": "3",
+        "author": "S Stansfeld",
+        "year": "2017",
+        "journal-title": "BJPsych Open."
+      },
+      {
+        "key": "ref-37",
+        "doi-asserted-by": "publisher",
+        "first-page": "27-35",
+        "DOI": "10.1016/j.jneumeth.2015.03.016",
+        "article-title": "Investigating the psychosocial determinants of child health in Africa: The Drakenstein Child Health Study.",
+        "volume": "252",
+        "author": "D Stein",
+        "year": "2015",
+        "journal-title": "J Neurosci Methods."
+      },
+      {
+        "key": "ref-38",
+        "doi-asserted-by": "publisher",
+        "first-page": "89-112",
+        "DOI": "10.1016/j.dr.2005.12.001",
+        "article-title": "Type of violence, age, and gender differences in the effects of family violence on children’s behavior problems: A mega-analysis.",
+        "volume": "26",
+        "author": "K Sternberg",
+        "year": "2006",
+        "journal-title": "Dev Rev."
+      },
+      {
+        "key": "ref-39",
+        "doi-asserted-by": "publisher",
+        "first-page": "313-323",
+        "DOI": "10.1196/annals.1364.024",
+        "article-title": "Neurobiological consequences of early stress and childhood maltreatment: are results from human and animal studies comparable?",
+        "volume": "1071",
+        "author": "M Teicher",
+        "year": "2006",
+        "journal-title": "Ann N Y Acad Sci."
+      },
+      {
+        "key": "ref-66",
+        "doi-asserted-by": "publisher",
+        "first-page": "25-33",
+        "DOI": "10.1016/j.cpr.2016.04.003",
+        "article-title": "Children’s exposure to intimate partner violence: A meta-analysis of longitudinal associations with child adjustment problems.",
+        "volume": "46",
+        "author": "N Vu",
+        "year": "2016",
+        "journal-title": "Clin Psychol Rev."
+      },
+      {
+        "key": "ref-40",
+        "article-title": "Youth violence in South Africa: Setting the scene.",
+        "volume": "1",
+        "author": "C Ward",
+        "year": "2013",
+        "journal-title": "Youth Violence."
+      },
+      {
+        "key": "ref-67",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chiabu.2020.104603",
+        "article-title": "Investigating the causal relationship between maltreatment and cognition in children: A systematic review.",
+        "volume": "107",
+        "author": "G Young-Southward",
+        "year": "2020",
+        "journal-title": "Child Abuse Negl."
+      },
+      {
+        "key": "ref-41",
+        "doi-asserted-by": "publisher",
+        "first-page": "592-594",
+        "DOI": "10.1136/thoraxjnl-2014-206242",
+        "article-title": "Investigating the early-life determinants of illness in Africa: the Drakenstein Child Health Study.",
+        "volume": "70",
+        "author": "H Zar",
+        "year": "2015",
+        "journal-title": "Thorax."
+      }
+    ],
+    "container-title": [
+      "Wellcome Open Research"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2/pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2/iparadigms",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          5
+        ]
+      ],
+      "date-time": "2023-10-05T03:15:51Z",
+      "timestamp": 1696475751000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          19
+        ]
+      ]
+    },
+    "references-count": 57,
+    "URL": "https://doi.org/10.12688/wellcomeopenres.18598.2",
+    "relation": {
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.21956/wellcomeopenres.22162.r67293",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.21956/wellcomeopenres.22162.r67293",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "2398-502X"
+    ],
+    "issn-type": [
+      {
+        "value": "2398-502X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": "2023-09-19",
+    "assertion": [
+      {
+        "value": "Indexed",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#article-reports",
+        "order": 0,
+        "name": "referee-status",
+        "label": "Referee status",
+        "group": {
+          "name": "current-referee-status",
+          "label": "Current Referee Status"
+        }
+      },
+      {
+        "value": "10.21956/wellcomeopenres.22162.r67293, Kathy Sanders-Phillips, Department of Pediatrics and Child Health, Howard University, Washington, District of Columbia, 27 Sep 2023, version 2, indexed",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#referee-response-67293",
+        "order": 0,
+        "name": "referee-response-67293",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/wellcomeopenres.20623.r61608, Helen Minnis, School of Health and Wellbeing, Clarice Pears Building, University of Glasgow, Glasgow, 20 Jul 2023, version 1, 1 approved, 1 not approved",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v1#referee-response-61608",
+        "order": 1,
+        "name": "referee-response-61608",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "<b>lucinda tsunga</b>; \n<i>Posted: 03 Sep 2023</i>; Thank you very much for your very helpful comments on our descriptive paper. We have update the manuscript as follows:  Percentages have been added to the figure to highlight that 67% of the eligible participants were included.  We have also included in the description of the sociodemographic data that the 203 children have similar sociodemographic characteristics to the rest of the cohort.  We have added the suggested alternative explanations for the pattern of decrease in domestic violence exposure in the discussion. Indeed, histograms would have added another comparative element through visualisation, however we feel that the tables are better for our purposes of describing exposure patterns as frequencies are clearly presented in the tabular format.",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#referee-comment-5428",
+        "order": 2,
+        "name": "referee-comment-5428",
+        "label": "Referee Comment",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "The study was funded by the Bill and Melinda Gates Foundation (OPP 1017641). Additional funding was provided by the SA Medical Research Council, National Research Foundation, Academy of Medical Sciences Newton Advanced Fellowship (NAF002/1001) funded by the UK Government’s Newton Fund, by the National Institute on Alcohol Abuse and Alcoholism (NIAAA) via (R21AA023887, R01 AA026834-01), by a US Brain and Behaviour Foundation Independent Investigator grant (24467),\r\n\r\nLT was supported by the University of Bristol’s (i) Pro Vice-Chancellor (PVC)-Research and Enterprise Strategic Research Fund and (ii) The Quality-related Research Global Challenges Research Fund (QRGCRF) Strategy funded by Research England. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+        "order": 3,
+        "name": "grant-information",
+        "label": "Grant Information"
+      },
+      {
+        "value": "This is an open access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+        "order": 0,
+        "name": "copyright-info",
+        "label": "Copyright"
+      }
+    ],
+    "_id": "10.12688_wellcomeopenres.18598.2",
+    "licence": "cc-by-4.0",
+    "is_oa": true,
+    "year": "2023",
+    "publishedAt": 1695081600000,
+    "retrievedAt": 1792752128560
+  },
+  "indexes": {
+    "report.works": [
+      {
+        "_id": "10.12688_wellcomeopenres.18598.1",
+        "DOI": "10.12688/wellcomeopenres.18598.1",
+        "title": "Synthetic record of the earlier version"
+      }
+    ],
+    "index._for": {
+      "paradigm_b_report_orgs_supplements": [
+        {
+          "_id": "example_funder_grantid_cw__example_10.12688_wellcomeopenres.18598.1",
+          "osdid": "example_funder_grantid_cw__example_10.12688_wellcomeopenres.18598.1",
+          "org": "Example Funder",
+          "sheets": "grantid_cw__example",
+          "DOI": "10.12688/wellcomeopenres.18598.1"
+        }
+      ]
+    }
+  }
+}
