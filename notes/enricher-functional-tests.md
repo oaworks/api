@@ -2,7 +2,7 @@
 
 ## Goal
 
-File-based, auditable functional tests for each stage of `P.report.works.process` (`worker/src/report.coffee`). For each stage and each input work there is a folder holding the input, the recorded third-party HTTP traffic, and the expected output.
+File-based, auditable functional tests for each stage of `P.report.works.process` (`worker/src/report.coffee`). For each stage and each input work there is a folder holding the input, the recorded third-party HTTP traffic, the calls made to faked indexes and services, and the expected output.
 
 ## Steps
 
@@ -25,54 +25,57 @@ Each step is its own commit (conventional commits).
    | `src.epmc.xml._fetchFromNcbi(pmcid)` | NCBI full text |
 
    Clients are underscored functions on an existing node (like `_format`). A `_`-prefixed plain object would not have its functions bound by `P`.
-2. **Choose and install a VCR package.** It records and replays client traffic, passes OpenSearch traffic through, and fails on any unexpected host or request.
+2. **Choose and install a VCR package** (nock). It records and replays client traffic, and fails on any unexpected host or request.
 3. **Write `test/enrichers/README.md`** explaining how to run, record and re-record the tests.
-4. **Extract the stages one at a time** from `report.works.process` into their own functions, with `process` calling them in turn. Each extraction is committed with its functional tests.
+4. **Extract the stages one at a time** from `report.works.process` into their own functions, with `process` calling them in turn. Each extraction is committed with its functional tests. Done; an end-to-end test recorded against the original `process` shows the stages compose to the same behaviour.
 
 ## Stages
 
-| Stage | Third parties | Index state it reads |
+In the order `process` calls them:
+
+| Stage | Third parties | Indexes it reads or changes |
 |---|---|---|
-| Identifier normalisation | Europe PMC (PMCID input), OpenAlex | previous `report_works` record |
-| Crossref | Crossref | `report_orgs_supplements` (for `update-to`) |
-| OpenAlex | OpenAlex | |
-| Unpaywall | Unpaywall | |
-| Supplements and orgs | | `report_orgs_supplements` |
-| Author email name | | |
-| Publisher name | | `report_publishers` |
-| PubMed | none (mirror only) | `src_pubmed` |
-| Permissions and journal OA type | Crossref, Unpaywall | `permissions_*`, `src_doaj_journals`, `src_crossref_journals`, `src_ror`, `src_oadoi` (searched as a dataset) |
-| Funder country | | `report_orgs` |
-| Europe PMC | Europe PMC, NCBI (full-text fallback) | `src_epmc`, `src_epmc_notinepmc`, `licences` (empty in production), full-text XML on disk under `S.directory` |
-| Final derivations | | |
+| `_identify`: inputs, lookups, previous record, `refresh` | Europe PMC, Crossref, OpenAlex | `src_epmc`, `src_epmc_notinepmc`, `src_crossref_works`, `src_openalex_works`, `report_works` |
+| `_crossref`: map the Crossref record, handle replaced versions | | `report_works`, `report_orgs_supplements` |
+| `_openalex`: map the OpenAlex record | | |
+| `_unpaywall` | Unpaywall | `src_oadoi` |
+| `_supplements`: supplements, orgs, author count | | `report_orgs_supplements` |
+| `_previous`: carry over the previous record | | |
+| `_authorEmail`: greeting name, email encryption | | |
+| `_pubmed` | none (mirror only) | `src_pubmed` |
+| `_permissions`: can archive, version, journal OA type | via the permissions service | the service searches `permissions_*`, `src_doaj_journals`, `src_ror` and `src_oadoi` |
+| `_europepmc` | Europe PMC, NCBI (full-text fallback) | `src_epmc`, `src_epmc_notinepmc`, full-text XML on disk under `S.directory` |
+| `_derived`: OA and data availability flags | | |
+| `_supplementOverrides` | | |
 
-## How mirroring fits
+Saving the record, its `_id` and timestamps, and requeueing on error stay in `process`.
 
-Mirror indexes (`src_*`) are filled two ways: by bulk loaders that run in the background, and as a read-through cache when a lookup misses. In enricher tests:
+## How dependencies are faked
 
-- **Read-through mirrors always miss**, so the cassette is the only source of upstream data. Every call to them, reads included, is recorded to `calls.json` instead of reaching OpenSearch, so test order never matters. Other indexes a stage reads or changes (such as `report_works`) are faked the same way, seeded with records where a case needs them.
-- **Mirrors searched as datasets** (permissions, PubMed) are seeded from files in `test/seeds/` into a real OpenSearch.
+- **Third parties** are replayed from nock cassettes. The Crossref and OpenAlex mapping stages start from records already fetched, so their cassettes are empty, which proves they make no requests.
+- **Read-through mirrors always miss**, so the cassette is the only source of upstream data. Every call to them, reads included, is recorded to `calls.json` instead of reaching OpenSearch, so test order never matters.
+- **Other indexes** a stage reads or changes (such as `report_works`, `report_orgs_supplements`, `src_pubmed`) are faked the same way, seeded with records from the case or from `test/seeds/`. The fakes answer the query forms the stages use and throw on any other.
+- **The permissions service** is faked as a whole, with answers recorded from `api.oa.works`, because it searches several dataset indexes. Its calls are recorded to `calls.json` alongside the index calls, in the order they happen.
 - **The Europe PMC full-text cache is on disk** (`S.directory/epmc/fulltext/`), so tests point `S.directory` at an empty temporary folder.
-- **Freshness rules** (hit, stale, miss, cached "not found", `refresh`) get their own tests with a fake clock and a fake client, without cassettes.
+- **Time** is fixed with `useFixedClock` where a stage writes or compares timestamps.
 
 ## Test folder layout
 
 ```
-test/enrichers/<stage>/<doi_slug>/
-  input.json          # the record before this stage, plus any previous report_works record
+test/enrichers/<stage>/<case>/
+  input.json          # a description of the case, and the stage's inputs
   cassette.json       # third-party traffic for this stage
   calls.json          # every call the stage made to a fake, in order
-  expected.json       # the record after this stage, with time-dependent fields removed
+  expected.json       # the record after this stage, and anything the stage returns
 test/seeds/           # index fixtures shared between tests
 ```
 
-Inputs are chosen from the `report_works` fixtures, picking DOIs that cover each stage's branches. Expected outputs come from a recording run and are checked by hand. The stored `report_works` record is used for comparison only, because it was built against older upstream data.
+Inputs are chosen from the `report_works` fixtures, picking works that cover each stage's branches. Expected outputs come from a recording run and are checked by hand. Where a case shows a suspected bug, `expected.json` holds the behaviour we believe is correct and the case fails until the code is fixed or the expectation is corrected (see "Suspected bugs" in the README).
 
-## Things to fix along the way
+## Still to do
 
-- Inject a clock. `updated`, `took`, the `*_date` fields, refresh windows and Europe PMC's 3-year rule all use the current time. Until then, stage tests that write timestamps fix `Date` with `useFixedClock`.
-- Make the previous `report_works` record an explicit input to the stages instead of an index read.
-- Make clients report "unavailable" separately from "not found". Europe PMC caches a 0-result search as "not in EPMC", so an outage must never look like an empty result.
-- Reset the in-memory `_report_publishers` and `_processing_orgs` caches between tests.
-- Test data is drawn from the gitignored fixtures, so private fields (author emails, `author_email_name`, private-sheet supplement values) are replaced with synthetic values before committing.
-- Tests are written in JavaScript and run with Vitest. They load the app the same way `construct.coffee` builds it: every `worker/src` file compiled and joined into one script.
+- Test the permissions service itself against a seeded OpenSearch, with `permissions_*`, DOAJ, Crossref journals and an Unpaywall slice loaded per test.
+- Test the sources' freshness rules (hit, stale, miss, cached "not found", `refresh`) with a fake clock and a fake client, without cassettes.
+- Make clients report "unavailable" separately from "not found". Crossref does, for the strict lookup in `_identify`; Europe PMC still caches a 0-result search as "not in EPMC", so an outage must never look like an empty result. This is the first step towards a circuit breaker per third party.
+- Inject a clock rather than reading `Date` directly.
+- Test data drawn from the gitignored fixtures has private fields (author emails, `author_email_name`, private-sheet supplement values) replaced with synthetic values before committing. Keep doing so for new cases.
