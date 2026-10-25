@@ -562,11 +562,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     await @report.works.process._supplements rec
 
-    if exists?
-      if not refresh?
-        rec.author_email_name = exists.author_email_name if not rec.author_email_name and exists.author_email_name and exists.email and rec.email and rec.email.toLowerCase() is exists.email.toLowerCase()
-        rec[k] ?= exists[k] for k of exists when k not in ['orgs_by_query', 'PMCID']
-      rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
+    @report.works.process._previous rec, exists, refresh
 
     if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
       email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
@@ -889,6 +885,14 @@ P.report.works.process._supplements = (rec) ->
       rec.supplements.push sup
 
   rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
+  return
+
+P.report.works.process._previous = (rec, exists, refresh) ->
+  return if not exists?
+  if not refresh?
+    rec.author_email_name = exists.author_email_name if not rec.author_email_name and exists.author_email_name and exists.email and rec.email and rec.email.toLowerCase() is exists.email.toLowerCase()
+    rec[k] ?= exists[k] for k of exists when k not in ['orgs_by_query', 'PMCID']
+  rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
   return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->

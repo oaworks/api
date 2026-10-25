@@ -1,0 +1,18 @@
+{
+  "description": "Previous record with refresh: only a placeholder PMCID is replaced from it",
+  "refresh": true,
+  "rec": {
+    "DOI": "10.1371/journal.pone.0317477",
+    "PMCID": "PMC",
+    "orgs": [],
+    "supplements": []
+  },
+  "exists": {
+    "_id": "10.1371_journal.pone.0317477",
+    "DOI": "10.1371/journal.pone.0317477",
+    "PMCID": "PMC12097589",
+    "epmc_licence": "cc-by",
+    "journal_oa_type": "gold",
+    "updated": 1792540800000
+  }
+}

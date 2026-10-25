@@ -54,3 +54,4 @@ Some cases expect the behaviour we believe is correct where we suspect a bug, so
 - `crossref/10.12688_wellcomeopenres.18598.2`: re-keying the replaced version's supplements isn't awaited, so the old rows are deleted but the re-keyed rows are never saved.
 - `test/sources/openalex-format.test.js`: `src.openalex.works._format` floors every concept score, so the fractions OpenAlex returns (0 to 1) all become 0, and the works stage stores every concept score as 0.
 - `identify/10.3389_fphar.2024.1507551`: a refresh window (`refresh` as a number of milliseconds) is compared with the previous record's `updated` timestamp itself, not with `Date.now() - refresh`, so it never triggers a refresh.
+- `previous/10.3389_fphar.2024.1507551`: the previous record's greeting name (`author_email_name`) is only meant to carry over when its email matches this run's, but the general copy of missing fields carries it over regardless.
