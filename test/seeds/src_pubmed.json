@@ -1,0 +1,5147 @@
+[
+  {
+    "PMID": "39591949",
+    "dates": {
+      "DateCompleted": {
+        "year": "2025",
+        "day": "02",
+        "month": "03",
+        "date": "2025-03-02",
+        "timestamp": 1740873600000
+      },
+      "DateRevised": {
+        "year": "2025",
+        "day": "11",
+        "month": "07",
+        "date": "2025-07-11",
+        "timestamp": 1752192000000
+      },
+      "PubDate": {
+        "year": "2025",
+        "day": "01",
+        "month": "01",
+        "date": "2025-01-01",
+        "timestamp": 1735689600000
+      },
+      "ArticleDate": {
+        "year": "2024",
+        "day": "26",
+        "month": "11",
+        "date": "2024-11-26",
+        "timestamp": 1732579200000
+      },
+      "PubMedPubDate_received": {
+        "year": "2024",
+        "day": "13",
+        "month": "06",
+        "pubstatus": "received",
+        "date": "2024-06-13",
+        "timestamp": 1718236800000
+      },
+      "PubMedPubDate_accepted": {
+        "year": "2024",
+        "day": "17",
+        "month": "10",
+        "pubstatus": "accepted",
+        "date": "2024-10-17",
+        "timestamp": 1729123200000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2025",
+        "day": "03",
+        "month": "03",
+        "pubstatus": "medline",
+        "date": "2025-03-03",
+        "timestamp": 1740960000000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2024",
+        "day": "27",
+        "month": "11",
+        "pubstatus": "pubmed",
+        "date": "2024-11-27",
+        "timestamp": 1732665600000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2024",
+        "day": "26",
+        "month": "11",
+        "pubstatus": "entrez",
+        "date": "2024-11-26",
+        "timestamp": 1732579200000
+      }
+    },
+    "ISSN": [
+      "1661-7819",
+      "1661-7800"
+    ],
+    "volume": "122",
+    "issue": "Suppl 1",
+    "journal": "Neonatology",
+    "iso": "Neonatology",
+    "title": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries.",
+    "pages": "209 to 223",
+    "abstract": "Preterm and low birth weight (LBW) infants are at an increased risk of morbidity and mortality compared with their term counterparts, with more than 20 million LBW infants born each year, the majority in lower middle-income countries (LMICs). Given the increased vulnerability and higher nutritional needs of these infants, optimizing feeding strategies may play a crucial role in improving their health outcomes.",
+    "copyright": "© 2024 The Author(s). Published by S. Karger AG, Basel.",
+    "author": [
+      {
+        "lastname": "Azhar",
+        "firstname": "Maha",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Yasin",
+        "firstname": "Rahima",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Hanif",
+        "firstname": "Sawera",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Bughio",
+        "firstname": "Sharib Afzal",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Das",
+        "firstname": "Jai K",
+        "affiliation": "Division of Women and Child Health, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Bhutta",
+        "firstname": "Zulfiqar A",
+        "affiliation": "Center for Global Child Health, Hospital for Sick Children, Toronto, Ontario, Canada."
+      }
+    ],
+    "language": "eng",
+    "grant": [
+      {
+        "id": "D43 TW011625",
+        "acronym": "TW",
+        "agency": "FIC NIH HHS",
+        "country": "United States"
+      }
+    ],
+    "type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+    ],
+    "country": "Switzerland",
+    "NLMID": "101286577",
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2005 Mar 5-11;365(9462):891-900</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2017 Dec 17;388(10063):3027-3035</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Nutr"
+          }
+        ],
+        "title": "2021 Aug;40(8):4948-4955</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Vaccine"
+          }
+        ],
+        "title": "2017 Dec 4;35(48 Pt A):6492-6500</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Prev Soc Med"
+          }
+        ],
+        "title": "1972 Feb;26(1):1-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ethiop J Health Sci"
+          }
+        ],
+        "title": "2019 Nov;29(6):677-688</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Niger Postgrad Med J"
+          }
+        ],
+        "title": "2021 Jan-Mar;28(1):62-67</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Clin Nutr"
+          }
+        ],
+        "title": "2007 Dec;61(12):1380-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2015 Jan 08;7(1):423-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Nutr"
+          }
+        ],
+        "title": "2017 May 26;4:20</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Aug 12;8:CD002972</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Neonatology"
+          }
+        ],
+        "title": "2025;122(Suppl 1):5-12</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatr Res"
+          }
+        ],
+        "title": "2020 Apr;87(5):872-878</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2014 Jul 26;384(9940):347-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cureus"
+          }
+        ],
+        "title": "2023 Aug 9;15(8):e43202</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>N Engl J Med"
+          }
+        ],
+        "title": "2008 Jul 3;359(1):61-73</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2018 Dec;142(6):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Neonatology"
+          }
+        ],
+        "title": "2022;119(2):164-175</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Jul 19;7:CD002971</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2001 Aug;108(2):E35</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Pediatr (Rio J)"
+          }
+        ],
+        "title": "2024 Mar-Apr;100 Suppl 1:S4-S9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Arch Dis Child Fetal Neonatal Ed"
+          }
+        ],
+        "title": "1999 May;80(3):F188-91</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Exp Pediatr"
+          }
+        ],
+        "title": "2022 Jul;65(7):337-343</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Glob Health"
+          }
+        ],
+        "title": "2019 Jul;7(7):e849-e860</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2020 Jun 03;6:CD000343</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "1992 Feb 1;339(8788):261-4</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2020 Mar 10;12(3):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Jul 17;7:CD004204</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2023 Nov 01;15(21):</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Infant, Low Birth Weight",
+        "descriptionID": "D007230",
+        "qualifier": [
+          {
+            "name": "growth & development",
+            "id": "Q000254"
+          }
+        ]
+      },
+      {
+        "description": "Infant, Newborn",
+        "descriptionID": "D007231"
+      },
+      {
+        "description": "Developing Countries",
+        "descriptionID": "D003906"
+      },
+      {
+        "description": "Infant, Premature",
+        "descriptionID": "D007234",
+        "qualifier": [
+          {
+            "name": "growth & development",
+            "id": "Q000254"
+          }
+        ]
+      },
+      {
+        "description": "Breast Feeding",
+        "descriptionID": "D001942"
+      },
+      {
+        "description": "Infant Mortality",
+        "descriptionID": "D007226"
+      },
+      {
+        "description": "Infant Nutritional Physiological Phenomena",
+        "descriptionID": "D007227"
+      },
+      {
+        "description": "Enteral Nutrition",
+        "descriptionID": "D004750"
+      },
+      {
+        "description": "Infant",
+        "descriptionID": "D007223"
+      },
+      {
+        "description": "Infant Formula",
+        "descriptionID": "D041943"
+      },
+      {
+        "description": "Dietary Supplements",
+        "descriptionID": "D019587"
+      }
+    ],
+    "status": "ppublish",
+    "identifier": {
+      "pubmed": "39591949",
+      "pii": "000542154",
+      "doi": "10.1159/000542154",
+      "pmc": "PMC11875417"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed25n1493.xml.gz",
+    "_id": "39591949"
+  },
+  {
+    "PMID": "40812702",
+    "dates": {
+      "DateCompleted": {
+        "year": "2025",
+        "day": "17",
+        "month": "10",
+        "date": "2025-10-17",
+        "timestamp": 1760659200000
+      },
+      "DateRevised": {
+        "year": "2026",
+        "day": "13",
+        "month": "08",
+        "date": "2026-08-13",
+        "timestamp": 1786579200000
+      },
+      "PubDate": {
+        "year": "2025",
+        "day": "15",
+        "month": "11",
+        "date": "2025-11-15",
+        "timestamp": 1763164800000
+      },
+      "ArticleDate": {
+        "year": "2025",
+        "day": "12",
+        "month": "08",
+        "date": "2025-08-12",
+        "timestamp": 1754956800000
+      },
+      "PubMedPubDate_received": {
+        "year": "2025",
+        "day": "14",
+        "month": "03",
+        "pubstatus": "received",
+        "date": "2025-03-14",
+        "timestamp": 1741910400000
+      },
+      "PubMedPubDate_revised": {
+        "year": "2025",
+        "day": "05",
+        "month": "08",
+        "pubstatus": "revised",
+        "date": "2025-08-05",
+        "timestamp": 1754352000000
+      },
+      "PubMedPubDate_accepted": {
+        "year": "2025",
+        "day": "09",
+        "month": "08",
+        "pubstatus": "accepted",
+        "date": "2025-08-09",
+        "timestamp": 1754697600000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2025",
+        "day": "18",
+        "month": "10",
+        "pubstatus": "medline",
+        "date": "2025-10-18",
+        "timestamp": 1760745600000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2025",
+        "day": "14",
+        "month": "08",
+        "pubstatus": "pubmed",
+        "date": "2025-08-14",
+        "timestamp": 1755129600000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2025",
+        "day": "14",
+        "month": "08",
+        "pubstatus": "entrez",
+        "date": "2025-08-14",
+        "timestamp": 1755129600000
+      }
+    },
+    "ISSN": [
+      "1096-0953",
+      "0013-9351"
+    ],
+    "volume": "285",
+    "issue": "Pt 5",
+    "journal": "Environmental research",
+    "iso": "Environ Res",
+    "title": "Household air pollution and blood pressure among adult women participants of the Household Air Pollution Intervention Network Trial: An exposure-response analysis.",
+    "pages": "122570",
+    "abstract": "Exposure to air pollutants, like fine particulate matter (PM<sub",
+    "copyright": "Copyright © 2025 The Authors. Published by Elsevier Inc. All rights reserved.",
+    "author": [
+      {
+        "lastname": "Pillarisetti",
+        "firstname": "Ajay",
+        "affiliation": "University of California, Berkeley, CA, USA. Electronic address: ajaypillarisetti@berkeley.edu."
+      },
+      {
+        "lastname": "Ye",
+        "firstname": "Wenlu",
+        "affiliation": "World Health Organization, Geneva, Switzerland."
+      },
+      {
+        "lastname": "Peel",
+        "firstname": "Jennifer L",
+        "affiliation": "Colorado State University, Fort Collins, CO, USA."
+      },
+      {
+        "lastname": "Chang",
+        "firstname": "Howard",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Underhill",
+        "firstname": "Lindsay J",
+        "affiliation": "Washington University in St. Louis, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Balakrishnan",
+        "firstname": "Kalpana",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Díaz-Artiga",
+        "firstname": "Anaité",
+        "affiliation": "Universidad del Valle de Guatemala, Guatemala City, Guatemala."
+      },
+      {
+        "lastname": "McCracken",
+        "firstname": "John P",
+        "affiliation": "University of Georgia, Athens, GA, USA."
+      },
+      {
+        "lastname": "Rosa",
+        "firstname": "Ghislaine",
+        "affiliation": "University of Liverpool, Liverpool, UK."
+      },
+      {
+        "lastname": "Thompson",
+        "firstname": "Lisa M",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Aravindalochanan",
+        "firstname": "Vigneswari",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Boyd Barr",
+        "firstname": "Dana",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Chen",
+        "firstname": "Yunyun",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Chiang",
+        "firstname": "Marilú",
+        "affiliation": "PRISMA, Lima, Peru."
+      },
+      {
+        "lastname": "Clark",
+        "firstname": "Maggie L",
+        "affiliation": "Colorado State University, Fort Collins, CO, USA."
+      },
+      {
+        "lastname": "Davila-Roman",
+        "firstname": "Victor",
+        "affiliation": "Washington University in St. Louis, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Jabbarzadeh",
+        "firstname": "Shirin",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Johnson",
+        "firstname": "Michael A",
+        "affiliation": "Berkeley Air Monitoring Group, Berkeley, CA, USA."
+      },
+      {
+        "lastname": "Kirby",
+        "firstname": "Miles A",
+        "affiliation": "Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+      },
+      {
+        "lastname": "Lovvorn",
+        "firstname": "Amy E",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Naeher",
+        "firstname": "Luke P",
+        "affiliation": "University of Georgia, Athens, GA, USA."
+      },
+      {
+        "lastname": "Ndagijimana",
+        "firstname": "Florien",
+        "affiliation": "Eagle Research Center, Kigali, Rwanda."
+      },
+      {
+        "lastname": "Piedrahita",
+        "firstname": "Ricardo",
+        "affiliation": "Berkeley Air Monitoring Group, Berkeley, CA, USA."
+      },
+      {
+        "lastname": "Puttaswamy",
+        "firstname": "Naveen",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Waller",
+        "firstname": "Lance A",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Wang",
+        "firstname": "Jiantong",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Williams",
+        "firstname": "Kendra N",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Nicolaou",
+        "firstname": "Laura",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Checkley",
+        "firstname": "William",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Clasen",
+        "firstname": "Thomas F",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Rosenthal",
+        "firstname": "Joshua P",
+        "affiliation": "Fogarty International Center, NIH, Bethesda, MD, USA."
+      },
+      {
+        "lastname": "Steenland",
+        "firstname": "Kyle",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {},
+      {
+        "investigator": true,
+        "lastname": "Aravindalochanan",
+        "firstname": "Vigneswari"
+      },
+      {
+        "investigator": true,
+        "lastname": "Balakrishnan",
+        "firstname": "Kalpana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Bankundiye",
+        "firstname": "Gloriose"
+      },
+      {
+        "investigator": true,
+        "lastname": "Boyd Barr",
+        "firstname": "Dana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Burrowes",
+        "firstname": "Vanessa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Bussalleu",
+        "firstname": "Alejandra"
+      },
+      {
+        "investigator": true,
+        "lastname": "Campbell",
+        "firstname": "Devan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Canuz",
+        "firstname": "Eduardo"
+      },
+      {
+        "investigator": true,
+        "lastname": "Castañaza",
+        "firstname": "Adly"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chang",
+        "firstname": "Howard H"
+      },
+      {
+        "investigator": true,
+        "lastname": "Checkley",
+        "firstname": "William"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chen",
+        "firstname": "Yunyun"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chiang",
+        "firstname": "Marilú"
+      },
+      {
+        "investigator": true,
+        "lastname": "Clark",
+        "firstname": "Maggie L"
+      },
+      {
+        "investigator": true,
+        "lastname": "Clasen",
+        "firstname": "Thomas F"
+      },
+      {
+        "investigator": true,
+        "lastname": "Craik",
+        "firstname": "Rachel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Crocker",
+        "firstname": "Mary"
+      },
+      {
+        "investigator": true,
+        "lastname": "Davila-Roman",
+        "firstname": "Victor G"
+      },
+      {
+        "investigator": true,
+        "lastname": "Fuentes",
+        "firstname": "Lisa de Las"
+      },
+      {
+        "investigator": true,
+        "lastname": "De León",
+        "firstname": "Oscar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Diaz-Artiga",
+        "firstname": "Anaité"
+      },
+      {
+        "investigator": true,
+        "lastname": "Dusabimana",
+        "firstname": "Ephrem"
+      },
+      {
+        "investigator": true,
+        "lastname": "Elon",
+        "firstname": "Lisa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Espinoza",
+        "firstname": "Juan Gabriel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Pineda Fuentes",
+        "firstname": "Irma Sayury"
+      },
+      {
+        "investigator": true,
+        "lastname": "Garg",
+        "firstname": "Sarada"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ghosh",
+        "firstname": "Ahana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Goodman",
+        "firstname": "Dina"
+      },
+      {
+        "investigator": true,
+        "lastname": "Gupton",
+        "firstname": "Savannah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hamid",
+        "firstname": "Sarah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hartinger",
+        "firstname": "Stella"
+      },
+      {
+        "investigator": true,
+        "lastname": "Harvey",
+        "firstname": "Steven A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hengstermann",
+        "firstname": "Mayari"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hennessee",
+        "firstname": "Ian"
+      },
+      {
+        "investigator": true,
+        "lastname": "Herrera",
+        "firstname": "Phabiola"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hossen",
+        "firstname": "Shakir"
+      },
+      {
+        "investigator": true,
+        "lastname": "Howard",
+        "firstname": "Marjorie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Howards",
+        "firstname": "Penelope P"
+      },
+      {
+        "investigator": true,
+        "lastname": "Jaacks",
+        "firstname": "Lindsay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Jabbarzadeh",
+        "firstname": "Shirin"
+      },
+      {
+        "investigator": true,
+        "lastname": "Johnson",
+        "firstname": "Michael A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kearns",
+        "firstname": "Katherine"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kirby",
+        "firstname": "Miles A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kremer",
+        "firstname": "Jacob"
+      },
+      {
+        "investigator": true,
+        "lastname": "Laws",
+        "firstname": "Margaret A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Lenzen",
+        "firstname": "Pattie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Liao",
+        "firstname": "Jiawen"
+      },
+      {
+        "investigator": true,
+        "lastname": "Lovvorn",
+        "firstname": "Amy E"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mbabazi",
+        "firstname": "Jane"
+      },
+      {
+        "investigator": true,
+        "lastname": "McCollum",
+        "firstname": "Eric"
+      },
+      {
+        "investigator": true,
+        "lastname": "McCracken",
+        "firstname": "John P"
+      },
+      {
+        "investigator": true,
+        "lastname": "McPeek",
+        "firstname": "Julia N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Meyers",
+        "firstname": "Rachel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Miranda",
+        "firstname": "J Jaime"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mollinedo",
+        "firstname": "Erick"
+      },
+      {
+        "investigator": true,
+        "lastname": "Monroy",
+        "firstname": "Libny"
+      },
+      {
+        "investigator": true,
+        "lastname": "Moulton",
+        "firstname": "Lawrence"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mukeshimana",
+        "firstname": "Alexie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mukhopadhyay",
+        "firstname": "Krishnendu"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mutariyani",
+        "firstname": "Bernard"
+      },
+      {
+        "investigator": true,
+        "lastname": "Naeher",
+        "firstname": "Luke"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nambajimana",
+        "firstname": "Abidan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Natesan",
+        "firstname": "Durairaj"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ndagijimana",
+        "firstname": "Florien"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nicolaou",
+        "firstname": "Laura"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nizam",
+        "firstname": "Azhar"
+      },
+      {
+        "investigator": true,
+        "lastname": "de Dieu Ntivuguruzwa",
+        "firstname": "Jean"
+      },
+      {
+        "investigator": true,
+        "lastname": "Papageorghiou",
+        "firstname": "Aris"
+      },
+      {
+        "investigator": true,
+        "lastname": "Peel",
+        "firstname": "Jennifer"
+      },
+      {
+        "investigator": true,
+        "lastname": "Piedrahita",
+        "firstname": "Ricardo"
+      },
+      {
+        "investigator": true,
+        "lastname": "Pillarisetti",
+        "firstname": "Ajay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Puttaswamy",
+        "firstname": "Naveen"
+      },
+      {
+        "investigator": true,
+        "lastname": "Puzzolo",
+        "firstname": "Elisa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Quinn",
+        "firstname": "Ashlinn"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rajamani",
+        "firstname": "Karthikeyan Dharmapuri"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rajkumar",
+        "firstname": "Sarah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramakrishnan",
+        "firstname": "Usha"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramasami",
+        "firstname": "Rengaraj"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramirez",
+        "firstname": "Alexander"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rosa",
+        "firstname": "Ghislaine"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rosenthal",
+        "firstname": "Joshua"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ryan",
+        "firstname": "P Barry"
+      },
+      {
+        "investigator": true,
+        "lastname": "Saidam",
+        "firstname": "Sudhakar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sakas",
+        "firstname": "Zoe"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sambandam",
+        "firstname": "Sankar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sarnat",
+        "firstname": "Jeremy A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Simkovich",
+        "firstname": "Suzanne"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sinharoy",
+        "firstname": "Sheela S"
+      },
+      {
+        "investigator": true,
+        "lastname": "Smith",
+        "firstname": "Kirk R"
+      },
+      {
+        "investigator": true,
+        "lastname": "Steenland",
+        "firstname": "Kyle"
+      },
+      {
+        "investigator": true,
+        "lastname": "Swearing",
+        "firstname": "Damien"
+      },
+      {
+        "investigator": true,
+        "lastname": "Thangavel",
+        "firstname": "Gurusamy"
+      },
+      {
+        "investigator": true,
+        "lastname": "Thompson",
+        "firstname": "Lisa M"
+      },
+      {
+        "investigator": true,
+        "lastname": "Toenjes",
+        "firstname": "Ashley"
+      },
+      {
+        "investigator": true,
+        "lastname": "Underhill",
+        "firstname": "Lindsay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Uwizeyimana",
+        "firstname": "Jean Damascene"
+      },
+      {
+        "investigator": true,
+        "lastname": "Valdes",
+        "firstname": "Viviane"
+      },
+      {
+        "investigator": true,
+        "lastname": "Verma",
+        "firstname": "Amit"
+      },
+      {
+        "investigator": true,
+        "lastname": "Waller",
+        "firstname": "Lance A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Wang",
+        "firstname": "Jiantong"
+      },
+      {
+        "investigator": true,
+        "lastname": "Warnock",
+        "firstname": "Megan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Williams",
+        "firstname": "Kendra N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ye",
+        "firstname": "Wenlu"
+      },
+      {
+        "investigator": true,
+        "lastname": "Young",
+        "firstname": "Bonnie N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Younger",
+        "firstname": "Ashley"
+      }
+    ],
+    "language": "eng",
+    "databank": [
+      {
+        "name": "ClinicalTrials.gov",
+        "accession": [
+          "NCT02944682"
+        ]
+      }
+    ],
+    "grant": [
+      {
+        "id": "001",
+        "acronym": "WHO_",
+        "agency": "World Health Organization",
+        "country": "International"
+      },
+      {
+        "id": "UM1 HL134590",
+        "acronym": "HL",
+        "agency": "NHLBI NIH HHS",
+        "country": "United States"
+      }
+    ],
+    "type": [
+      "Journal Article",
+      "Randomized Controlled Trial"
+    ],
+    "country": "Netherlands",
+    "NLMID": "0147621",
+    "chemical": [
+      {
+        "registry": "0",
+        "name": "Particulate Matter",
+        "nameID": "D052638"
+      },
+      {
+        "registry": "7U1EE4V452",
+        "name": "Carbon Monoxide",
+        "nameID": "D002248"
+      },
+      {
+        "registry": "0",
+        "name": "Air Pollutants",
+        "nameID": "D000393"
+      },
+      {
+        "registry": "0",
+        "name": "Soot",
+        "nameID": "D053260"
+      }
+    ],
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47010</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2019 Jan;29(1):130-142</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Int"
+          }
+        ],
+        "title": "2018 May;114:307-317</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2019 Oct;177:108592</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Technol"
+          }
+        ],
+        "title": "2025 Jan 14;59(1):69-81</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health"
+          }
+        ],
+        "title": "2020 Jun 3;19(1):59</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Heart"
+          }
+        ],
+        "title": "2018 Sep;104(18):1515-1521</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Public Health"
+          }
+        ],
+        "title": "2014 Jan;128(1):77-82</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Diabetes Endocrinol"
+          }
+        ],
+        "title": "2024 Mar;12(3):196-208</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47009</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2022 Jul;29(35):53444-53455</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47008</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Heart"
+          }
+        ],
+        "title": "2013 Jul;99(14):984-91</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cardiol Clin"
+          }
+        ],
+        "title": "2017 May;35(2):213-221</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA"
+          }
+        ],
+        "title": "2009 Jul 22;302(4):401-11</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2016 May;147:331-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Epidemiol"
+          }
+        ],
+        "title": "2005 Aug 1;162(3):267-78</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2011 Oct;119(10):1390-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2018 Oct;166:658-667</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2022 Aug;79(8):1887-1898</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health (Wash)"
+          }
+        ],
+        "title": "2025 Jan 22;3(5):458-468</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Respir Crit Care Med"
+          }
+        ],
+        "title": "2021 Jun 1;203(11):1386-1397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2007 Jul;115(7):996-1001</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2020 Oct;27(29):36677-36687</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2021 Dec;28(47):67814-67821</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health"
+          }
+        ],
+        "title": "2012 Mar 28;11:18</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2018 Nov;242(Pt A):390-397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Environ Res Public Health"
+          }
+        ],
+        "title": "2021 Nov 29;18(23):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2021 Aug;199:111072</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2011 Apr;21(2):165-76</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2018 Apr;235:576-588</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2022 Nov;214(Pt 4):114121</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2013 Apr;23(2):105-14</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Epidemiol"
+          }
+        ],
+        "title": "1992 May;45(5):439-47</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2015 May;65(5):1134-40</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2021 Nov;31(6):2158-2166</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2024 May 18;403(10440):2162-2203</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2020 Jul;262:114197</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2015 Jan;136:343-51</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Hypertens (Greenwich)"
+          }
+        ],
+        "title": "2011 Nov;13(11):836-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Glob Heart"
+          }
+        ],
+        "title": "2020 Feb 07;15(1):11</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2014 Sep 9;111(36):13229-34</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Technol"
+          }
+        ],
+        "title": "2025 Jan 28;59(3):1693-1699</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Circulation"
+          }
+        ],
+        "title": "2010 Jun 1;121(21):2331-78</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Circulation"
+          }
+        ],
+        "title": "2004 Jun 1;109(21):2655-71</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2022 Sep;130(9):97005</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Hyg Environ Health"
+          }
+        ],
+        "title": "2016 Mar;219(2):176-83</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ecotoxicol Environ Saf"
+          }
+        ],
+        "title": "2023 Jan 1;249:114444</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ecotoxicol Environ Saf"
+          }
+        ],
+        "title": "2018 Jun 22;161:706-714</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2016 Jul;68(1):62-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMJ Glob Health"
+          }
+        ],
+        "title": "2019 Aug 21;4(4):e001567</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Int"
+          }
+        ],
+        "title": "2023 Sep;179:108160</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Am Soc Hypertens"
+          }
+        ],
+        "title": "2009 Sep-Oct;3(5):332-50</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Female",
+        "descriptionID": "D005260"
+      },
+      {
+        "description": "Air Pollution, Indoor",
+        "descriptionID": "D016902",
+        "qualifier": [
+          {
+            "name": "adverse effects",
+            "id": "Q000009"
+          },
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "Blood Pressure",
+        "descriptionID": "D001794",
+        "qualifier": [
+          {
+            "name": "drug effects",
+            "id": "Q000187"
+          }
+        ]
+      },
+      {
+        "description": "Middle Aged",
+        "descriptionID": "D008875"
+      },
+      {
+        "description": "Particulate Matter",
+        "descriptionID": "D052638",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          },
+          {
+            "name": "toxicity",
+            "id": "Q000633"
+          }
+        ]
+      },
+      {
+        "description": "Carbon Monoxide",
+        "descriptionID": "D002248",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "Environmental Exposure",
+        "descriptionID": "D004781"
+      },
+      {
+        "description": "Peru",
+        "descriptionID": "D010568"
+      },
+      {
+        "description": "Adult",
+        "descriptionID": "D000328"
+      },
+      {
+        "description": "Aged",
+        "descriptionID": "D000368"
+      },
+      {
+        "description": "Air Pollutants",
+        "descriptionID": "D000393"
+      },
+      {
+        "description": "Soot",
+        "descriptionID": "D053260",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "India",
+        "descriptionID": "D007194"
+      },
+      {
+        "description": "Cooking",
+        "descriptionID": "D003296"
+      }
+    ],
+    "status": "ppublish",
+    "identifier": {
+      "pubmed": "40812702",
+      "doi": "10.1016/j.envres.2025.122570",
+      "pii": "S0013-9351(25)01822-5",
+      "pmc": "PMC13166104",
+      "mid": "NIHMS2165636"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed26n1572.xml.gz",
+    "_id": "40812702"
+  },
+  {
+    "PMID": "39607932",
+    "dates": {
+      "DateCompleted": {
+        "year": "2024",
+        "day": "28",
+        "month": "11",
+        "date": "2024-11-28",
+        "timestamp": 1732752000000
+      },
+      "DateRevised": {
+        "year": "2025",
+        "day": "30",
+        "month": "05",
+        "date": "2025-05-30",
+        "timestamp": 1748563200000
+      },
+      "PubDate": {
+        "year": "2024",
+        "day": "29",
+        "month": "11",
+        "date": "2024-11-29",
+        "timestamp": 1732838400000
+      },
+      "ArticleDate": {
+        "year": "2024",
+        "day": "29",
+        "month": "11",
+        "date": "2024-11-29",
+        "timestamp": 1732838400000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2024",
+        "day": "28",
+        "month": "11",
+        "pubstatus": "medline",
+        "date": "2024-11-28",
+        "timestamp": 1732752000000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2024",
+        "day": "28",
+        "month": "11",
+        "pubstatus": "pubmed",
+        "date": "2024-11-28",
+        "timestamp": 1732752000000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2024",
+        "day": "28",
+        "month": "11",
+        "pubstatus": "entrez",
+        "date": "2024-11-28",
+        "timestamp": 1732752000000
+      }
+    },
+    "ISSN": [
+      "1095-9203",
+      "0036-8075"
+    ],
+    "volume": "386",
+    "issue": "6725",
+    "journal": "Science (New York, N.Y.)",
+    "iso": "Science",
+    "title": "Systematic in vitro evolution in <i",
+    "pages": "eadk9893",
+    "abstract": "Surveillance of drug resistance and the discovery of novel targets-key objectives in the fight against malaria-rely on identifying resistance-conferring mutations in <i",
+    "author": [
+      {
+        "lastname": "Luth",
+        "firstname": "Madeline R",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Godinez-Macias",
+        "firstname": "Karla P",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Chen",
+        "firstname": "Daisy",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Okombo",
+        "firstname": "John",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Thathy",
+        "firstname": "Vandana",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Cheng",
+        "firstname": "Xiu",
+        "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+      },
+      {
+        "lastname": "Daggupati",
+        "firstname": "Sindhu",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Davies",
+        "firstname": "Heledd",
+        "affiliation": "Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, UK."
+      },
+      {
+        "lastname": "Dhingra",
+        "firstname": "Satish K",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Economy",
+        "firstname": "Jan M",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Edgar",
+        "firstname": "Rebecca C S",
+        "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+      },
+      {
+        "lastname": "Gomez-Lorenzo",
+        "firstname": "Maria G",
+        "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+      },
+      {
+        "lastname": "Istvan",
+        "firstname": "Eva S",
+        "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Jado",
+        "firstname": "Juan Carlos",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "LaMonte",
+        "firstname": "Gregory M",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Melillo",
+        "firstname": "Bruno",
+        "affiliation": "Chemical Biology and Therapeutics Science Program, Broad Institute, Cambridge, MA, USA."
+      },
+      {
+        "lastname": "Mok",
+        "firstname": "Sachel",
+        "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Narwal",
+        "firstname": "Sunil K",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Ndiaye",
+        "firstname": "Tolla",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Ottilie",
+        "firstname": "Sabine",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Palomo Diaz",
+        "firstname": "Sara",
+        "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+      },
+      {
+        "lastname": "Park",
+        "firstname": "Heekuk",
+        "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Peña",
+        "firstname": "Stella",
+        "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+      },
+      {
+        "lastname": "Rocamora",
+        "firstname": "Frances",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Sakata-Kato",
+        "firstname": "Tomoyo",
+        "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+      },
+      {
+        "lastname": "Small-Saunders",
+        "firstname": "Jennifer L",
+        "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Summers",
+        "firstname": "Robert L",
+        "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+      },
+      {
+        "lastname": "Tumwebaze",
+        "firstname": "Patrick K",
+        "affiliation": "Infectious Diseases Research Collaboration, Kampala, Uganda."
+      },
+      {
+        "lastname": "Vanaerschot",
+        "firstname": "Manu",
+        "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Xia",
+        "firstname": "Guoqin",
+        "affiliation": "Department of Chemistry, The Scripps Research Institute, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Yeo",
+        "firstname": "Tomas",
+        "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "You",
+        "firstname": "Ashley",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Gamo",
+        "firstname": "Francisco-Javier",
+        "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+      },
+      {
+        "lastname": "Goldberg",
+        "firstname": "Daniel E",
+        "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Lee",
+        "firstname": "Marcus C S",
+        "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+      },
+      {
+        "lastname": "McNamara",
+        "firstname": "Case W",
+        "affiliation": "Calibr, a division of The Scripps Research Institute, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Ndiaye",
+        "firstname": "Daouda",
+        "affiliation": "Centre International de Recherche et de Formation en Génomique Appliquée et de Surveillance Sanitaire (CIGASS), Dakar, Senegal."
+      },
+      {
+        "lastname": "Rosenthal",
+        "firstname": "Philip J",
+        "affiliation": "Department of Medicine, University of California, San Francisco, San Francisco, CA, USA."
+      },
+      {
+        "lastname": "Schreiber",
+        "firstname": "Stuart L",
+        "affiliation": "Broad Institute of Harvard and MIT, Cambridge, MA, USA."
+      },
+      {
+        "lastname": "Serra",
+        "firstname": "Gloria",
+        "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+      },
+      {
+        "lastname": "De Siqueira-Neto",
+        "firstname": "Jair Lage",
+        "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+      },
+      {
+        "lastname": "Skinner-Adams",
+        "firstname": "Tina S",
+        "affiliation": "Institute for Biomedicine and Glycomics and School of Environment and Science, Griffith University, Nathan, QLD, Australia."
+      },
+      {
+        "lastname": "Uhlemann",
+        "firstname": "Anne-Catrin",
+        "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Kato",
+        "firstname": "Nobutaka",
+        "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+      },
+      {
+        "lastname": "Lukens",
+        "firstname": "Amanda K",
+        "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+      },
+      {
+        "lastname": "Wirth",
+        "firstname": "Dyann F",
+        "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+      },
+      {
+        "lastname": "Fidock",
+        "firstname": "David A",
+        "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+      },
+      {
+        "lastname": "Winzeler",
+        "firstname": "Elizabeth A",
+        "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+      }
+    ],
+    "language": "eng",
+    "grant": [
+      {
+        "id": "R01 AI172066",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "T32 GM139790",
+        "acronym": "GM",
+        "agency": "NIGMS NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI152533",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI182318",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "S10 OD026929",
+        "acronym": "OD",
+        "agency": "NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R37 AI050234",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI169892",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "T32 GM008666",
+        "acronym": "GM",
+        "agency": "NIGMS NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI185559",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI124678",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI109023",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI103058",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      },
+      {
+        "id": "INV-008249",
+        "acronym": "GATES",
+        "agency": "Gates Foundation",
+        "country": "United States"
+      },
+      {
+        "id": "R01 AI154777",
+        "acronym": "AI",
+        "agency": "NIAID NIH HHS",
+        "country": "United States"
+      }
+    ],
+    "type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "country": "United States",
+    "NLMID": "0404511",
+    "chemical": [
+      {
+        "registry": "0",
+        "name": "Antimalarials",
+        "nameID": "D000962"
+      },
+      {
+        "registry": "0",
+        "name": "Protozoan Proteins",
+        "nameID": "D015800"
+      }
+    ],
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2015 Jun 18;522(7556):315-20</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Wellcome Open Res"
+          }
+        ],
+        "title": "2023 Jan 16;8:22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2010 May 13;6(5):e1000887</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2023 May 27;14(1):3059</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2019 Apr 9;14(4):e0214023</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Microbiol"
+          }
+        ],
+        "title": "2020 Jun;5(6):848-863</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2016 Apr 21;11(4):e0154166</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genome Res"
+          }
+        ],
+        "title": "2016 Sep;26(9):1288-99</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>mBio"
+          }
+        ],
+        "title": "2020 Dec 8;11(6):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2020 Mar 20;11(1):1503</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Antimicrob Agents Chemother"
+          }
+        ],
+        "title": "2021 Sep 17;65(10):e0077121</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Bioinformatics"
+          }
+        ],
+        "title": "2012 Sep 15;28(18):i333-i339</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Rev Drug Discov"
+          }
+        ],
+        "title": "2023 Oct;22(10):807-826</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2016 May 18;7:11553</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2011 Dec 9;334(6061):1372-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2012 Aug 7;109(32):13052-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2018 Mar 14;14(3):e1006930</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2015 Sep 15;112(37):11672-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2014 Dec 16;111(50):E5455-62</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2012 Sep 20;489(7416):443-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2019 Jun 6;15(6):e1007722</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Plant Sci"
+          }
+        ],
+        "title": "2019 Feb 28;10:228</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>ACS Infect Dis"
+          }
+        ],
+        "title": "2016 Nov 11;2(11):816-826</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Bacteriol"
+          }
+        ],
+        "title": "2000 Mar;182(6):1515-22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2020 Oct 20;117(42):26245-26253</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Trends Parasitol"
+          }
+        ],
+        "title": "2021 Aug;37(8):709-721</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2023 Aug 8;120(32):e2219905120</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "1990 Apr;87(8):3018-22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Trends Parasitol"
+          }
+        ],
+        "title": "2021 Jun;37(6):493-507</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nucleic Acids Res"
+          }
+        ],
+        "title": "2019 Feb 28;47(4):1615-1627</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>mBio"
+          }
+        ],
+        "title": "2016 Jul 05;7(4):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Cell"
+          }
+        ],
+        "title": "2000 Oct;6(4):861-71</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2007 Apr 3;104(14):5800-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cell Res"
+          }
+        ],
+        "title": "2014 May;24(5):632-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Wellcome Open Res"
+          }
+        ],
+        "title": "2021 Feb 24;6:42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Genomics"
+          }
+        ],
+        "title": "2020 Jun 8;21(1):395</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2020 Nov 6;11(1):5644</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2014 Jan 2;505(7481):50-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Elife"
+          }
+        ],
+        "title": "2022 Jun 21;11:</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Biol Chem"
+          }
+        ],
+        "title": "2008 Oct 17;283(42):28087-94</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Malar J"
+          }
+        ],
+        "title": "2019 Jul 16;18(1):241</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nucleic Acids Res"
+          }
+        ],
+        "title": "2022 Jan 7;50(D1):D439-D444</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genes (Basel)"
+          }
+        ],
+        "title": "2021 Nov 27;12(12):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>mBio"
+          }
+        ],
+        "title": "2020 Jan 28;11(1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genome Biol"
+          }
+        ],
+        "title": "2014;15(11):511</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2017 Jun 22;7(1):4069</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Metab"
+          }
+        ],
+        "title": "2021 May 10;9(1):22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>mBio"
+          }
+        ],
+        "title": "2019 Sep 17;10(5):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>ACS Chem Biol"
+          }
+        ],
+        "title": "2015 Feb 20;10(2):413-20</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genome Res"
+          }
+        ],
+        "title": "2003 Nov;13(11):2498-504</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2008 Jul 1;105(26):9059-64</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Med Chem"
+          }
+        ],
+        "title": "2018 Nov 21;61(22):10053-10066</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Antimicrob Agents Chemother"
+          }
+        ],
+        "title": "2000 Aug;44(8):2100-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Biol"
+          }
+        ],
+        "title": "2022 May 4;20(5):e3001616</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Transl Med"
+          }
+        ],
+        "title": "2019 Dec 4;11(521):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Antimicrob Agents Chemother"
+          }
+        ],
+        "title": "2017 Aug 24;61(9):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2023 Nov 10;14(1):7268</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Microbiol"
+          }
+        ],
+        "title": "2005 Aug;57(4):913-26</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Transl Med"
+          }
+        ],
+        "title": "2019 Sep 18;11(510):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2013 Jan 2;110(1):240-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2019 Aug 23;365(6455):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Antibiot (Tokyo)"
+          }
+        ],
+        "title": "1996 Jun;49(6):560-3</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Fly (Austin)"
+          }
+        ],
+        "title": "2012 Apr-Jun;6(2):80-92</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2013;9(5):e1003375</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Med Chem"
+          }
+        ],
+        "title": "2021 Mar 25;64(6):3035-3047</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Commun Biol"
+          }
+        ],
+        "title": "2021 Jun 14;4(1):734</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Microbe"
+          }
+        ],
+        "title": "2021 Sep;2(9):e441-e449</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Annu Rev Microbiol"
+          }
+        ],
+        "title": "2020 Sep 8;74:761-786</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Microbiol"
+          }
+        ],
+        "title": "2016 Aug;101(3):381-93</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nucleic Acids Res"
+          }
+        ],
+        "title": "2018 Jul 2;46(W1):W296-W303</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Commun Biol"
+          }
+        ],
+        "title": "2022 Feb 11;5(1):128</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2018 May 4;360(6388):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2010 Sep 3;329(5996):1175-80</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "1990 May 17;345(6272):253-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ned Tijdschr Geneeskd"
+          }
+        ],
+        "title": "1979 Nov 17;123(46):1981-2</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2018 Jan 12;359(6372):191-199</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2013 Dec 12;504(7479):248-253</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Microbiol"
+          }
+        ],
+        "title": "2017 Oct;2(10):1403-1414</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Methods Mol Biol"
+          }
+        ],
+        "title": "2022;2470:221-239</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2011;6(5):e20212</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cell Chem Biol"
+          }
+        ],
+        "title": "2018 Feb 15;25(2):185-193.e5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2022 Aug 25;13(1):4976</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Res"
+          }
+        ],
+        "title": "1997 Aug 15;57(16):3344-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Antimicrob Agents Chemother"
+          }
+        ],
+        "title": "2021 Oct 18;65(11):e0031121</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Methods"
+          }
+        ],
+        "title": "2023 Feb;20(2):205-213</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Med Chem"
+          }
+        ],
+        "title": "2017 Mar 9;60(5):1994-2005</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Curr Protoc Bioinformatics"
+          }
+        ],
+        "title": "2013;43:11.10.1-11.10.33</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "1987 Jun 26;236(4809):1661-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2006 Jun;2(6):e57</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Antimicrob Agents Chemother"
+          }
+        ],
+        "title": "2012 Apr;56(4):1797-809</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Exp Parasitol"
+          }
+        ],
+        "title": "1997 Jun;86(2):158-60</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cell Host Microbe"
+          }
+        ],
+        "title": "2012 Jun 14;11(6):654-63</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Pharmacol"
+          }
+        ],
+        "title": "1999 Sep 24;381(2-3):151-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2017 Jan 24;7:41303</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Pathog"
+          }
+        ],
+        "title": "2021 Dec 30;17(12):e1010124</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2019 Aug 23;365(6455):813-816</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pathogens"
+          }
+        ],
+        "title": "2019 Apr 07;8(2):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cell Chem Biol"
+          }
+        ],
+        "title": "2020 Jul 16;27(7):806-816.e8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Brief Bioinform"
+          }
+        ],
+        "title": "2013 Mar;14(2):178-92</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Antimalarials",
+        "descriptionID": "D000962",
+        "qualifier": [
+          {
+            "name": "pharmacology",
+            "id": "Q000494"
+          },
+          {
+            "name": "therapeutic use",
+            "id": "Q000627"
+          }
+        ]
+      },
+      {
+        "description": "Drug Resistance",
+        "descriptionID": "D004351",
+        "qualifier": [
+          {
+            "name": "genetics",
+            "id": "Q000235"
+          }
+        ]
+      },
+      {
+        "description": "Drug Resistance, Multiple",
+        "descriptionID": "D018432",
+        "qualifier": [
+          {
+            "name": "genetics",
+            "id": "Q000235"
+          }
+        ]
+      },
+      {
+        "description": "Frameshift Mutation",
+        "descriptionID": "D016368"
+      },
+      {
+        "description": "Genes, Protozoan",
+        "descriptionID": "D017125"
+      },
+      {
+        "description": "Genome, Protozoan",
+        "descriptionID": "D018503"
+      },
+      {
+        "description": "Malaria, Falciparum",
+        "descriptionID": "D016778",
+        "qualifier": [
+          {
+            "name": "drug therapy",
+            "id": "Q000188"
+          },
+          {
+            "name": "parasitology",
+            "id": "Q000469"
+          }
+        ]
+      },
+      {
+        "description": "Mutation, Missense",
+        "descriptionID": "D020125"
+      },
+      {
+        "description": "Plasmodium falciparum",
+        "descriptionID": "D010963",
+        "qualifier": [
+          {
+            "name": "genetics",
+            "id": "Q000235"
+          },
+          {
+            "name": "drug effects",
+            "id": "Q000187"
+          }
+        ]
+      },
+      {
+        "description": "Protein Domains",
+        "descriptionID": "D000072417",
+        "qualifier": [
+          {
+            "name": "genetics",
+            "id": "Q000235"
+          }
+        ]
+      },
+      {
+        "description": "Protozoan Proteins",
+        "descriptionID": "D015800",
+        "qualifier": [
+          {
+            "name": "genetics",
+            "id": "Q000235"
+          },
+          {
+            "name": "metabolism",
+            "id": "Q000378"
+          },
+          {
+            "name": "chemistry",
+            "id": "Q000737"
+          }
+        ]
+      },
+      {
+        "description": "Directed Molecular Evolution",
+        "descriptionID": "D019020"
+      }
+    ],
+    "status": "ppublish",
+    "identifier": {
+      "pubmed": "39607932",
+      "doi": "10.1126/science.adk9893",
+      "pmc": "PMC11809290",
+      "mid": "NIHMS2048195"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed25n1444.xml.gz",
+    "_id": "39607932"
+  },
+  {
+    "PMID": "35480139",
+    "dates": {
+      "DateCompleted": {
+        "year": "2022",
+        "day": "29",
+        "month": "04",
+        "date": "2022-04-29",
+        "timestamp": 1651190400000
+      },
+      "DateRevised": {
+        "year": "2024",
+        "day": "27",
+        "month": "09",
+        "date": "2024-09-27",
+        "timestamp": 1727395200000
+      },
+      "PubDate": {
+        "year": "2022",
+        "day": "01",
+        "month": "01",
+        "date": "2022-01-01",
+        "timestamp": 1640995200000
+      },
+      "ArticleDate": {
+        "year": "2022",
+        "day": "18",
+        "month": "04",
+        "date": "2022-04-18",
+        "timestamp": 1650240000000
+      },
+      "PubMedPubDate_received": {
+        "year": "2022",
+        "day": "17",
+        "month": "01",
+        "pubstatus": "received",
+        "date": "2022-01-17",
+        "timestamp": 1642377600000
+      },
+      "PubMedPubDate_revised": {
+        "year": "2022",
+        "day": "25",
+        "month": "02",
+        "pubstatus": "revised",
+        "date": "2022-02-25",
+        "timestamp": 1645747200000
+      },
+      "PubMedPubDate_accepted": {
+        "year": "2022",
+        "day": "21",
+        "month": "03",
+        "pubstatus": "accepted",
+        "date": "2022-03-21",
+        "timestamp": 1647820800000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2022",
+        "day": "28",
+        "month": "04",
+        "pubstatus": "entrez",
+        "date": "2022-04-28",
+        "timestamp": 1651104000000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2022",
+        "day": "29",
+        "month": "04",
+        "pubstatus": "pubmed",
+        "date": "2022-04-29",
+        "timestamp": 1651190400000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2022",
+        "day": "30",
+        "month": "04",
+        "pubstatus": "medline",
+        "date": "2022-04-30",
+        "timestamp": 1651276800000
+      }
+    },
+    "ISSN": [
+      "2314-6141"
+    ],
+    "volume": "2022",
+    "journal": "BioMed research international",
+    "iso": "Biomed Res Int",
+    "title": "Global Increase in Breast Cancer Incidence: Risk Factors and Preventive Measures.",
+    "pages": "9605439",
+    "abstract": "Breast cancer is a global cause for concern owing to its high incidence around the world. The alarming increase in breast cancer cases emphasizes the management of disease at multiple levels. The management should start from the beginning that includes stringent cancer screening or cancer registry to effective diagnostic and treatment strategies. Breast cancer is highly heterogeneous at morphology as well as molecular levels and needs different therapeutic regimens based on the molecular subtype. Breast cancer patients with respective subtype have different clinical outcome prognoses. Breast cancer heterogeneity emphasizes the advanced molecular testing that will help on-time diagnosis and improved survival. Emerging fields such as liquid biopsy and artificial intelligence would help to under the complexity of breast cancer disease and decide the therapeutic regimen that helps in breast cancer management. In this review, we have discussed various risk factors and advanced technology available for breast cancer diagnosis to combat the worst breast cancer status and areas that need to be focused for the better management of breast cancer.",
+    "copyright": "Copyright © 2022 Dharambir Kashyap et al.",
+    "author": [
+      {
+        "lastname": "Kashyap",
+        "firstname": "Dharambir",
+        "affiliation": "Department of Histopathology, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India."
+      },
+      {
+        "lastname": "Pal",
+        "firstname": "Deeksha",
+        "affiliation": "Department of Translational and Regenerative Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India."
+      },
+      {
+        "lastname": "Sharma",
+        "firstname": "Riya",
+        "affiliation": "Department of Pulmonary Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India."
+      },
+      {
+        "lastname": "Garg",
+        "firstname": "Vivek Kumar",
+        "affiliation": "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India."
+      },
+      {
+        "lastname": "Goel",
+        "firstname": "Neelam",
+        "affiliation": "Department of Information Technology, University Institute of Engineering & Technology, Panjab University, Chandigarh 160014, India."
+      },
+      {
+        "lastname": "Koundal",
+        "firstname": "Deepika",
+        "affiliation": "Department of Systemics, School of Computer Science, University of Petroleum & Energy Studies, Dehradun, India."
+      },
+      {
+        "lastname": "Zaguia",
+        "firstname": "Atef",
+        "affiliation": "Department of computer science, College of Computers and Information Technology, Taif University, P.O. BOX 11099, Taif 21944, Saudi Arabia."
+      },
+      {
+        "lastname": "Koundal",
+        "firstname": "Shubham",
+        "affiliation": "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India."
+      },
+      {
+        "lastname": "Belay",
+        "firstname": "Assaye",
+        "affiliation": "Department of Statistics, Mizan-Tepi University, Ethiopia."
+      }
+    ],
+    "language": "eng",
+    "type": [
+      "Journal Article",
+      "Review",
+      "Retracted Publication"
+    ],
+    "country": "United States",
+    "NLMID": "101600173",
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2019 Dec 30;9(1):20266</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Cancer Inst"
+          }
+        ],
+        "title": "2006 Nov 15;98(22):1600-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JCO Glob Oncol"
+          }
+        ],
+        "title": "2020 Jul;6:991-1008</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Discov"
+          }
+        ],
+        "title": "2019 Feb;9(2):176-198</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "2015 Apr 15;136(8):1845-55</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Chin J Cancer"
+          }
+        ],
+        "title": "2012 Oct;31(10):463-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2018 Jan 22;20(1):5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Cancer Res Ther"
+          }
+        ],
+        "title": "2007 Jan-Mar;3(1):29-33</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Sci"
+          }
+        ],
+        "title": "2019 Apr;110(4):1389-1400</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Asian Pac J Cancer Prev"
+          }
+        ],
+        "title": "2016;17(S3):43-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JCO Glob Oncol"
+          }
+        ],
+        "title": "2020 Jul;6:1063-1075</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>RNA Biol"
+          }
+        ],
+        "title": "2015;12(4):381-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Med"
+          }
+        ],
+        "title": "2021 Jan 14;19(1):10</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Prev Med"
+          }
+        ],
+        "title": "2014 Jan;5(1):6-15</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Oncol"
+          }
+        ],
+        "title": "2017 May 26;7:110</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Res"
+          }
+        ],
+        "title": "2005 Aug 15;65(16):7065-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Hum Genet"
+          }
+        ],
+        "title": "1992 Jun;50(6):1231-4</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Semin Cancer Biol"
+          }
+        ],
+        "title": "2021 Jul;72:27-35</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Klin Onkol"
+          }
+        ],
+        "title": "2019 Winter;32(1):66-69</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Invest"
+          }
+        ],
+        "title": "2011 Oct;121(10):3810-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Asian Pac J Cancer Prev"
+          }
+        ],
+        "title": "2016;17(8):3687-96</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Care (Basel)"
+          }
+        ],
+        "title": "2008;3(1):21-27</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2020 Oct 27;22(1):112</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2019 Mar 29;363(6434):1463-1467</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Obstet Gynecol Clin North Am"
+          }
+        ],
+        "title": "2011 Sep;38(3):425-40</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA"
+          }
+        ],
+        "title": "1998 Feb 18;279(7):535-40</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Adv Pharm Bull"
+          }
+        ],
+        "title": "2017 Sep;7(3):339-348</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Chin J Cancer Res"
+          }
+        ],
+        "title": "2013 Dec;25(6):743-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cureus"
+          }
+        ],
+        "title": "2020 Mar 14;12(3):e7269</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Precis Clin Med"
+          }
+        ],
+        "title": "2018 Jun;1(1):29-48</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2016 Oct 03;6:33985</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Comput Intell Neurosci"
+          }
+        ],
+        "title": "2022 Jan 24;2022:8393498</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Care (Basel)"
+          }
+        ],
+        "title": "2011;6(3):199-207</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2020 Jan 28;22(1):12</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ann Intern Med"
+          }
+        ],
+        "title": "2019 Apr 16;170(8):547-560</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Womens Health (Lond)"
+          }
+        ],
+        "title": "2015 Jan;11(1):65-77</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Cancer Res"
+          }
+        ],
+        "title": "2012 Aug 15;18(16):4465-72</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Cancer"
+          }
+        ],
+        "title": "2020 Feb 21;20(1):141</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Care (Basel)"
+          }
+        ],
+        "title": "2008;3(1):4-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA"
+          }
+        ],
+        "title": "2019 Aug 20;322(7):652-665</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hepatology"
+          }
+        ],
+        "title": "1986 May-Jun;6(3):502-10</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Glob Oncol"
+          }
+        ],
+        "title": "2019 Jul;5:1-2</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ther Adv Med Oncol"
+          }
+        ],
+        "title": "2018 Aug 29;10:1758835918794630</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Biochim Biophys Acta"
+          }
+        ],
+        "title": "2010 Jan;1805(1):105-17</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2014 Jul 1;32(19):2001-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Oncotarget"
+          }
+        ],
+        "title": "2017 Jul 4;8(27):44096-44107</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Epidemiol Biomarkers Prev"
+          }
+        ],
+        "title": "2008 Jul;17(7):1723-30</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Cancer Inst"
+          }
+        ],
+        "title": "2018 Aug 1;110(8):855-862</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2014 Aug 22;16(4):428</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2020 Sep 25;15(9):e0237802</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2019 Feb 19;9(1):2318</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ann Oncol"
+          }
+        ],
+        "title": "2015 Jul;26(7):1291-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Diagn Ther"
+          }
+        ],
+        "title": "2017 Apr;21(2):225-232</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Curr Breast Cancer Rep"
+          }
+        ],
+        "title": "2013 Sep;5(3):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS Med"
+          }
+        ],
+        "title": "2015 Feb 24;12(2):e1001789</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Trends Genet"
+          }
+        ],
+        "title": "2015 Oct;31(10):576-586</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA Oncol"
+          }
+        ],
+        "title": "2018 Nov 1;4(11):1504-1510</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast"
+          }
+        ],
+        "title": "2013 Apr;22(2):109-120</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Transl Med"
+          }
+        ],
+        "title": "2017 Dec 28;6(1):46</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hum Genomics"
+          }
+        ],
+        "title": "2019 Aug 1;13(1):34</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Cancer"
+          }
+        ],
+        "title": "2013 Dec 10;109(12):2959-64</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "2006 Jul 15;119(2):472-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Public Health"
+          }
+        ],
+        "title": "2017 Oct 18;5:269</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Arch Phys Med Rehabil"
+          }
+        ],
+        "title": "2018 Dec;99(12):2621-2636</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "2008 Feb 15;122(4):802-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Cancer Res"
+          }
+        ],
+        "title": "2020 May 01;10(5):1568-1591</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Methods Mol Biol"
+          }
+        ],
+        "title": "2020;2148:331-345</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Scientifica (Cairo)"
+          }
+        ],
+        "title": "2020 Oct 8;2020:4736091</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2008 Feb 1;26(4):542-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2021 May;71(3):209-249</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2012 Oct 4;490(7418):61-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Adv Pharm Technol Res"
+          }
+        ],
+        "title": "2010 Apr;1(2):109-26</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indian J Cancer"
+          }
+        ],
+        "title": "2022 Jul-Sep;59(3):438-439</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2020 May 1;38(13):1409-1418</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>IUBMB Life"
+          }
+        ],
+        "title": "2015 Jan;67(1):61-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2017 Sep;67(5):378-397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Science"
+          }
+        ],
+        "title": "2018 Jul 27;361(6400):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Glob Health"
+          }
+        ],
+        "title": "2020 Aug;8(8):e978-e979</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Compr Canc Netw"
+          }
+        ],
+        "title": "2017 Jun;15(6):797-803</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Biochem Rev"
+          }
+        ],
+        "title": "2011 Nov;32(4):177-95</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Public Health"
+          }
+        ],
+        "title": "2015 Dec;60(8):881-90</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer (Auckl)"
+          }
+        ],
+        "title": "2015 Sep 27;9(Suppl 2):17-34</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Curr Oncol Rep"
+          }
+        ],
+        "title": "2009 Nov;11(6):490-6</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Cancer"
+          }
+        ],
+        "title": "2020 Jul;134:99-106</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nature"
+          }
+        ],
+        "title": "2020 Mar;579(7800):S9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2014 Apr 12;16(2):R38</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>IEEE Trans Inf Technol Biomed"
+          }
+        ],
+        "title": "2009 Jul;13(4):535-45</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2007 Mar-Apr;57(2):75-89</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA Oncol"
+          }
+        ],
+        "title": "2020 Sep 1;6(9):1410-1415</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Oncol"
+          }
+        ],
+        "title": "2012 Nov;13(11):1141-51</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Arch Dis Child Educ Pract Ed"
+          }
+        ],
+        "title": "2013 Dec;98(6):236-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancers (Basel)"
+          }
+        ],
+        "title": "2021 Sep 04;13(17):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Comput Math Methods Med"
+          }
+        ],
+        "title": "2021 Oct 21;2021:6919483</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Cancer"
+          }
+        ],
+        "title": "2018 Jul 14;17(1):99</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Cancer"
+          }
+        ],
+        "title": "2021 Jul;125(2):164-175</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Oncol"
+          }
+        ],
+        "title": "2010;2010:595167</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Cancer Prev"
+          }
+        ],
+        "title": "2014 Jan;23(1):53-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Care (Basel)"
+          }
+        ],
+        "title": "2017 Mar;12(1):8-14</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2021 Jan;71(1):7-33</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2019 Mar 12;21(1):40</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA Oncol"
+          }
+        ],
+        "title": "2019 Jul 1;5(7):1076</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Pathol"
+          }
+        ],
+        "title": "2017 Oct;187(10):2199-2207</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "2018 Sep 1;143(5):1037-1046</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Fam Cancer"
+          }
+        ],
+        "title": "2018 Oct;17(4):471-483</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>IEEE Trans Biomed Eng"
+          }
+        ],
+        "title": "2010 Mar;57(3):642-53</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Biol Sci"
+          }
+        ],
+        "title": "2017 Nov 1;13(11):1387-1397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Asian Pac J Cancer Prev"
+          }
+        ],
+        "title": "2017 Dec 29;18(12):3325-3332</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Colloids Surf B Biointerfaces"
+          }
+        ],
+        "title": "2018 Jul 1;167:8-19</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>N Engl J Med"
+          }
+        ],
+        "title": "2015 Jun 4;372(23):2243-57</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Oncogene"
+          }
+        ],
+        "title": "2020 Apr;39(14):2987-2995</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer (Auckl)"
+          }
+        ],
+        "title": "2018 Jan 08;12:1178223417752677</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Glob Health"
+          }
+        ],
+        "title": "2020 Aug;8(8):e1027-e1037</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Oncol"
+          }
+        ],
+        "title": "2019 Oct 29;9:1124</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res Treat"
+          }
+        ],
+        "title": "2017 Dec;166(3):919-925</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health"
+          }
+        ],
+        "title": "2017 Sep 2;16(1):94</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Biomed Imaging"
+          }
+        ],
+        "title": "2021 May 15;2021:8828404</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Breast Health"
+          }
+        ],
+        "title": "2015 Apr 1;11(2):59-66</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Rev Cancer"
+          }
+        ],
+        "title": "2004 Nov;4(11):909-17</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ont Health Technol Assess Ser"
+          }
+        ],
+        "title": "2007;7(1):1-32</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Med Genomics"
+          }
+        ],
+        "title": "2015 Aug 22;8:54</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Expert Rev Mol Diagn"
+          }
+        ],
+        "title": "2020 Jun;20(6):575-582</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Oncotarget"
+          }
+        ],
+        "title": "2016 Jul 26;7(30):48832-48841</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Life (Basel)"
+          }
+        ],
+        "title": "2021 Oct 21;11(11):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>NPJ Breast Cancer"
+          }
+        ],
+        "title": "2018 Sep 3;4:30</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2015 Feb 1;33(4):349-56</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Clin Nutr"
+          }
+        ],
+        "title": "2010 Jan;64(1):35-41</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2019 Apr 23;10(1):1869</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2018 May 9;13(5):e0196846</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Comput Struct Biotechnol J"
+          }
+        ],
+        "title": "2018 Jun 01;16:190-195</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>World J Surg"
+          }
+        ],
+        "title": "2008 Dec;32(12):2578-85</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am Soc Clin Oncol Educ Book"
+          }
+        ],
+        "title": "2019 Jan;39:61-74</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Carcinogenesis"
+          }
+        ],
+        "title": "2017 Mar 1;38(3):312-320</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Cancer"
+          }
+        ],
+        "title": "2018 May 30;18(1):610</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Oncol"
+          }
+        ],
+        "title": "2010;2010:490631</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Environ Res Public Health"
+          }
+        ],
+        "title": "2018 Sep 06;15(9):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "2009 Oct 1;125(7):1663-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mech Ageing Dev"
+          }
+        ],
+        "title": "2017 Sep;166:33-41</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Cancer Inst"
+          }
+        ],
+        "title": "2013 Jun 5;105(11):812-22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am Soc Clin Oncol Educ Book"
+          }
+        ],
+        "title": "2015;:e31-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clinics (Sao Paulo)"
+          }
+        ],
+        "title": "2017 Apr;72(4):244-253</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Mol Cancer"
+          }
+        ],
+        "title": "2016 Jul 14;15(1):52</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Alcohol"
+          }
+        ],
+        "title": "2005 Apr;35(3):213-25</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Surg"
+          }
+        ],
+        "title": "2000 Dec;180(6):424-7</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Cancer"
+          }
+        ],
+        "title": "2013 Feb 19;108(3):479-85</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Neuron"
+          }
+        ],
+        "title": "2017 May 17;94(4):752-758.e1</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Mol Sci"
+          }
+        ],
+        "title": "2017 Jan 31;18(2):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>World J Clin Oncol"
+          }
+        ],
+        "title": "2014 Aug 10;5(3):412-24</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Nutr Soc"
+          }
+        ],
+        "title": "2004 Feb;63(1):49-63</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2011 Jan 19;(1):CD001877</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Res Pharm Pract"
+          }
+        ],
+        "title": "2014 Jan;3(1):12-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ochsner J"
+          }
+        ],
+        "title": "2000 Jan;2(1):33-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Cancer"
+          }
+        ],
+        "title": "2017 Sep 6;17(1):624</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genomics Inform"
+          }
+        ],
+        "title": "2014 Mar;12(1):2-11</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cell Death Discov"
+          }
+        ],
+        "title": "2021 May 14;7(1):104</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2021 Jan 26;11(1):2259</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Genet"
+          }
+        ],
+        "title": "2019 Aug 02;10:695</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indian J Public Health"
+          }
+        ],
+        "title": "2014 Jan-Mar;58(1):5-10</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2022 Apr 1;13(1):1739</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Cancer"
+          }
+        ],
+        "title": "2021 Jan;124(1):13-26</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2020 Jul 2;10(1):10816</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer"
+          }
+        ],
+        "title": "2021 Mar 15;127(6):828-833</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Lifestyle Med"
+          }
+        ],
+        "title": "2018 Jan 31;12(3):224-226</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast"
+          }
+        ],
+        "title": "2017 Apr;32:13-17</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Med (Lausanne)"
+          }
+        ],
+        "title": "2017 Dec 08;4:227</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>RNA"
+          }
+        ],
+        "title": "2013 Feb;19(2):141-57</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Cancer Inst"
+          }
+        ],
+        "title": "2000 Feb 16;92(4):302-12</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Prev Med"
+          }
+        ],
+        "title": "2017 Sep;53(3S1):S40-S46</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res Treat"
+          }
+        ],
+        "title": "2020 Jan;179(1):197-206</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Natl Compr Canc Netw"
+          }
+        ],
+        "title": "2013 Aug;11(8):977-85</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ann Oncol"
+          }
+        ],
+        "title": "2010 Apr;21(4):717-722</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Exp Mol Med"
+          }
+        ],
+        "title": "2018 Aug 7;50(8):1-14</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Expert Rev Clin Pharmacol"
+          }
+        ],
+        "title": "2020 Nov;13(11):1183-1190</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>NPJ Breast Cancer"
+          }
+        ],
+        "title": "2017 Jun 9;3:22</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2019 May;69(3):184-210</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Commun"
+          }
+        ],
+        "title": "2020 Jan 3;11(1):71</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Genome Biol"
+          }
+        ],
+        "title": "2007;8(10):R214</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Asia Pac J Clin Oncol"
+          }
+        ],
+        "title": "2017 Aug;13(4):289-295</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Cancer"
+          }
+        ],
+        "title": "2002 Nov 18;87(11):1234-45</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Womens Health"
+          }
+        ],
+        "title": "2020 Oct 7;20(1):225</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>CA Cancer J Clin"
+          }
+        ],
+        "title": "2018 Nov;68(6):394-424</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Clin Nutr"
+          }
+        ],
+        "title": "2011 Jan;93(1):118-26</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Cancer"
+          }
+        ],
+        "title": "2019 Jul 15;19(1):692</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Care (Basel)"
+          }
+        ],
+        "title": "2018 Apr;13(2):93-101</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Cancer Prev"
+          }
+        ],
+        "title": "2013 Sep;18(3):193-200</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA Oncol"
+          }
+        ],
+        "title": "2017 Sep 01;3(9):1190-1196</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Treat Rev"
+          }
+        ],
+        "title": "2015 Feb;41(2):144-50</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Oncology (Williston Park)"
+          }
+        ],
+        "title": "2008 Oct;22(11):1233-9; discussion 1239-40, 1243</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>South Asian J Cancer"
+          }
+        ],
+        "title": "2016 Jul-Sep;5(3):86-92</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Cancer"
+          }
+        ],
+        "title": "2010 May;46(8):1296-316</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Egypt Natl Canc Inst"
+          }
+        ],
+        "title": "2017 Mar;29(1):11-18</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2008 Dec 10;26(35):5697-704</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Med Imaging (Bellingham)"
+          }
+        ],
+        "title": "2019 Oct;6(4):047501</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer Biol Med"
+          }
+        ],
+        "title": "2017 Feb;14(1):1-8</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Virchows Arch"
+          }
+        ],
+        "title": "2017 Mar;470(3):275-283</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cold Spring Harb Perspect Biol"
+          }
+        ],
+        "title": "2010 Oct;2(10):a003236</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA"
+          }
+        ],
+        "title": "2006 Jun 7;295(21):2492-502</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2017 Jan;152:17-25</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res Treat"
+          }
+        ],
+        "title": "2013 Oct;141(3):409-20</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2012 May 12;379(9828):1807-16</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Oncol"
+          }
+        ],
+        "title": "2016 Aug 10;34(23):2750-60</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Cancer Res"
+          }
+        ],
+        "title": "2020 Oct 15;22(1):107</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Breast Cancer"
+          }
+        ],
+        "title": "2018 Jun;18(3):e393-e399</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nat Methods"
+          }
+        ],
+        "title": "2019 Oct;16(10):987-990</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Cancer"
+          }
+        ],
+        "title": "2014 Nov;50(16):2763-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cancer"
+          }
+        ],
+        "title": "2015 Jan 1;121(1):25-33</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Breast Dis"
+          }
+        ],
+        "title": "2006-2007;27:69-96</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Genomics"
+          }
+        ],
+        "title": "2006 Apr 27;7:96</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>PLoS One"
+          }
+        ],
+        "title": "2016 Jul 12;11(7):e0158946</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Gene"
+          }
+        ],
+        "title": "2016 Sep 30;590(2):210-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Sci Rep"
+          }
+        ],
+        "title": "2018 Jul 19;8(1):10931</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMC Public Health"
+          }
+        ],
+        "title": "2017 Oct 10;17(1):800</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Cancer"
+          }
+        ],
+        "title": "1995 May 29;61(5):597-600</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Artificial Intelligence",
+        "descriptionID": "D001185"
+      },
+      {
+        "description": "Breast Neoplasms",
+        "descriptionID": "D001943",
+        "qualifier": [
+          {
+            "name": "diagnosis",
+            "id": "Q000175"
+          },
+          {
+            "name": "epidemiology",
+            "id": "Q000453"
+          },
+          {
+            "name": "prevention & control",
+            "id": "Q000517"
+          }
+        ]
+      },
+      {
+        "description": "Early Detection of Cancer",
+        "descriptionID": "D055088"
+      },
+      {
+        "description": "Female",
+        "descriptionID": "D005260"
+      },
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Incidence",
+        "descriptionID": "D015994"
+      },
+      {
+        "description": "Risk Factors",
+        "descriptionID": "D012307"
+      }
+    ],
+    "status": "epublish",
+    "identifier": {
+      "pubmed": "35480139",
+      "doi": "10.1155/2022/9605439",
+      "pmc": "PMC9038417"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed24n1550.xml.gz",
+    "_id": "35480139"
+  }
+]

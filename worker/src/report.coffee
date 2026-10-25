@@ -566,13 +566,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     await @report.works.process._authorEmail rec, exists, refresh
 
-    if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
-      if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
-        rec.PMCID = 'PMC' + pubmed.identifier.pmc.toLowerCase().replace('pmc', '') if not rec.PMCID and pubmed?.identifier?.pmc
-        rec.PMID = pubmed.identifier.pubmed if not rec.PMID and pubmed?.identifier?.pubmed
-        rec.pubtype = pubmed.type # this is a list
-        rec.submitted_date ?= pubmed.dates?.PubMedPubDate_received?.date
-        rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
+    pubmed = await @report.works.process._pubmed rec
 
     if rec.DOI and not rec.journal_oa_type # restrict permissions only to records with orgs supplements? for now no
       # can permissions work well enough if there is no DOI? For now assume not
@@ -898,6 +892,16 @@ P.report.works.process._authorEmail = (rec, exists, refresh) ->
 
   rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
   return
+
+P.report.works.process._pubmed = (rec) ->
+  if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
+    if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
+      rec.PMCID = 'PMC' + pubmed.identifier.pmc.toLowerCase().replace('pmc', '') if not rec.PMCID and pubmed?.identifier?.pmc
+      rec.PMID = pubmed.identifier.pubmed if not rec.PMID and pubmed?.identifier?.pubmed
+      rec.pubtype = pubmed.type # this is a list
+      rec.submitted_date ?= pubmed.dates?.PubMedPubDate_received?.date
+      rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
+  return pubmed
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
   if rec.DOI or rec.PMCID

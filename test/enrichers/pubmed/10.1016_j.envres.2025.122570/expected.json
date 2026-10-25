@@ -1,0 +1,1388 @@
+{
+  "rec": {
+    "DOI": "10.1016/j.envres.2025.122570",
+    "PMCID": "PMC13166104",
+    "PMID": "40812702",
+    "pubtype": [
+      "Journal Article",
+      "Randomized Controlled Trial"
+    ],
+    "submitted_date": "2025-03-14",
+    "accepted_date": "2025-08-09"
+  },
+  "pubmed": {
+    "PMID": "40812702",
+    "dates": {
+      "DateCompleted": {
+        "year": "2025",
+        "day": "17",
+        "month": "10",
+        "date": "2025-10-17",
+        "timestamp": 1760659200000
+      },
+      "DateRevised": {
+        "year": "2026",
+        "day": "13",
+        "month": "08",
+        "date": "2026-08-13",
+        "timestamp": 1786579200000
+      },
+      "PubDate": {
+        "year": "2025",
+        "day": "15",
+        "month": "11",
+        "date": "2025-11-15",
+        "timestamp": 1763164800000
+      },
+      "ArticleDate": {
+        "year": "2025",
+        "day": "12",
+        "month": "08",
+        "date": "2025-08-12",
+        "timestamp": 1754956800000
+      },
+      "PubMedPubDate_received": {
+        "year": "2025",
+        "day": "14",
+        "month": "03",
+        "pubstatus": "received",
+        "date": "2025-03-14",
+        "timestamp": 1741910400000
+      },
+      "PubMedPubDate_revised": {
+        "year": "2025",
+        "day": "05",
+        "month": "08",
+        "pubstatus": "revised",
+        "date": "2025-08-05",
+        "timestamp": 1754352000000
+      },
+      "PubMedPubDate_accepted": {
+        "year": "2025",
+        "day": "09",
+        "month": "08",
+        "pubstatus": "accepted",
+        "date": "2025-08-09",
+        "timestamp": 1754697600000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2025",
+        "day": "18",
+        "month": "10",
+        "pubstatus": "medline",
+        "date": "2025-10-18",
+        "timestamp": 1760745600000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2025",
+        "day": "14",
+        "month": "08",
+        "pubstatus": "pubmed",
+        "date": "2025-08-14",
+        "timestamp": 1755129600000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2025",
+        "day": "14",
+        "month": "08",
+        "pubstatus": "entrez",
+        "date": "2025-08-14",
+        "timestamp": 1755129600000
+      }
+    },
+    "ISSN": [
+      "1096-0953",
+      "0013-9351"
+    ],
+    "volume": "285",
+    "issue": "Pt 5",
+    "journal": "Environmental research",
+    "iso": "Environ Res",
+    "title": "Household air pollution and blood pressure among adult women participants of the Household Air Pollution Intervention Network Trial: An exposure-response analysis.",
+    "pages": "122570",
+    "abstract": "Exposure to air pollutants, like fine particulate matter (PM<sub",
+    "copyright": "Copyright © 2025 The Authors. Published by Elsevier Inc. All rights reserved.",
+    "author": [
+      {
+        "lastname": "Pillarisetti",
+        "firstname": "Ajay",
+        "affiliation": "University of California, Berkeley, CA, USA. Electronic address: ajaypillarisetti@berkeley.edu."
+      },
+      {
+        "lastname": "Ye",
+        "firstname": "Wenlu",
+        "affiliation": "World Health Organization, Geneva, Switzerland."
+      },
+      {
+        "lastname": "Peel",
+        "firstname": "Jennifer L",
+        "affiliation": "Colorado State University, Fort Collins, CO, USA."
+      },
+      {
+        "lastname": "Chang",
+        "firstname": "Howard",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Underhill",
+        "firstname": "Lindsay J",
+        "affiliation": "Washington University in St. Louis, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Balakrishnan",
+        "firstname": "Kalpana",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Díaz-Artiga",
+        "firstname": "Anaité",
+        "affiliation": "Universidad del Valle de Guatemala, Guatemala City, Guatemala."
+      },
+      {
+        "lastname": "McCracken",
+        "firstname": "John P",
+        "affiliation": "University of Georgia, Athens, GA, USA."
+      },
+      {
+        "lastname": "Rosa",
+        "firstname": "Ghislaine",
+        "affiliation": "University of Liverpool, Liverpool, UK."
+      },
+      {
+        "lastname": "Thompson",
+        "firstname": "Lisa M",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Aravindalochanan",
+        "firstname": "Vigneswari",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Boyd Barr",
+        "firstname": "Dana",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Chen",
+        "firstname": "Yunyun",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Chiang",
+        "firstname": "Marilú",
+        "affiliation": "PRISMA, Lima, Peru."
+      },
+      {
+        "lastname": "Clark",
+        "firstname": "Maggie L",
+        "affiliation": "Colorado State University, Fort Collins, CO, USA."
+      },
+      {
+        "lastname": "Davila-Roman",
+        "firstname": "Victor",
+        "affiliation": "Washington University in St. Louis, St. Louis, MO, USA."
+      },
+      {
+        "lastname": "Jabbarzadeh",
+        "firstname": "Shirin",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Johnson",
+        "firstname": "Michael A",
+        "affiliation": "Berkeley Air Monitoring Group, Berkeley, CA, USA."
+      },
+      {
+        "lastname": "Kirby",
+        "firstname": "Miles A",
+        "affiliation": "Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+      },
+      {
+        "lastname": "Lovvorn",
+        "firstname": "Amy E",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Naeher",
+        "firstname": "Luke P",
+        "affiliation": "University of Georgia, Athens, GA, USA."
+      },
+      {
+        "lastname": "Ndagijimana",
+        "firstname": "Florien",
+        "affiliation": "Eagle Research Center, Kigali, Rwanda."
+      },
+      {
+        "lastname": "Piedrahita",
+        "firstname": "Ricardo",
+        "affiliation": "Berkeley Air Monitoring Group, Berkeley, CA, USA."
+      },
+      {
+        "lastname": "Puttaswamy",
+        "firstname": "Naveen",
+        "affiliation": "Sri Ramachandra Institute for Higher Education and Research, Chennai, India."
+      },
+      {
+        "lastname": "Waller",
+        "firstname": "Lance A",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Wang",
+        "firstname": "Jiantong",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Williams",
+        "firstname": "Kendra N",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Nicolaou",
+        "firstname": "Laura",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Checkley",
+        "firstname": "William",
+        "affiliation": "Johns Hopkins University, Baltimore, MD, USA."
+      },
+      {
+        "lastname": "Clasen",
+        "firstname": "Thomas F",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {
+        "lastname": "Rosenthal",
+        "firstname": "Joshua P",
+        "affiliation": "Fogarty International Center, NIH, Bethesda, MD, USA."
+      },
+      {
+        "lastname": "Steenland",
+        "firstname": "Kyle",
+        "affiliation": "Emory University, Atlanta, GA, USA."
+      },
+      {},
+      {
+        "investigator": true,
+        "lastname": "Aravindalochanan",
+        "firstname": "Vigneswari"
+      },
+      {
+        "investigator": true,
+        "lastname": "Balakrishnan",
+        "firstname": "Kalpana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Bankundiye",
+        "firstname": "Gloriose"
+      },
+      {
+        "investigator": true,
+        "lastname": "Boyd Barr",
+        "firstname": "Dana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Burrowes",
+        "firstname": "Vanessa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Bussalleu",
+        "firstname": "Alejandra"
+      },
+      {
+        "investigator": true,
+        "lastname": "Campbell",
+        "firstname": "Devan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Canuz",
+        "firstname": "Eduardo"
+      },
+      {
+        "investigator": true,
+        "lastname": "Castañaza",
+        "firstname": "Adly"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chang",
+        "firstname": "Howard H"
+      },
+      {
+        "investigator": true,
+        "lastname": "Checkley",
+        "firstname": "William"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chen",
+        "firstname": "Yunyun"
+      },
+      {
+        "investigator": true,
+        "lastname": "Chiang",
+        "firstname": "Marilú"
+      },
+      {
+        "investigator": true,
+        "lastname": "Clark",
+        "firstname": "Maggie L"
+      },
+      {
+        "investigator": true,
+        "lastname": "Clasen",
+        "firstname": "Thomas F"
+      },
+      {
+        "investigator": true,
+        "lastname": "Craik",
+        "firstname": "Rachel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Crocker",
+        "firstname": "Mary"
+      },
+      {
+        "investigator": true,
+        "lastname": "Davila-Roman",
+        "firstname": "Victor G"
+      },
+      {
+        "investigator": true,
+        "lastname": "Fuentes",
+        "firstname": "Lisa de Las"
+      },
+      {
+        "investigator": true,
+        "lastname": "De León",
+        "firstname": "Oscar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Diaz-Artiga",
+        "firstname": "Anaité"
+      },
+      {
+        "investigator": true,
+        "lastname": "Dusabimana",
+        "firstname": "Ephrem"
+      },
+      {
+        "investigator": true,
+        "lastname": "Elon",
+        "firstname": "Lisa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Espinoza",
+        "firstname": "Juan Gabriel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Pineda Fuentes",
+        "firstname": "Irma Sayury"
+      },
+      {
+        "investigator": true,
+        "lastname": "Garg",
+        "firstname": "Sarada"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ghosh",
+        "firstname": "Ahana"
+      },
+      {
+        "investigator": true,
+        "lastname": "Goodman",
+        "firstname": "Dina"
+      },
+      {
+        "investigator": true,
+        "lastname": "Gupton",
+        "firstname": "Savannah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hamid",
+        "firstname": "Sarah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hartinger",
+        "firstname": "Stella"
+      },
+      {
+        "investigator": true,
+        "lastname": "Harvey",
+        "firstname": "Steven A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hengstermann",
+        "firstname": "Mayari"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hennessee",
+        "firstname": "Ian"
+      },
+      {
+        "investigator": true,
+        "lastname": "Herrera",
+        "firstname": "Phabiola"
+      },
+      {
+        "investigator": true,
+        "lastname": "Hossen",
+        "firstname": "Shakir"
+      },
+      {
+        "investigator": true,
+        "lastname": "Howard",
+        "firstname": "Marjorie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Howards",
+        "firstname": "Penelope P"
+      },
+      {
+        "investigator": true,
+        "lastname": "Jaacks",
+        "firstname": "Lindsay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Jabbarzadeh",
+        "firstname": "Shirin"
+      },
+      {
+        "investigator": true,
+        "lastname": "Johnson",
+        "firstname": "Michael A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kearns",
+        "firstname": "Katherine"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kirby",
+        "firstname": "Miles A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Kremer",
+        "firstname": "Jacob"
+      },
+      {
+        "investigator": true,
+        "lastname": "Laws",
+        "firstname": "Margaret A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Lenzen",
+        "firstname": "Pattie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Liao",
+        "firstname": "Jiawen"
+      },
+      {
+        "investigator": true,
+        "lastname": "Lovvorn",
+        "firstname": "Amy E"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mbabazi",
+        "firstname": "Jane"
+      },
+      {
+        "investigator": true,
+        "lastname": "McCollum",
+        "firstname": "Eric"
+      },
+      {
+        "investigator": true,
+        "lastname": "McCracken",
+        "firstname": "John P"
+      },
+      {
+        "investigator": true,
+        "lastname": "McPeek",
+        "firstname": "Julia N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Meyers",
+        "firstname": "Rachel"
+      },
+      {
+        "investigator": true,
+        "lastname": "Miranda",
+        "firstname": "J Jaime"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mollinedo",
+        "firstname": "Erick"
+      },
+      {
+        "investigator": true,
+        "lastname": "Monroy",
+        "firstname": "Libny"
+      },
+      {
+        "investigator": true,
+        "lastname": "Moulton",
+        "firstname": "Lawrence"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mukeshimana",
+        "firstname": "Alexie"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mukhopadhyay",
+        "firstname": "Krishnendu"
+      },
+      {
+        "investigator": true,
+        "lastname": "Mutariyani",
+        "firstname": "Bernard"
+      },
+      {
+        "investigator": true,
+        "lastname": "Naeher",
+        "firstname": "Luke"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nambajimana",
+        "firstname": "Abidan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Natesan",
+        "firstname": "Durairaj"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ndagijimana",
+        "firstname": "Florien"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nicolaou",
+        "firstname": "Laura"
+      },
+      {
+        "investigator": true,
+        "lastname": "Nizam",
+        "firstname": "Azhar"
+      },
+      {
+        "investigator": true,
+        "lastname": "de Dieu Ntivuguruzwa",
+        "firstname": "Jean"
+      },
+      {
+        "investigator": true,
+        "lastname": "Papageorghiou",
+        "firstname": "Aris"
+      },
+      {
+        "investigator": true,
+        "lastname": "Peel",
+        "firstname": "Jennifer"
+      },
+      {
+        "investigator": true,
+        "lastname": "Piedrahita",
+        "firstname": "Ricardo"
+      },
+      {
+        "investigator": true,
+        "lastname": "Pillarisetti",
+        "firstname": "Ajay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Puttaswamy",
+        "firstname": "Naveen"
+      },
+      {
+        "investigator": true,
+        "lastname": "Puzzolo",
+        "firstname": "Elisa"
+      },
+      {
+        "investigator": true,
+        "lastname": "Quinn",
+        "firstname": "Ashlinn"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rajamani",
+        "firstname": "Karthikeyan Dharmapuri"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rajkumar",
+        "firstname": "Sarah"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramakrishnan",
+        "firstname": "Usha"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramasami",
+        "firstname": "Rengaraj"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ramirez",
+        "firstname": "Alexander"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rosa",
+        "firstname": "Ghislaine"
+      },
+      {
+        "investigator": true,
+        "lastname": "Rosenthal",
+        "firstname": "Joshua"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ryan",
+        "firstname": "P Barry"
+      },
+      {
+        "investigator": true,
+        "lastname": "Saidam",
+        "firstname": "Sudhakar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sakas",
+        "firstname": "Zoe"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sambandam",
+        "firstname": "Sankar"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sarnat",
+        "firstname": "Jeremy A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Simkovich",
+        "firstname": "Suzanne"
+      },
+      {
+        "investigator": true,
+        "lastname": "Sinharoy",
+        "firstname": "Sheela S"
+      },
+      {
+        "investigator": true,
+        "lastname": "Smith",
+        "firstname": "Kirk R"
+      },
+      {
+        "investigator": true,
+        "lastname": "Steenland",
+        "firstname": "Kyle"
+      },
+      {
+        "investigator": true,
+        "lastname": "Swearing",
+        "firstname": "Damien"
+      },
+      {
+        "investigator": true,
+        "lastname": "Thangavel",
+        "firstname": "Gurusamy"
+      },
+      {
+        "investigator": true,
+        "lastname": "Thompson",
+        "firstname": "Lisa M"
+      },
+      {
+        "investigator": true,
+        "lastname": "Toenjes",
+        "firstname": "Ashley"
+      },
+      {
+        "investigator": true,
+        "lastname": "Underhill",
+        "firstname": "Lindsay"
+      },
+      {
+        "investigator": true,
+        "lastname": "Uwizeyimana",
+        "firstname": "Jean Damascene"
+      },
+      {
+        "investigator": true,
+        "lastname": "Valdes",
+        "firstname": "Viviane"
+      },
+      {
+        "investigator": true,
+        "lastname": "Verma",
+        "firstname": "Amit"
+      },
+      {
+        "investigator": true,
+        "lastname": "Waller",
+        "firstname": "Lance A"
+      },
+      {
+        "investigator": true,
+        "lastname": "Wang",
+        "firstname": "Jiantong"
+      },
+      {
+        "investigator": true,
+        "lastname": "Warnock",
+        "firstname": "Megan"
+      },
+      {
+        "investigator": true,
+        "lastname": "Williams",
+        "firstname": "Kendra N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Ye",
+        "firstname": "Wenlu"
+      },
+      {
+        "investigator": true,
+        "lastname": "Young",
+        "firstname": "Bonnie N"
+      },
+      {
+        "investigator": true,
+        "lastname": "Younger",
+        "firstname": "Ashley"
+      }
+    ],
+    "language": "eng",
+    "databank": [
+      {
+        "name": "ClinicalTrials.gov",
+        "accession": [
+          "NCT02944682"
+        ]
+      }
+    ],
+    "grant": [
+      {
+        "id": "001",
+        "acronym": "WHO_",
+        "agency": "World Health Organization",
+        "country": "International"
+      },
+      {
+        "id": "UM1 HL134590",
+        "acronym": "HL",
+        "agency": "NHLBI NIH HHS",
+        "country": "United States"
+      }
+    ],
+    "type": [
+      "Journal Article",
+      "Randomized Controlled Trial"
+    ],
+    "country": "Netherlands",
+    "NLMID": "0147621",
+    "chemical": [
+      {
+        "registry": "0",
+        "name": "Particulate Matter",
+        "nameID": "D052638"
+      },
+      {
+        "registry": "7U1EE4V452",
+        "name": "Carbon Monoxide",
+        "nameID": "D002248"
+      },
+      {
+        "registry": "0",
+        "name": "Air Pollutants",
+        "nameID": "D000393"
+      },
+      {
+        "registry": "0",
+        "name": "Soot",
+        "nameID": "D053260"
+      }
+    ],
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47010</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2019 Jan;29(1):130-142</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Int"
+          }
+        ],
+        "title": "2018 May;114:307-317</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2019 Oct;177:108592</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Technol"
+          }
+        ],
+        "title": "2025 Jan 14;59(1):69-81</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health"
+          }
+        ],
+        "title": "2020 Jun 3;19(1):59</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Heart"
+          }
+        ],
+        "title": "2018 Sep;104(18):1515-1521</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Public Health"
+          }
+        ],
+        "title": "2014 Jan;128(1):77-82</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Diabetes Endocrinol"
+          }
+        ],
+        "title": "2024 Mar;12(3):196-208</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47009</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2022 Jul;29(35):53444-53455</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2020 Apr;128(4):47008</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Heart"
+          }
+        ],
+        "title": "2013 Jul;99(14):984-91</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cardiol Clin"
+          }
+        ],
+        "title": "2017 May;35(2):213-221</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>JAMA"
+          }
+        ],
+        "title": "2009 Jul 22;302(4):401-11</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2016 May;147:331-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Epidemiol"
+          }
+        ],
+        "title": "2005 Aug 1;162(3):267-78</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2011 Oct;119(10):1390-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2018 Oct;166:658-667</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2022 Aug;79(8):1887-1898</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health (Wash)"
+          }
+        ],
+        "title": "2025 Jan 22;3(5):458-468</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Am J Respir Crit Care Med"
+          }
+        ],
+        "title": "2021 Jun 1;203(11):1386-1397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2007 Jul;115(7):996-1001</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2020 Oct;27(29):36677-36687</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Pollut Res Int"
+          }
+        ],
+        "title": "2021 Dec;28(47):67814-67821</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health"
+          }
+        ],
+        "title": "2012 Mar 28;11:18</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2018 Nov;242(Pt A):390-397</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Environ Res Public Health"
+          }
+        ],
+        "title": "2021 Nov 29;18(23):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2021 Aug;199:111072</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2011 Apr;21(2):165-76</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2018 Apr;235:576-588</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2022 Nov;214(Pt 4):114121</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2013 Apr;23(2):105-14</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Epidemiol"
+          }
+        ],
+        "title": "1992 May;45(5):439-47</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2015 May;65(5):1134-40</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Indoor Air"
+          }
+        ],
+        "title": "2021 Nov;31(6):2158-2166</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2024 May 18;403(10440):2162-2203</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Pollut"
+          }
+        ],
+        "title": "2020 Jul;262:114197</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Res"
+          }
+        ],
+        "title": "2015 Jan;136:343-51</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Clin Hypertens (Greenwich)"
+          }
+        ],
+        "title": "2011 Nov;13(11):836-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Glob Heart"
+          }
+        ],
+        "title": "2020 Feb 07;15(1):11</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Proc Natl Acad Sci U S A"
+          }
+        ],
+        "title": "2014 Sep 9;111(36):13229-34</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Sci Technol"
+          }
+        ],
+        "title": "2025 Jan 28;59(3):1693-1699</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Circulation"
+          }
+        ],
+        "title": "2010 Jun 1;121(21):2331-78</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Circulation"
+          }
+        ],
+        "title": "2004 Jun 1;109(21):2655-71</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Health Perspect"
+          }
+        ],
+        "title": "2022 Sep;130(9):97005</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Int J Hyg Environ Health"
+          }
+        ],
+        "title": "2016 Mar;219(2):176-83</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ecotoxicol Environ Saf"
+          }
+        ],
+        "title": "2023 Jan 1;249:114444</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ecotoxicol Environ Saf"
+          }
+        ],
+        "title": "2018 Jun 22;161:706-714</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Hypertension"
+          }
+        ],
+        "title": "2016 Jul;68(1):62-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>BMJ Glob Health"
+          }
+        ],
+        "title": "2019 Aug 21;4(4):e001567</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Environ Int"
+          }
+        ],
+        "title": "2023 Sep;179:108160</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Am Soc Hypertens"
+          }
+        ],
+        "title": "2009 Sep-Oct;3(5):332-50</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Female",
+        "descriptionID": "D005260"
+      },
+      {
+        "description": "Air Pollution, Indoor",
+        "descriptionID": "D016902",
+        "qualifier": [
+          {
+            "name": "adverse effects",
+            "id": "Q000009"
+          },
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "Blood Pressure",
+        "descriptionID": "D001794",
+        "qualifier": [
+          {
+            "name": "drug effects",
+            "id": "Q000187"
+          }
+        ]
+      },
+      {
+        "description": "Middle Aged",
+        "descriptionID": "D008875"
+      },
+      {
+        "description": "Particulate Matter",
+        "descriptionID": "D052638",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          },
+          {
+            "name": "toxicity",
+            "id": "Q000633"
+          }
+        ]
+      },
+      {
+        "description": "Carbon Monoxide",
+        "descriptionID": "D002248",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "Environmental Exposure",
+        "descriptionID": "D004781"
+      },
+      {
+        "description": "Peru",
+        "descriptionID": "D010568"
+      },
+      {
+        "description": "Adult",
+        "descriptionID": "D000328"
+      },
+      {
+        "description": "Aged",
+        "descriptionID": "D000368"
+      },
+      {
+        "description": "Air Pollutants",
+        "descriptionID": "D000393"
+      },
+      {
+        "description": "Soot",
+        "descriptionID": "D053260",
+        "qualifier": [
+          {
+            "name": "analysis",
+            "id": "Q000032"
+          }
+        ]
+      },
+      {
+        "description": "India",
+        "descriptionID": "D007194"
+      },
+      {
+        "description": "Cooking",
+        "descriptionID": "D003296"
+      }
+    ],
+    "status": "ppublish",
+    "identifier": {
+      "pubmed": "40812702",
+      "doi": "10.1016/j.envres.2025.122570",
+      "pii": "S0013-9351(25)01822-5",
+      "pmc": "PMC13166104",
+      "mid": "NIHMS2165636"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed26n1572.xml.gz",
+    "_id": "40812702"
+  }
+}
