@@ -1,0 +1,8 @@
+{
+  "description": "PLOS DOI, which always counts as having a data availability statement",
+  "rec": {
+    "DOI": "10.1371/journal.pone.0317477",
+    "oadoi_is_oa": true,
+    "journal_oa_type": "gold"
+  }
+}

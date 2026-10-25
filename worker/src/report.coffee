@@ -574,12 +574,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     
     epmc = await @report.works.process._europepmc rec, epmc, refresh, everything_asked
 
-    rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
-    rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
-    rec.pmc_has_data_availability_statement = false if rec.PMCID and rec.pmc_has_data_availability_statement isnt true # when there is a PMCID, explicitly default to false if there was no supplement to specify it
-    rec.has_data_availability_statement = true if rec.data_availability_statement # probably unnecessary
-    rec.has_data_availability_statement = true if rec.DOI and (rec.DOI.startsWith('10.1186') or rec.DOI.startsWith('10.12688') or rec.DOI.startsWith('10.1371'))
-    rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
+    @report.works.process._derived rec
 
     for sup in rec.supplements
       for k of sup
@@ -904,6 +899,15 @@ P.report.works.process._permissions = (rec, oadoi, cr) ->
   rec.version = permissions?.best_permission?.version
   rec.journal_oa_type = await @permissions.journals.oa.type rec.issn, undefined, oadoi, cr # calculate journal oa type separately because it can be different for a journal in general than for what permissions calculates in more specificity
   rec.journal_oa_type ?= 'unsuccessful'
+  return
+
+P.report.works.process._derived = (rec) ->
+  rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
+  rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
+  rec.pmc_has_data_availability_statement = false if rec.PMCID and rec.pmc_has_data_availability_statement isnt true # when there is a PMCID, explicitly default to false if there was no supplement to specify it
+  rec.has_data_availability_statement = true if rec.data_availability_statement # probably unnecessary
+  rec.has_data_availability_statement = true if rec.DOI and (rec.DOI.startsWith('10.1186') or rec.DOI.startsWith('10.12688') or rec.DOI.startsWith('10.1371'))
+  rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
   return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->

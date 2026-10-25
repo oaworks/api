@@ -1,0 +1,10 @@
+{
+  "description": "PMC copy with no data availability statement and no supplement saying otherwise: the PMC flag defaults to false, and so does the overall flag",
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "PMCID": "PMC11875417",
+    "oadoi_is_oa": true,
+    "crossref_is_oa": true,
+    "journal_oa_type": "hybrid"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "A supplement recorded no data availability statement but the PMC flag says there is one, so the PMC flag wins",
+  "rec": {
+    "DOI": "10.1099/mgen.0.000486",
+    "PMCID": "PMC8116674",
+    "has_data_availability_statement": false,
+    "pmc_has_data_availability_statement": true,
+    "oadoi_is_oa": true,
+    "journal_oa_type": "hybrid"
+  }
+}

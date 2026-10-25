@@ -1,0 +1,12 @@
+{
+  "description": "Data availability statement found in the full text",
+  "rec": {
+    "DOI": "10.1126/science.adk9893",
+    "PMCID": "PMC11809290",
+    "data_availability_statement": [
+      "The raw sequencing data generated in this study have been submitted to the NCBI Sequence Read Archive database."
+    ],
+    "oadoi_is_oa": true,
+    "journal_oa_type": "hybrid"
+  }
+}
