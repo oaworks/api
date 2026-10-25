@@ -1,0 +1,60 @@
+[
+  {
+    "call": "permissions",
+    "args": [
+      {
+        "DOI": "10.1038/s44264-024-00039-9",
+        "issn": [
+          "2731-9202"
+        ]
+      },
+      null,
+      null,
+      {
+        "doi": "10.1038/s44264-024-00039-9",
+        "oa_status": "gold",
+        "journal_is_oa": true,
+        "journal_is_in_doaj": true,
+        "journal_issns": "2731-9202",
+        "best_oa_location": {
+          "url": "https://doi.org/10.1038/s44264-024-00039-9",
+          "license": "cc-by-nc-nd"
+        }
+      },
+      {
+        "DOI": "10.1038/s44264-024-00039-9",
+        "type": "journal-article",
+        "ISSN": [
+          "2731-9202"
+        ]
+      }
+    ]
+  },
+  {
+    "call": "permissions.journals.oa.type",
+    "args": [
+      [
+        "2731-9202"
+      ],
+      null,
+      {
+        "doi": "10.1038/s44264-024-00039-9",
+        "oa_status": "gold",
+        "journal_is_oa": true,
+        "journal_is_in_doaj": true,
+        "journal_issns": "2731-9202",
+        "best_oa_location": {
+          "url": "https://doi.org/10.1038/s44264-024-00039-9",
+          "license": "cc-by-nc-nd"
+        }
+      },
+      {
+        "DOI": "10.1038/s44264-024-00039-9",
+        "type": "journal-article",
+        "ISSN": [
+          "2731-9202"
+        ]
+      }
+    ]
+  }
+]

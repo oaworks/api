@@ -1,0 +1,197 @@
+{
+  "description": "Closed article whose best permission allows archiving the accepted version",
+  "rec": {
+    "DOI": "10.1097/phh.0000000000001400",
+    "issn": [
+      "1078-4659"
+    ]
+  },
+  "oadoi": {
+    "doi": "10.1097/phh.0000000000001400",
+    "oa_status": "closed",
+    "journal_is_oa": false,
+    "journal_is_in_doaj": false,
+    "journal_issns": "1078-4659,1550-5022",
+    "best_oa_location": {
+      "url": null,
+      "license": null
+    }
+  },
+  "cr": {
+    "DOI": "10.1097/phh.0000000000001400",
+    "type": "journal-article",
+    "ISSN": [
+      "1078-4659",
+      "1550-5022"
+    ]
+  },
+  "services": {
+    "permissions": {
+      "best_permission": {
+        "can_archive": true,
+        "version": "acceptedVersion",
+        "versions": [
+          "acceptedVersion",
+          "submittedVersion"
+        ],
+        "locations": [
+          "Institutional Repository"
+        ],
+        "embargo_months": 12,
+        "embargo_end": "2022-07-22",
+        "deposit_statement": "This is a pre-copyedited, author-produced version of an article accepted for publication in Journal of Public Health Management and Practice. The published version of record [Modernizing Our Nation's Public Health Information System: Toward an Integrated Approach. Journal of Public Health Management and Practice 27, 5 p521-525 (2021)] is available online at: 10.1097/phh.0000000000001400.",
+        "copyright_owner": "Publisher",
+        "copyright_name": "Ovid Technologies (Wolters Kluwer Health)",
+        "copyright_year": "2021",
+        "issuer": {
+          "id": [
+            "Ovid Technologies (Wolters Kluwer Health)"
+          ],
+          "has_policy": "Yes",
+          "type": "Publisher",
+          "journal_oa_type": "hybrid"
+        },
+        "meta": {
+          "monitoring": "Automatic",
+          "contributors": [
+            "libraryrepository@pobox.upenn.edu",
+            "natalia@oa.works",
+            " sarah@oa.works"
+          ],
+          "creator": [
+            "libraryrepository@pobox.upenn.edu"
+          ],
+          "reviewer": [
+            "natalia@oa.works",
+            "sarah@oa.works"
+          ],
+          "added": "27/04/2022 13:18:29",
+          "updated": "27/04/2022 13:35:59"
+        },
+        "provenance": {
+          "archiving_policy_unarchived": "https://wkauthorservices.editage.com/open-access/",
+          "example": "10.1097/MED.0000000000000549",
+          "licence_terms": "https://perma.cc/7DBY-D4VC",
+          "author_rights": "https://perma.cc/M822-JD2N",
+          "faq": "https://perma.cc/N2B4-W84H",
+          "archiving_policy": [
+            "https://web.archive.org/web/20200107112139/https://cdn-tp2.mozu.com/16833-m1/cms/files/Author-Document.pdf?_mzts=636519775710000000"
+          ]
+        },
+        "score": 1104,
+        "licences": []
+      },
+      "all_permissions": [
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion",
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository"
+          ],
+          "embargo_months": 12,
+          "embargo_end": "2022-07-22",
+          "deposit_statement": "This is a pre-copyedited, author-produced version of an article accepted for publication in Journal of Public Health Management and Practice. The published version of record [Modernizing Our Nation's Public Health Information System: Toward an Integrated Approach. Journal of Public Health Management and Practice 27, 5 p521-525 (2021)] is available online at: 10.1097/phh.0000000000001400.",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Ovid Technologies (Wolters Kluwer Health)",
+          "copyright_year": "2021",
+          "issuer": {
+            "id": [
+              "Ovid Technologies (Wolters Kluwer Health)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "27/04/2022 13:18:29",
+            "updated": "27/04/2022 13:35:59"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://wkauthorservices.editage.com/open-access/",
+            "example": "10.1097/MED.0000000000000549",
+            "licence_terms": "https://perma.cc/7DBY-D4VC",
+            "author_rights": "https://perma.cc/M822-JD2N",
+            "faq": "https://perma.cc/N2B4-W84H",
+            "archiving_policy": [
+              "https://web.archive.org/web/20200107112139/https://cdn-tp2.mozu.com/16833-m1/cms/files/Author-Document.pdf?_mzts=636519775710000000"
+            ]
+          },
+          "score": 1104,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion",
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository"
+          ],
+          "embargo_months": 12,
+          "embargo_end": "2022-07-22",
+          "deposit_statement": "This is a pre-copyedited, author-produced version of an article accepted for publication in Journal of Public Health Management and Practice. The published version of record [Modernizing Our Nation's Public Health Information System: Toward an Integrated Approach. Journal of Public Health Management and Practice 27, 5 p521-525 (2021)] is available online at: 10.1097/phh.0000000000001400.",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Ovid Technologies (Wolters Kluwer Health)",
+          "copyright_year": "2021",
+          "issuer": {
+            "id": [
+              "Ovid Technologies (Wolters Kluwer Health)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "27/04/2022 13:18:29",
+            "updated": "27/04/2022 13:35:59"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://wkauthorservices.editage.com/open-access/",
+            "example": "10.1097/MED.0000000000000549",
+            "licence_terms": "https://perma.cc/7DBY-D4VC",
+            "author_rights": "https://perma.cc/M822-JD2N",
+            "faq": "https://perma.cc/N2B4-W84H",
+            "archiving_policy": [
+              "https://web.archive.org/web/20200107112139/https://cdn-tp2.mozu.com/16833-m1/cms/files/Author-Document.pdf?_mzts=636519775710000000"
+            ]
+          },
+          "score": 1104,
+          "licences": []
+        }
+      ]
+    },
+    "permissions.journals.oa.type": "hybrid"
+  }
+}

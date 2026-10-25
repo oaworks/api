@@ -568,14 +568,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     pubmed = await @report.works.process._pubmed rec
 
-    if rec.DOI and not rec.journal_oa_type # restrict permissions only to records with orgs supplements? for now no
-      # can permissions work well enough if there is no DOI? For now assume not
-      permissions = await @permissions (await @copy rec), undefined, undefined, oadoi, cr
-      rec.can_archive = permissions?.best_permission?.can_archive
-      rec.can_archive = true if not rec.can_archive? and ((oadoi?.best_oa_location?.license ? '').includes('cc') or oadoi?.journal_is_in_doaj)
-      rec.version = permissions?.best_permission?.version
-      rec.journal_oa_type = await @permissions.journals.oa.type rec.issn, undefined, oadoi, cr # calculate journal oa type separately because it can be different for a journal in general than for what permissions calculates in more specificity
-      rec.journal_oa_type ?= 'unsuccessful'
+    await @report.works.process._permissions rec, oadoi, cr
 
     everything = true if rec.supplements.length
     
@@ -902,6 +895,16 @@ P.report.works.process._pubmed = (rec) ->
       rec.submitted_date ?= pubmed.dates?.PubMedPubDate_received?.date
       rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
   return pubmed
+
+P.report.works.process._permissions = (rec, oadoi, cr) ->
+  return if not rec.DOI or rec.journal_oa_type
+  permissions = await @permissions (await @copy rec), undefined, undefined, oadoi, cr
+  rec.can_archive = permissions?.best_permission?.can_archive
+  rec.can_archive = true if not rec.can_archive? and ((oadoi?.best_oa_location?.license ? '').includes('cc') or oadoi?.journal_is_in_doaj)
+  rec.version = permissions?.best_permission?.version
+  rec.journal_oa_type = await @permissions.journals.oa.type rec.issn, undefined, oadoi, cr # calculate journal oa type separately because it can be different for a journal in general than for what permissions calculates in more specificity
+  rec.journal_oa_type ?= 'unsuccessful'
+  return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
   if rec.DOI or rec.PMCID

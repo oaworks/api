@@ -1,0 +1,375 @@
+{
+  "description": "Best permission found: can_archive and version come from it, and the journal OA type from the service",
+  "rec": {
+    "DOI": "10.1038/s44264-024-00039-9",
+    "issn": [
+      "2731-9202"
+    ]
+  },
+  "oadoi": {
+    "doi": "10.1038/s44264-024-00039-9",
+    "oa_status": "gold",
+    "journal_is_oa": true,
+    "journal_is_in_doaj": true,
+    "journal_issns": "2731-9202",
+    "best_oa_location": {
+      "url": "https://doi.org/10.1038/s44264-024-00039-9",
+      "license": "cc-by-nc-nd"
+    }
+  },
+  "cr": {
+    "DOI": "10.1038/s44264-024-00039-9",
+    "type": "journal-article",
+    "ISSN": [
+      "2731-9202"
+    ]
+  },
+  "services": {
+    "permissions": {
+      "best_permission": {
+        "can_archive": true,
+        "version": "publishedVersion",
+        "versions": [
+          "publishedVersion"
+        ],
+        "licence": "cc-by-nc-nd",
+        "locations": [
+          "institutional repository"
+        ],
+        "embargo_months": 0,
+        "issuer": {
+          "type": "Journal",
+          "has_policy": "yes",
+          "id": [
+            "2731-9202"
+          ],
+          "journal_oa_type": "gold"
+        },
+        "meta": {
+          "creator": "joe+doaj@oa.works",
+          "contributors": [
+            "joe+doaj@oa.works"
+          ],
+          "monitoring": "Automatic"
+        },
+        "licences": [
+          {
+            "type": "CC BY"
+          },
+          {
+            "type": "CC BY-NC-ND"
+          }
+        ],
+        "provenance": {
+          "oa_evidence": "In DOAJ"
+        },
+        "score": 2200
+      },
+      "all_permissions": [
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "publishedVersion"
+          ],
+          "licence": "cc-by-nc-nd",
+          "locations": [
+            "institutional repository"
+          ],
+          "embargo_months": 0,
+          "issuer": {
+            "type": "Journal",
+            "has_policy": "yes",
+            "id": [
+              "2731-9202"
+            ],
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "creator": "joe+doaj@oa.works",
+            "contributors": [
+              "joe+doaj@oa.works"
+            ],
+            "monitoring": "Automatic"
+          },
+          "licences": [
+            {
+              "type": "CC BY"
+            },
+            {
+              "type": "CC BY-NC-ND"
+            }
+          ],
+          "provenance": {
+            "oa_evidence": "In DOAJ"
+          },
+          "score": 2200
+        },
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "submittedVersion",
+            "acceptedVersion",
+            "publishedVersion"
+          ],
+          "licence": "cc-by-nc-nd",
+          "locations": [
+            "institutional repository"
+          ],
+          "issuer": {
+            "type": "article",
+            "has_policy": "yes",
+            "id": "10.1038/s44264-024-00039-9",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "creator": "support@unpaywall.org",
+            "contributors": [
+              "support@unpaywall.org"
+            ],
+            "monitoring": "Automatic"
+          },
+          "provenance": {},
+          "score": 1197,
+          "licences": [
+            {
+              "type": "cc-by-nc-nd"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "other (non-commercial)",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Preprint Server"
+          ],
+          "embargo_months": 12,
+          "embargo_end": "2025-12-31",
+          "deposit_statement": "This version of the article has been accepted for publication, after peer review (when applicable) and is subject to Springer Nature’s AM terms of use, but is not the Version of Record and does not reflect post-acceptance improvements, or any corrections. The Version of Record is available online at: http://dx.doi.org/10.1038/s44264-024-00039-9",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Springer Nature; Springer Science and Business Media LLC; Springer Nature America",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "Springer Nature; Springer Science and Business Media LLC; Springer Nature America",
+              "Inc"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "05/07/2018 00:00:00",
+            "updated": "09/05/2022 01:59:12"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.springer.com/gp/open-access/authors-rights/self-archiving-policy/2124",
+            "example": "10.1007/s11239-020-02191-8",
+            "licence_terms": "https://perma.cc/52DS-NZFF",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/98GQ-VW9A"
+            },
+            "author_rights": "https://perma.cc/W6Q3-58UU",
+            "archiving_policy": [
+              "https://perma.cc/KDW9-RWNU"
+            ]
+          },
+          "score": 1099,
+          "licences": [
+            {
+              "type": "other (non-commercial)"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "other (non-commercial)",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Preprint Server"
+          ],
+          "embargo_months": 12,
+          "embargo_end": "2025-12-31",
+          "deposit_statement": "This version of the article has been accepted for publication, after peer review (when applicable) and is subject to Springer Nature’s AM terms of use, but is not the Version of Record and does not reflect post-acceptance improvements, or any corrections. The Version of Record is available online at: http://dx.doi.org/10.1038/s44264-024-00039-9",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Springer Nature; Springer Science and Business Media LLC; Springer Nature America",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "Springer Nature; Springer Science and Business Media LLC; Springer Nature America",
+              "Inc"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "05/07/2018 00:00:00",
+            "updated": "09/05/2022 01:59:12"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.springer.com/gp/open-access/authors-rights/self-archiving-policy/2124",
+            "example": "10.1007/s11239-020-02191-8",
+            "licence_terms": "https://perma.cc/52DS-NZFF",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/98GQ-VW9A"
+            },
+            "author_rights": "https://perma.cc/W6Q3-58UU",
+            "archiving_policy": [
+              "https://perma.cc/KDW9-RWNU"
+            ]
+          },
+          "score": 1099,
+          "licences": [
+            {
+              "type": "other (non-commercial)"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "submittedVersion",
+          "versions": [
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is a pre-print of an article published in npj Sustainable Agriculture. The final authenticated version is available online at: https://doi.org/10.1038/s44264-024-00039-9",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Springer Nature",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "Springer Nature",
+              "Springer Science and Business Media LLC; Springer Nature America",
+              "Inc"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "joe@openaccessbutton.org",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "joe@openaccessbutton.org"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "12/10/2019 00:00:00",
+            "updated": "01/07/2020 00:00:00"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "http://www.springer.com/gp/open-access/authors-rights/self-archiving-policy/2124",
+            "example": "10.1007/s11082-020-02396-4",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/98GQ-VW9A"
+            },
+            "author_rights": "https://perma.cc/K26M-NCWV",
+            "archiving_policy": [
+              "https://perma.cc/KDW9-RWNU"
+            ]
+          },
+          "score": 1004,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "submittedVersion",
+          "versions": [
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is a pre-print of an article published in npj Sustainable Agriculture. The final authenticated version is available online at: https://doi.org/10.1038/s44264-024-00039-9",
+          "copyright_owner": "Publisher",
+          "copyright_name": "Springer Nature",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "Springer Nature",
+              "Springer Science and Business Media LLC; Springer Nature America",
+              "Inc"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "joe@openaccessbutton.org",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "joe@openaccessbutton.org"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "12/10/2019 00:00:00",
+            "updated": "01/07/2020 00:00:00"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "http://www.springer.com/gp/open-access/authors-rights/self-archiving-policy/2124",
+            "example": "10.1007/s11082-020-02396-4",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/98GQ-VW9A"
+            },
+            "author_rights": "https://perma.cc/K26M-NCWV",
+            "archiving_policy": [
+              "https://perma.cc/KDW9-RWNU"
+            ]
+          },
+          "score": 1004,
+          "licences": []
+        }
+      ]
+    },
+    "permissions.journals.oa.type": "gold"
+  }
+}
