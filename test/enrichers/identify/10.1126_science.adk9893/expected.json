@@ -1,0 +1,33 @@
+{
+  "rec": {
+    "PMCID": "PMC11809290",
+    "pubtype": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural",
+      "research-article"
+    ],
+    "data_availability_statement": [
+      "The raw sequencing data generated in this study have been submitted to the NCBI Sequence Read Archive database (https://www.ncbi.nlm.nih.gov/sra/) under accession number PRJNA1022010. Previously published sequencing files were downloaded from the following SRA accession numbers: PRJNA385508, PRJNA504044, PRJNA560380, PRJNA299203, PRJNA253899, PRJNA226625, PRJNA308112, PRJNA315690, PRJNA167166, and SRP012591. All other data described in this study are in the Supplementary Material. Code created for this study is available at https://doi.org/10.5281/zenodo.13766513. Evolved lines that were created for this study are available from the originating lab as listed in Data S1.",
+      "The raw sequencing data generated in this study have been submitted to the NCBI Sequence Read Archive database (https://www.ncbi.nlm.nih.gov/sra/) under accession number PRJNA1022010. Previously published sequencing files were downloaded from the following SRA accession numbers: PRJNA385508, PRJNA504044, PRJNA560380, PRJNA299203, PRJNA253899, PRJNA226625, PRJNA308112, PRJNA315690, PRJNA167166, and SRP012591. All other data described in this study are in the Supplementary Material. Code created for this study is available at https://doi.org/10.5281/zenodo.13766513. Evolved lines that were created for this study are available from the originating lab as listed in <xref rid=SD2 ref-type=supplementary-material"
+    ],
+    "data_availability_url": [
+      "https://www.ncbi.nlm.nih.gov/sra/"
+    ],
+    "data_availability_doi": [
+      "10.5281/zenodo.13766513"
+    ],
+    "has_data_availability_statement": true
+  },
+  "cr": {
+    "DOI": "10.1126/science.adk9893"
+  },
+  "openalex": {
+    "id": "https://openalex.org/W4404809447",
+    "doi": "https://doi.org/10.1126/science.adk9893"
+  },
+  "givenpmcid": false,
+  "exists": {
+    "_id": "10.1126_science.adk9893"
+  }
+}

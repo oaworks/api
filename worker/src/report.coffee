@@ -541,7 +541,6 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
   try
     started = await @epoch()
     cr ?= @params.process
-    givenpmcid = false
     refresh = true if refresh is 0
     refresh ?= @refresh
     everything ?= @params.everything
@@ -550,57 +549,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     rec = {}
 
-    if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
-      givenpmcid = cr.toLowerCase().replace('pmc', 'PMC')
-      cr = undefined
-      openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, refresh
-      if not openalex? and epmc = await @src.epmc.pmc givenpmcid, refresh
-        cr = epmc.doi
-
-    if not openalex and cr and (cr.includes('openalex.org/') or cr.startsWith('W'))
-      cr = cr.split('openalex.org/')[1] if cr.includes 'openalex.org/'
-      openalex = cr
-      cr = undefined
-    
-    if typeof openalex is 'string'
-      openalex = openalex.split(if openalex.includes('doi.org') then 'doi.org/' else '/').pop()
-      openalex = openalex.replace /\/$/, ''
-      if openalex.startsWith '10.'
-        openalex = openalex.toLowerCase()
-        cr ?= openalex
-      if openalex.startsWith('W') or openalex.startsWith '10.'
-        try
-          ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, refresh
-          openalex = ox if ox?.id
-    if (typeof openalex is 'object' and openalex.ids?.doi) or (typeof openalex is 'string' and openalex.startsWith '10.')
-      soad = (if typeof openalex is 'string' and openalex.length then openalex else openalex.ids.doi.split('.org/')[1]).toLowerCase()
-      if soad
-        exists = await @report.works soad
-        exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt soad
-        refresh = true if exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
-    openalex = undefined if typeof openalex is 'string' and not (openalex.startsWith('W') or openalex.startsWith('10.'))
-
-    cr = openalex.ids.doi if not cr? and typeof openalex is 'object' and openalex?.ids?.doi
-    cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
-    cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
-    cr = cr.toLowerCase() if typeof cr is 'string'
-    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
-    cr = undefined if typeof cr is 'object' and not cr.DOI
-
-    exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
-    exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt (if typeof cr is 'string' then cr else if typeof cr is 'object' and cr.DOI then cr.DOI else '').toLowerCase()
-    if refresh isnt true
-      if exists? and not everything
-        rec.PMCID = exists.PMCID if exists.PMCID? and exists.PMCID isnt 'PMC'
-        rec.pubtype = exists.pubtype if exists.pubtype?
-        rec.data_availability_statement = exists.data_availability_statement if exists.data_availability_statement?
-        rec.data_availability_url = exists.data_availability_url if exists.data_availability_url?
-        rec.data_availability_doi = exists.data_availability_doi if exists.data_availability_doi?      
-        rec.has_data_availability_statement = true if exists.data_availability_statement
-      refresh = true if not exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
-
-    openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
-    openalex = undefined if typeof openalex is 'string' or not openalex?.id
+    {cr, openalex, epmc, givenpmcid, exists, refresh} = await @report.works.process._identify rec, cr, openalex, refresh, everything
 
     refresh = await @report.works.process._crossref rec, cr, exists, refresh, replaced
 
@@ -757,6 +706,61 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
           try await @report.queued queued.toLowerCase(), ''
     return
 P.report.works.process._log = false
+
+P.report.works.process._identify = (rec, cr, openalex, refresh, everything) ->
+  givenpmcid = false
+  if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
+    givenpmcid = cr.toLowerCase().replace('pmc', 'PMC')
+    cr = undefined
+    openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, refresh
+    if not openalex? and epmc = await @src.epmc.pmc givenpmcid, refresh
+      cr = epmc.doi
+
+  if not openalex and cr and (cr.includes('openalex.org/') or cr.startsWith('W'))
+    cr = cr.split('openalex.org/')[1] if cr.includes 'openalex.org/'
+    openalex = cr
+    cr = undefined
+
+  if typeof openalex is 'string'
+    openalex = openalex.split(if openalex.includes('doi.org') then 'doi.org/' else '/').pop()
+    openalex = openalex.replace /\/$/, ''
+    if openalex.startsWith '10.'
+      openalex = openalex.toLowerCase()
+      cr ?= openalex
+    if openalex.startsWith('W') or openalex.startsWith '10.'
+      try
+        ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, refresh
+        openalex = ox if ox?.id
+  if (typeof openalex is 'object' and openalex.ids?.doi) or (typeof openalex is 'string' and openalex.startsWith '10.')
+    soad = (if typeof openalex is 'string' and openalex.length then openalex else openalex.ids.doi.split('.org/')[1]).toLowerCase()
+    if soad
+      exists = await @report.works soad
+      exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt soad
+      refresh = true if exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
+  openalex = undefined if typeof openalex is 'string' and not (openalex.startsWith('W') or openalex.startsWith('10.'))
+
+  cr = openalex.ids.doi if not cr? and typeof openalex is 'object' and openalex?.ids?.doi
+  cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
+  cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
+  cr = cr.toLowerCase() if typeof cr is 'string'
+  cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
+  cr = undefined if typeof cr is 'object' and not cr.DOI
+
+  exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
+  exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt (if typeof cr is 'string' then cr else if typeof cr is 'object' and cr.DOI then cr.DOI else '').toLowerCase()
+  if refresh isnt true
+    if exists? and not everything
+      rec.PMCID = exists.PMCID if exists.PMCID? and exists.PMCID isnt 'PMC'
+      rec.pubtype = exists.pubtype if exists.pubtype?
+      rec.data_availability_statement = exists.data_availability_statement if exists.data_availability_statement?
+      rec.data_availability_url = exists.data_availability_url if exists.data_availability_url?
+      rec.data_availability_doi = exists.data_availability_doi if exists.data_availability_doi?
+      rec.has_data_availability_statement = true if exists.data_availability_statement
+    refresh = true if not exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
+
+  openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
+  openalex = undefined if typeof openalex is 'string' or not openalex?.id
+  return {cr, openalex, epmc, givenpmcid, exists, refresh}
 
 P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
   return refresh if typeof cr isnt 'object' or not cr.DOI

@@ -1,0 +1,13 @@
+{
+  "description": "OpenAlex ID whose work has a recent previous record: refresh becomes true anyway, because the OpenAlex path refreshes any existing record",
+  "ident": "W4224284036",
+  "indexes": {
+    "report.works": [
+      {
+        "_id": "10.1155_2022_9605439",
+        "DOI": "10.1155/2022/9605439",
+        "updated": 1792540800000
+      }
+    ]
+  }
+}

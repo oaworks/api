@@ -1,0 +1,2385 @@
+[
+    {
+        "scope": "https://api.crossref.org:443",
+        "method": "GET",
+        "path": "/works/10.3389/fphar.2024.1507551",
+        "body": "",
+        "status": 200,
+        "response": {
+            "status": "ok",
+            "message-type": "work",
+            "message-version": "1.0.0",
+            "message": {
+                "indexed": {
+                    "date-parts": [
+                        [
+                            2026,
+                            10,
+                            13
+                        ]
+                    ],
+                    "date-time": "2026-10-13T07:36:10Z",
+                    "timestamp": 1791876970106,
+                    "version": "4.3.4"
+                },
+                "reference-count": 61,
+                "publisher": "Frontiers Media SA",
+                "license": [
+                    {
+                        "start": {
+                            "date-parts": [
+                                [
+                                    2024,
+                                    11,
+                                    29
+                                ]
+                            ],
+                            "date-time": "2024-11-29T00:00:00Z",
+                            "timestamp": 1732838400000
+                        },
+                        "content-version": "vor",
+                        "delay-in-days": 0,
+                        "URL": "https://creativecommons.org/licenses/by/4.0/"
+                    }
+                ],
+                "funder": [
+                    {
+                        "DOI": "10.13039/100000865",
+                        "name": "Bill and Melinda Gates Foundation",
+                        "doi-asserted-by": "publisher",
+                        "award": [
+                            "INV-009383"
+                        ],
+                        "award-info": [
+                            {
+                                "award-number": [
+                                    "INV-009383"
+                                ]
+                            }
+                        ],
+                        "id": [
+                            {
+                                "id": "10.13039/100000865",
+                                "id-type": "DOI",
+                                "asserted-by": "publisher"
+                            }
+                        ]
+                    }
+                ],
+                "content-domain": {
+                    "domain": [
+                        "frontiersin.org"
+                    ],
+                    "crossmark-restriction": true
+                },
+                "short-container-title": [
+                    "Front. Pharmacol."
+                ],
+                "abstract": "<jats:sec><jats:title>Introduction</jats:title><jats:p>A significant proportion of mothers take medication during the breastfeeding period, however knowledge of infant safety during continued breastfeeding is often limited. Breastmilk exhibits significant physiological heterogeneity, with a range of milk fat (creamatocrit), protein and pH values available within the literature. Mathematical models for the prediction of infant exposure are available and these predict that variable milk physiology will significantly affect accumulation of drugs within the breastmilk. These models are typically validated against limited datasets only, and to the best of our knowledge no widescale review has been conducted which accounts for the heterogeneity of breastmilk.</jats:p></jats:sec><jats:sec><jats:title>Methods</jats:title><jats:p>Observed area under the curve milk-to-plasma (M/P) ratios and physicochemical properties were collected for a diverse range of drugs. The reliability of previously published mathematical models was assessed by varying milk pH and creamatocrit across the physiological range. Subsequently, alternative methods for predicting lipid and protein binding within the milk, and the effect of ionisation and physicochemical properties were investigated.</jats:p></jats:sec><jats:sec><jats:title>Results</jats:title><jats:p>Existing models mis-predicted &amp;gt;40% of medications (Phase Distribution model), exhibited extreme sensitivity to milk pH (Log-Transformed model) or exhibited limited sensitivity to changes in creamatocrit (LogP<jats:sub>o:w</jats:sub> model). Alternative methods of predicting distribution into milk lipids moderately improved predictions, however altering the way in which milk protein binding was predicted and the effect of ionisation on this demonstrated little effect. Many drugs were predicted to have a significant range of M/P ratios.</jats:p></jats:sec><jats:sec><jats:title>Discussion</jats:title><jats:p>These data show that consideration of the biological heterogeneity of breastmilk is important for model development and highlight that increased understanding of the physiological mechanisms underlying distribution within the milk may be essential to continue improving <jats:italic>in silico</jats:italic> methodologies to support infant and maternal health.</jats:p></jats:sec>",
+                "DOI": "10.3389/fphar.2024.1507551",
+                "type": "journal-article",
+                "created": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ],
+                    "date-time": "2024-11-29T04:34:56Z",
+                    "timestamp": 1732854896000
+                },
+                "update-policy": "https://doi.org/10.3389/crossmark-policy",
+                "source": "Crossref",
+                "is-referenced-by-count": 4,
+                "title": [
+                    "Evaluation of mathematical models for predicting medicine distribution into breastmilk - considering biological heterogeneity"
+                ],
+                "prefix": "10.3389",
+                "volume": "15",
+                "author": [
+                    {
+                        "given": "Sumin",
+                        "family": "Heo",
+                        "sequence": "first",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Andrew S.",
+                        "family": "Butler",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Marina",
+                        "family": "Stamouli Simoncioni",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Sam",
+                        "family": "Moult",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Maria",
+                        "family": "Malamatari",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Essam",
+                        "family": "Kerwash",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Susan",
+                        "family": "Cole",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    }
+                ],
+                "member": "1965",
+                "published-online": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "reference": [
+                    {
+                        "key": "B1",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "840710",
+                        "DOI": "10.3389/fped.2022.840710",
+                        "article-title": "Application of a physiologically based pharmacokinetic approach to predict theophylline pharmacokinetics using virtual non-pregnant, pregnant, fetal, breast-feeding, and neonatal populations",
+                        "volume": "10",
+                        "author": "Abduljalil",
+                        "year": "2022",
+                        "journal-title": "Front. Pediatr."
+                    },
+                    {
+                        "key": "B2",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "878",
+                        "DOI": "10.1002/psp4.12662",
+                        "article-title": "Prediction of drug concentrations in milk during breastfeeding, integrating predictive algorithms within a physiologically-based pharmacokinetic model",
+                        "volume": "10",
+                        "author": "Abduljalil",
+                        "year": "2021",
+                        "journal-title": "CPT Pharmacometrics Syst. Pharmacol."
+                    },
+                    {
+                        "key": "B5",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "487",
+                        "DOI": "10.1111/bcpt.13794",
+                        "article-title": "Are active efflux transporters contributing to infant drug exposure via breastmilk? A longitudinal study",
+                        "volume": "131",
+                        "author": "Ahmadzai",
+                        "year": "2022",
+                        "journal-title": "Basic Clin. Pharmacol. Toxicol."
+                    },
+                    {
+                        "key": "B6",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "422",
+                        "DOI": "10.1111/j.1365-2885.2009.01057.x",
+                        "article-title": "Cultured mammary epithelial monolayers (BME-UV) express functional organic anion and cation transporters",
+                        "volume": "32",
+                        "author": "Al-Bataineh",
+                        "year": "2009",
+                        "journal-title": "J. Vet. Pharmacol. Ther."
+                    },
+                    {
+                        "key": "B7",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "487",
+                        "DOI": "10.1124/jpet.102.038315",
+                        "article-title": "Transporter gene expression in lactating and nonlactating human mammary epithelial cells using real-time reverse transcription-polymerase chain reaction",
+                        "volume": "303",
+                        "author": "Alcorn",
+                        "year": "2002",
+                        "journal-title": "J. Pharmacol. Exp. Ther."
+                    },
+                    {
+                        "key": "B8",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "69",
+                        "DOI": "10.1093/ajcn/54.1.69",
+                        "article-title": "Studies in human lactation: milk composition and daily secretion rates of macronutrients in the first year of lactation",
+                        "volume": "54",
+                        "author": "Allen",
+                        "year": "1991",
+                        "journal-title": "Am. J. Clin. Nutr."
+                    },
+                    {
+                        "key": "B9",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "386",
+                        "DOI": "10.1089/bfm.2016.0044",
+                        "article-title": "Medication use in breastfeeding women: a national study",
+                        "volume": "11",
+                        "author": "Al-Sawalha",
+                        "year": "2016",
+                        "journal-title": "Breastfeed. Med."
+                    },
+                    {
+                        "key": "B10",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "561",
+                        "DOI": "10.1007/s40262-024-01374-3",
+                        "article-title": "Drugs in human milk Part 1: practical and analytical considerations in measuring drugs and metabolites in human milk",
+                        "volume": "63",
+                        "author": "Alshogran",
+                        "year": "2024",
+                        "journal-title": "Clin. Pharmacokinet."
+                    },
+                    {
+                        "key": "B11",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "40",
+                        "DOI": "10.1016/j.taap.2017.02.004",
+                        "article-title": "Potential transfer of neurotoxic amino acid β-N-methylamino-alanine (BMAA) from mother to infant during breast-feeding: predictions from human cell lines",
+                        "volume": "320",
+                        "author": "Andersson",
+                        "year": "2017",
+                        "journal-title": "Toxicol. Appl. Pharmacol."
+                    },
+                    {
+                        "key": "B12",
+                        "article-title": "Non-clinical and clinical approaches to determine secretion of medicines to breast milk",
+                        "author": "Annaert",
+                        "year": "2024",
+                        "journal-title": "Concept. and LIFESAVER – Join. forces improve maternal health and pregnancy Pharmacovigil. 2024 26/09/"
+                    },
+                    {
+                        "key": "B13",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1177",
+                        "DOI": "10.1203/00006450-197712000-00002",
+                        "article-title": "Electrolyte pH changes in human milk",
+                        "volume": "11",
+                        "author": "Ansell",
+                        "year": "1977",
+                        "journal-title": "Pediatr. Res."
+                    },
+                    {
+                        "key": "B14",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "495",
+                        "DOI": "10.1111/j.1365-2125.1988.tb03334.x",
+                        "article-title": "Prediction of drug concentrations in human skim milk from plasma protein binding and acid-base characteristics",
+                        "volume": "25",
+                        "author": "Atkinson",
+                        "year": "",
+                        "journal-title": "Br. J. Clin. Pharmacol."
+                    },
+                    {
+                        "key": "B15",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "796",
+                        "DOI": "10.1002/jps.2600770916",
+                        "article-title": "Relationship between human milk lipid-ultrafiltrate and octanol-water partition coefficients",
+                        "volume": "77",
+                        "author": "Atkinson",
+                        "year": "",
+                        "journal-title": "J. Pharm. Sci."
+                    },
+                    {
+                        "key": "B16",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "151",
+                        "DOI": "10.2165/00003088-199018020-00005",
+                        "article-title": "Prediction of drug distribution into human milk from physicochemical characteristics",
+                        "volume": "18",
+                        "author": "Atkinson",
+                        "year": "1990",
+                        "journal-title": "Clin. Pharmacokinet."
+                    },
+                    {
+                        "key": "B17",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "773",
+                        "DOI": "10.1016/j.cmpb.2012.04.014",
+                        "article-title": "Development of PK- and PBPK-based modeling tools for derivation of biomonitoring guidance values",
+                        "volume": "108",
+                        "author": "Bartels",
+                        "year": "2012",
+                        "journal-title": "Comput. Methods Programs Biomed."
+                    },
+                    {
+                        "key": "B18",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "301",
+                        "DOI": "10.1016/0163-7258(93)90072-l",
+                        "article-title": "Modelling of the passage of drugs into milk",
+                        "volume": "59",
+                        "author": "Begg",
+                        "year": "1993",
+                        "journal-title": "Pharmacol. and Ther."
+                    },
+                    {
+                        "key": "B19",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e93870",
+                        "DOI": "10.1371/journal.pone.0093870",
+                        "article-title": "The Quebec Pregnancy Cohort--prevalence of medication use during gestation and pregnancy outcomes",
+                        "volume": "9",
+                        "author": "Bérard",
+                        "year": "2014",
+                        "journal-title": "PLoS One"
+                    },
+                    {
+                        "key": "B20",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "63",
+                        "DOI": "10.1186/s13006-023-00599-5",
+                        "article-title": "The relationship between creamatocrit and cumulative percentage of total milk volume: a cross-sectional study in mothers of very preterm infants in Bangkok, Thailand",
+                        "volume": "18",
+                        "author": "Bowornkitiwong",
+                        "year": "2023",
+                        "journal-title": "Int. Breastfeed. J."
+                    },
+                    {
+                        "key": "B21",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1893",
+                        "DOI": "10.3390/nu10121893",
+                        "article-title": "Breast milk macronutrient components in prolonged lactation",
+                        "volume": "10",
+                        "author": "Czosnykowska-Łukacka",
+                        "year": "2018",
+                        "journal-title": "Nutrients"
+                    },
+                    {
+                        "key": "B22",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "741",
+                        "DOI": "10.1113/expphysiol.1993.sp003722",
+                        "article-title": "Degree of breast emptying explains changes in the fat content, but not fatty acid composition, of human milk",
+                        "volume": "78",
+                        "author": "Daly",
+                        "year": "1993",
+                        "journal-title": "Exp. Physiol."
+                    },
+                    {
+                        "key": "B23",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "371",
+                        "DOI": "10.1038/jp.2012.117",
+                        "article-title": "The effects of acidification on human milk's cellular and nutritional content",
+                        "volume": "33",
+                        "author": "Erickson",
+                        "year": "2013",
+                        "journal-title": "J. Perinatol."
+                    },
+                    {
+                        "key": "B4",
+                        "unstructured": "Concept paper on revision of the guideline on risk assessment of medicinal products on human reproduction and lactation: from data to labelling2024"
+                    },
+                    {
+                        "key": "B24",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "189",
+                        "DOI": "10.1002/jps.2600760302",
+                        "article-title": "Factors affecting the milk-to-plasma drug concentration ratio in lactating women: physical interactions with protein and fat",
+                        "volume": "76",
+                        "author": "Fleishaker",
+                        "year": "1987",
+                        "journal-title": "J. Pharm. Sci."
+                    },
+                    {
+                        "key": "B25",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "4897",
+                        "DOI": "10.1021/acs.jafc.9b00204",
+                        "article-title": "Chemical composition of commercial cow's milk",
+                        "volume": "67",
+                        "author": "Foroutan",
+                        "year": "2019",
+                        "journal-title": "J. Agric. Food Chem."
+                    },
+                    {
+                        "key": "B26",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/psp4.13195",
+                        "article-title": "A literature review of drug transport mechanisms during lactation",
+                        "author": "Gong",
+                        "year": "2024",
+                        "journal-title": "CPT Pharmacometrics and Syst. Pharmacol."
+                    },
+                    {
+                        "key": "B27",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "2527",
+                        "DOI": "10.1007/s11095-015-1641-2",
+                        "article-title": "Prediction of drug transfer into milk considering breast cancer resistance protein (BCRP)-Mediated transport",
+                        "volume": "32",
+                        "author": "Ito",
+                        "year": "2015",
+                        "journal-title": "Pharm. Res."
+                    },
+                    {
+                        "key": "B28",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "2410",
+                        "DOI": "10.1007/s11095-013-1085-5",
+                        "article-title": "Contribution of protein binding, lipid partitioning, and asymmetrical transport to drug transfer into milk in mouse versus human",
+                        "volume": "30",
+                        "author": "Ito",
+                        "year": "2013",
+                        "journal-title": "Pharm. Res."
+                    },
+                    {
+                        "key": "B29",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1111",
+                        "DOI": "10.1002/cpt.2530",
+                        "article-title": "Development of a generic physiologically-based pharmacokinetic model for lactation and prediction of maternal and infant exposure to ondansetron via breast milk",
+                        "volume": "111",
+                        "author": "Job",
+                        "year": "2022",
+                        "journal-title": "Clin. Pharmacol. Ther."
+                    },
+                    {
+                        "key": "B30",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "2192",
+                        "DOI": "10.1007/s11095-014-1608-8",
+                        "article-title": "Involvement of organic cation transporters in the clearance and milk secretion of thiamine in mice",
+                        "volume": "32",
+                        "author": "Kato",
+                        "year": "2015",
+                        "journal-title": "Pharm. Res."
+                    },
+                    {
+                        "key": "B31",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "424",
+                        "DOI": "10.1007/BF02968594",
+                        "article-title": "Development of a human mammary epithelial cell culture model for evaluation of drug transfer into milk",
+                        "volume": "29",
+                        "author": "Kimura",
+                        "year": "2006",
+                        "journal-title": "Arch. Pharm. Res."
+                    },
+                    {
+                        "key": "B32",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "2370",
+                        "DOI": "10.1124/dmd.111.040972",
+                        "article-title": "Analysis and prediction of drug transfer into human milk taking into consideration secretion and reuptake clearances across the mammary epithelia",
+                        "volume": "39",
+                        "author": "Koshimichi",
+                        "year": "2011",
+                        "journal-title": "Drug Metab. Dispos."
+                    },
+                    {
+                        "key": "B33",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "322",
+                        "DOI": "10.1111/j.1365-2125.2006.02773.x",
+                        "article-title": "Transfer of the antidepressant mirtazapine into breast milk",
+                        "volume": "63",
+                        "author": "Kristensen",
+                        "year": "2007",
+                        "journal-title": "Br. J. Clin. Pharmacol."
+                    },
+                    {
+                        "key": "B34",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1299",
+                        "DOI": "10.1345/aph.1C379",
+                        "article-title": "Prediction of milk/plasma concentration ratio of drugs",
+                        "volume": "37",
+                        "author": "Larsen",
+                        "year": "2003",
+                        "journal-title": "Ann. Pharmacother."
+                    },
+                    {
+                        "key": "B35",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "69",
+                        "DOI": "10.1023/b:modi.0000006562.93049.36",
+                        "article-title": "In silico prediction of aqueous solubility, human plasma protein binding and volume of distribution of compounds from calculated pKa and AlogP98 values",
+                        "volume": "7",
+                        "author": "Lobell",
+                        "year": "2003",
+                        "journal-title": "Mol. Divers"
+                    },
+                    {
+                        "key": "B36",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "318",
+                        "DOI": "10.1016/j.jpba.2016.06.012",
+                        "article-title": "Bioanalytical challenge: a review of environmental and pharmaceuticals contaminants in human milk",
+                        "volume": "130",
+                        "author": "Lopes",
+                        "year": "2016",
+                        "journal-title": "J. Pharm. Biomed. Analysis"
+                    },
+                    {
+                        "key": "B37",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e432",
+                        "DOI": "10.1542/peds.2005-0313",
+                        "article-title": "Fat and energy contents of expressed human breast milk in prolonged lactation",
+                        "volume": "116",
+                        "author": "Mandel",
+                        "year": "2005",
+                        "journal-title": "Pediatrics"
+                    },
+                    {
+                        "key": "B38",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "787",
+                        "DOI": "10.1111/j.1365-2125.1990.tb05443.x",
+                        "article-title": "Midazolam and nitrazepam in the maternity ward: milk concentrations and clinical effects",
+                        "volume": "30",
+                        "author": "Matheson",
+                        "year": "1990",
+                        "journal-title": "Br. J. Clin. Pharmacol."
+                    },
+                    {
+                        "key": "B39",
+                        "first-page": "918",
+                        "article-title": "Pharmacokinetics of cimetidine during lactation: species differences in cimetidine transport into rat and rabbit milk",
+                        "volume": "261",
+                        "author": "McNamara",
+                        "year": "1992",
+                        "journal-title": "J. Pharmacol. Exp. Ther."
+                    },
+                    {
+                        "key": "B40",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "79",
+                        "DOI": "10.1089/bfm.2006.1.79",
+                        "article-title": "Accuracy of a user-friendly centrifuge for measuring creamatocrits on mothers' milk in the clinical setting",
+                        "volume": "1",
+                        "author": "Meier",
+                        "year": "2006",
+                        "journal-title": "Breastfeed. Med."
+                    },
+                    {
+                        "key": "B41",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "7",
+                        "DOI": "10.1186/1746-4358-4-7",
+                        "article-title": "Is increased fat content of hindmilk due to the size or the number of milk fat globules?",
+                        "volume": "4",
+                        "author": "Mizuno",
+                        "year": "2009",
+                        "journal-title": "Int. Breastfeed. J."
+                    },
+                    {
+                        "key": "B42",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "458",
+                        "DOI": "10.1542/peds.78.3.458",
+                        "article-title": "Relationship of human milk pH during course of lactation to concentrations of citrate and fatty acids",
+                        "volume": "78",
+                        "author": "Morriss",
+                        "year": "1986",
+                        "journal-title": "Pediatrics"
+                    },
+                    {
+                        "key": "B43",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "111038",
+                        "DOI": "10.1016/j.biopha.2020.111038",
+                        "article-title": "A comprehensive review on non-clinical methods to study transfer of medication into breast milk – a contribution from the ConcePTION project",
+                        "volume": "136",
+                        "author": "Nauwelaerts",
+                        "year": "2021",
+                        "journal-title": "Biomed. and Pharmacother."
+                    },
+                    {
+                        "key": "B44",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1469",
+                        "DOI": "10.3390/pharmaceutics15051469",
+                        "article-title": "Generic workflow to predict medicine concentrations in human milk using physiologically-based pharmacokinetic (PBPK) modelling-A contribution from the ConcePTION project",
+                        "volume": "15",
+                        "author": "Nauwelaerts",
+                        "year": "2023",
+                        "journal-title": "Pharmaceutics"
+                    },
+                    {
+                        "key": "B45",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e0011449",
+                        "DOI": "10.1371/journal.pntd.0011449",
+                        "article-title": "A systematic review on maternal-to-infant transfer of drugs through breast milk during the treatment of malaria, tuberculosis, and neglected tropical diseases",
+                        "volume": "17",
+                        "author": "Ojara",
+                        "year": "2023",
+                        "journal-title": "PLOS Neglected Trop. Dis."
+                    },
+                    {
+                        "key": "B46",
+                        "first-page": "677",
+                        "article-title": "Olanzapine transfer into sheep’s milk. An animal model",
+                        "volume": "65",
+                        "author": "Osz",
+                        "year": "2017",
+                        "journal-title": "Farmacia"
+                    },
+                    {
+                        "key": "B47",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "386",
+                        "DOI": "10.1002/psp4.13090",
+                        "article-title": "Supplementing clinical lactation studies with PBPK modeling to inform drug therapy in lactating mothers: prediction of primaquine exposure as a case example",
+                        "volume": "13",
+                        "author": "Pan",
+                        "year": "2023",
+                        "journal-title": "CPT Pharmacometrics Syst. Pharmacol."
+                    },
+                    {
+                        "key": "B48",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "201",
+                        "DOI": "10.1002/bdd.2334",
+                        "article-title": "Prediction of basic drug exposure in milk using a lactation model algorithm integrated within a physiologically based pharmacokinetic model",
+                        "volume": "43",
+                        "author": "Pansari",
+                        "year": "2022",
+                        "journal-title": "Biopharm. Drug Dispos."
+                    },
+                    {
+                        "key": "B49",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/psp4.13232",
+                        "article-title": "A tutorial on physiologically based pharmacokinetic approaches in lactation research",
+                        "author": "Pansari",
+                        "year": "2024",
+                        "journal-title": "CPT Pharmacometrics and Syst. Pharmacol."
+                    },
+                    {
+                        "key": "B50",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "baae053",
+                        "DOI": "10.1093/database/baae053",
+                        "article-title": "ISTransbase: an online database for inhibitor and substrate of drug transporters",
+                        "volume": "2024",
+                        "author": "Peng",
+                        "year": "2024",
+                        "journal-title": "Database"
+                    },
+                    {
+                        "key": "B51",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e0131285",
+                        "DOI": "10.1371/journal.pone.0131285",
+                        "article-title": "Evaluation of MCF10A as a reliable model for normal human mammary epithelial cells",
+                        "volume": "10",
+                        "author": "Qu",
+                        "year": "2015",
+                        "journal-title": "PLoS One"
+                    },
+                    {
+                        "key": "B52",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "263",
+                        "DOI": "10.1046/j.1365-2125.2000.00253.x",
+                        "article-title": "Citalopram and demethylcitalopram in human milk; distribution, excretion and effects in breast fed infants",
+                        "volume": "50",
+                        "author": "Rampono",
+                        "year": "2000",
+                        "journal-title": "Br. J. Clin. Pharmacol."
+                    },
+                    {
+                        "key": "B53",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "145",
+                        "DOI": "10.1089/bfm.2007.0010",
+                        "article-title": "Extent of medication use in breastfeeding women",
+                        "volume": "2",
+                        "author": "Stultz",
+                        "year": "2007",
+                        "journal-title": "Breastfeed. Med."
+                    },
+                    {
+                        "key": "B54",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/psp4.13243",
+                        "article-title": "A close examination of BCRP's role in lactation and methods for predicting drug distribution into milk",
+                        "author": "Sychterz",
+                        "year": "2024",
+                        "journal-title": "CPT Pharmacometrics Syst. Pharmacol."
+                    },
+                    {
+                        "key": "B3",
+                        "unstructured": "Clinical lactation studies: considerations for study design2019"
+                    },
+                    {
+                        "key": "B55",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "26",
+                        "DOI": "10.3168/jds.s0022-0302(61)89694-x",
+                        "article-title": "Changes in pH of milk during freezing and frozen storage",
+                        "volume": "44",
+                        "author": "Van Den Berg",
+                        "year": "1961",
+                        "journal-title": "J. Dairy Sci."
+                    },
+                    {
+                        "key": "B56",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "10714",
+                        "DOI": "10.3168/jds.2018-14984",
+                        "article-title": "Short communication: effect of refrigerated storage on the pH and bacterial content of pasteurized human donor milk",
+                        "volume": "101",
+                        "author": "Vázquez-Román",
+                        "year": "2018",
+                        "journal-title": "J. Dairy Sci."
+                    },
+                    {
+                        "key": "B57",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "534",
+                        "DOI": "10.2174/1381612825666190320165904",
+                        "article-title": "Non-clinical models to determine drug passage into human breast milk",
+                        "volume": "25",
+                        "author": "Ventrella",
+                        "year": "2019",
+                        "journal-title": "Curr. Pharm. Des."
+                    },
+                    {
+                        "key": "B58",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "736",
+                        "DOI": "10.1002/cpt.676",
+                        "article-title": "Evaluation of the safety of drugs and biological products used during lactation: workshop summary",
+                        "volume": "101",
+                        "author": "Wang",
+                        "year": "2017",
+                        "journal-title": "Clin. Pharmacol. Ther."
+                    },
+                    {
+                        "key": "B59",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "715",
+                        "DOI": "10.3390/microorganisms9040715",
+                        "article-title": "Antiviral properties of human milk",
+                        "volume": "9",
+                        "author": "Wedekind",
+                        "year": "2021",
+                        "journal-title": "Microorganisms"
+                    },
+                    {
+                        "key": "B60",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "2506",
+                        "DOI": "10.1021/acs.molpharmaceut.2c00193",
+                        "article-title": "Developing an in vitro to in vivo extrapolation (IVIVE) model to predict human milk-to-plasma drug concentration ratios",
+                        "volume": "19",
+                        "author": "Yang",
+                        "year": "2022",
+                        "journal-title": "Mol. Pharm."
+                    },
+                    {
+                        "key": "B61",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1547",
+                        "DOI": "10.1002/psp4.12865",
+                        "article-title": "A perspective on the current use of the phase distribution model for predicting milk-to-plasma drug concentration ratio",
+                        "volume": "11",
+                        "author": "Zhang",
+                        "year": "2022",
+                        "journal-title": "CPT Pharmacometrics Syst. Pharmacol."
+                    }
+                ],
+                "container-title": [
+                    "Frontiers in Pharmacology"
+                ],
+                "original-title": [],
+                "link": [
+                    {
+                        "URL": "https://www.frontiersin.org/articles/10.3389/fphar.2024.1507551/full",
+                        "content-type": "unspecified",
+                        "content-version": "vor",
+                        "intended-application": "similarity-checking"
+                    }
+                ],
+                "deposited": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ],
+                    "date-time": "2024-11-29T04:35:02Z",
+                    "timestamp": 1732854902000
+                },
+                "score": 1,
+                "resource": {
+                    "primary": {
+                        "URL": "https://www.frontiersin.org/articles/10.3389/fphar.2024.1507551/full"
+                    }
+                },
+                "subtitle": [],
+                "short-title": [],
+                "issued": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "references-count": 61,
+                "alternative-id": [
+                    "10.3389/fphar.2024.1507551"
+                ],
+                "URL": "https://doi.org/10.3389/fphar.2024.1507551",
+                "relation": {},
+                "ISSN": [
+                    "1663-9812"
+                ],
+                "issn-type": [
+                    {
+                        "value": "1663-9812",
+                        "type": "electronic"
+                    }
+                ],
+                "subject": [],
+                "published": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "article-number": "1507551"
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    },
+    {
+        "scope": "https://api.openalex.org:443",
+        "method": "GET",
+        "path": "/works/https://doi.org/10.3389/fphar.2024.1507551?mailto=tests%40oa.works",
+        "body": "",
+        "status": 200,
+        "response": {
+            "id": "https://openalex.org/W4404869280",
+            "doi": "https://doi.org/10.3389/fphar.2024.1507551",
+            "title": "Evaluation of mathematical models for predicting medicine distribution into breastmilk - considering biological heterogeneity",
+            "display_name": "Evaluation of mathematical models for predicting medicine distribution into breastmilk - considering biological heterogeneity",
+            "publication_year": 2024,
+            "publication_date": "2024-11-29",
+            "ids": {
+                "openalex": "https://openalex.org/W4404869280",
+                "doi": "https://doi.org/10.3389/fphar.2024.1507551",
+                "pmid": "https://pubmed.ncbi.nlm.nih.gov/39679374"
+            },
+            "language": "en",
+            "primary_location": {
+                "id": "doi:10.3389/fphar.2024.1507551",
+                "doi": "https://doi.org/10.3389/fphar.2024.1507551",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.3389/fphar.2024.1507551",
+                "pdf_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+                "source": {
+                    "id": "https://openalex.org/S132108250",
+                    "display_name": "Frontiers in Pharmacology",
+                    "issn_l": "1663-9812",
+                    "issn": [
+                        "1663-9812"
+                    ],
+                    "is_oa": true,
+                    "is_in_doaj": true,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "doaj",
+                        "ki-jl-1",
+                        "norway-1",
+                        "poland-100",
+                        "russia-white-list-1",
+                        "vabb-shw"
+                    ],
+                    "host_organization": "https://openalex.org/P4310320527",
+                    "host_organization_name": "Frontiers Media",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310320527"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Frontiers Media"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by",
+                "license_id": "https://openalex.org/licenses/cc-by",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Frontiers in Pharmacology",
+                "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+                "crossref",
+                "doaj",
+                "pubmed"
+            ],
+            "open_access": {
+                "is_oa": true,
+                "oa_status": "gold",
+                "oa_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+                "any_repository_has_fulltext": false
+            },
+            "authorships": [
+                {
+                    "author_position": "first",
+                    "author": {
+                        "id": null,
+                        "display_name": "Sumin Heo",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I183935753",
+                            "display_name": "King's College London",
+                            "ror": "https://ror.org/0220mzb33",
+                            "country_code": "GB",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I124357947",
+                                "https://openalex.org/I183935753"
+                            ]
+                        },
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Sumin Heo",
+                    "raw_affiliation_strings": [
+                        "Department of Analytical, Environmental and Forensic Sciences, King's College London, London, United Kingdom",
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Analytical, Environmental and Forensic Sciences, King's College London, London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I183935753"
+                            ]
+                        },
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": null,
+                        "display_name": "Andrew S. Butler",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": true,
+                    "raw_author_name": "Andrew S. Butler",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5114902375",
+                        "display_name": "Marina Stamouli Simoncioni",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Marina Stamouli Simoncioni",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5114902376",
+                        "display_name": "Sam Moult",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Sam Moult",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5012429451",
+                        "display_name": "Maria Malamatari",
+                        "orcid": "https://orcid.org/0000-0003-1144-0629",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0003-1144-0629"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Maria Malamatari",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5026718910",
+                        "display_name": "Essam Ahmed Ghazaly",
+                        "orcid": "https://orcid.org/0000-0003-4368-8565",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0003-4368-8565"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Essam Kerwash",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "last",
+                    "author": {
+                        "id": "https://openalex.org/A5068622970",
+                        "display_name": "Susan M. Cole",
+                        "orcid": "https://orcid.org/0000-0002-4582-6231",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-4582-6231"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4405282191",
+                            "display_name": "Medicines and Healthcare products Regulatory Agency",
+                            "ror": "https://ror.org/05fan1e59",
+                            "country_code": "GB",
+                            "type": "government",
+                            "lineage": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "GB"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Susan Cole",
+                    "raw_affiliation_strings": [
+                        "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom",
+                            "institution_ids": [
+                                "https://openalex.org/I4405282191"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 2,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [
+                "https://openalex.org/I4405282191"
+            ],
+            "apc_list": {
+                "value": 3295,
+                "currency": "USD",
+                "value_usd": 3295
+            },
+            "apc_paid": {
+                "value": 3295,
+                "currency": "USD",
+                "value_usd": 3295
+            },
+            "fwci": 2.4231,
+            "has_fulltext": true,
+            "cited_by_count": 4,
+            "citation_normalized_percentile": {
+                "value": 0.89024355,
+                "is_in_top_1_percent": false,
+                "is_in_top_10_percent": false
+            },
+            "cited_by_percentile_year": {
+                "min": 94,
+                "max": 97
+            },
+            "biblio": {
+                "volume": "15",
+                "issue": null,
+                "first_page": "1507551",
+                "last_page": "1507551"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+                "id": "https://openalex.org/T12547",
+                "display_name": "Pharmaceutical studies and practices",
+                "score": 0.4880000054836273,
+                "subfield": {
+                    "id": "https://openalex.org/subfields/2735",
+                    "display_name": "Pediatrics, Perinatology and Child Health"
+                },
+                "field": {
+                    "id": "https://openalex.org/fields/27",
+                    "display_name": "Medicine"
+                },
+                "domain": {
+                    "id": "https://openalex.org/domains/4",
+                    "display_name": "Health Sciences"
+                }
+            },
+            "topics": [
+                {
+                    "id": "https://openalex.org/T12547",
+                    "display_name": "Pharmaceutical studies and practices",
+                    "score": 0.4880000054836273,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2735",
+                        "display_name": "Pediatrics, Perinatology and Child Health"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T11964",
+                    "display_name": "Pregnancy and Medication Impact",
+                    "score": 0.42750000953674316,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2739",
+                        "display_name": "Public Health, Environmental and Occupational Health"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T10979",
+                    "display_name": "Breastfeeding Practices and Influences",
+                    "score": 0.025299999862909317,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2713",
+                        "display_name": "Epidemiology"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                }
+            ],
+            "keywords": [
+                {
+                    "id": "https://openalex.org/keywords/mathematical-model",
+                    "display_name": "mathematical model",
+                    "score": 0.6019999980926514
+                },
+                {
+                    "id": "https://openalex.org/keywords/milk-to-plasma-ratio",
+                    "display_name": "milk-to-plasma ratio",
+                    "score": 0.8650000095367432
+                },
+                {
+                    "id": "https://openalex.org/keywords/biological-heterogeneity",
+                    "display_name": "biological heterogeneity",
+                    "score": 0.6669999957084656
+                },
+                {
+                    "id": "https://openalex.org/keywords/milk-ph",
+                    "display_name": "milk pH",
+                    "score": 0.6819999814033508
+                },
+                {
+                    "id": "https://openalex.org/keywords/ionization",
+                    "display_name": "ionization",
+                    "score": 0.7620000243186951
+                },
+                {
+                    "id": "https://openalex.org/keywords/infant-drug-exposure",
+                    "display_name": "infant drug exposure",
+                    "score": 0.5889999866485596
+                },
+                {
+                    "id": "https://openalex.org/keywords/breastfeeding",
+                    "display_name": "breastfeeding",
+                    "score": 0.5899999737739563
+                },
+                {
+                    "id": "https://openalex.org/keywords/physicochemical-properties",
+                    "display_name": "physicochemical properties",
+                    "score": 0.765999972820282
+                }
+            ],
+            "concepts": [
+                {
+                    "id": "https://openalex.org/C71924100",
+                    "wikidata": "https://www.wikidata.org/wiki/Q11190",
+                    "display_name": "Medicine",
+                    "level": 0,
+                    "score": 0.4799542725086212
+                },
+                {
+                    "id": "https://openalex.org/C70721500",
+                    "wikidata": "https://www.wikidata.org/wiki/Q177005",
+                    "display_name": "Computational biology",
+                    "level": 1,
+                    "score": 0.44629037380218506
+                },
+                {
+                    "id": "https://openalex.org/C110121322",
+                    "wikidata": "https://www.wikidata.org/wiki/Q865811",
+                    "display_name": "Distribution (mathematics)",
+                    "level": 2,
+                    "score": 0.4442242980003357
+                },
+                {
+                    "id": "https://openalex.org/C60644358",
+                    "wikidata": "https://www.wikidata.org/wiki/Q128570",
+                    "display_name": "Bioinformatics",
+                    "level": 1,
+                    "score": 0.3238055109977722
+                },
+                {
+                    "id": "https://openalex.org/C41008148",
+                    "wikidata": "https://www.wikidata.org/wiki/Q21198",
+                    "display_name": "Computer science",
+                    "level": 0,
+                    "score": 0.3232983350753784
+                },
+                {
+                    "id": "https://openalex.org/C33923547",
+                    "wikidata": "https://www.wikidata.org/wiki/Q395",
+                    "display_name": "Mathematics",
+                    "level": 0,
+                    "score": 0.2624225914478302
+                },
+                {
+                    "id": "https://openalex.org/C86803240",
+                    "wikidata": "https://www.wikidata.org/wiki/Q420",
+                    "display_name": "Biology",
+                    "level": 0,
+                    "score": 0.2507672607898712
+                },
+                {
+                    "id": "https://openalex.org/C134306372",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7754",
+                    "display_name": "Mathematical analysis",
+                    "level": 1,
+                    "score": 0
+                }
+            ],
+            "mesh": [],
+            "locations_count": 3,
+            "locations": [
+                {
+                    "id": "doi:10.3389/fphar.2024.1507551",
+                    "doi": "https://doi.org/10.3389/fphar.2024.1507551",
+                    "is_oa": true,
+                    "landing_page_url": "https://doi.org/10.3389/fphar.2024.1507551",
+                    "pdf_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+                    "source": {
+                        "id": "https://openalex.org/S132108250",
+                        "display_name": "Frontiers in Pharmacology",
+                        "issn_l": "1663-9812",
+                        "issn": [
+                            "1663-9812"
+                        ],
+                        "is_oa": true,
+                        "is_in_doaj": true,
+                        "is_core": true,
+                        "listed_in": [
+                            "cwts-core",
+                            "doaj",
+                            "ki-jl-1",
+                            "norway-1",
+                            "poland-100",
+                            "russia-white-list-1",
+                            "vabb-shw"
+                        ],
+                        "host_organization": "https://openalex.org/P4310320527",
+                        "host_organization_name": "Frontiers Media",
+                        "host_organization_lineage": [
+                            "https://openalex.org/P4310320527"
+                        ],
+                        "host_organization_lineage_names": [
+                            "Frontiers Media"
+                        ],
+                        "type": "journal"
+                    },
+                    "license": "cc-by",
+                    "license_id": "https://openalex.org/licenses/cc-by",
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Frontiers in Pharmacology",
+                    "raw_type": "journal-article"
+                },
+                {
+                    "id": "pmid:39679374",
+                    "doi": null,
+                    "is_oa": false,
+                    "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/39679374",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S4306525036",
+                        "display_name": "PubMed",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I1299303238",
+                        "host_organization_name": "National Institutes of Health",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I1299303238"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": null,
+                    "license_id": null,
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Frontiers in pharmacology",
+                    "raw_type": "Journal Article"
+                },
+                {
+                    "id": "pmh:oai:doaj.org/article:52cf9f9911b649778142c76fb9e6e7a1",
+                    "doi": null,
+                    "is_oa": false,
+                    "landing_page_url": "https://doaj.org/article/52cf9f9911b649778142c76fb9e6e7a1",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S4306401280",
+                        "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": null,
+                        "host_organization_name": null,
+                        "host_organization_lineage": [],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": null,
+                    "license_id": null,
+                    "version": "submittedVersion",
+                    "is_accepted": false,
+                    "is_published": false,
+                    "raw_source_name": "Frontiers in Pharmacology, Vol 15 (2024)",
+                    "raw_type": "article"
+                }
+            ],
+            "best_oa_location": {
+                "id": "doi:10.3389/fphar.2024.1507551",
+                "doi": "https://doi.org/10.3389/fphar.2024.1507551",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.3389/fphar.2024.1507551",
+                "pdf_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+                "source": {
+                    "id": "https://openalex.org/S132108250",
+                    "display_name": "Frontiers in Pharmacology",
+                    "issn_l": "1663-9812",
+                    "issn": [
+                        "1663-9812"
+                    ],
+                    "is_oa": true,
+                    "is_in_doaj": true,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "doaj",
+                        "ki-jl-1",
+                        "norway-1",
+                        "poland-100",
+                        "russia-white-list-1",
+                        "vabb-shw"
+                    ],
+                    "host_organization": "https://openalex.org/P4310320527",
+                    "host_organization_name": "Frontiers Media",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310320527"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Frontiers Media"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by",
+                "license_id": "https://openalex.org/licenses/cc-by",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Frontiers in Pharmacology",
+                "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [
+                {
+                    "score": 0.9537000060081482,
+                    "id": "https://metadata.un.org/sdg/3",
+                    "display_name": "Good health and well-being"
+                }
+            ],
+            "sustainable_development_goals_aurora": [
+                {
+                    "score": 0.7599999904632568,
+                    "id": "https://metadata.un.org/sdg/3",
+                    "display_name": "Good health and well-being"
+                }
+            ],
+            "study_designs": [],
+            "awards": [
+                {
+                    "id": "https://openalex.org/G3715871125",
+                    "display_name": "Medicines and Healthcare Products Regulatory Agency - to evaluate the use of physiologically-based pharmacokinetic (PBPK) modeling and simulations to inform safe and effective use of medications in pre...",
+                    "funder_award_id": "INV-009383",
+                    "funder_id": "https://openalex.org/F4320306137",
+                    "funder_display_name": "Bill and Melinda Gates Foundation"
+                }
+            ],
+            "funders": [
+                {
+                    "id": "https://openalex.org/F4320306137",
+                    "display_name": "Bill and Melinda Gates Foundation",
+                    "ror": "https://ror.org/0456r8d26"
+                }
+            ],
+            "has_content": {
+                "pdf": true,
+                "grobid_xml": true
+            },
+            "content_urls": {
+                "pdf": "https://content.openalex.org/works/W4404869280.pdf",
+                "grobid_xml": "https://content.openalex.org/works/W4404869280.grobid-xml"
+            },
+            "referenced_works_count": 57,
+            "referenced_works": [
+                "https://openalex.org/W1548080449",
+                "https://openalex.org/W1569822748",
+                "https://openalex.org/W1656878286",
+                "https://openalex.org/W1963909455",
+                "https://openalex.org/W1964286550",
+                "https://openalex.org/W1966184951",
+                "https://openalex.org/W1981254809",
+                "https://openalex.org/W1984500247",
+                "https://openalex.org/W1995650487",
+                "https://openalex.org/W2007881936",
+                "https://openalex.org/W2012102894",
+                "https://openalex.org/W2017984310",
+                "https://openalex.org/W2020010316",
+                "https://openalex.org/W2027036921",
+                "https://openalex.org/W2027233606",
+                "https://openalex.org/W2053131910",
+                "https://openalex.org/W2053988818",
+                "https://openalex.org/W2061807052",
+                "https://openalex.org/W2062577186",
+                "https://openalex.org/W2068803734",
+                "https://openalex.org/W2072708911",
+                "https://openalex.org/W2084782855",
+                "https://openalex.org/W2085981001",
+                "https://openalex.org/W2091376558",
+                "https://openalex.org/W2101250996",
+                "https://openalex.org/W2117196472",
+                "https://openalex.org/W2117708286",
+                "https://openalex.org/W2128526426",
+                "https://openalex.org/W2128902257",
+                "https://openalex.org/W2147818598",
+                "https://openalex.org/W2238381114",
+                "https://openalex.org/W2265179222",
+                "https://openalex.org/W2427980649",
+                "https://openalex.org/W2521991879",
+                "https://openalex.org/W2614636769",
+                "https://openalex.org/W2894863475",
+                "https://openalex.org/W2903417533",
+                "https://openalex.org/W2923295652",
+                "https://openalex.org/W2937400523",
+                "https://openalex.org/W3128607628",
+                "https://openalex.org/W3148505188",
+                "https://openalex.org/W3176970307",
+                "https://openalex.org/W4206935407",
+                "https://openalex.org/W4280615159",
+                "https://openalex.org/W4282916620",
+                "https://openalex.org/W4296564678",
+                "https://openalex.org/W4298326421",
+                "https://openalex.org/W4303856649",
+                "https://openalex.org/W4376278687",
+                "https://openalex.org/W4384162033",
+                "https://openalex.org/W4388946076",
+                "https://openalex.org/W4389607143",
+                "https://openalex.org/W4396933480",
+                "https://openalex.org/W4400150411",
+                "https://openalex.org/W4400428189",
+                "https://openalex.org/W4402581309",
+                "https://openalex.org/W4402599910"
+            ],
+            "related_works": [
+                "https://openalex.org/W4391375266",
+                "https://openalex.org/W2899084033",
+                "https://openalex.org/W2748952813",
+                "https://openalex.org/W3031052312",
+                "https://openalex.org/W4389568370",
+                "https://openalex.org/W3032375762",
+                "https://openalex.org/W1995515455",
+                "https://openalex.org/W2080531066",
+                "https://openalex.org/W3108674512",
+                "https://openalex.org/W1506200166"
+            ],
+            "abstract_inverted_index": {
+                "Introduction": [
+                    0
+                ],
+                "A": [
+                    1
+                ],
+                "significant": [
+                    2,
+                    25,
+                    226
+                ],
+                "proportion": [
+                    3
+                ],
+                "of": [
+                    4,
+                    14,
+                    31,
+                    48,
+                    64,
+                    82,
+                    96,
+                    116,
+                    120,
+                    152,
+                    164,
+                    189,
+                    212,
+                    228,
+                    237,
+                    241,
+                    253
+                ],
+                "mothers": [
+                    5
+                ],
+                "take": [
+                    6
+                ],
+                "medication": [
+                    7
+                ],
+                "during": [
+                    8,
+                    17
+                ],
+                "the": [
+                    9,
+                    41,
+                    46,
+                    67,
+                    80,
+                    94,
+                    102,
+                    134,
+                    147,
+                    150,
+                    200,
+                    210,
+                    238,
+                    254,
+                    260
+                ],
+                "breastfeeding": [
+                    10,
+                    19
+                ],
+                "period,": [
+                    11
+                ],
+                "however": [
+                    12,
+                    198
+                ],
+                "knowledge": [
+                    13,
+                    84
+                ],
+                "infant": [
+                    15,
+                    49,
+                    273
+                ],
+                "safety": [
+                    16
+                ],
+                "continued": [
+                    18
+                ],
+                "is": [
+                    20,
+                    243
+                ],
+                "often": [
+                    21
+                ],
+                "limited.": [
+                    22
+                ],
+                "Breastmilk": [
+                    23
+                ],
+                "exhibits": [
+                    24
+                ],
+                "physiological": [
+                    26,
+                    135,
+                    255
+                ],
+                "heterogeneity,": [
+                    27
+                ],
+                "with": [
+                    28
+                ],
+                "a": [
+                    29,
+                    113,
+                    225
+                ],
+                "range": [
+                    30,
+                    115,
+                    227
+                ],
+                "milk": [
+                    32,
+                    58,
+                    129,
+                    173,
+                    193,
+                    204,
+                    261
+                ],
+                "fat": [
+                    33
+                ],
+                "(creamatocrit),": [
+                    34
+                ],
+                "protein": [
+                    35,
+                    144,
+                    205
+                ],
+                "and": [
+                    36,
+                    53,
+                    78,
+                    107,
+                    131,
+                    143,
+                    149,
+                    154,
+                    209,
+                    248,
+                    274
+                ],
+                "pH": [
+                    37,
+                    130,
+                    174
+                ],
+                "values": [
+                    38
+                ],
+                "available": [
+                    39,
+                    52
+                ],
+                "within": [
+                    40,
+                    66,
+                    146,
+                    259
+                ],
+                "literature.": [
+                    42
+                ],
+                "Mathematical": [
+                    43
+                ],
+                "models": [
+                    44,
+                    70,
+                    124,
+                    161
+                ],
+                "for": [
+                    45,
+                    93,
+                    112,
+                    140,
+                    245
+                ],
+                "prediction": [
+                    47
+                ],
+                "exposure": [
+                    50
+                ],
+                "are": [
+                    51,
+                    71
+                ],
+                "these": [
+                    54
+                ],
+                "predict": [
+                    55
+                ],
+                "that": [
+                    56,
+                    235,
+                    250
+                ],
+                "variable": [
+                    57
+                ],
+                "physiology": [
+                    59
+                ],
+                "will": [
+                    60
+                ],
+                "significantly": [
+                    61
+                ],
+                "affect": [
+                    62
+                ],
+                "accumulation": [
+                    63
+                ],
+                "drugs": [
+                    65,
+                    220
+                ],
+                "breastmilk.": [
+                    68,
+                    97
+                ],
+                "These": [
+                    69,
+                    232
+                ],
+                "typically": [
+                    72
+                ],
+                "validated": [
+                    73
+                ],
+                "against": [
+                    74
+                ],
+                "limited": [
+                    75,
+                    179
+                ],
+                "datasets": [
+                    76
+                ],
+                "only,": [
+                    77
+                ],
+                "to": [
+                    79,
+                    172,
+                    181,
+                    223,
+                    265,
+                    271
+                ],
+                "best": [
+                    81
+                ],
+                "our": [
+                    83
+                ],
+                "no": [
+                    85
+                ],
+                "widescale": [
+                    86
+                ],
+                "review": [
+                    87
+                ],
+                "has": [
+                    88
+                ],
+                "been": [
+                    89
+                ],
+                "conducted": [
+                    90
+                ],
+                "which": [
+                    91,
+                    203
+                ],
+                "accounts": [
+                    92
+                ],
+                "heterogeneity": [
+                    95,
+                    240
+                ],
+                "Methods": [
+                    98
+                ],
+                "Observed": [
+                    99
+                ],
+                "area": [
+                    100
+                ],
+                "under": [
+                    101
+                ],
+                "curve": [
+                    103
+                ],
+                "milk-to-plasma": [
+                    104
+                ],
+                "(M/P)": [
+                    105
+                ],
+                "ratios": [
+                    106
+                ],
+                "physicochemical": [
+                    108,
+                    155
+                ],
+                "properties": [
+                    109,
+                    156
+                ],
+                "were": [
+                    110,
+                    157,
+                    221
+                ],
+                "collected": [
+                    111
+                ],
+                "diverse": [
+                    114
+                ],
+                "drugs.": [
+                    117
+                ],
+                "The": [
+                    118
+                ],
+                "reliability": [
+                    119
+                ],
+                "previously": [
+                    121
+                ],
+                "published": [
+                    122
+                ],
+                "mathematical": [
+                    123
+                ],
+                "was": [
+                    125,
+                    207
+                ],
+                "assessed": [
+                    126
+                ],
+                "by": [
+                    127
+                ],
+                "varying": [
+                    128
+                ],
+                "creamatocrit": [
+                    132,
+                    184
+                ],
+                "across": [
+                    133
+                ],
+                "range.": [
+                    136
+                ],
+                "Subsequently,": [
+                    137
+                ],
+                "alternative": [
+                    138
+                ],
+                "methods": [
+                    139,
+                    188
+                ],
+                "predicting": [
+                    141,
+                    190
+                ],
+                "lipid": [
+                    142
+                ],
+                "binding": [
+                    145,
+                    206
+                ],
+                "milk,": [
+                    148
+                ],
+                "effect": [
+                    151,
+                    211
+                ],
+                "ionisation": [
+                    153,
+                    213
+                ],
+                "investigated.": [
+                    158
+                ],
+                "Results": [
+                    159
+                ],
+                "Existing": [
+                    160
+                ],
+                "mis-predicted": [
+                    162
+                ],
+                ">40%": [
+                    163
+                ],
+                "medications": [
+                    165
+                ],
+                "(Phase": [
+                    166
+                ],
+                "Distribution": [
+                    167
+                ],
+                "model),": [
+                    168
+                ],
+                "exhibited": [
+                    169,
+                    178
+                ],
+                "extreme": [
+                    170
+                ],
+                "sensitivity": [
+                    171,
+                    180
+                ],
+                "(Log-Transformed": [
+                    175
+                ],
+                "model)": [
+                    176
+                ],
+                "or": [
+                    177
+                ],
+                "changes": [
+                    182
+                ],
+                "in": [
+                    183,
+                    202,
+                    268
+                ],
+                "(LogPo:w": [
+                    185
+                ],
+                "model).": [
+                    186
+                ],
+                "Alternative": [
+                    187
+                ],
+                "distribution": [
+                    191,
+                    258
+                ],
+                "into": [
+                    192
+                ],
+                "lipids": [
+                    194
+                ],
+                "moderately": [
+                    195
+                ],
+                "improved": [
+                    196
+                ],
+                "predictions,": [
+                    197
+                ],
+                "altering": [
+                    199
+                ],
+                "way": [
+                    201
+                ],
+                "predicted": [
+                    208,
+                    222
+                ],
+                "on": [
+                    214
+                ],
+                "this": [
+                    215
+                ],
+                "demonstrated": [
+                    216
+                ],
+                "little": [
+                    217
+                ],
+                "effect.": [
+                    218
+                ],
+                "Many": [
+                    219
+                ],
+                "have": [
+                    224
+                ],
+                "M/P": [
+                    229
+                ],
+                "ratios.": [
+                    230
+                ],
+                "Discussion": [
+                    231
+                ],
+                "data": [
+                    233
+                ],
+                "show": [
+                    234
+                ],
+                "consideration": [
+                    236
+                ],
+                "biological": [
+                    239
+                ],
+                "breastmilk": [
+                    242
+                ],
+                "important": [
+                    244
+                ],
+                "model": [
+                    246
+                ],
+                "development": [
+                    247
+                ],
+                "highlight": [
+                    249
+                ],
+                "increased": [
+                    251
+                ],
+                "understanding": [
+                    252
+                ],
+                "mechanisms": [
+                    256
+                ],
+                "underlying": [
+                    257
+                ],
+                "may": [
+                    262
+                ],
+                "be": [
+                    263
+                ],
+                "essential": [
+                    264
+                ],
+                "continue": [
+                    266
+                ],
+                "improving": [
+                    267
+                ],
+                "silico": [
+                    269
+                ],
+                "methodologies": [
+                    270
+                ],
+                "support": [
+                    272
+                ],
+                "maternal": [
+                    275
+                ],
+                "health.": [
+                    276
+                ]
+            },
+            "counts_by_year": [
+                {
+                    "year": 2026,
+                    "cited_by_count": 2
+                },
+                {
+                    "year": 2025,
+                    "cited_by_count": 2
+                }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    }
+]

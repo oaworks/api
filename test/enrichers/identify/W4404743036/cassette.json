@@ -1,0 +1,3165 @@
+[
+    {
+        "scope": "https://api.openalex.org:443",
+        "method": "GET",
+        "path": "/works/W4404743036?mailto=tests%40oa.works",
+        "body": "",
+        "status": 200,
+        "response": {
+            "id": "https://openalex.org/W4404743036",
+            "doi": "https://doi.org/10.1159/000542154",
+            "title": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries",
+            "display_name": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries",
+            "publication_year": 2024,
+            "publication_date": "2024-11-26",
+            "ids": {
+                "openalex": "https://openalex.org/W4404743036",
+                "doi": "https://doi.org/10.1159/000542154",
+                "pmid": "https://pubmed.ncbi.nlm.nih.gov/39591949"
+            },
+            "language": "en",
+            "primary_location": {
+                "id": "doi:10.1159/000542154",
+                "doi": "https://doi.org/10.1159/000542154",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1159/000542154",
+                "pdf_url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                "source": {
+                    "id": "https://openalex.org/S168252155",
+                    "display_name": "Neonatology",
+                    "issn_l": "1661-7800",
+                    "issn": [
+                        "1661-7800",
+                        "1661-7819"
+                    ],
+                    "is_oa": false,
+                    "is_in_doaj": false,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "dongbi-b",
+                        "doyens",
+                        "jufo-2",
+                        "ki-jl-1",
+                        "medline",
+                        "norway-1",
+                        "poland-100",
+                        "russia-white-list-1",
+                        "vabb-shw"
+                    ],
+                    "host_organization": "https://openalex.org/P4310317820",
+                    "host_organization_name": "Karger Publishers",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310317820"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Karger Publishers"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by-nc",
+                "license_id": "https://openalex.org/licenses/cc-by-nc",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Neonatology",
+                "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+                "crossref",
+                "pubmed"
+            ],
+            "open_access": {
+                "is_oa": true,
+                "oa_status": "hybrid",
+                "oa_url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                "any_repository_has_fulltext": true
+            },
+            "authorships": [
+                {
+                    "author_position": "first",
+                    "author": {
+                        "id": "https://openalex.org/A5023864781",
+                        "display_name": "Maha Azhar",
+                        "orcid": "https://orcid.org/0009-0008-3092-6441",
+                        "observed_orcids": [
+                            "https://orcid.org/0009-0008-3092-6441"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Maha Azhar",
+                    "raw_affiliation_strings": [
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+                    ],
+                    "raw_orcid": "https://orcid.org/0009-0008-3092-6441",
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5001584842",
+                        "display_name": "Rahima Yasin",
+                        "orcid": "https://orcid.org/0009-0002-9692-1068",
+                        "observed_orcids": [
+                            "https://orcid.org/0009-0002-9692-1068"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Rahima Yasin",
+                    "raw_affiliation_strings": [
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+                    ],
+                    "raw_orcid": "https://orcid.org/0009-0002-9692-1068",
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5114540423",
+                        "display_name": "Sawera Hanif",
+                        "orcid": "https://orcid.org/0009-0007-0770-1124",
+                        "observed_orcids": [
+                            "https://orcid.org/0009-0007-0770-1124"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Sawera Hanif",
+                    "raw_affiliation_strings": [
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+                    ],
+                    "raw_orcid": "https://orcid.org/0009-0007-0770-1124",
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5114816322",
+                        "display_name": "Sharib Afzal Bughio",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Sharib Afzal Bughio",
+                    "raw_affiliation_strings": [
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5027627297",
+                        "display_name": "Jai K Das",
+                        "orcid": "https://orcid.org/0000-0002-2966-7162",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-2966-7162"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Jai K. Das",
+                    "raw_affiliation_strings": [
+                        "Division of Women and Child Health, The Aga Khan University, Karachi, Pakistan",
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan"
+                    ],
+                    "raw_orcid": "https://orcid.org/0000-0002-2966-7162",
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Division of Women and Child Health, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        },
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "last",
+                    "author": {
+                        "id": "https://openalex.org/A5031009188",
+                        "display_name": "Zulfiqar Ahmed Bhutta",
+                        "orcid": "https://orcid.org/0000-0003-0637-599X",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0003-0637-599X"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I118185606",
+                            "display_name": "Aga Khan University",
+                            "ror": "https://ror.org/03gd0dm95",
+                            "country_code": "PK",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I118185606",
+                                "https://openalex.org/I4210114929"
+                            ]
+                        },
+                        {
+                            "id": "https://openalex.org/I2801317318",
+                            "display_name": "Hospital for Sick Children",
+                            "ror": "https://ror.org/057q4rt57",
+                            "country_code": "CA",
+                            "type": "healthcare",
+                            "lineage": [
+                                "https://openalex.org/I2801317318"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "CA",
+                        "PK"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Zulfiqar A. Bhutta",
+                    "raw_affiliation_strings": [
+                        "Center for Global Child Health, Hospital for Sick Children, Toronto, Ontario, Canada",
+                        "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                        "Center for Global Child Health, Hospital for Sick Children, Toronto, ON, Canada"
+                    ],
+                    "raw_orcid": "https://orcid.org/0000-0003-0637-599X",
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Center for Global Child Health, Hospital for Sick Children, Toronto, Ontario, Canada",
+                            "institution_ids": [
+                                "https://openalex.org/I2801317318"
+                            ]
+                        },
+                        {
+                            "raw_affiliation_string": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan",
+                            "institution_ids": [
+                                "https://openalex.org/I118185606"
+                            ]
+                        },
+                        {
+                            "raw_affiliation_string": "Center for Global Child Health, Hospital for Sick Children, Toronto, ON, Canada",
+                            "institution_ids": [
+                                "https://openalex.org/I2801317318"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 2,
+            "institutions_distinct_count": 2,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [],
+            "apc_list": null,
+            "apc_paid": null,
+            "fwci": 3.1661,
+            "has_fulltext": true,
+            "cited_by_count": 14,
+            "citation_normalized_percentile": {
+                "value": 0.91920188,
+                "is_in_top_1_percent": false,
+                "is_in_top_10_percent": true
+            },
+            "cited_by_percentile_year": {
+                "min": 98,
+                "max": 99
+            },
+            "biblio": {
+                "volume": "122",
+                "issue": "Suppl 1",
+                "first_page": "1",
+                "last_page": "15"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+                "id": "https://openalex.org/T11294",
+                "display_name": "Infant Nutrition and Health",
+                "score": 0.8452000021934509,
+                "subfield": {
+                    "id": "https://openalex.org/subfields/2916",
+                    "display_name": "Nutrition and Dietetics"
+                },
+                "field": {
+                    "id": "https://openalex.org/fields/29",
+                    "display_name": "Nursing"
+                },
+                "domain": {
+                    "id": "https://openalex.org/domains/4",
+                    "display_name": "Health Sciences"
+                }
+            },
+            "topics": [
+                {
+                    "id": "https://openalex.org/T11294",
+                    "display_name": "Infant Nutrition and Health",
+                    "score": 0.8452000021934509,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2916",
+                        "display_name": "Nutrition and Dietetics"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/29",
+                        "display_name": "Nursing"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T10979",
+                    "display_name": "Breastfeeding Practices and Influences",
+                    "score": 0.1062999963760376,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2713",
+                        "display_name": "Epidemiology"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T10596",
+                    "display_name": "Child Nutrition and Water Access",
+                    "score": 0.014600000344216824,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2916",
+                        "display_name": "Nutrition and Dietetics"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/29",
+                        "display_name": "Nursing"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                }
+            ],
+            "keywords": [
+                {
+                    "id": "https://openalex.org/keywords/preterm-infants",
+                    "display_name": "preterm infants",
+                    "score": 0.7089999914169312
+                },
+                {
+                    "id": "https://openalex.org/keywords/low-birth-weight-infants",
+                    "display_name": "low birth weight infants",
+                    "score": 0.9860000014305115
+                },
+                {
+                    "id": "https://openalex.org/keywords/neonatal-nutrition",
+                    "display_name": "neonatal nutrition",
+                    "score": 0.8259999752044678
+                },
+                {
+                    "id": "https://openalex.org/keywords/enteral-nutrition",
+                    "display_name": "enteral nutrition",
+                    "score": 0.7599999904632568
+                },
+                {
+                    "id": "https://openalex.org/keywords/breastfeeding-promotion",
+                    "display_name": "breastfeeding promotion",
+                    "score": 0.6779999732971191
+                },
+                {
+                    "id": "https://openalex.org/keywords/infant-formula",
+                    "display_name": "infant formula",
+                    "score": 0.640999972820282
+                },
+                {
+                    "id": "https://openalex.org/keywords/necrotizing-enterocolitis",
+                    "display_name": "necrotizing enterocolitis",
+                    "score": 0.9440000057220459
+                },
+                {
+                    "id": "https://openalex.org/keywords/breast-milk-fortification",
+                    "display_name": "breast milk fortification",
+                    "score": 0.9909999966621399
+                },
+                {
+                    "id": "https://openalex.org/keywords/iron-supplementation",
+                    "display_name": "iron supplementation",
+                    "score": 0.9330000281333923
+                },
+                {
+                    "id": "https://openalex.org/keywords/vitamin-a-supplementation",
+                    "display_name": "vitamin A supplementation",
+                    "score": 0.9990000128746033
+                },
+                {
+                    "id": "https://openalex.org/keywords/micronutrient-supplementation",
+                    "display_name": "micronutrient supplementation",
+                    "score": 0.9649999737739563
+                },
+                {
+                    "id": "https://openalex.org/keywords/zinc-supplementation",
+                    "display_name": "zinc supplementation",
+                    "score": 0.9139999747276306
+                },
+                {
+                    "id": "https://openalex.org/keywords/calcium-and-phosphorus-supplementation",
+                    "display_name": "calcium and phosphorus supplementation",
+                    "score": 0.9319999814033508
+                },
+                {
+                    "id": "https://openalex.org/keywords/vitamin-d-supplementation",
+                    "display_name": "vitamin D supplementation",
+                    "score": 0.9919999837875366
+                },
+                {
+                    "id": "https://openalex.org/keywords/neonatal-mortality",
+                    "display_name": "neonatal mortality",
+                    "score": 0.9089999794960022
+                },
+                {
+                    "id": "https://openalex.org/keywords/low-and-middle-income-countries",
+                    "display_name": "low- and middle-income countries",
+                    "score": 0.6890000104904175
+                }
+            ],
+            "concepts": [
+                {
+                    "id": "https://openalex.org/C71924100",
+                    "wikidata": "https://www.wikidata.org/wiki/Q11190",
+                    "display_name": "Medicine",
+                    "level": 0,
+                    "score": 0.8507495522499084
+                },
+                {
+                    "id": "https://openalex.org/C2776283161",
+                    "wikidata": "https://www.wikidata.org/wiki/Q174876",
+                    "display_name": "Breastfeeding",
+                    "level": 2,
+                    "score": 0.8159669637680054
+                },
+                {
+                    "id": "https://openalex.org/C2779083892",
+                    "wikidata": "https://www.wikidata.org/wiki/Q6692979",
+                    "display_name": "Low birth weight",
+                    "level": 3,
+                    "score": 0.6633444428443909
+                },
+                {
+                    "id": "https://openalex.org/C2779303187",
+                    "wikidata": "https://www.wikidata.org/wiki/Q10859678",
+                    "display_name": "Necrotizing enterocolitis",
+                    "level": 2,
+                    "score": 0.6403802633285522
+                },
+                {
+                    "id": "https://openalex.org/C14522933",
+                    "wikidata": "https://www.wikidata.org/wiki/Q531507",
+                    "display_name": "Micronutrient",
+                    "level": 2,
+                    "score": 0.6003066301345825
+                },
+                {
+                    "id": "https://openalex.org/C187212893",
+                    "wikidata": "https://www.wikidata.org/wiki/Q123028",
+                    "display_name": "Pediatrics",
+                    "level": 1,
+                    "score": 0.5416538715362549
+                },
+                {
+                    "id": "https://openalex.org/C27415008",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7256382",
+                    "display_name": "Psychological intervention",
+                    "level": 2,
+                    "score": 0.5092722177505493
+                },
+                {
+                    "id": "https://openalex.org/C2775871700",
+                    "wikidata": "https://www.wikidata.org/wiki/Q22728",
+                    "display_name": "Breast milk",
+                    "level": 2,
+                    "score": 0.467830091714859
+                },
+                {
+                    "id": "https://openalex.org/C3020294031",
+                    "wikidata": "https://www.wikidata.org/wiki/Q174876",
+                    "display_name": "Breast feeding",
+                    "level": 2,
+                    "score": 0.46414437890052795
+                },
+                {
+                    "id": "https://openalex.org/C2779150110",
+                    "wikidata": "https://www.wikidata.org/wiki/Q2287198",
+                    "display_name": "Infant formula",
+                    "level": 2,
+                    "score": 0.46252259612083435
+                },
+                {
+                    "id": "https://openalex.org/C112299071",
+                    "wikidata": "https://www.wikidata.org/wiki/Q835884",
+                    "display_name": "Infant mortality",
+                    "level": 3,
+                    "score": 0.43596720695495605
+                },
+                {
+                    "id": "https://openalex.org/C2778248108",
+                    "wikidata": "https://www.wikidata.org/wiki/Q5445",
+                    "display_name": "Anemia",
+                    "level": 2,
+                    "score": 0.432489812374115
+                },
+                {
+                    "id": "https://openalex.org/C99454951",
+                    "wikidata": "https://www.wikidata.org/wiki/Q932068",
+                    "display_name": "Environmental health",
+                    "level": 1,
+                    "score": 0.39817744493484497
+                },
+                {
+                    "id": "https://openalex.org/C2908647359",
+                    "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+                    "display_name": "Population",
+                    "level": 2,
+                    "score": 0.3472597301006317
+                },
+                {
+                    "id": "https://openalex.org/C2779234561",
+                    "wikidata": "https://www.wikidata.org/wiki/Q11995",
+                    "display_name": "Pregnancy",
+                    "level": 2,
+                    "score": 0.2936932444572449
+                },
+                {
+                    "id": "https://openalex.org/C126322002",
+                    "wikidata": "https://www.wikidata.org/wiki/Q11180",
+                    "display_name": "Internal medicine",
+                    "level": 1,
+                    "score": 0.07602280378341675
+                },
+                {
+                    "id": "https://openalex.org/C118552586",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7867",
+                    "display_name": "Psychiatry",
+                    "level": 1,
+                    "score": 0
+                },
+                {
+                    "id": "https://openalex.org/C86803240",
+                    "wikidata": "https://www.wikidata.org/wiki/Q420",
+                    "display_name": "Biology",
+                    "level": 0,
+                    "score": 0
+                },
+                {
+                    "id": "https://openalex.org/C55493867",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7094",
+                    "display_name": "Biochemistry",
+                    "level": 1,
+                    "score": 0
+                },
+                {
+                    "id": "https://openalex.org/C142724271",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7208",
+                    "display_name": "Pathology",
+                    "level": 1,
+                    "score": 0
+                },
+                {
+                    "id": "https://openalex.org/C185592680",
+                    "wikidata": "https://www.wikidata.org/wiki/Q2329",
+                    "display_name": "Chemistry",
+                    "level": 0,
+                    "score": 0
+                },
+                {
+                    "id": "https://openalex.org/C54355233",
+                    "wikidata": "https://www.wikidata.org/wiki/Q7162",
+                    "display_name": "Genetics",
+                    "level": 1,
+                    "score": 0
+                }
+            ],
+            "mesh": [
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D001942",
+                    "descriptor_name": "Breast Feeding",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": "Q000379",
+                    "qualifier_name": "methods",
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": "Q000379",
+                    "qualifier_name": "methods",
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D004750",
+                    "descriptor_name": "Enteral Nutrition",
+                    "qualifier_ui": "Q000379",
+                    "qualifier_name": "methods",
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007223",
+                    "descriptor_name": "Infant",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007226",
+                    "descriptor_name": "Infant Mortality",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007227",
+                    "descriptor_name": "Infant Nutritional Physiological Phenomena",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007230",
+                    "descriptor_name": "Infant, Low Birth Weight",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D007234",
+                    "descriptor_name": "Infant, Premature",
+                    "qualifier_ui": "Q000254",
+                    "qualifier_name": "growth & development",
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D008895",
+                    "descriptor_name": "Milk, Human",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D008895",
+                    "descriptor_name": "Milk, Human",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D008895",
+                    "descriptor_name": "Milk, Human",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D019587",
+                    "descriptor_name": "Dietary Supplements",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D041943",
+                    "descriptor_name": "Infant Formula",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                }
+            ],
+            "locations_count": 4,
+            "locations": [
+                {
+                    "id": "doi:10.1159/000542154",
+                    "doi": "https://doi.org/10.1159/000542154",
+                    "is_oa": true,
+                    "landing_page_url": "https://doi.org/10.1159/000542154",
+                    "pdf_url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                    "source": {
+                        "id": "https://openalex.org/S168252155",
+                        "display_name": "Neonatology",
+                        "issn_l": "1661-7800",
+                        "issn": [
+                            "1661-7800",
+                            "1661-7819"
+                        ],
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": true,
+                        "listed_in": [
+                            "cwts-core",
+                            "dongbi-b",
+                            "doyens",
+                            "jufo-2",
+                            "ki-jl-1",
+                            "medline",
+                            "norway-1",
+                            "poland-100",
+                            "russia-white-list-1",
+                            "vabb-shw"
+                        ],
+                        "host_organization": "https://openalex.org/P4310317820",
+                        "host_organization_name": "Karger Publishers",
+                        "host_organization_lineage": [
+                            "https://openalex.org/P4310317820"
+                        ],
+                        "host_organization_lineage_names": [
+                            "Karger Publishers"
+                        ],
+                        "type": "journal"
+                    },
+                    "license": "cc-by-nc",
+                    "license_id": "https://openalex.org/licenses/cc-by-nc",
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Neonatology",
+                    "raw_type": "journal-article"
+                },
+                {
+                    "id": "pmid:39591949",
+                    "doi": null,
+                    "is_oa": false,
+                    "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/39591949",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S4306525036",
+                        "display_name": "PubMed",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I1299303238",
+                        "host_organization_name": "National Institutes of Health",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I1299303238"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": null,
+                    "license_id": null,
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Neonatology",
+                    "raw_type": "Journal Article"
+                },
+                {
+                    "id": "pmh:oai:ecommons.aku.edu:ighd-1011",
+                    "doi": null,
+                    "is_oa": true,
+                    "landing_page_url": "https://ecommons.aku.edu/ighd/12",
+                    "pdf_url": "https://ecommons.aku.edu/context/ighd/article/1011/viewcontent/000542154.pdf",
+                    "source": {
+                        "id": "https://openalex.org/S4377196301",
+                        "display_name": "eCommons - AKU (Aga Khan University)",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I118185606",
+                        "host_organization_name": "Aga Khan University",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I118185606"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": "cc-by-nc",
+                    "license_id": "https://openalex.org/licenses/cc-by-nc",
+                    "version": "submittedVersion",
+                    "is_accepted": false,
+                    "is_published": false,
+                    "raw_source_name": "Institute for Global Health and Development",
+                    "raw_type": "text"
+                },
+                {
+                    "id": "pmh:oai:pubmedcentral.nih.gov:11875417",
+                    "doi": null,
+                    "is_oa": true,
+                    "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11875417",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S2764455111",
+                        "display_name": "PubMed Central",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": true,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I1299303238",
+                        "host_organization_name": "National Institutes of Health",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I1299303238"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": "cc-by-nc",
+                    "license_id": "https://openalex.org/licenses/cc-by-nc",
+                    "version": "submittedVersion",
+                    "is_accepted": false,
+                    "is_published": false,
+                    "raw_source_name": "Neonatology",
+                    "raw_type": "Text"
+                }
+            ],
+            "best_oa_location": {
+                "id": "doi:10.1159/000542154",
+                "doi": "https://doi.org/10.1159/000542154",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1159/000542154",
+                "pdf_url": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                "source": {
+                    "id": "https://openalex.org/S168252155",
+                    "display_name": "Neonatology",
+                    "issn_l": "1661-7800",
+                    "issn": [
+                        "1661-7800",
+                        "1661-7819"
+                    ],
+                    "is_oa": false,
+                    "is_in_doaj": false,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "dongbi-b",
+                        "doyens",
+                        "jufo-2",
+                        "ki-jl-1",
+                        "medline",
+                        "norway-1",
+                        "poland-100",
+                        "russia-white-list-1",
+                        "vabb-shw"
+                    ],
+                    "host_organization": "https://openalex.org/P4310317820",
+                    "host_organization_name": "Karger Publishers",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310317820"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Karger Publishers"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by-nc",
+                "license_id": "https://openalex.org/licenses/cc-by-nc",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Neonatology",
+                "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [
+                {
+                    "display_name": "Good health and well-being",
+                    "score": 1,
+                    "id": "https://metadata.un.org/sdg/3"
+                },
+                {
+                    "display_name": "Zero hunger",
+                    "score": 0.958299994468689,
+                    "id": "https://metadata.un.org/sdg/2"
+                }
+            ],
+            "sustainable_development_goals_aurora": [
+                {
+                    "display_name": "Zero hunger",
+                    "score": 0.5799999833106995,
+                    "id": "https://metadata.un.org/sdg/2"
+                }
+            ],
+            "study_designs": [
+                {
+                    "display_name": "Systematic Review",
+                    "id": "https://openalex.org/study-designs/systematic-review"
+                }
+            ],
+            "awards": [
+                {
+                    "id": "https://openalex.org/G8451831939",
+                    "display_name": "Hospital for Sick Children - to support an essential evidence review on Small and Sick Newborn interventions",
+                    "funder_award_id": "INV-042789",
+                    "funder_id": "https://openalex.org/F4320306137",
+                    "funder_display_name": "Bill and Melinda Gates Foundation"
+                },
+                {
+                    "id": "https://openalex.org/G9000910372",
+                    "display_name": "The Aga Khan University Pakistan Initiative for Non-Communicable Diseases (AKUPI-NCDs) Research Training Program",
+                    "funder_award_id": "D43TW011625",
+                    "funder_id": "https://openalex.org/F4320337356",
+                    "funder_display_name": "Fogarty International Center"
+                }
+            ],
+            "funders": [
+                {
+                    "id": "https://openalex.org/F4320306137",
+                    "display_name": "Bill and Melinda Gates Foundation",
+                    "ror": "https://ror.org/0456r8d26"
+                },
+                {
+                    "id": "https://openalex.org/F4320332161",
+                    "display_name": "National Institutes of Health",
+                    "ror": "https://ror.org/01cwqze88"
+                },
+                {
+                    "id": "https://openalex.org/F4320337356",
+                    "display_name": "Fogarty International Center",
+                    "ror": "https://ror.org/02xey9a22"
+                }
+            ],
+            "has_content": {
+                "grobid_xml": true,
+                "pdf": true
+            },
+            "content_urls": {
+                "pdf": "https://content.openalex.org/works/W4404743036.pdf",
+                "grobid_xml": "https://content.openalex.org/works/W4404743036.grobid-xml"
+            },
+            "referenced_works_count": 38,
+            "referenced_works": [
+                "https://openalex.org/W1990113030",
+                "https://openalex.org/W2019091990",
+                "https://openalex.org/W2052771993",
+                "https://openalex.org/W2053346910",
+                "https://openalex.org/W2065392507",
+                "https://openalex.org/W2070877989",
+                "https://openalex.org/W2106356304",
+                "https://openalex.org/W2114949397",
+                "https://openalex.org/W2149096122",
+                "https://openalex.org/W2549697535",
+                "https://openalex.org/W2620255774",
+                "https://openalex.org/W2768745408",
+                "https://openalex.org/W2901409491",
+                "https://openalex.org/W2917871685",
+                "https://openalex.org/W2935183378",
+                "https://openalex.org/W2945316679",
+                "https://openalex.org/W2990560737",
+                "https://openalex.org/W2990565042",
+                "https://openalex.org/W3010916748",
+                "https://openalex.org/W3132812655",
+                "https://openalex.org/W3185920655",
+                "https://openalex.org/W4210694015",
+                "https://openalex.org/W4213360749",
+                "https://openalex.org/W4230171315",
+                "https://openalex.org/W4248998177",
+                "https://openalex.org/W4289667546",
+                "https://openalex.org/W4289667555",
+                "https://openalex.org/W4289667578",
+                "https://openalex.org/W4289667582",
+                "https://openalex.org/W4289667598",
+                "https://openalex.org/W4289667606",
+                "https://openalex.org/W4289667632",
+                "https://openalex.org/W4289667642",
+                "https://openalex.org/W4289667644",
+                "https://openalex.org/W4289667654",
+                "https://openalex.org/W4385703433",
+                "https://openalex.org/W4387407670",
+                "https://openalex.org/W4388141949"
+            ],
+            "related_works": [
+                "https://openalex.org/W4403265514",
+                "https://openalex.org/W4379229546",
+                "https://openalex.org/W2799466937",
+                "https://openalex.org/W3164630700",
+                "https://openalex.org/W2033775039",
+                "https://openalex.org/W2160126948",
+                "https://openalex.org/W2995831319",
+                "https://openalex.org/W3084721908",
+                "https://openalex.org/W4293253272",
+                "https://openalex.org/W2049519153"
+            ],
+            "abstract_inverted_index": {
+                "3": [
+                    133,
+                    460
+                ],
+                "6": [
+                    135,
+                    462
+                ],
+                "15": [
+                    98,
+                    425
+                ],
+                "20": [
+                    25,
+                    352
+                ],
+                "2014": [
+                    75,
+                    402
+                ],
+                "INTRODUCTION:": [
+                    0,
+                    327
+                ],
+                "Preterm": [
+                    1,
+                    328
+                ],
+                "and": [
+                    2,
+                    15,
+                    43,
+                    85,
+                    88,
+                    129,
+                    134,
+                    177,
+                    184,
+                    190,
+                    211,
+                    262,
+                    268,
+                    277,
+                    307,
+                    329,
+                    342,
+                    370,
+                    412,
+                    415,
+                    456,
+                    461,
+                    504,
+                    511,
+                    517,
+                    538,
+                    589,
+                    595,
+                    604,
+                    634
+                ],
+                "low": [
+                    3,
+                    330
+                ],
+                "birth": [
+                    4,
+                    331
+                ],
+                "weight": [
+                    5,
+                    160,
+                    332,
+                    487
+                ],
+                "(LBW)": [
+                    6,
+                    333
+                ],
+                "infants": [
+                    7,
+                    28,
+                    334,
+                    355
+                ],
+                "are": [
+                    8,
+                    271,
+                    335,
+                    598
+                ],
+                "at": [
+                    9,
+                    132,
+                    319,
+                    336,
+                    459,
+                    646
+                ],
+                "an": [
+                    10,
+                    144,
+                    337,
+                    471
+                ],
+                "increased": [
+                    11,
+                    41,
+                    121,
+                    145,
+                    338,
+                    368,
+                    448,
+                    472
+                ],
+                "risk": [
+                    12,
+                    146,
+                    166,
+                    339,
+                    473,
+                    493
+                ],
+                "of": [
+                    13,
+                    47,
+                    67,
+                    106,
+                    124,
+                    127,
+                    137,
+                    147,
+                    167,
+                    201,
+                    243,
+                    304,
+                    340,
+                    374,
+                    394,
+                    433,
+                    451,
+                    454,
+                    464,
+                    474,
+                    494,
+                    528,
+                    570,
+                    631
+                ],
+                "morbidity": [
+                    14,
+                    341
+                ],
+                "mortality": [
+                    16,
+                    111,
+                    149,
+                    191,
+                    278,
+                    343,
+                    438,
+                    476,
+                    518,
+                    605
+                ],
+                "compared": [
+                    17,
+                    344
+                ],
+                "with": [
+                    18,
+                    22,
+                    150,
+                    170,
+                    345,
+                    349,
+                    477,
+                    497
+                ],
+                "their": [
+                    19,
+                    60,
+                    228,
+                    346,
+                    387,
+                    555
+                ],
+                "term": [
+                    20,
+                    347
+                ],
+                "counterparts,": [
+                    21,
+                    348
+                ],
+                "more": [
+                    23,
+                    350
+                ],
+                "than": [
+                    24,
+                    351
+                ],
+                "million": [
+                    26,
+                    353
+                ],
+                "LBW": [
+                    27,
+                    236,
+                    246,
+                    354,
+                    563,
+                    573
+                ],
+                "born": [
+                    29,
+                    356
+                ],
+                "each": [
+                    30,
+                    357
+                ],
+                "year,": [
+                    31,
+                    358
+                ],
+                "the": [
+                    32,
+                    40,
+                    100,
+                    122,
+                    215,
+                    325,
+                    359,
+                    367,
+                    427,
+                    449,
+                    542,
+                    652
+                ],
+                "majority": [
+                    33,
+                    360
+                ],
+                "in": [
+                    34,
+                    58,
+                    72,
+                    115,
+                    139,
+                    153,
+                    297,
+                    317,
+                    361,
+                    385,
+                    399,
+                    442,
+                    466,
+                    480,
+                    624,
+                    644
+                ],
+                "lower": [
+                    35,
+                    362
+                ],
+                "middle-income": [
+                    36,
+                    363
+                ],
+                "countries": [
+                    37,
+                    364
+                ],
+                "(LMICs).": [
+                    38,
+                    365
+                ],
+                "Given": [
+                    39,
+                    366
+                ],
+                "vulnerability": [
+                    42,
+                    369
+                ],
+                "higher": [
+                    44,
+                    165,
+                    302,
+                    371,
+                    492,
+                    629
+                ],
+                "nutritional": [
+                    45,
+                    241,
+                    372,
+                    568
+                ],
+                "needs": [
+                    46,
+                    373
+                ],
+                "these": [
+                    48,
+                    93,
+                    375,
+                    420
+                ],
+                "infants,": [
+                    49,
+                    376
+                ],
+                "optimizing": [
+                    50,
+                    377
+                ],
+                "feeding": [
+                    51,
+                    108,
+                    267,
+                    378,
+                    435,
+                    594
+                ],
+                "strategies": [
+                    52,
+                    379
+                ],
+                "may": [
+                    53,
+                    380
+                ],
+                "play": [
+                    54,
+                    381
+                ],
+                "a": [
+                    55,
+                    164,
+                    232,
+                    382,
+                    491,
+                    559
+                ],
+                "crucial": [
+                    56,
+                    272,
+                    383,
+                    599
+                ],
+                "role": [
+                    57,
+                    384
+                ],
+                "improving": [
+                    59,
+                    386
+                ],
+                "health": [
+                    61,
+                    253,
+                    388,
+                    580
+                ],
+                "outcomes.": [
+                    62,
+                    182,
+                    389,
+                    509
+                ],
+                "METHODS:": [
+                    63,
+                    390
+                ],
+                "We": [
+                    64,
+                    96,
+                    391,
+                    423
+                ],
+                "updated": [
+                    65,
+                    392
+                ],
+                "evidence": [
+                    66,
+                    101,
+                    196,
+                    393,
+                    428,
+                    523
+                ],
+                "Every": [
+                    68,
+                    395
+                ],
+                "Newborn": [
+                    69,
+                    396
+                ],
+                "Series": [
+                    70,
+                    397
+                ],
+                "published": [
+                    71,
+                    398
+                ],
+                "The": [
+                    73,
+                    195,
+                    400,
+                    522
+                ],
+                "Lancet": [
+                    74,
+                    401
+                ],
+                "by": [
+                    76,
+                    403
+                ],
+                "identifying": [
+                    77,
+                    404
+                ],
+                "relevant": [
+                    78,
+                    405
+                ],
+                "systematic": [
+                    79,
+                    406
+                ],
+                "reviews,": [
+                    80,
+                    407
+                ],
+                "extracting": [
+                    81,
+                    408
+                ],
+                "low-income": [
+                    82,
+                    409
+                ],
+                "country": [
+                    83,
+                    410
+                ],
+                "(LIC)": [
+                    84,
+                    411
+                ],
+                "LMIC": [
+                    86,
+                    140,
+                    413,
+                    467
+                ],
+                "data,": [
+                    87,
+                    414
+                ],
+                "conducting": [
+                    89,
+                    416
+                ],
+                "revised": [
+                    90,
+                    417
+                ],
+                "meta-analysis": [
+                    91,
+                    418
+                ],
+                "for": [
+                    92,
+                    231,
+                    314,
+                    419,
+                    558,
+                    641
+                ],
+                "contexts.": [
+                    94,
+                    421
+                ],
+                "RESULTS:": [
+                    95,
+                    422
+                ],
+                "found": [
+                    97,
+                    424
+                ],
+                "reviews;": [
+                    99,
+                    426
+                ],
+                "showed": [
+                    102,
+                    429
+                ],
+                "that": [
+                    103,
+                    199,
+                    430,
+                    526
+                ],
+                "early": [
+                    104,
+                    125,
+                    431,
+                    452
+                ],
+                "initiation": [
+                    105,
+                    126,
+                    432,
+                    453
+                ],
+                "enteral": [
+                    107,
+                    434
+                ],
+                "reduced": [
+                    109,
+                    188,
+                    436,
+                    515
+                ],
+                "neonatal": [
+                    110,
+                    148,
+                    437,
+                    475
+                ],
+                "overall,": [
+                    112,
+                    439
+                ],
+                "but": [
+                    113,
+                    440
+                ],
+                "not": [
+                    114,
+                    290,
+                    441,
+                    617
+                ],
+                "LIC/LMIC": [
+                    116,
+                    154,
+                    443,
+                    481
+                ],
+                "settings.": [
+                    117,
+                    141,
+                    155,
+                    444,
+                    468,
+                    482
+                ],
+                "Breastfeeding": [
+                    118,
+                    445
+                ],
+                "promotion": [
+                    119,
+                    446
+                ],
+                "interventions": [
+                    120,
+                    206,
+                    447,
+                    533
+                ],
+                "prevalence": [
+                    123,
+                    450
+                ],
+                "breastfeeding": [
+                    128,
+                    131,
+                    455,
+                    458
+                ],
+                "exclusive": [
+                    130,
+                    457
+                ],
+                "months": [
+                    136,
+                    463
+                ],
+                "age": [
+                    138,
+                    465
+                ],
+                "There": [
+                    142,
+                    469
+                ],
+                "was": [
+                    143,
+                    163,
+                    470,
+                    490
+                ],
+                "formula": [
+                    151,
+                    171,
+                    179,
+                    478,
+                    498,
+                    506
+                ],
+                "milk": [
+                    152,
+                    172,
+                    175,
+                    266,
+                    288,
+                    479,
+                    499,
+                    502,
+                    593,
+                    615
+                ],
+                "Despite": [
+                    156,
+                    483
+                ],
+                "contributing": [
+                    157,
+                    484
+                ],
+                "to": [
+                    158,
+                    222,
+                    250,
+                    256,
+                    260,
+                    273,
+                    292,
+                    322,
+                    485,
+                    549,
+                    577,
+                    583,
+                    587,
+                    600,
+                    619,
+                    649
+                ],
+                "greater": [
+                    159,
+                    486
+                ],
+                "gain,": [
+                    161,
+                    488
+                ],
+                "there": [
+                    162,
+                    300,
+                    489,
+                    627
+                ],
+                "necrotizing": [
+                    168,
+                    495
+                ],
+                "enterocolitis": [
+                    169,
+                    496
+                ],
+                "overall.": [
+                    173,
+                    500
+                ],
+                "Breast": [
+                    174,
+                    265,
+                    501,
+                    592
+                ],
+                "fortification": [
+                    176,
+                    282,
+                    503,
+                    609
+                ],
+                "nutrient-enriched": [
+                    178,
+                    284,
+                    505,
+                    611
+                ],
+                "improved": [
+                    180,
+                    507
+                ],
+                "growth": [
+                    181,
+                    295,
+                    305,
+                    508,
+                    622,
+                    632
+                ],
+                "Iron": [
+                    183,
+                    510
+                ],
+                "vitamin": [
+                    185,
+                    212,
+                    512,
+                    539
+                ],
+                "A": [
+                    186,
+                    513
+                ],
+                "supplementation": [
+                    187,
+                    205,
+                    270,
+                    514,
+                    532,
+                    597
+                ],
+                "anemia": [
+                    189,
+                    516
+                ],
+                "rates": [
+                    192,
+                    519
+                ],
+                "(LMIC),": [
+                    193,
+                    520
+                ],
+                "respectively.": [
+                    194,
+                    521
+                ],
+                "also": [
+                    197,
+                    311,
+                    524,
+                    638
+                ],
+                "suggested": [
+                    198,
+                    525
+                ],
+                "benefits": [
+                    200,
+                    527
+                ],
+                "various": [
+                    202,
+                    529
+                ],
+                "different": [
+                    203,
+                    530
+                ],
+                "micronutrient": [
+                    204,
+                    269,
+                    531,
+                    596
+                ],
+                "such": [
+                    207,
+                    534
+                ],
+                "as": [
+                    208,
+                    535
+                ],
+                "zinc,": [
+                    209,
+                    536
+                ],
+                "calcium/phosphorous,": [
+                    210,
+                    537
+                ],
+                "D,": [
+                    213,
+                    540
+                ],
+                "outweigh": [
+                    214,
+                    541
+                ],
+                "risks": [
+                    216,
+                    543
+                ],
+                "since": [
+                    217,
+                    544
+                ],
+                "our": [
+                    218,
+                    545
+                ],
+                "review": [
+                    219,
+                    310,
+                    546,
+                    637
+                ],
+                "demonstrates": [
+                    220,
+                    547
+                ],
+                "little": [
+                    221,
+                    548
+                ],
+                "no": [
+                    223,
+                    550
+                ],
+                "adverse": [
+                    224,
+                    252,
+                    551,
+                    579
+                ],
+                "effects": [
+                    225,
+                    552
+                ],
+                "deriving": [
+                    226,
+                    553
+                ],
+                "from": [
+                    227,
+                    554
+                ],
+                "supplementation,": [
+                    229,
+                    556
+                ],
+                "particularly": [
+                    230,
+                    557
+                ],
+                "breastfed": [
+                    233,
+                    560
+                ],
+                "preterm": [
+                    234,
+                    244,
+                    561,
+                    571
+                ],
+                "and/or": [
+                    235,
+                    562
+                ],
+                "infant.": [
+                    237,
+                    564
+                ],
+                "CONCLUSION:": [
+                    238,
+                    565
+                ],
+                "Early": [
+                    239,
+                    566
+                ],
+                "adequate": [
+                    240,
+                    567
+                ],
+                "support": [
+                    242,
+                    569
+                ],
+                "or": [
+                    245,
+                    283,
+                    572,
+                    610
+                ],
+                "infant": [
+                    247,
+                    574
+                ],
+                "is": [
+                    248,
+                    289,
+                    301,
+                    575,
+                    616,
+                    628
+                ],
+                "paramount": [
+                    249,
+                    576
+                ],
+                "averse": [
+                    251,
+                    578
+                ],
+                "outcomes,": [
+                    254,
+                    581
+                ],
+                "contribute": [
+                    255,
+                    582
+                ],
+                "normal": [
+                    257,
+                    584
+                ],
+                "growth,": [
+                    258,
+                    585
+                ],
+                "resistance": [
+                    259,
+                    586
+                ],
+                "infection,": [
+                    261,
+                    588
+                ],
+                "optimal": [
+                    263,
+                    590
+                ],
+                "development.": [
+                    264,
+                    591
+                ],
+                "reduce": [
+                    274,
+                    601
+                ],
+                "diarrhea": [
+                    275,
+                    602
+                ],
+                "incidence": [
+                    276,
+                    603
+                ],
+                "respectively": [
+                    279,
+                    606
+                ],
+                "while": [
+                    280,
+                    607
+                ],
+                "feed": [
+                    281,
+                    608
+                ],
+                "formula,": [
+                    285,
+                    612
+                ],
+                "when": [
+                    286,
+                    613
+                ],
+                "breast": [
+                    287,
+                    614
+                ],
+                "available,": [
+                    291,
+                    618
+                ],
+                "enhance": [
+                    293,
+                    620
+                ],
+                "better": [
+                    294,
+                    621
+                ],
+                "especially": [
+                    296,
+                    623
+                ],
+                "LMICs": [
+                    298,
+                    318,
+                    625,
+                    645
+                ],
+                "where": [
+                    299,
+                    626
+                ],
+                "population": [
+                    303,
+                    630
+                ],
+                "restriction": [
+                    306,
+                    633
+                ],
+                "stunting.": [
+                    308,
+                    635
+                ],
+                "This": [
+                    309,
+                    636
+                ],
+                "highlights": [
+                    312,
+                    639
+                ],
+                "need": [
+                    313,
+                    640
+                ],
+                "randomized": [
+                    315,
+                    642
+                ],
+                "trials": [
+                    316,
+                    643
+                ],
+                "large": [
+                    320,
+                    647
+                ],
+                "scale": [
+                    321,
+                    648
+                ],
+                "further": [
+                    323,
+                    650
+                ],
+                "strengthen": [
+                    324,
+                    651
+                ],
+                "evidence.": [
+                    326,
+                    653
+                ]
+            },
+            "counts_by_year": [
+                {
+                    "year": 2026,
+                    "cited_by_count": 6
+                },
+                {
+                    "year": 2025,
+                    "cited_by_count": 8
+                }
+            ],
+            "updated_date": "2026-10-24T09:50:30.924529",
+            "created_date": "2025-10-10T00:00:00"
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    },
+    {
+        "scope": "https://api.crossref.org:443",
+        "method": "GET",
+        "path": "/works/10.1159/000542154",
+        "body": "",
+        "status": 200,
+        "response": {
+            "status": "ok",
+            "message-type": "work",
+            "message-version": "1.0.0",
+            "message": {
+                "indexed": {
+                    "date-parts": [
+                        [
+                            2026,
+                            7,
+                            2
+                        ]
+                    ],
+                    "date-time": "2026-07-02T07:54:20Z",
+                    "timestamp": 1782978860685,
+                    "version": "3.54.5"
+                },
+                "reference-count": 38,
+                "publisher": "S. Karger AG",
+                "license": [
+                    {
+                        "start": {
+                            "date-parts": [
+                                [
+                                    2024,
+                                    11,
+                                    26
+                                ]
+                            ],
+                            "date-time": "2024-11-26T00:00:00Z",
+                            "timestamp": 1732579200000
+                        },
+                        "content-version": "vor",
+                        "delay-in-days": 0,
+                        "URL": "https://creativecommons.org/licenses/by-nc/4.0/"
+                    },
+                    {
+                        "start": {
+                            "date-parts": [
+                                [
+                                    2024,
+                                    11,
+                                    26
+                                ]
+                            ],
+                            "date-time": "2024-11-26T00:00:00Z",
+                            "timestamp": 1732579200000
+                        },
+                        "content-version": "tdm",
+                        "delay-in-days": 0,
+                        "URL": "https://creativecommons.org/licenses/by-nc/4.0/"
+                    }
+                ],
+                "content-domain": {
+                    "domain": [],
+                    "crossmark-restriction": false
+                },
+                "short-container-title": [
+                    "Neonatology"
+                ],
+                "abstract": "<jats:p>Introduction: Preterm and low birth weight (LBW) infants are at an increased risk of morbidity and mortality compared with their term counterparts, with more than 20 million LBW infants born each year, the majority in lower middle-income countries (LMICs). Given the increased vulnerability and higher nutritional needs of these infants, optimizing feeding strategies may play a crucial role in improving their health outcomes. Methods: We updated evidence of Every Newborn Series published in The Lancet 2014 by identifying relevant systematic reviews, extracting low-income country (LIC) and LMIC data, and conducting revised meta-analysis for these contexts. Results: We found 15 reviews; the evidence showed that early initiation of enteral feeding reduced neonatal mortality overall, but not in LIC/LMIC settings. Breastfeeding promotion interventions increased the prevalence of early initiation of breastfeeding and exclusive breastfeeding at 3 and 6 months of age in LMIC settings. There was an increased risk of neonatal mortality with formula milk in LIC/LMIC settings. Despite contributing to greater weight gain, there was a higher risk of necrotizing enterocolitis with formula milk overall. Breast milk fortification and nutrient-enriched formula improved growth outcomes. Iron and vitamin A supplementation reduced anemia and mortality rates (LMIC), respectively. The evidence also suggested that benefits of various different micronutrient supplementation interventions such as zinc, calcium/phosphorous, and vitamin D, outweigh the risks since our review demonstrates little to no adverse effects deriving from their supplementation, particularly for a breastfed preterm and/or LBW infant. Conclusion: Early adequate nutritional support of preterm or LBW infant is paramount to averse adverse health outcomes, contribute to normal growth, resistance to infection, and optimal development. Breast milk feeding and micronutrient supplementation are crucial to reduce diarrhea incidence and mortality respectively while feed fortification or nutrient-enriched formula, when breast milk is not available, to enhance better growth especially in LMICs where there is higher population of growth restriction and stunting. This review also highlights need for randomized trials in LMICs at large scale to further strengthen the evidence. </jats:p>",
+                "DOI": "10.1159/000542154",
+                "type": "journal-article",
+                "created": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            26
+                        ]
+                    ],
+                    "date-time": "2024-11-26T17:02:54Z",
+                    "timestamp": 1732640574000
+                },
+                "page": "1-15",
+                "source": "Crossref",
+                "is-referenced-by-count": 12,
+                "title": [
+                    "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries"
+                ],
+                "prefix": "10.1159",
+                "author": [
+                    {
+                        "ORCID": "https://orcid.org/0009-0008-3092-6441",
+                        "authenticated-orcid": false,
+                        "given": "Maha",
+                        "family": "Azhar",
+                        "sequence": "first",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "ORCID": "https://orcid.org/0009-0002-9692-1068",
+                        "authenticated-orcid": false,
+                        "given": "Rahima",
+                        "family": "Yasin",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "ORCID": "https://orcid.org/0009-0007-0770-1124",
+                        "authenticated-orcid": false,
+                        "given": "Sawera",
+                        "family": "Hanif",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Sharib Afzal",
+                        "family": "Bughio",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "ORCID": "https://orcid.org/0000-0002-2966-7162",
+                        "authenticated-orcid": false,
+                        "given": "Jai K.",
+                        "family": "Das",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    },
+                    {
+                        "ORCID": "https://orcid.org/0000-0003-0637-599X",
+                        "authenticated-orcid": false,
+                        "given": "Zulfiqar A.",
+                        "family": "Bhutta",
+                        "sequence": "additional",
+                        "affiliation": [],
+                        "role": [
+                            {
+                                "vocabulary": "crossref",
+                                "role": "author"
+                            }
+                        ]
+                    }
+                ],
+                "member": "127",
+                "published-online": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            26
+                        ]
+                    ]
+                },
+                "reference": [
+                    {
+                        "key": "ref1",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/S2214-109X(18)30565-5"
+                    },
+                    {
+                        "key": "ref2",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/j.vaccine.2017.01.049"
+                    },
+                    {
+                        "key": "ref3",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/S0140-6736(05)71048-5"
+                    },
+                    {
+                        "key": "ref4",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1056/NEJMra0708473"
+                    },
+                    {
+                        "key": "ref5",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/S0140-6736(16)31593-8"
+                    },
+                    {
+                        "key": "ref6",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.4314/ejhs.v29i6.4"
+                    },
+                    {
+                        "key": "ref7",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.4103/npmj.npmj_294_20"
+                    },
+                    {
+                        "key": "ref8",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.3390/nu7010423"
+                    },
+                    {
+                        "key": "ref9",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.3389/fnut.2017.00020"
+                    },
+                    {
+                        "key": "ref10",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.7759/cureus.43202"
+                    },
+                    {
+                        "key": "ref11",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1136/jech.26.1.1"
+                    },
+                    {
+                        "key": "ref12",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.3345/cep.2021.00570"
+                    },
+                    {
+                        "key": "ref13",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/0140-6736(92)91329-7"
+                    },
+                    {
+                        "key": "ref14",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.3390/nu15214644"
+                    },
+                    {
+                        "key": "ref15",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/j.jped.2023.08.007"
+                    },
+                    {
+                        "key": "ref16",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/S0140-6736(14)60792-3"
+                    },
+                    {
+                        "key": "ref17",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092E"
+                    },
+                    {
+                        "key": "ref18",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092F"
+                    },
+                    {
+                        "key": "ref19",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092D"
+                    },
+                    {
+                        "key": "ref20",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092H"
+                    },
+                    {
+                        "key": "ref21",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.3390/nu12030722"
+                    },
+                    {
+                        "key": "ref22",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092G"
+                    },
+                    {
+                        "key": "ref23",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092M"
+                    },
+                    {
+                        "key": "ref24",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092L"
+                    },
+                    {
+                        "key": "ref25",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092K"
+                    },
+                    {
+                        "key": "ref26",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092I"
+                    },
+                    {
+                        "key": "ref27",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2022-057092N"
+                    },
+                    {
+                        "key": "ref28",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1159/000521275"
+                    },
+                    {
+                        "key": "ref29",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/14651858.CD002972.pub3"
+                    },
+                    {
+                        "key": "ref30",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/14651858.CD002971.pub5"
+                    },
+                    {
+                        "key": "ref31",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/14651858.CD000343.pub4"
+                    },
+                    {
+                        "key": "ref32",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1002/14651858.CD004204.pub3"
+                    },
+                    {
+                        "key": "ref33",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1136/fn.80.3.f188"
+                    },
+                    {
+                        "key": "ref34",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.108.2.e35"
+                    },
+                    {
+                        "key": "ref35",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1038/sj.ejcn.1602667"
+                    },
+                    {
+                        "key": "ref36",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1038/s41390-019-0695-y"
+                    },
+                    {
+                        "key": "ref37",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1542/peds.2018-2352"
+                    },
+                    {
+                        "key": "ref38",
+                        "doi-asserted-by": "publisher",
+                        "DOI": "10.1016/j.clnu.2021.07.005"
+                    }
+                ],
+                "container-title": [
+                    "Neonatology"
+                ],
+                "original-title": [],
+                "language": "en",
+                "link": [
+                    {
+                        "URL": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                        "content-type": "application/pdf",
+                        "content-version": "vor",
+                        "intended-application": "text-mining"
+                    },
+                    {
+                        "URL": "https://karger.com/neo/article-pdf/doi/10.1159/000542154/4304887/000542154.pdf",
+                        "content-type": "unspecified",
+                        "content-version": "vor",
+                        "intended-application": "similarity-checking"
+                    }
+                ],
+                "deposited": {
+                    "date-parts": [
+                        [
+                            2025,
+                            4,
+                            23
+                        ]
+                    ],
+                    "date-time": "2025-04-23T14:56:59Z",
+                    "timestamp": 1745420219000
+                },
+                "score": 1,
+                "resource": {
+                    "primary": {
+                        "URL": "https://karger.com/article/doi/10.1159/000542154"
+                    }
+                },
+                "subtitle": [],
+                "short-title": [],
+                "issued": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            26
+                        ]
+                    ]
+                },
+                "references-count": 38,
+                "URL": "https://doi.org/10.1159/000542154",
+                "archive": [
+                    "Portico"
+                ],
+                "relation": {
+                    "is-supplemented-by": [
+                        {
+                            "id-type": "doi",
+                            "id": "10.6084/m9.figshare.27289857",
+                            "asserted-by": "subject"
+                        }
+                    ]
+                },
+                "ISSN": [
+                    "1661-7800",
+                    "1661-7819"
+                ],
+                "issn-type": [
+                    {
+                        "value": "1661-7800",
+                        "type": "print"
+                    },
+                    {
+                        "value": "1661-7819",
+                        "type": "electronic"
+                    }
+                ],
+                "subject": [],
+                "published": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            26
+                        ]
+                    ]
+                }
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    }
+]

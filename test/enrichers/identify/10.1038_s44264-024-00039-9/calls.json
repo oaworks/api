@@ -1,0 +1,1853 @@
+[
+  {
+    "call": "src.crossref.works",
+    "args": [
+      "10.1038/s44264-024-00039-9"
+    ]
+  },
+  {
+    "call": "src.crossref.works",
+    "args": [
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              10,
+              21
+            ]
+          ],
+          "date-time": "2026-10-21T22:48:45Z",
+          "timestamp": 1792622925060,
+          "version": "4.5.0"
+        },
+        "reference-count": 66,
+        "publisher": "Springer Science and Business Media LLC",
+        "issue": "1",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2024,
+                  12,
+                  31
+                ]
+              ],
+              "date-time": "2024-12-31T00:00:00Z",
+              "timestamp": 1735603200000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2024,
+                  12,
+                  31
+                ]
+              ],
+              "date-time": "2024-12-31T00:00:00Z",
+              "timestamp": 1735603200000
+            },
+            "content-version": "vor",
+            "delay-in-days": 0,
+            "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+          }
+        ],
+        "funder": [
+          {
+            "DOI": "10.13039/501100015815",
+            "name": "CGIAR",
+            "doi-asserted-by": "crossref",
+            "id": [
+              {
+                "id": "10.13039/501100015815",
+                "id-type": "DOI",
+                "asserted-by": "crossref"
+              }
+            ]
+          }
+        ],
+        "content-domain": {
+          "domain": [
+            "link.springer.com"
+          ],
+          "crossmark-restriction": false
+        },
+        "short-container-title": [
+          "npj Sustain. Agric."
+        ],
+        "DOI": "10.1038/s44264-024-00039-9",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              31
+            ]
+          ],
+          "date-time": "2024-12-31T07:17:59Z",
+          "timestamp": 1735629479000
+        },
+        "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+        "source": "Crossref",
+        "is-referenced-by-count": 10,
+        "title": [
+          "Yield gap decomposition: quantifying factors limiting soybean yield in Southern Africa"
+        ],
+        "prefix": "10.1038",
+        "volume": "2",
+        "author": [
+          {
+            "given": "John Okoth",
+            "family": "Omondi",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "John Okoth Omondi"
+          },
+          {
+            "given": "Mazvita Sheila",
+            "family": "Chiduwa",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Mazvita Sheila Chiduwa"
+          },
+          {
+            "given": "Stephen",
+            "family": "Kyei-Boahen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Stephen Kyei-Boahen"
+          },
+          {
+            "given": "Patricia",
+            "family": "Masikati",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Patricia Masikati"
+          },
+          {
+            "given": "Isaiah",
+            "family": "Nyagumbo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Isaiah Nyagumbo"
+          }
+        ],
+        "member": "297",
+        "published-online": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              31
+            ]
+          ]
+        },
+        "reference": [
+          {
+            "key": "39_CR1",
+            "doi-asserted-by": "publisher",
+            "first-page": "1185",
+            "DOI": "10.1002/saj2.20241",
+            "volume": "85",
+            "author": "IV Agomoh",
+            "year": "2021",
+            "unstructured": "Agomoh, I. V., Drury, C. F., Yang, X., Phillips, L. A. & Reynolds, W. D. Crop rotation enhances soybean yields and soil health indicators. Soil Sci. Soc. Am. J. 85, 1185–1195 (2021).",
+            "journal-title": "Soil Sci. Soc. Am. J."
+          },
+          {
+            "key": "39_CR2",
+            "first-page": "41",
+            "volume": "4",
+            "author": "W Ali",
+            "year": "2020",
+            "unstructured": "Ali, W., Ahmad, M. M., Iftikhar, F., Qureshi, M. & Ceyhan, A. Nutritive potentials of soybean and its significance for humans health and animal production: a review. Eurasian J. Food Sci. Technol. 4, 41–53 (2020).",
+            "journal-title": "Eurasian J. Food Sci. Technol."
+          },
+          {
+            "key": "39_CR3",
+            "doi-asserted-by": "publisher",
+            "first-page": "104631",
+            "DOI": "10.1016/j.worlddev.2019.104631",
+            "volume": "124",
+            "author": "AH Tufa",
+            "year": "2019",
+            "unstructured": "Tufa, A. H. et al. The productivity and income effects of adoption of improved soybean varieties and agronomic practices in Malawi. World Dev. 124, 104631 (2019).",
+            "journal-title": "World Dev."
+          },
+          {
+            "key": "39_CR4",
+            "doi-asserted-by": "publisher",
+            "first-page": "176",
+            "DOI": "10.1111/ppa.12457",
+            "volume": "65",
+            "author": "HM Murithi",
+            "year": "2016",
+            "unstructured": "Murithi, H. M., Beed, F., Tukamuhabwa, P., Thomma, B. P. H. J. & Joosten, M. H. A. J. Soybean production in eastern and southern Africa and threat of yield loss due to soybean rust caused by Phakopsora pachyrhizi. Plant Pathol. 65, 176–188 (2016).",
+            "journal-title": "Plant Pathol."
+          },
+          {
+            "key": "39_CR5",
+            "doi-asserted-by": "publisher",
+            "first-page": "1",
+            "DOI": "10.3389/fagro.2023.1219490",
+            "volume": "5",
+            "author": "JO Omondi",
+            "year": "2023",
+            "unstructured": "Omondi, J. O. et al. Closing the yield gap of soybean (Glycine max (L.) Merril) in Southern Africa: a case of Malawi, Zambia, and Mozambique. Front. Agron. 5, 1–14 (2023).",
+            "journal-title": "Front. Agron."
+          },
+          {
+            "key": "39_CR6",
+            "unstructured": "AGRA. Africa Agriculture Status Report: The Business of Smallholder Agriculture in Sub-Saharan Africa. Alliance for a Green Revolution in Africa https://agra.org/aasr2017/preface/ (2017)."
+          },
+          {
+            "key": "39_CR7",
+            "doi-asserted-by": "publisher",
+            "first-page": "396",
+            "DOI": "10.1017/S0014479716000430",
+            "volume": "53",
+            "author": "D Van Vugt",
+            "year": "2017",
+            "unstructured": "Van Vugt, D., Franke, A. C. & Giller, K. E. Participatory research to close the soybean yield gap on smallholder farms in Malawi. Exp. Agric. 53, 396–415 (2017).",
+            "journal-title": "Exp. Agric."
+          },
+          {
+            "key": "39_CR8",
+            "unstructured": "Grant, W., Wolfaardt, A. & Louw, A. Maize Value Chain in the SADC Region. A technical report by AECOM International Development. USAID Contract No. 674-C-00-10-00075-00 (2012)."
+          },
+          {
+            "key": "39_CR9",
+            "doi-asserted-by": "publisher",
+            "first-page": "536",
+            "DOI": "10.1080/03066150.2021.1890042",
+            "volume": "49",
+            "author": "J Jakobsen",
+            "year": "2022",
+            "unstructured": "Jakobsen, J. & Westengen, O. T. The imperial maize assemblage: maize dialectics in Malawi and India. J. Peasant Stud. 49, 536–560 (2022).",
+            "journal-title": "J. Peasant Stud."
+          },
+          {
+            "key": "39_CR10",
+            "doi-asserted-by": "publisher",
+            "first-page": "226",
+            "DOI": "10.1016/j.cj.2018.03.006",
+            "volume": "6",
+            "author": "DM Khojely",
+            "year": "2018",
+            "unstructured": "Khojely, D. M., Ibrahim, S. E., Sapey, E. & Han, T. History, current status, and prospects of soybean production and research in sub-Saharan Africa. Crop J. 6, 226–235 (2018).",
+            "journal-title": "Crop J."
+          },
+          {
+            "key": "39_CR11",
+            "doi-asserted-by": "publisher",
+            "first-page": "373",
+            "DOI": "10.1111/pce.13466",
+            "volume": "42",
+            "author": "CH Foyer",
+            "year": "2019",
+            "unstructured": "Foyer, C. H. et al. Modelling predicts that soybean is poised to dominate crop production across Africa. Plant, Cell Environ. 42, 373–385 (2019).",
+            "journal-title": "Plant, Cell Environ."
+          },
+          {
+            "key": "39_CR12",
+            "unstructured": "Nsomba, G., Roberts, S., Tshabalala, N. & Manjengwa, E. Assessing Agriculture & Food Markets in Eastern and Southern Africa: An Agenda for Regional Competition Enforcement. CCRED African Market Observatory Working Paper (2022)."
+          },
+          {
+            "key": "39_CR13",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Ncube, P., Roberts, S., Zengeni, T. & Samboko, P. C. Identifying Growth Opportunities in the Southern African Development Community through Regional Value Chains: The Case of the Animal Feed to Poultry Value Chain. CCRED Working Paper No. 8/2016, WIDER Working Paper 2017/4. (2017).",
+            "DOI": "10.35188/UNU-WIDER/2017/228-1"
+          },
+          {
+            "key": "39_CR14",
+            "doi-asserted-by": "publisher",
+            "first-page": "234",
+            "DOI": "10.1017/S1742170512000178",
+            "volume": "28",
+            "author": "WG Mhango",
+            "year": "2012",
+            "unstructured": "Mhango, W. G., Snapp, S. S. & Phiri, G. Y. K. Opportunities and constraints to legume diversification for sustainable maize production on smallholder farms in Malawi. Renew. Agric. Food Syst. 28, 234–244 (2012).",
+            "journal-title": "Renew. Agric. Food Syst."
+          },
+          {
+            "key": "39_CR15",
+            "first-page": "084067",
+            "volume": "16",
+            "author": "LLR Renwick",
+            "year": "2021",
+            "unstructured": "Renwick, L. L. R. et al. Long-term crop rotation diversification enhances maize drought resistance through soil organic matter. Environ. Res. 16, 084067 (2021).",
+            "journal-title": "Environ. Res."
+          },
+          {
+            "key": "39_CR16",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Siamabele, B. The significance of soybean production in the face of changing climates in Africa. Cogent Food Agric. 7, 1933745 (2021).",
+            "DOI": "10.1080/23311932.2021.1933745"
+          },
+          {
+            "key": "39_CR17",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Kolapo, A. L. Soybean: Africa’s potential Cinderella food crop. in Soybean - biochemistry, chemistry and physiology (ed. Ng, T.-B.) 642 (Intech, 2011).",
+            "DOI": "10.5772/15527"
+          },
+          {
+            "key": "39_CR18",
+            "doi-asserted-by": "publisher",
+            "first-page": "727021",
+            "DOI": "10.3389/fpls.2021.727021",
+            "volume": "12",
+            "author": "IA Ciampitti",
+            "year": "2021",
+            "unstructured": "Ciampitti, I. A. et al. Revisiting biological nitrogen fixation dynamics in soybeans. Front. Plant Sci. 12, 727021 (2021).",
+            "journal-title": "Front. Plant Sci."
+          },
+          {
+            "key": "39_CR19",
+            "doi-asserted-by": "publisher",
+            "first-page": "2951",
+            "DOI": "10.1002/csc2.20317",
+            "volume": "60",
+            "author": "PM Matova",
+            "year": "2020",
+            "unstructured": "Matova, P. M., Kamutando, CasperN., NKutywayo, D., Gutsa, F. & Labuschagne, M. T. Fall-armyworm invasion, control practices and resistance breeding in Sub-Saharan Africa. Crop Sci. 60, 2951–2970 (2020).",
+            "journal-title": "Crop Sci."
+          },
+          {
+            "key": "39_CR20",
+            "doi-asserted-by": "publisher",
+            "first-page": "2513",
+            "DOI": "10.2134/agronj2018.02.0110",
+            "volume": "110",
+            "author": "G Hailu",
+            "year": "2018",
+            "unstructured": "Hailu, G., Niassy, S., Zeyaur, K. R., Ochatum, N. & Subramanian, S. Maize–legume intercropping and push–pull for management of fall armyworm, stemborers, and striga in Uganda. Agron. J. 110, 2513–2522 (2018).",
+            "journal-title": "Agron. J."
+          },
+          {
+            "key": "39_CR21",
+            "doi-asserted-by": "publisher",
+            "first-page": "98",
+            "DOI": "10.1016/j.foodpol.2014.03.001",
+            "volume": "48",
+            "author": "M Muyanga",
+            "year": "2014",
+            "unstructured": "Muyanga, M. & Jayne, T. S. Effects of rising rural population density on smallholder agriculture in Kenya. Food Policy 48, 98–113 (2014).",
+            "journal-title": "Food Policy"
+          },
+          {
+            "key": "39_CR22",
+            "doi-asserted-by": "publisher",
+            "first-page": "18",
+            "DOI": "10.1016/j.foodpol.2014.05.005",
+            "volume": "48",
+            "author": "DD Headey",
+            "year": "2014",
+            "unstructured": "Headey, D. D. & Jayne, T. S. Adaptation to land constraints: Is Africa different? Food Policy 48, 18–33 (2014).",
+            "journal-title": "Food Policy"
+          },
+          {
+            "key": "39_CR23",
+            "doi-asserted-by": "publisher",
+            "first-page": "66",
+            "DOI": "10.1016/j.foodpol.2014.03.002",
+            "volume": "48",
+            "author": "JW Mellor",
+            "year": "2014",
+            "unstructured": "Mellor, J. W. High rural population density Africa – What are the growth requirements and who participates? Food Policy 48, 66–75 (2014).",
+            "journal-title": "Food Policy"
+          },
+          {
+            "key": "39_CR24",
+            "doi-asserted-by": "publisher",
+            "first-page": "4",
+            "DOI": "10.1016/j.fcr.2012.09.009",
+            "volume": "143",
+            "author": "MK Van Ittersum",
+            "year": "2013",
+            "unstructured": "Van Ittersum, M. K. et al. Yield gap analysis with local to global relevance-A review. F. Crop. Res. 143, 4–17 (2013).",
+            "journal-title": "F. Crop. Res."
+          },
+          {
+            "key": "39_CR25",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Silva, J. V. et al. Narrowing maize yield gaps across smallholder farming systems in Zambia: what interventions, where, and for whom? Agron. Sustain. Dev. 43, 26 (2023).",
+            "DOI": "10.1007/s13593-023-00872-1"
+          },
+          {
+            "key": "39_CR26",
+            "doi-asserted-by": "publisher",
+            "first-page": "126795",
+            "DOI": "10.1016/j.eja.2023.126795",
+            "volume": "145",
+            "author": "JE Minussi Winck",
+            "year": "2023",
+            "unstructured": "Minussi Winck, J. E. et al. Decomposition of yield gap of soybean in environment × genetics × management in Southern Brazil. Eur. J. Agron. 145, 126795 (2023).",
+            "journal-title": "Eur. J. Agron."
+          },
+          {
+            "key": "39_CR27",
+            "first-page": "199",
+            "volume": "6",
+            "author": "W Mbanya",
+            "year": "2011",
+            "unstructured": "Mbanya, W. Assessment of the constraints in soybean production: a case of Northern Region, Ghana. J. Dev. Sustain. Agric. 6, 199–214 (2011).",
+            "journal-title": "J. Dev. Sustain. Agric."
+          },
+          {
+            "key": "39_CR28",
+            "doi-asserted-by": "publisher",
+            "first-page": "109365",
+            "DOI": "10.1016/j.fcr.2024.109365",
+            "volume": "311",
+            "author": "C Miti",
+            "year": "2024",
+            "unstructured": "Miti, C., Milne, A. E., Giller, K. E. & Lark, R. M. The concepts and quantification of yield gap using boundary lines. A review. F. Crop. Res. 311, 109365 (2024).",
+            "journal-title": "F. Crop. Res."
+          },
+          {
+            "key": "39_CR29",
+            "doi-asserted-by": "publisher",
+            "first-page": "455",
+            "DOI": "10.1111/pbr.12682",
+            "volume": "138",
+            "author": "G Chigeza",
+            "year": "2019",
+            "unstructured": "Chigeza, G. et al. Public sector soybean (Glycine max) breeding: advances in cultivar development in the African tropics. Plant Breed 138, 455–464 (2019).",
+            "journal-title": "Plant Breed"
+          },
+          {
+            "key": "39_CR30",
+            "unstructured": "Abate, T. Four Seasons of Learning and Engaging Smallholder Farmers: Progress of Phase 1. (Springer Nature, 2012)."
+          },
+          {
+            "key": "39_CR31",
+            "doi-asserted-by": "publisher",
+            "unstructured": "Rittler, L. & Bykova, O. Water use and irrigation in soybean. Legum. Transl. 221–255 (22022) https://doi.org/10.1002/9780470751114.ch10.",
+            "DOI": "10.1002/9780470751114.ch10"
+          },
+          {
+            "key": "39_CR32",
+            "doi-asserted-by": "publisher",
+            "first-page": "e12671",
+            "DOI": "10.7717/peerj.12671",
+            "volume": "10",
+            "author": "S Adjei-Nsiah",
+            "year": "2022",
+            "unstructured": "Adjei-Nsiah, S., Martei, D., Yakubu, A. & Ulzen, J. Soybean (Glycine max L. Merrill) responds to phosphorus application and rhizobium inoculation on Acrisols of the semi-deciduous forest agro-ecological zone of Ghana. PeerJ 10, e12671 (2022).",
+            "journal-title": "PeerJ"
+          },
+          {
+            "key": "39_CR33",
+            "doi-asserted-by": "publisher",
+            "first-page": "103816",
+            "DOI": "10.1016/j.envexpbot.2019.103816",
+            "volume": "166",
+            "author": "J He",
+            "year": "2019",
+            "unstructured": "He, J. et al. Phosphorus application increases root growth, improves daily water use during the reproductive stage, and increases grain yield in soybean subjected to water shortage. Environ. Exp. Bot. 166, 103816 (2019).",
+            "journal-title": "Environ. Exp. Bot."
+          },
+          {
+            "key": "39_CR34",
+            "doi-asserted-by": "publisher",
+            "first-page": "126069",
+            "DOI": "10.1016/j.eja.2020.126069",
+            "volume": "116",
+            "author": "JF Briat",
+            "year": "2020",
+            "unstructured": "Briat, J. F., Gojon, A., Plassard, C., Rouached, H. & Lemaire, G. Reappraisal of the central role of soil nutrient availability in nutrient management in light of recent advances in plant nutrition at crop and molecular levels. Eur. J. Agron. 116, 126069 (2020).",
+            "journal-title": "Eur. J. Agron."
+          },
+          {
+            "key": "39_CR35",
+            "unstructured": "Viano, A. Gene editing solution to reducing losses due to soybean rust. 12 https://zodiakmalawi.com/70-special-reports/6471-gene-editing-solution-to-reducing-losses-due-to-soybean-rust#:~:text=Despite its huge potential%2C the,majority farmers in the cold. (2023)."
+          },
+          {
+            "key": "39_CR36",
+            "doi-asserted-by": "publisher",
+            "first-page": "162",
+            "DOI": "10.1094/PDIS-93-2-0162",
+            "volume": "93",
+            "author": "X Li",
+            "year": "2009",
+            "unstructured": "Li, X. & Yang, X. B. Similarity, pattern, and grouping of soybean fungal diseases in the United States: implications for the risk of soybean rust. Plant Dis. 93, 162–169 (2009).",
+            "journal-title": "Plant Dis."
+          },
+          {
+            "key": "39_CR37",
+            "doi-asserted-by": "publisher",
+            "first-page": "669",
+            "DOI": "10.1094/PD-89-0669",
+            "volume": "89",
+            "author": "C Levy",
+            "year": "2005",
+            "unstructured": "Levy, C. Epidemiology and chemical control of soybean rust in southern Africa. Plant Dis. 89, 669–674 (2005).",
+            "journal-title": "Plant Dis."
+          },
+          {
+            "key": "39_CR38",
+            "unstructured": "Diao, X., Silver, J. & Takeshima, H. Agricultural Mechanization and Agricultural Transformation. African Transformation Report 2016: Transforming Africa’s Agriculture. Joint research between: African Center for Economic Transformation (ACET) and Japan International Cooperation Agency Research institute (JICA-RI). (2016)."
+          },
+          {
+            "key": "39_CR39",
+            "doi-asserted-by": "publisher",
+            "unstructured": "Meyer, F. et al. Modelling Soybean Markets in Eastern and Southern Africa. https://ec.europa.eu/jrchttps://doi.org/10.2760/20598 (2018).",
+            "DOI": "10.2760/20598"
+          },
+          {
+            "key": "39_CR40",
+            "first-page": "36",
+            "volume": "13",
+            "author": "VAL Neto",
+            "year": "2021",
+            "unstructured": "Neto, V. A. L. et al. Fungicide management in the Asian soybean rust. Rev. Agrogeoambiental 13, 36–46 (2021).",
+            "journal-title": "Rev. Agrogeoambiental"
+          },
+          {
+            "key": "39_CR41",
+            "doi-asserted-by": "publisher",
+            "first-page": "271",
+            "DOI": "10.1007/s10453-007-9073-z",
+            "volume": "23",
+            "author": "SA Isard",
+            "year": "2007",
+            "unstructured": "Isard, S. A., Russo, J. M. & Ariatti, A. The integrated aerobiology modeling system applied to the spread of soybean rust into the Ohio River valley during September 2006. Aerobiologia 23, 271–282 (2007).",
+            "journal-title": "Aerobiologia"
+          },
+          {
+            "key": "39_CR42",
+            "doi-asserted-by": "publisher",
+            "first-page": "377",
+            "DOI": "10.1007/s10658-008-9374-2",
+            "volume": "123",
+            "author": "X Li",
+            "year": "2009",
+            "unstructured": "Li, X., Yang, X. & Mo, J. Estimation of soybean rust uredospore terminal velocity, dry deposition, and the wet deposition associated with rainfall. Eur. J. Plant Pathol. 123, 377–386 (2009).",
+            "journal-title": "Eur. J. Plant Pathol."
+          },
+          {
+            "key": "39_CR43",
+            "doi-asserted-by": "crossref",
+            "first-page": "1",
+            "DOI": "10.3389/fmicb.2023.1075575",
+            "volume": "14",
+            "author": "MM Hossain",
+            "year": "2023",
+            "unstructured": "Hossain, M. M. et al. Understanding Phakopsora pachyrhizi in soybean: comprehensive insights, threats, and interventions from the Asian perspective. Front. Microbiol. 14, 1–20 (2023).",
+            "journal-title": "Front. Microbiol."
+          },
+          {
+            "key": "39_CR44",
+            "first-page": "110",
+            "volume": "13",
+            "author": "EM Reis",
+            "year": "2021",
+            "unstructured": "Reis, E. M., Guerra, W. D., Zanatta, M. & Zambolim, L. An overview of the epidemiology of Phakopsora pachyrhizi in the State of Mato Grosso, Brazil. J. Agric. Sci. 13, 110 (2021).",
+            "journal-title": "J. Agric. Sci."
+          },
+          {
+            "key": "39_CR45",
+            "doi-asserted-by": "publisher",
+            "first-page": "1887",
+            "DOI": "10.1080/01904167.2020.1750648",
+            "volume": "43",
+            "author": "NT Harre",
+            "year": "2020",
+            "unstructured": "Harre, N. T. & Young, B. G. Early-season nutrient competition between weeds and soybean. J. Plant Nutr. 43, 1887–1906 (2020).",
+            "journal-title": "J. Plant Nutr."
+          },
+          {
+            "key": "39_CR46",
+            "doi-asserted-by": "publisher",
+            "first-page": "1",
+            "DOI": "10.1093/jis/5.1.25",
+            "volume": "5",
+            "author": "JP Michaud",
+            "year": "2005",
+            "unstructured": "Michaud, J. P. & Grant, A. K. The biology and behavior of the longhorned beetle, Dectes texanus on sunflower and soybean. J. Insect Sci. 5, 1–15 (2005).",
+            "journal-title": "J. Insect Sci."
+          },
+          {
+            "key": "39_CR47",
+            "doi-asserted-by": "publisher",
+            "first-page": "449",
+            "DOI": "10.1111/aen.12208",
+            "volume": "55",
+            "author": "K Andrade",
+            "year": "2016",
+            "unstructured": "Andrade, K. et al. Bioecological characteristics of Chrysodeixis includens (Lepidoptera: Noctuidae) fed on different hosts. Austral Entomol. 55, 449–454 (2016).",
+            "journal-title": "Austral Entomol."
+          },
+          {
+            "key": "39_CR48",
+            "doi-asserted-by": "publisher",
+            "first-page": "57",
+            "DOI": "10.26480/asm.02.2020.57.60",
+            "volume": "4",
+            "author": "C Pant",
+            "year": "2020",
+            "unstructured": "Pant, C. & Sah, S. K. Managing plant population and competition in field crops. Acta Sci. Malaysia 4, 57–60 (2020).",
+            "journal-title": "Acta Sci. Malaysia"
+          },
+          {
+            "key": "39_CR49",
+            "doi-asserted-by": "publisher",
+            "first-page": "833",
+            "DOI": "10.1111/1365-2435.12081",
+            "volume": "27",
+            "author": "JM Craine",
+            "year": "2013",
+            "unstructured": "Craine, J. M. & Dybzinski, R. Mechanisms of plant competition for nutrients, water and light. Funct. Ecol. 27, 833–840 (2013).",
+            "journal-title": "Funct. Ecol."
+          },
+          {
+            "key": "39_CR50",
+            "doi-asserted-by": "publisher",
+            "first-page": "761121",
+            "DOI": "10.3389/fpls.2022.761121",
+            "volume": "13",
+            "author": "SJ Haarhoff",
+            "year": "2022",
+            "unstructured": "Haarhoff, S. J. & Swanepoel, P. A. Plant population and row spacing affects growth and yield of rainfed maize in semi-arid environments. Front. Plant Sci. 13, 761121 (2022).",
+            "journal-title": "Front. Plant Sci."
+          },
+          {
+            "key": "39_CR51",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.14393/BJ-v37n0a2021-53612",
+            "volume": "37",
+            "author": "M Silva",
+            "year": "2021",
+            "unstructured": "Silva, M. et al. Increasing population density reduces soybean yield components and productivity. Biosci. J. 37, e37042 (2021).",
+            "journal-title": "Biosci. J."
+          },
+          {
+            "key": "39_CR52",
+            "doi-asserted-by": "publisher",
+            "first-page": "349",
+            "DOI": "10.1017/S0021859621000617",
+            "volume": "159",
+            "author": "CEN Savala",
+            "year": "2021",
+            "unstructured": "Savala, C. E. N., Wiredu, A. N., Okoth, J. O. & Kyei-Boahen, S. Inoculant, nitrogen and phosphorus improves photosynthesis and water-use efficiency in soybean production. J. Agric. Sci. 159, 349–362 (2021).",
+            "journal-title": "J. Agric. Sci."
+          },
+          {
+            "key": "39_CR53",
+            "doi-asserted-by": "publisher",
+            "unstructured": "Kananji, G. A. D. et al. A Guide to Soybean Production in Malawi. https://doi.org/10.13140/2.1.4982.2723 (2013).",
+            "DOI": "10.13140/2.1.4982.2723"
+          },
+          {
+            "key": "39_CR54",
+            "unstructured": "Ministry of Agriculture. Enhanced Smallholder Agribusiness Promotion Programme: Soyabeans Production Manual. https://www.ifad.org/en/web/operations/project/id/2000001405/country/zambia (2019)."
+          },
+          {
+            "key": "39_CR55",
+            "unstructured": "Malita, C. et al. Feed the Future Mozambique Improved Seeds for Better Agriculture (SEMEAR). https://pdf.usaid.gov/pdf_docs/PA00WDS4.pdf (2019)."
+          },
+          {
+            "key": "39_CR56",
+            "doi-asserted-by": "publisher",
+            "first-page": "1",
+            "DOI": "10.1017/S0960258509990213",
+            "volume": "20",
+            "author": "M Nagel",
+            "year": "2010",
+            "unstructured": "Nagel, M. & Börner, A. The longevity of crop seeds stored under ambient conditions. Seed Sci. Res. 20, 1–12 (2010).",
+            "journal-title": "Seed Sci. Res."
+          },
+          {
+            "key": "39_CR57",
+            "doi-asserted-by": "publisher",
+            "first-page": "125972",
+            "DOI": "10.1016/j.eja.2019.125972",
+            "volume": "113",
+            "author": "JR Lamichhane",
+            "year": "2020",
+            "unstructured": "Lamichhane, J. R. et al. Analysis of soybean germination, emergence, and prediction of a possible northward establishment of the crop under climate change. Eur. J. Agron. 113, 125972 (2020).",
+            "journal-title": "Eur. J. Agron."
+          },
+          {
+            "key": "39_CR58",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Bationo, A. et al. Fighting Poverty in Sub-Saharan Africa: The Multiple Roles of Legumes in Integrated Soil Fertility Management. (Springer Dordrecht, 2011).",
+            "DOI": "10.1007/978-94-007-1536-3"
+          },
+          {
+            "key": "39_CR59",
+            "doi-asserted-by": "publisher",
+            "first-page": "106583",
+            "DOI": "10.1016/j.agee.2019.106583",
+            "volume": "284",
+            "author": "B Vanlauwe",
+            "year": "2019",
+            "unstructured": "Vanlauwe, B., Hungria, M., Kanampiu, F. & Giller, K. E. The role of legumes in the sustainable intensification of African smallholder agriculture: lessons learnt and challenges for the future. Agric. Ecosyst. Environ. 284, 106583 (2019).",
+            "journal-title": "Agric. Ecosyst. Environ."
+          },
+          {
+            "key": "39_CR60",
+            "doi-asserted-by": "publisher",
+            "first-page": "226",
+            "DOI": "10.1017/S0014479716000764",
+            "volume": "55",
+            "author": "A Farrow",
+            "year": "2019",
+            "unstructured": "Farrow, A. et al. From best fit technologies to best fit scaling: Incorporating and evaluating factors affecting the adoption of grain legumes in Sub-Saharan Africa. Exp. Agric. 55, 226–251 (2019).",
+            "journal-title": "Exp. Agric."
+          },
+          {
+            "key": "39_CR61",
+            "first-page": "121",
+            "volume": "22",
+            "author": "AL Cortelazzo",
+            "year": "2005",
+            "unstructured": "Cortelazzo, A. L., Coutinho, J. & Granjeiro, P. A. Storage and ageing of french beans (Phaseolus vulgaris L.): effect on seed viability and vigor. Braz. J. Morphol. Sci 22, 121–128 (2005).",
+            "journal-title": "Braz. J. Morphol. Sci"
+          },
+          {
+            "key": "39_CR62",
+            "unstructured": "Kindie, T., Tesfaye, S., Lulseged, T., Gizaw, D. & Wuletawu, A. Crop Cut Surveys Yield Gap Decomposition Add-on. Excell. Agron. Initiat. CGIAR. (2023)."
+          },
+          {
+            "key": "39_CR63",
+            "unstructured": "ODK. Collect data anywhere. at https://getodk.org/ (2020)."
+          },
+          {
+            "key": "39_CR64",
+            "unstructured": "ONA. Where need is greatest, using data to transform. at https://ona.io/home/ (2024)."
+          },
+          {
+            "key": "39_CR65",
+            "doi-asserted-by": "publisher",
+            "first-page": "64",
+            "DOI": "10.1016/j.fcr.2018.06.003",
+            "volume": "225",
+            "author": "A Hajjarpoor",
+            "year": "2018",
+            "unstructured": "Hajjarpoor, A. et al. Using boundary line analysis to assess the on-farm crop yield gap of wheat. F. Crop. Res. 225, 64–73 (2018).",
+            "journal-title": "F. Crop. Res."
+          },
+          {
+            "key": "39_CR66",
+            "unstructured": "R Core Team. A language and environment for statistical computing. R Foundation for Statistical Computing at https://www.r-project.org/ (2023)."
+          }
+        ],
+        "updated-by": [
+          {
+            "DOI": "10.1038/s44264-025-00049-1",
+            "type": "correction",
+            "label": "Correction",
+            "source": "publisher",
+            "updated": {
+              "date-parts": [
+                [
+                  2025,
+                  1,
+                  28
+                ]
+              ],
+              "date-time": "2025-01-28T00:00:00Z",
+              "timestamp": 1738022400000
+            }
+          }
+        ],
+        "container-title": [
+          "npj Sustainable Agriculture"
+        ],
+        "original-title": [],
+        "language": "en",
+        "link": [
+          {
+            "URL": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://www.nature.com/articles/s44264-024-00039-9",
+            "content-type": "text/html",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              29
+            ]
+          ],
+          "date-time": "2025-01-29T08:42:58Z",
+          "timestamp": 1738140178000
+        },
+        "score": 1,
+        "resource": {
+          "primary": {
+            "URL": "https://www.nature.com/articles/s44264-024-00039-9"
+          }
+        },
+        "subtitle": [],
+        "short-title": [],
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              31
+            ]
+          ]
+        },
+        "references-count": 66,
+        "journal-issue": {
+          "issue": "1",
+          "published-online": {
+            "date-parts": [
+              [
+                2024,
+                12
+              ]
+            ]
+          }
+        },
+        "alternative-id": [
+          "39"
+        ],
+        "URL": "https://doi.org/10.1038/s44264-024-00039-9",
+        "relation": {
+          "correction": [
+            {
+              "id-type": "doi",
+              "id": "10.1038/s44264-025-00049-1",
+              "asserted-by": "object"
+            }
+          ]
+        },
+        "ISSN": [
+          "2731-9202"
+        ],
+        "issn-type": [
+          {
+            "value": "2731-9202",
+            "type": "electronic"
+          }
+        ],
+        "subject": [],
+        "published": "2024-12-31",
+        "assertion": [
+          {
+            "value": "5 June 2024",
+            "order": 1,
+            "name": "received",
+            "label": "Received",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "2 December 2024",
+            "order": 2,
+            "name": "accepted",
+            "label": "Accepted",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "31 December 2024",
+            "order": 3,
+            "name": "first_online",
+            "label": "First Online",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "28 January 2025",
+            "order": 4,
+            "name": "change_date",
+            "label": "Change Date",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "Correction",
+            "order": 5,
+            "name": "change_type",
+            "label": "Change Type",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "A Correction to this paper has been published:",
+            "order": 6,
+            "name": "change_details",
+            "label": "Change Details",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "https://doi.org/10.1038/s44264-025-00049-1",
+            "URL": "https://doi.org/10.1038/s44264-025-00049-1",
+            "order": 7,
+            "name": "change_details",
+            "label": "Change Details",
+            "group": {
+              "name": "ArticleHistory",
+              "label": "Article History"
+            }
+          },
+          {
+            "value": "The authors declare no competing interests.",
+            "order": 1,
+            "name": "Ethics",
+            "group": {
+              "name": "EthicsHeading",
+              "label": "Competing interests"
+            }
+          }
+        ],
+        "article-number": "32",
+        "_id": "10.1038_s44264-024-00039-9",
+        "licence": "cc-by-nc-nd-4.0",
+        "is_oa": true,
+        "year": "2024",
+        "publishedAt": 1735603200000,
+        "retrievedAt": 1792627200000
+      }
+    ]
+  },
+  {
+    "call": "report.works",
+    "args": [
+      "10.1038/s44264-024-00039-9"
+    ]
+  },
+  {
+    "call": "src.openalex.works",
+    "args": [
+      {
+        "id": "https://openalex.org/W4405927653",
+        "doi": "https://doi.org/10.1038/s44264-024-00039-9",
+        "title": "Yield gap decomposition: quantifying factors limiting soybean yield in Southern Africa",
+        "display_name": "Yield gap decomposition: quantifying factors limiting soybean yield in Southern Africa",
+        "publication_year": 2024,
+        "publication_date": "2024-12-31",
+        "ids": {
+          "openalex": "https://openalex.org/W4405927653",
+          "doi": "https://doi.org/10.1038/s44264-024-00039-9"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1038/s44264-024-00039-9",
+          "doi": "https://doi.org/10.1038/s44264-024-00039-9",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1038/s44264-024-00039-9",
+          "pdf_url": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+          "source": {
+            "id": "https://openalex.org/S4387997482",
+            "display_name": "npj Sustainable Agriculture",
+            "issn_l": "2731-9202",
+            "issn": [
+              "2731-9202"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319900",
+            "host_organization_name": "Springer Science+Business Media",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319900",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Springer Science+Business Media",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "npj Sustainable Agriculture",
+          "raw_type": "journal-article"
+        },
+        "volume": null,
+        "type": "article",
+        "indexed_in": [
+          "crossref",
+          "doaj"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "gold",
+          "oa_url": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5054302597",
+              "display_name": "John Okoth Omondi",
+              "orcid": "https://orcid.org/0000-0003-3521-8686",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3521-8686"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210122440",
+                "display_name": "International Institute of Tropical Agriculture",
+                "ror": "https://ror.org/02smred28",
+                "country_code": "NG",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I4210122440"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": true,
+            "raw_author_name": "John Okoth Omondi",
+            "raw_affiliation_strings": [
+              "International Institute of Tropical Agriculture (IITA), Chitedze Research Station, Lilongwe, Malawi"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "International Institute of Tropical Agriculture (IITA), Chitedze Research Station, Lilongwe, Malawi",
+                "institution_ids": [
+                  "https://openalex.org/I4210122440"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5093255352",
+              "display_name": "Mazvita Sheila Chiduwa",
+              "orcid": "https://orcid.org/0000-0003-1539-3698",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1539-3698"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210121263",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/01yab1r94",
+                "country_code": "ET",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210121263"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210153667",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/055w89263",
+                "country_code": "KE",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210153667"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210158324",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/05a2xtt59",
+                "country_code": "IN",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210158324"
+                ]
+              }
+            ],
+            "countries": [
+              "ET",
+              "IN",
+              "KE"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Mazvita Sheila Chiduwa",
+            "raw_affiliation_strings": [
+              "International Maize and Wheat Improvement Center (CIMMYT), Chitedze Research Station, Lilongwe, Malawi"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "International Maize and Wheat Improvement Center (CIMMYT), Chitedze Research Station, Lilongwe, Malawi",
+                "institution_ids": [
+                  "https://openalex.org/I4210121263",
+                  "https://openalex.org/I4210153667",
+                  "https://openalex.org/I4210158324"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5032865816",
+              "display_name": "Stephen Kyei‐Boahen",
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "raw_author_name": "Stephen Kyei-Boahen",
+            "raw_affiliation_strings": [
+              "International Institute of Tropical Agriculture (IITA), Av. FPLM via Corrane, Nampula, Mozambique"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "International Institute of Tropical Agriculture (IITA), Av. FPLM via Corrane, Nampula, Mozambique",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5064944364",
+              "display_name": "Patricia Masikati",
+              "orcid": "https://orcid.org/0000-0002-1143-0554",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-1143-0554"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I55021457",
+                "display_name": "World Agroforestry Centre",
+                "ror": "https://ror.org/01kmz4383",
+                "country_code": "KE",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I55021457"
+                ]
+              }
+            ],
+            "countries": [
+              "KE"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Patricia Masikati",
+            "raw_affiliation_strings": [
+              "World Agroforestry (ICRAF), St. Eugene Office Park, 39 P Lake Road Kabulonga, Lusaka, Zambia"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "World Agroforestry (ICRAF), St. Eugene Office Park, 39 P Lake Road Kabulonga, Lusaka, Zambia",
+                "institution_ids": [
+                  "https://openalex.org/I55021457"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5028400299",
+              "display_name": "Isaiah Nyagumbo",
+              "orcid": "https://orcid.org/0000-0003-0180-234X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-0180-234X"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210121263",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/01yab1r94",
+                "country_code": "ET",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210121263"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210153667",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/055w89263",
+                "country_code": "KE",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210153667"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210158324",
+                "display_name": "International Maize and Wheat Improvement Center",
+                "ror": "https://ror.org/05a2xtt59",
+                "country_code": "IN",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I1286583668",
+                  "https://openalex.org/I21740220",
+                  "https://openalex.org/I4210158324"
+                ]
+              }
+            ],
+            "countries": [
+              "ET",
+              "IN",
+              "KE"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Isaiah Nyagumbo",
+            "raw_affiliation_strings": [
+              "International Maize and Wheat Improvement Center (CIMMYT),  P.O. Box MP163,  Mazowe Road, Mount Pleasant, Harare, Zimbabwe",
+              "International Maize and Wheat Improvement Center (CIMMYT), Chitedze Research Station, Lilongwe, Malawi"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "International Maize and Wheat Improvement Center (CIMMYT),  P.O. Box MP163,  Mazowe Road, Mount Pleasant, Harare, Zimbabwe",
+                "institution_ids": [
+                  "https://openalex.org/I4210153667"
+                ]
+              },
+              {
+                "raw_affiliation_string": "International Maize and Wheat Improvement Center (CIMMYT), Chitedze Research Station, Lilongwe, Malawi",
+                "institution_ids": [
+                  "https://openalex.org/I4210121263",
+                  "https://openalex.org/I4210153667",
+                  "https://openalex.org/I4210158324"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 4,
+        "institutions_distinct_count": 5,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5054302597"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4210122440"
+        ],
+        "apc_list": {
+          "value": 2390,
+          "currency": "USD",
+          "value_usd": 2390
+        },
+        "apc_paid": {
+          "value": 2390,
+          "currency": "USD",
+          "value_usd": 2390
+        },
+        "fwci": 1.7665,
+        "has_fulltext": true,
+        "cited_by_count": 8,
+        "citation_normalized_percentile": {
+          "value": 0.84729075,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 96,
+          "max": 99
+        },
+        "biblio": {
+          "volume": "2",
+          "issue": "1",
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T12571",
+          "display_name": "Soybean genetics and cultivation",
+          "score": 0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1110",
+            "display_name": "Plant Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/11",
+            "display_name": "Agricultural and Biological Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T12571",
+            "display_name": "Soybean genetics and cultivation",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1110",
+              "display_name": "Plant Science"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/11",
+              "display_name": "Agricultural and Biological Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12294",
+            "display_name": "Agricultural Science and Fertilization",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1111",
+              "display_name": "Soil Science"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/11",
+              "display_name": "Agricultural and Biological Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10367",
+            "display_name": "Agricultural Innovations and Practices",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1100",
+              "display_name": "General Agricultural and Biological Sciences"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/11",
+              "display_name": "Agricultural and Biological Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/soybean",
+            "display_name": "soybean",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/yield-limiting-factors",
+            "display_name": "yield-limiting factors",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/smallholder-farmers",
+            "display_name": "smallholder farmers",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/soybean-cultivars",
+            "display_name": "soybean cultivars",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/seeding-rate",
+            "display_name": "seeding rate",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/soybean-rust",
+            "display_name": "Asian soybean rust",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/soil-nutrients",
+            "display_name": "soil nutrients",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/plant-nutrition",
+            "display_name": "plant nutrition",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/crop-management",
+            "display_name": "crop management",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/southern-africa",
+            "display_name": "Southern Africa",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/malawi",
+            "display_name": "Malawi",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/zambia",
+            "display_name": "Zambia",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/mozambique",
+            "display_name": "Mozambique",
+            "score": 1
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C134121241",
+            "wikidata": "https://www.wikidata.org/wiki/Q899301",
+            "display_name": "Yield (engineering)",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C188198153",
+            "wikidata": "https://www.wikidata.org/wiki/Q1613840",
+            "display_name": "Limiting",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C124681953",
+            "wikidata": "https://www.wikidata.org/wiki/Q339062",
+            "display_name": "Decomposition",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C2778361644",
+            "wikidata": "https://www.wikidata.org/wiki/Q8053545",
+            "display_name": "Yield gap",
+            "level": 3,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C6557445",
+            "wikidata": "https://www.wikidata.org/wiki/Q173113",
+            "display_name": "Agronomy",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C54286561",
+            "wikidata": "https://www.wikidata.org/wiki/Q397350",
+            "display_name": "Agroforestry",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C39432304",
+            "wikidata": "https://www.wikidata.org/wiki/Q188847",
+            "display_name": "Environmental science",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C205649164",
+            "wikidata": "https://www.wikidata.org/wiki/Q1071",
+            "display_name": "Geography",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C86803240",
+            "wikidata": "https://www.wikidata.org/wiki/Q420",
+            "display_name": "Biology",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C126343540",
+            "wikidata": "https://www.wikidata.org/wiki/Q889514",
+            "display_name": "Crop yield",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C18903297",
+            "wikidata": "https://www.wikidata.org/wiki/Q7150",
+            "display_name": "Ecology",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C192562407",
+            "wikidata": "https://www.wikidata.org/wiki/Q228736",
+            "display_name": "Materials science",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C127413603",
+            "wikidata": "https://www.wikidata.org/wiki/Q11023",
+            "display_name": "Engineering",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C78519656",
+            "wikidata": "https://www.wikidata.org/wiki/Q101333",
+            "display_name": "Mechanical engineering",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C191897082",
+            "wikidata": "https://www.wikidata.org/wiki/Q11467",
+            "display_name": "Metallurgy",
+            "level": 1,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 3,
+        "locations": [
+          {
+            "id": "doi:10.1038/s44264-024-00039-9",
+            "doi": "https://doi.org/10.1038/s44264-024-00039-9",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1038/s44264-024-00039-9",
+            "pdf_url": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+            "source": {
+              "id": "https://openalex.org/S4387997482",
+              "display_name": "npj Sustainable Agriculture",
+              "issn_l": "2731-9202",
+              "issn": [
+                "2731-9202"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": true,
+              "listed_in": [
+                "cwts-core",
+                "doaj",
+                "jufo-1",
+                "norway-1"
+              ],
+              "host_organization": "https://openalex.org/P4310319900",
+              "host_organization_name": "Springer Science+Business Media",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319900",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Springer Science+Business Media",
+                "Springer Nature"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by-nc-nd",
+            "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "npj Sustainable Agriculture",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:cgspace.cgiar.org:10568/170252",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://hdl.handle.net/10568/170252",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306402055",
+              "display_name": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1286583668",
+              "host_organization_name": "CGIAR",
+              "host_organization_lineage": [
+                "https://openalex.org/I1286583668"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Omondi, J. O., Chiduwa, M. S., Kyei-Boahen, S., Masikati, P., & Nyagumbo, I. (2024). Yield gap decomposition: quantifying factors limiting soybean yield in Southern Africa. Npj Sustainable Agriculture, 2(1), 32. https://doi.org/10.1038/s44264-024-00039-9",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:doaj.org/article:97b59f85d5f14c56a0d0ddb7d3d6bd37",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doaj.org/article/97b59f85d5f14c56a0d0ddb7d3d6bd37",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401280",
+              "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "npj Sustainable Agriculture, Vol 2, Iss 1, Pp 1-11 (2024)",
+            "raw_type": "article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.1038/s44264-024-00039-9",
+          "doi": "https://doi.org/10.1038/s44264-024-00039-9",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1038/s44264-024-00039-9",
+          "pdf_url": "https://www.nature.com/articles/s44264-024-00039-9.pdf",
+          "source": {
+            "id": "https://openalex.org/S4387997482",
+            "display_name": "npj Sustainable Agriculture",
+            "issn_l": "2731-9202",
+            "issn": [
+              "2731-9202"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319900",
+            "host_organization_name": "Springer Science+Business Media",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319900",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Springer Science+Business Media",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "npj Sustainable Agriculture",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "score": 1,
+            "display_name": "Zero hunger",
+            "id": "https://metadata.un.org/sdg/2"
+          }
+        ],
+        "sustainable_development_goals_aurora": [
+          {
+            "score": 0.7900000214576721,
+            "display_name": "Zero hunger",
+            "id": "https://metadata.un.org/sdg/2"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320329182",
+            "display_name": "Consortium of International Agricultural Research Centers",
+            "ror": "https://ror.org/04c4bm785"
+          }
+        ],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4405927653.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4405927653.grobid-xml"
+        },
+        "referenced_works_count": 50,
+        "referenced_works": [
+          "https://openalex.org/W631640608",
+          "https://openalex.org/W1535365282",
+          "https://openalex.org/W1606485088",
+          "https://openalex.org/W1937300515",
+          "https://openalex.org/W1965066646",
+          "https://openalex.org/W1967391857",
+          "https://openalex.org/W2014233476",
+          "https://openalex.org/W2022375223",
+          "https://openalex.org/W2023364862",
+          "https://openalex.org/W2063262781",
+          "https://openalex.org/W2070579116",
+          "https://openalex.org/W2074536320",
+          "https://openalex.org/W2092850304",
+          "https://openalex.org/W2117664566",
+          "https://openalex.org/W2118182941",
+          "https://openalex.org/W2176368146",
+          "https://openalex.org/W2342566200",
+          "https://openalex.org/W2464417760",
+          "https://openalex.org/W2565503303",
+          "https://openalex.org/W2598209459",
+          "https://openalex.org/W2800521147",
+          "https://openalex.org/W2808507820",
+          "https://openalex.org/W2892630574",
+          "https://openalex.org/W2900973391",
+          "https://openalex.org/W2912152787",
+          "https://openalex.org/W2954141634",
+          "https://openalex.org/W2961300642",
+          "https://openalex.org/W2967106181",
+          "https://openalex.org/W2987378750",
+          "https://openalex.org/W3016191317",
+          "https://openalex.org/W3016256744",
+          "https://openalex.org/W3082437774",
+          "https://openalex.org/W3114055081",
+          "https://openalex.org/W3135326280",
+          "https://openalex.org/W3156278420",
+          "https://openalex.org/W3168811734",
+          "https://openalex.org/W3171236973",
+          "https://openalex.org/W3181688521",
+          "https://openalex.org/W3196052917",
+          "https://openalex.org/W3197286139",
+          "https://openalex.org/W3206955802",
+          "https://openalex.org/W4214867798",
+          "https://openalex.org/W4281705013",
+          "https://openalex.org/W4321434875",
+          "https://openalex.org/W4321442360",
+          "https://openalex.org/W4322773064",
+          "https://openalex.org/W4383559192",
+          "https://openalex.org/W4394789204",
+          "https://openalex.org/W6884923992",
+          "https://openalex.org/W6945828109"
+        ],
+        "related_works": [
+          "https://openalex.org/W2610029153",
+          "https://openalex.org/W2512976599",
+          "https://openalex.org/W3009549913",
+          "https://openalex.org/W3129519891",
+          "https://openalex.org/W2766386462",
+          "https://openalex.org/W2349022081",
+          "https://openalex.org/W1978887334",
+          "https://openalex.org/W186097512",
+          "https://openalex.org/W2616845324",
+          "https://openalex.org/W2886530620"
+        ],
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 5
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 3
+          }
+        ],
+        "updated_date": "2026-10-22T09:42:04.148104",
+        "created_date": "2025-10-10T00:00:00",
+        "_id": "10.1038/s44264-024-00039-9",
+        "abstract": "Soybean production in Sub-Saharan Africa (SSA) is increasing as its demand for food, feed, cash, and soil fertility improvement soars. Yet, the difference between the smallholder farmers’ yield and either the attainable or the potential is large. Here, we assessed the contribution of various crop management practices to yield gap, and the major factors limiting soybean yield increase per unit area. This study showed that besides soil nutrients and plant nutrition, soybean variety is the most limiting factor in Malawi and Zambia, whereas, in Mozambique, seed rate is significant. Overall, in the Southern Africa region (Malawi, Zambia, and Mozambique) the major soybean yield gap contributors are: variety (63.9%), seed rate (49.7%), and disease damage (36.3%), especially soybean rust. An indication that through yield gap decomposition, interventions could be prioritized to target the most yield-limiting factors with the minimum resources available to smallholder farmers and immensely narrow the yield gap.",
+        "retrievedAt": 1792627200000
+      }
+    ]
+  }
+]

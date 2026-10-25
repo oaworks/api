@@ -1,0 +1,2524 @@
+[
+  {
+    "call": "src.openalex.works",
+    "args": [
+      "id.keyword:\"https://openalex.org/W4224284036\"",
+      1
+    ]
+  },
+  {
+    "call": "src.openalex.works",
+    "args": [
+      {
+        "id": "https://openalex.org/W4224284036",
+        "doi": "https://doi.org/10.1155/2022/9605439",
+        "title": "[Retracted] Global Increase in Breast Cancer Incidence: Risk Factors and Preventive Measures",
+        "display_name": "[Retracted] Global Increase in Breast Cancer Incidence: Risk Factors and Preventive Measures",
+        "publication_year": 2022,
+        "publication_date": "2022-01-01",
+        "ids": {
+          "openalex": "https://openalex.org/W4224284036",
+          "doi": "https://doi.org/10.1155/2022/9605439",
+          "pmid": "https://pubmed.ncbi.nlm.nih.gov/35480139"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1155/2022/9605439",
+          "doi": "https://doi.org/10.1155/2022/9605439",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1155/2022/9605439",
+          "pdf_url": "https://downloads.hindawi.com/journals/bmri/2022/9605439.pdf",
+          "source": {
+            "id": "https://openalex.org/S1010394304",
+            "display_name": "BioMed Research International",
+            "issn_l": "1110-7243",
+            "issn": [
+              "1110-7243",
+              "1110-7251",
+              "2314-6133",
+              "2314-6141"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "anvur-scientific",
+              "cwts-core",
+              "dongbi-c",
+              "medline",
+              "poland-20",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310319869",
+            "host_organization_name": "Hindawi Publishing Corporation",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319869",
+              "https://openalex.org/P4310320595"
+            ],
+            "host_organization_lineage_names": [
+              "Hindawi Publishing Corporation",
+              "Wiley"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "BioMed Research International",
+          "raw_type": "journal-article"
+        },
+        "volume": null,
+        "type": "article",
+        "indexed_in": [
+          "crossref",
+          "doaj",
+          "pubmed"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "hybrid",
+          "oa_url": "https://downloads.hindawi.com/journals/bmri/2022/9605439.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5049392585",
+              "display_name": "Dharambir Kashyap",
+              "orcid": "https://orcid.org/0000-0002-9160-9377",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9160-9377"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45294948",
+                "display_name": "Post Graduate Institute of Medical Education and Research",
+                "ror": "https://ror.org/009nfym65",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Dharambir Kashyap",
+            "raw_affiliation_strings": [
+              "Department of Histopathology, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-9160-9377",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Histopathology, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India",
+                "institution_ids": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5079405785",
+              "display_name": "Deeksha Pal",
+              "orcid": "https://orcid.org/0000-0002-3083-6170",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-3083-6170"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45294948",
+                "display_name": "Post Graduate Institute of Medical Education and Research",
+                "ror": "https://ror.org/009nfym65",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Deeksha Pal",
+            "raw_affiliation_strings": [
+              "Department of Translational and Regenerative Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-3083-6170",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Translational and Regenerative Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India",
+                "institution_ids": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5064714471",
+              "display_name": "Riya Sharma",
+              "orcid": "https://orcid.org/0009-0004-9333-388X",
+              "observed_orcids": [
+                "https://orcid.org/0009-0004-9333-388X"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45294948",
+                "display_name": "Post Graduate Institute of Medical Education and Research",
+                "ror": "https://ror.org/009nfym65",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Riya Sharma",
+            "raw_affiliation_strings": [
+              "Department of Pulmonary Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Pulmonary Medicine, Postgraduate Institute of Medical Education and Research, Chandigarh 160012, India",
+                "institution_ids": [
+                  "https://openalex.org/I45294948"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5083926319",
+              "display_name": "Vivek Kumar Garg",
+              "orcid": "https://orcid.org/0000-0002-7906-2153",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7906-2153"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I101407740",
+                "display_name": "Chandigarh University",
+                "ror": "https://ror.org/05t4pvx35",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I101407740"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Vivek Kumar Garg",
+            "raw_affiliation_strings": [
+              "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-7906-2153",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India",
+                "institution_ids": [
+                  "https://openalex.org/I101407740"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5012979924",
+              "display_name": "Neelam Goel",
+              "orcid": "https://orcid.org/0000-0002-1577-4530",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-1577-4530"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I51452335",
+                "display_name": "Panjab University",
+                "ror": "https://ror.org/04p2sbk06",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I51452335"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Neelam Goel",
+            "raw_affiliation_strings": [
+              "Department of Information Technology, University Institute of Engineering & Technology, Panjab University, Chandigarh 160014, India"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-1577-4530",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Information Technology, University Institute of Engineering & Technology, Panjab University, Chandigarh 160014, India",
+                "institution_ids": [
+                  "https://openalex.org/I51452335"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5009367259",
+              "display_name": "Deepika Koundal",
+              "orcid": "https://orcid.org/0000-0003-1688-8772",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1688-8772"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I5847235",
+                "display_name": "University of Petroleum and Energy Studies",
+                "ror": "https://ror.org/04q2jes40",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I5847235"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Deepika Koundal",
+            "raw_affiliation_strings": [
+              "Department of Systemics, School of Computer Science, University of Petroleum & Energy Studies, Dehradun, India"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0003-1688-8772",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Systemics, School of Computer Science, University of Petroleum & Energy Studies, Dehradun, India",
+                "institution_ids": [
+                  "https://openalex.org/I5847235"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5012608509",
+              "display_name": "Atef Zaguia",
+              "orcid": "https://orcid.org/0000-0001-9519-3391",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9519-3391"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I179331831",
+                "display_name": "Taif University",
+                "ror": "https://ror.org/014g1a453",
+                "country_code": "SA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I179331831"
+                ]
+              }
+            ],
+            "countries": [
+              "SA"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Atef Zaguia",
+            "raw_affiliation_strings": [
+              "Department of computer science, College of Computers and Information Technology, Taif University, P.O. BOX 11099, Taif 21944, Saudi Arabia"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-9519-3391",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of computer science, College of Computers and Information Technology, Taif University, P.O. BOX 11099, Taif 21944, Saudi Arabia",
+                "institution_ids": [
+                  "https://openalex.org/I179331831"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5023007526",
+              "display_name": "Shubham Koundal",
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I101407740",
+                "display_name": "Chandigarh University",
+                "ror": "https://ror.org/05t4pvx35",
+                "country_code": "IN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I101407740"
+                ]
+              }
+            ],
+            "countries": [
+              "IN"
+            ],
+            "is_corresponding": false,
+            "raw_author_name": "Shubham Koundal",
+            "raw_affiliation_strings": [
+              "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Medical Laboratory Technology, University Institute of Applied Health Sciences, Chandigarh University (Gharuan), Mohali 140313, India",
+                "institution_ids": [
+                  "https://openalex.org/I101407740"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5019408411",
+              "display_name": "Assaye Belay",
+              "orcid": "https://orcid.org/0000-0003-0623-8039",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-0623-8039"
+              ]
+            },
+            "institutions": [
+              {
+                "id": "https://openalex.org/I267325792",
+                "display_name": "Mizan Tepi University",
+                "ror": "https://ror.org/03bs4te22",
+                "country_code": "ET",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I267325792"
+                ]
+              }
+            ],
+            "countries": [
+              "ET"
+            ],
+            "is_corresponding": true,
+            "raw_author_name": "Assaye Belay",
+            "raw_affiliation_strings": [
+              "Department of Statistics, Mizan-Tepi University, Ethiopia"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-7315-9141",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Statistics, Mizan-Tepi University, Ethiopia",
+                "institution_ids": [
+                  "https://openalex.org/I267325792"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 3,
+        "institutions_distinct_count": 6,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5019408411"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I267325792"
+        ],
+        "apc_list": {
+          "value": 2680,
+          "currency": "USD",
+          "value_usd": 2680
+        },
+        "apc_paid": {
+          "value": 2680,
+          "currency": "USD",
+          "value_usd": 2680
+        },
+        "fwci": 41.7242,
+        "has_fulltext": true,
+        "cited_by_count": 531,
+        "citation_normalized_percentile": {
+          "value": 0.99941206,
+          "is_in_top_1_percent": true,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 99,
+          "max": 100
+        },
+        "biblio": {
+          "volume": "2022",
+          "issue": "1",
+          "first_page": "9605439",
+          "last_page": "9605439"
+        },
+        "is_retracted": true,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10183",
+          "display_name": "Breast Cancer Treatment Studies",
+          "score": 0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1306",
+            "display_name": "Cancer Research"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10183",
+            "display_name": "Breast Cancer Treatment Studies",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1306",
+              "display_name": "Cancer Research"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/13",
+              "display_name": "Biochemistry, Genetics and Molecular Biology"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10556",
+            "display_name": "Global Cancer Incidence and Screening",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2730",
+              "display_name": "Oncology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11134",
+            "display_name": "Breast Lesions and Carcinomas",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2734",
+              "display_name": "Pathology and Forensic Medicine"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/breast-cancer",
+            "display_name": "breast cancer",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/breast-cancer-incidence",
+            "display_name": "breast cancer incidence",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/risk-factors",
+            "display_name": "risk factors",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/breast-cancer-prevention",
+            "display_name": "breast cancer prevention",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/tumor-screening",
+            "display_name": "cancer screening",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/cancer-registry",
+            "display_name": "cancer registry",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/molecular-subtypes",
+            "display_name": "molecular subtypes",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/breast-cancer-heterogeneity",
+            "display_name": "breast cancer heterogeneity",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/molecular-testing",
+            "display_name": "molecular testing",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/liquid-biopsy",
+            "display_name": "liquid biopsy",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/artificial-intelligence",
+            "display_name": "artificial intelligence",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/breast-cancer-diagnosis",
+            "display_name": "breast cancer diagnosis",
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/keywords/prognosis",
+            "display_name": "prognosis",
+            "score": 0
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C530470458",
+            "wikidata": "https://www.wikidata.org/wiki/Q128581",
+            "display_name": "Breast cancer",
+            "level": 3,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C121608353",
+            "wikidata": "https://www.wikidata.org/wiki/Q12078",
+            "display_name": "Cancer",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C2779134260",
+            "wikidata": "https://www.wikidata.org/wiki/Q12136",
+            "display_name": "Disease",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C143998085",
+            "wikidata": "https://www.wikidata.org/wiki/Q162555",
+            "display_name": "Oncology",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C61511704",
+            "wikidata": "https://www.wikidata.org/wiki/Q1671857",
+            "display_name": "Incidence (geometry)",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C126322002",
+            "wikidata": "https://www.wikidata.org/wiki/Q11180",
+            "display_name": "Internal medicine",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C177713679",
+            "wikidata": "https://www.wikidata.org/wiki/Q679690",
+            "display_name": "Intensive care medicine",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C120665830",
+            "wikidata": "https://www.wikidata.org/wiki/Q14620",
+            "display_name": "Optics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [
+          {
+            "descriptor_ui": "D001185",
+            "descriptor_name": "Artificial Intelligence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D001185",
+            "descriptor_name": "Artificial Intelligence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D001185",
+            "descriptor_name": "Artificial Intelligence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D001185",
+            "descriptor_name": "Artificial Intelligence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D001185",
+            "descriptor_name": "Artificial Intelligence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000175",
+            "qualifier_name": "diagnosis",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000175",
+            "qualifier_name": "diagnosis",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000175",
+            "qualifier_name": "diagnosis",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000175",
+            "qualifier_name": "diagnosis",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000175",
+            "qualifier_name": "diagnosis",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000517",
+            "qualifier_name": "prevention & control",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000517",
+            "qualifier_name": "prevention & control",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000517",
+            "qualifier_name": "prevention & control",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000517",
+            "qualifier_name": "prevention & control",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D001943",
+            "descriptor_name": "Breast Neoplasms",
+            "qualifier_ui": "Q000517",
+            "qualifier_name": "prevention & control",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D015994",
+            "descriptor_name": "Incidence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D015994",
+            "descriptor_name": "Incidence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D015994",
+            "descriptor_name": "Incidence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D015994",
+            "descriptor_name": "Incidence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D015994",
+            "descriptor_name": "Incidence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D055088",
+            "descriptor_name": "Early Detection of Cancer",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D055088",
+            "descriptor_name": "Early Detection of Cancer",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D055088",
+            "descriptor_name": "Early Detection of Cancer",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D055088",
+            "descriptor_name": "Early Detection of Cancer",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D055088",
+            "descriptor_name": "Early Detection of Cancer",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          }
+        ],
+        "locations_count": 4,
+        "locations": [
+          {
+            "id": "doi:10.1155/2022/9605439",
+            "doi": "https://doi.org/10.1155/2022/9605439",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1155/2022/9605439",
+            "pdf_url": "https://downloads.hindawi.com/journals/bmri/2022/9605439.pdf",
+            "source": {
+              "id": "https://openalex.org/S1010394304",
+              "display_name": "BioMed Research International",
+              "issn_l": "1110-7243",
+              "issn": [
+                "1110-7243",
+                "1110-7251",
+                "2314-6133",
+                "2314-6141"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "listed_in": [
+                "anvur-scientific",
+                "cwts-core",
+                "dongbi-c",
+                "medline",
+                "poland-20",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4310319869",
+              "host_organization_name": "Hindawi Publishing Corporation",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319869",
+                "https://openalex.org/P4310320595"
+              ],
+              "host_organization_lineage_names": [
+                "Hindawi Publishing Corporation",
+                "Wiley"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BioMed Research International",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmid:35480139",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/35480139",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306525036",
+              "display_name": "PubMed",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BioMed research international",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:pubmedcentral.nih.gov:9038417",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/9038417",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S2764455111",
+              "display_name": "PubMed Central",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Biomed Res Int",
+            "raw_type": "Text"
+          },
+          {
+            "id": "pmh:oai:doaj.org/article:0685327847224a70a8f03d19a9f4cc20",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doaj.org/article/0685327847224a70a8f03d19a9f4cc20",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401280",
+              "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "BioMed Research International, Vol 2022 (2022)",
+            "raw_type": "article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.1155/2022/9605439",
+          "doi": "https://doi.org/10.1155/2022/9605439",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1155/2022/9605439",
+          "pdf_url": "https://downloads.hindawi.com/journals/bmri/2022/9605439.pdf",
+          "source": {
+            "id": "https://openalex.org/S1010394304",
+            "display_name": "BioMed Research International",
+            "issn_l": "1110-7243",
+            "issn": [
+              "1110-7243",
+              "1110-7251",
+              "2314-6133",
+              "2314-6141"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "anvur-scientific",
+              "cwts-core",
+              "dongbi-c",
+              "medline",
+              "poland-20",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310319869",
+            "host_organization_name": "Hindawi Publishing Corporation",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319869",
+              "https://openalex.org/P4310320595"
+            ],
+            "host_organization_lineage_names": [
+              "Hindawi Publishing Corporation",
+              "Wiley"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "BioMed Research International",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "score": 1,
+            "id": "https://metadata.un.org/sdg/3",
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "sustainable_development_goals_aurora": [
+          {
+            "score": 0.7599999904632568,
+            "id": "https://metadata.un.org/sdg/3",
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G5427904366",
+            "display_name": null,
+            "funder_award_id": "2020/114",
+            "funder_id": "https://openalex.org/F4320323722",
+            "funder_display_name": "Taif University"
+          },
+          {
+            "id": "https://openalex.org/G7299194679",
+            "display_name": null,
+            "funder_award_id": "TURSP-2020",
+            "funder_id": "https://openalex.org/F4320323722",
+            "funder_display_name": "Taif University"
+          },
+          {
+            "id": "https://openalex.org/G7873274849",
+            "display_name": null,
+            "funder_award_id": "TURSP-2020/114",
+            "funder_id": "https://openalex.org/F4320323722",
+            "funder_display_name": "Taif University"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320316811",
+            "display_name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+            "ror": "https://ror.org/009nfym65"
+          },
+          {
+            "id": "https://openalex.org/F4320323722",
+            "display_name": "Taif University",
+            "ror": "https://ror.org/014g1a453"
+          }
+        ],
+        "has_content": {
+          "pdf": true,
+          "grobid_xml": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4224284036.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4224284036.grobid-xml"
+        },
+        "referenced_works_count": 230,
+        "referenced_works": [
+          "https://openalex.org/W101951094",
+          "https://openalex.org/W135431704",
+          "https://openalex.org/W299002976",
+          "https://openalex.org/W1506411356",
+          "https://openalex.org/W1546709038",
+          "https://openalex.org/W1549906179",
+          "https://openalex.org/W1551157302",
+          "https://openalex.org/W1588589870",
+          "https://openalex.org/W1656241491",
+          "https://openalex.org/W1741129279",
+          "https://openalex.org/W1844800652",
+          "https://openalex.org/W1851573376",
+          "https://openalex.org/W1871202334",
+          "https://openalex.org/W1889587239",
+          "https://openalex.org/W1914214933",
+          "https://openalex.org/W1964302896",
+          "https://openalex.org/W1966017453",
+          "https://openalex.org/W1966313764",
+          "https://openalex.org/W1966681919",
+          "https://openalex.org/W1967997862",
+          "https://openalex.org/W1978526212",
+          "https://openalex.org/W1979693095",
+          "https://openalex.org/W1980538358",
+          "https://openalex.org/W1981672502",
+          "https://openalex.org/W1982521241",
+          "https://openalex.org/W1989509557",
+          "https://openalex.org/W1997700247",
+          "https://openalex.org/W1999401667",
+          "https://openalex.org/W2002951101",
+          "https://openalex.org/W2005435698",
+          "https://openalex.org/W2011065479",
+          "https://openalex.org/W2012257404",
+          "https://openalex.org/W2015357565",
+          "https://openalex.org/W2020029072",
+          "https://openalex.org/W2022970038",
+          "https://openalex.org/W2023383785",
+          "https://openalex.org/W2033252639",
+          "https://openalex.org/W2033354486",
+          "https://openalex.org/W2041672503",
+          "https://openalex.org/W2044702943",
+          "https://openalex.org/W2051143698",
+          "https://openalex.org/W2055854757",
+          "https://openalex.org/W2057100338",
+          "https://openalex.org/W2063669088",
+          "https://openalex.org/W2067256262",
+          "https://openalex.org/W2067774532",
+          "https://openalex.org/W2069399470",
+          "https://openalex.org/W2073195907",
+          "https://openalex.org/W2078922389",
+          "https://openalex.org/W2078969925",
+          "https://openalex.org/W2080577931",
+          "https://openalex.org/W2080788986",
+          "https://openalex.org/W2085693196",
+          "https://openalex.org/W2095787833",
+          "https://openalex.org/W2096648423",
+          "https://openalex.org/W2097016282",
+          "https://openalex.org/W2098723642",
+          "https://openalex.org/W2099231097",
+          "https://openalex.org/W2101210995",
+          "https://openalex.org/W2106833357",
+          "https://openalex.org/W2110361622",
+          "https://openalex.org/W2111568097",
+          "https://openalex.org/W2115335346",
+          "https://openalex.org/W2117116462",
+          "https://openalex.org/W2124007301",
+          "https://openalex.org/W2125171234",
+          "https://openalex.org/W2132113231",
+          "https://openalex.org/W2135836598",
+          "https://openalex.org/W2136355842",
+          "https://openalex.org/W2139427967",
+          "https://openalex.org/W2143924924",
+          "https://openalex.org/W2144430639",
+          "https://openalex.org/W2146741869",
+          "https://openalex.org/W2146948905",
+          "https://openalex.org/W2147806662",
+          "https://openalex.org/W2149805321",
+          "https://openalex.org/W2150959753",
+          "https://openalex.org/W2151744107",
+          "https://openalex.org/W2152121934",
+          "https://openalex.org/W2154807729",
+          "https://openalex.org/W2159551006",
+          "https://openalex.org/W2160374037",
+          "https://openalex.org/W2161426850",
+          "https://openalex.org/W2163045991",
+          "https://openalex.org/W2164745800",
+          "https://openalex.org/W2165413853",
+          "https://openalex.org/W2168588407",
+          "https://openalex.org/W2170784574",
+          "https://openalex.org/W2235953257",
+          "https://openalex.org/W2302185643",
+          "https://openalex.org/W2302777414",
+          "https://openalex.org/W2332230038",
+          "https://openalex.org/W2332303885",
+          "https://openalex.org/W2337489536",
+          "https://openalex.org/W2381569410",
+          "https://openalex.org/W2400927555",
+          "https://openalex.org/W2402146695",
+          "https://openalex.org/W2463608016",
+          "https://openalex.org/W2467260024",
+          "https://openalex.org/W2500413746",
+          "https://openalex.org/W2508164709",
+          "https://openalex.org/W2529631604",
+          "https://openalex.org/W2530564373",
+          "https://openalex.org/W2530743818",
+          "https://openalex.org/W2560367415",
+          "https://openalex.org/W2564040178",
+          "https://openalex.org/W2576634613",
+          "https://openalex.org/W2582153583",
+          "https://openalex.org/W2584928759",
+          "https://openalex.org/W2585769337",
+          "https://openalex.org/W2586329273",
+          "https://openalex.org/W2588107168",
+          "https://openalex.org/W2591644378",
+          "https://openalex.org/W2605529594",
+          "https://openalex.org/W2606372789",
+          "https://openalex.org/W2613776824",
+          "https://openalex.org/W2615702226",
+          "https://openalex.org/W2618614743",
+          "https://openalex.org/W2622300644",
+          "https://openalex.org/W2623464423",
+          "https://openalex.org/W2736788059",
+          "https://openalex.org/W2740616896",
+          "https://openalex.org/W2746666088",
+          "https://openalex.org/W2747092689",
+          "https://openalex.org/W2748949908",
+          "https://openalex.org/W2751608646",
+          "https://openalex.org/W2752985864",
+          "https://openalex.org/W2753613269",
+          "https://openalex.org/W2755888348",
+          "https://openalex.org/W2760896953",
+          "https://openalex.org/W2766731563",
+          "https://openalex.org/W2769426045",
+          "https://openalex.org/W2770397194",
+          "https://openalex.org/W2770817739",
+          "https://openalex.org/W2773992597",
+          "https://openalex.org/W2775981375",
+          "https://openalex.org/W2783214862",
+          "https://openalex.org/W2785416158",
+          "https://openalex.org/W2785611929",
+          "https://openalex.org/W2785825133",
+          "https://openalex.org/W2795269248",
+          "https://openalex.org/W2797721178",
+          "https://openalex.org/W2799703080",
+          "https://openalex.org/W2802704833",
+          "https://openalex.org/W2806634798",
+          "https://openalex.org/W2807613611",
+          "https://openalex.org/W2807750039",
+          "https://openalex.org/W2809368942",
+          "https://openalex.org/W2829068939",
+          "https://openalex.org/W2883471350",
+          "https://openalex.org/W2884978946",
+          "https://openalex.org/W2885684012",
+          "https://openalex.org/W2886144553",
+          "https://openalex.org/W2886347923",
+          "https://openalex.org/W2888992486",
+          "https://openalex.org/W2889089723",
+          "https://openalex.org/W2889646458",
+          "https://openalex.org/W2890223296",
+          "https://openalex.org/W2906636901",
+          "https://openalex.org/W2911718257",
+          "https://openalex.org/W2915317546",
+          "https://openalex.org/W2915766093",
+          "https://openalex.org/W2915848182",
+          "https://openalex.org/W2916647485",
+          "https://openalex.org/W2917161013",
+          "https://openalex.org/W2922490216",
+          "https://openalex.org/W2923084911",
+          "https://openalex.org/W2936876638",
+          "https://openalex.org/W2941052365",
+          "https://openalex.org/W2945993793",
+          "https://openalex.org/W2946896915",
+          "https://openalex.org/W2953081436",
+          "https://openalex.org/W2958234354",
+          "https://openalex.org/W2960253585",
+          "https://openalex.org/W2965555612",
+          "https://openalex.org/W2969788639",
+          "https://openalex.org/W2972983657",
+          "https://openalex.org/W2974120029",
+          "https://openalex.org/W2981907495",
+          "https://openalex.org/W2989685752",
+          "https://openalex.org/W2989818612",
+          "https://openalex.org/W2997797328",
+          "https://openalex.org/W2998560871",
+          "https://openalex.org/W3003931755",
+          "https://openalex.org/W3005469775",
+          "https://openalex.org/W3008329082",
+          "https://openalex.org/W3008355217",
+          "https://openalex.org/W3010039170",
+          "https://openalex.org/W3011071165",
+          "https://openalex.org/W3013242029",
+          "https://openalex.org/W3014679264",
+          "https://openalex.org/W3020877862",
+          "https://openalex.org/W3024765177",
+          "https://openalex.org/W3026756237",
+          "https://openalex.org/W3033816454",
+          "https://openalex.org/W3033834235",
+          "https://openalex.org/W3038757962",
+          "https://openalex.org/W3039317056",
+          "https://openalex.org/W3041271367",
+          "https://openalex.org/W3042980549",
+          "https://openalex.org/W3044605555",
+          "https://openalex.org/W3044744696",
+          "https://openalex.org/W3088519161",
+          "https://openalex.org/W3090170076",
+          "https://openalex.org/W3092054591",
+          "https://openalex.org/W3092398217",
+          "https://openalex.org/W3093316193",
+          "https://openalex.org/W3095625935",
+          "https://openalex.org/W3097005544",
+          "https://openalex.org/W3107885361",
+          "https://openalex.org/W3119005666",
+          "https://openalex.org/W3119314673",
+          "https://openalex.org/W3125245351",
+          "https://openalex.org/W3128646645",
+          "https://openalex.org/W3140415241",
+          "https://openalex.org/W3149983039",
+          "https://openalex.org/W3150807077",
+          "https://openalex.org/W3154568678",
+          "https://openalex.org/W3162528758",
+          "https://openalex.org/W3163405749",
+          "https://openalex.org/W3198493858",
+          "https://openalex.org/W3207052288",
+          "https://openalex.org/W3207148767",
+          "https://openalex.org/W4206509728",
+          "https://openalex.org/W4206917473",
+          "https://openalex.org/W4211080020",
+          "https://openalex.org/W4226192560",
+          "https://openalex.org/W4254096656",
+          "https://openalex.org/W4301159569",
+          "https://openalex.org/W4309657878"
+        ],
+        "related_works": [
+          "https://openalex.org/W4391375266",
+          "https://openalex.org/W2375584271",
+          "https://openalex.org/W1997105855",
+          "https://openalex.org/W4301030387",
+          "https://openalex.org/W2414286769",
+          "https://openalex.org/W2013223288",
+          "https://openalex.org/W3015743358",
+          "https://openalex.org/W2363171232",
+          "https://openalex.org/W2989121736",
+          "https://openalex.org/W2892677547"
+        ],
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 31
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 113
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 211
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 163
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 12
+          }
+        ],
+        "updated_date": "2026-10-21T09:56:26.102985",
+        "created_date": "2025-10-10T00:00:00",
+        "_id": "10.1155/2022/9605439",
+        "abstract": "Breast cancer is a global cause for concern owing to its high incidence around the world. The alarming increase in breast cancer cases emphasizes the management of disease at multiple levels. The management should start from the beginning that includes stringent cancer screening or cancer registry to effective diagnostic and treatment strategies. Breast cancer is highly heterogeneous at morphology as well as molecular levels and needs different therapeutic regimens based on the molecular subtype. Breast cancer patients with respective subtype have different clinical outcome prognoses. Breast cancer heterogeneity emphasizes the advanced molecular testing that will help on-time diagnosis and improved survival. Emerging fields such as liquid biopsy and artificial intelligence would help to under the complexity of breast cancer disease and decide the therapeutic regimen that helps in breast cancer management. In this review, we have discussed various risk factors and advanced technology available for breast cancer diagnosis to combat the worst breast cancer status and areas that need to be focused for the better management of breast cancer.",
+        "retrievedAt": 1792627200000
+      }
+    ]
+  },
+  {
+    "call": "report.works",
+    "args": [
+      "10.1155/2022/9605439"
+    ]
+  },
+  {
+    "call": "src.crossref.works",
+    "args": [
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              10,
+              21
+            ]
+          ],
+          "date-time": "2026-10-21T02:39:44Z",
+          "timestamp": 1792550384970,
+          "version": "4.5.0"
+        },
+        "reference-count": 224,
+        "publisher": "Wiley",
+        "issue": "1",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2022,
+                  4,
+                  18
+                ]
+              ],
+              "date-time": "2022-04-18T00:00:00Z",
+              "timestamp": 1650240000000
+            },
+            "content-version": "vor",
+            "delay-in-days": 107,
+            "URL": "http://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "funder": [
+          {
+            "DOI": "10.13039/501100006261",
+            "name": "Taif University",
+            "doi-asserted-by": "publisher",
+            "award": [
+              "2020/114"
+            ],
+            "award-info": [
+              {
+                "award-number": [
+                  "2020/114"
+                ]
+              }
+            ],
+            "id": [
+              {
+                "id": "10.13039/501100006261",
+                "id-type": "DOI",
+                "asserted-by": "publisher"
+              }
+            ]
+          }
+        ],
+        "content-domain": {
+          "domain": [
+            "onlinelibrary.wiley.com"
+          ],
+          "crossmark-restriction": true
+        },
+        "short-container-title": [
+          "BioMed Research International"
+        ],
+        "published-print": {
+          "date-parts": [
+            [
+              2022,
+              1
+            ]
+          ]
+        },
+        "abstract": "Breast cancer is a global cause for concern owing to its high incidence around the world. The alarming increase in breast cancer cases emphasizes the management of disease at multiple levels. The management should start from the beginning that includes stringent cancer screening or cancer registry to effective diagnostic and treatment strategies. Breast cancer is highly heterogeneous at morphology as well as molecular levels and needs different therapeutic regimens based on the molecular subtype. Breast cancer patients with respective subtype have different clinical outcome prognoses. Breast cancer heterogeneity emphasizes the advanced molecular testing that will help on‐time diagnosis and improved survival. Emerging fields such as liquid biopsy and artificial intelligence would help to under the complexity of breast cancer disease and decide the therapeutic regimen that helps in breast cancer management. In this review, we have discussed various risk factors and advanced technology available for breast cancer diagnosis to combat the worst breast cancer status and areas that need to be focused for the better management of breast cancer.",
+        "DOI": "10.1155/2022/9605439",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2022,
+              4,
+              19
+            ]
+          ],
+          "date-time": "2022-04-19T00:50:07Z",
+          "timestamp": 1650329407000
+        },
+        "update-policy": "https://doi.org/10.1002/crossmark_policy",
+        "source": "Crossref",
+        "is-referenced-by-count": 436,
+        "title": [
+          "[Retracted] Global Increase in Breast Cancer Incidence: Risk Factors and Preventive Measures"
+        ],
+        "prefix": "10.1155",
+        "volume": "2022",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9160-9377",
+            "authenticated-orcid": false,
+            "given": "Dharambir",
+            "family": "Kashyap",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Dharambir Kashyap"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-3083-6170",
+            "authenticated-orcid": false,
+            "given": "Deeksha",
+            "family": "Pal",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Deeksha Pal"
+          },
+          {
+            "given": "Riya",
+            "family": "Sharma",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Riya Sharma"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-7906-2153",
+            "authenticated-orcid": false,
+            "given": "Vivek Kumar",
+            "family": "Garg",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Vivek Kumar Garg"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-1577-4530",
+            "authenticated-orcid": false,
+            "given": "Neelam",
+            "family": "Goel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Neelam Goel"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1688-8772",
+            "authenticated-orcid": false,
+            "given": "Deepika",
+            "family": "Koundal",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Deepika Koundal"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9519-3391",
+            "authenticated-orcid": false,
+            "given": "Atef",
+            "family": "Zaguia",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Atef Zaguia"
+          },
+          {
+            "given": "Shubham",
+            "family": "Koundal",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Shubham Koundal"
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7315-9141",
+            "authenticated-orcid": false,
+            "given": "Assaye",
+            "family": "Belay",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ],
+            "name": "Assaye Belay"
+          }
+        ],
+        "member": "311",
+        "published-online": {
+          "date-parts": [
+            [
+              2022,
+              4,
+              18
+            ]
+          ]
+        },
+        "reference": [
+          {
+            "key": "e_1_2_12_1_2",
+            "unstructured": "RiggioA. I. VarleyK. E. andWelmA. L. The lingering mysteries of metastatic recurrence in breast cancer 2021 https://www.nature.com/articles/s41416-020-01161-4."
+          },
+          {
+            "key": "e_1_2_12_2_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3322/caac.21492"
+          },
+          {
+            "key": "e_1_2_12_3_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.7314/APJCP.2016.17.S3.43"
+          },
+          {
+            "key": "e_1_2_12_4_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/00039896.1973.10666411"
+          },
+          {
+            "key": "e_1_2_12_5_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.breast.2013.01.016"
+          },
+          {
+            "key": "e_1_2_12_6_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.5152/tjbh.2015.1669"
+          },
+          {
+            "key": "e_1_2_12_7_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/1471-2164-7-96"
+          },
+          {
+            "key": "e_1_2_12_8_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s00428-017-2065-7"
+          },
+          {
+            "key": "e_1_2_12_9_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1038/s41598-021-81538-4"
+          },
+          {
+            "key": "e_1_2_12_10_2",
+            "article-title": "Understanding and treating triple-negative breast cancer",
+            "volume": "22",
+            "author": "Anders C.",
+            "year": "2008",
+            "journal-title": "Oncology (Williston Park)."
+          },
+          {
+            "key": "e_1_2_12_11_2",
+            "article-title": "Biological subtypes of triple-negative breast cancer",
+            "volume": "4",
+            "author": "Hubalek M.",
+            "year": "2017",
+            "journal-title": "Clinical Neprology"
+          },
+          {
+            "key": "e_1_2_12_12_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1001/jama.295.21.2492"
+          },
+          {
+            "key": "e_1_2_12_13_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3389/fonc.2019.01124"
+          },
+          {
+            "key": "e_1_2_12_14_2",
+            "article-title": "Rozvoj rezistentní GvHD u pa­cientky lé&amp;#269;ené nivolumabem pro relaps Hodgkinova lymfomu po alogenní nep&amp;#345;íbuzenské transplantaci",
+            "volume": "32",
+            "author": "Steinerová K.",
+            "year": "2019",
+            "journal-title": "Klinicka onkologie"
+          },
+          {
+            "key": "e_1_2_12_15_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.clbc.2017.07.013"
+          },
+          {
+            "key": "e_1_2_12_16_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.14694/EdBook_AM.2015.35.e31"
+          },
+          {
+            "key": "e_1_2_12_17_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1155/2010/490631"
+          },
+          {
+            "key": "e_1_2_12_18_2",
+            "article-title": "Breast cancer screening in developing countries",
+            "volume": "72",
+            "author": "da Costa Vieira R. A.",
+            "year": "2017",
+            "journal-title": "Clinic"
+          },
+          {
+            "key": "e_1_2_12_19_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1155/2010/595167"
+          },
+          {
+            "key": "e_1_2_12_20_2",
+            "first-page": "17",
+            "article-title": "Breast cancer: conventional diagnosis and treatment modalities and recent patents and technologies supplementary issue: targeted therapies in breast cancer treatment",
+            "volume": "9",
+            "author": "Nounou M. I.",
+            "year": "2015",
+            "journal-title": "Breast cancer: basic and clinical research"
+          },
+          {
+            "key": "e_1_2_12_21_2",
+            "article-title": "Various types and management of breast cancer: an overview",
+            "volume": "1",
+            "author": "Sharma G. N.",
+            "year": "2010",
+            "journal-title": "Journal of advanced pharmaceutical technology & research"
+          },
+          {
+            "key": "e_1_2_12_22_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/S0002-9610(00)00507-9"
+          },
+          {
+            "key": "e_1_2_12_23_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.colsurfb.2018.03.046"
+          },
+          {
+            "key": "e_1_2_12_24_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3389/fmed.2017.00227"
+          },
+          {
+            "key": "e_1_2_12_25_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1155/2020/4736091"
+          },
+          {
+            "key": "e_1_2_12_26_2",
+            "first-page": "1",
+            "article-title": "Breast cancer as an example of tumour heterogeneity and tumour cell plasticity during malignant progression",
+            "volume": "2021",
+            "author": "Lüönd F.",
+            "year": "2021",
+            "journal-title": "British Journal of Cancer"
+          },
+          {
+            "key": "e_1_2_12_27_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1172/JCI57088"
+          },
+          {
+            "key": "e_1_2_12_28_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1093/pcmedi/pby007"
+          },
+          {
+            "key": "e_1_2_12_29_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s13058-020-01345-z"
+          },
+          {
+            "key": "e_1_2_12_30_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3390/life11111118"
+          },
+          {
+            "key": "e_1_2_12_31_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1155/2021/8828404"
+          },
+          {
+            "key": "e_1_2_12_32_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1155/2021/6919483"
+          },
+          {
+            "key": "e_1_2_12_33_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.32604/cmc.2021.016264"
+          },
+          {
+            "key": "e_1_2_12_34_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/17512433.2020.1832889"
+          },
+          {
+            "key": "e_1_2_12_35_2",
+            "first-page": "1",
+            "article-title": "Convalescent plasma: an evidence-based old therapy to treat novel coronavirus patients",
+            "author": "Kumar S.",
+            "year": "2022",
+            "journal-title": "Biotechnology to Combat COVID-19"
+          },
+          {
+            "key": "e_1_2_12_36_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.7150/ijbs.21635"
+          },
+          {
+            "key": "e_1_2_12_37_2",
+            "article-title": "Burden of preventable cancers in India",
+            "author": "Gandhi A. K.",
+            "year": "2017",
+            "journal-title": "Time To Strike The Cancer Epidemic"
+          },
+          {
+            "key": "e_1_2_12_38_2",
+            "article-title": "The timing of the age at which natural menopause occurs",
+            "volume": "38",
+            "author": "Gold E. B.",
+            "year": "2011",
+            "journal-title": "Obstetrics and Gynecology Clinics"
+          },
+          {
+            "key": "e_1_2_12_39_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1177/1178223417752677"
+          },
+          {
+            "key": "e_1_2_12_40_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3389/fpubh.2017.00269"
+          },
+          {
+            "key": "e_1_2_12_41_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.breast.2016.12.008"
+          },
+          {
+            "key": "e_1_2_12_42_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1002/ijc.24460"
+          },
+          {
+            "key": "e_1_2_12_43_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.4103/2279-042X.132704"
+          },
+          {
+            "key": "e_1_2_12_44_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3389/fonc.2017.00110"
+          },
+          {
+            "key": "e_1_2_12_45_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s13058-019-1119-y"
+          },
+          {
+            "key": "e_1_2_12_46_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.amepre.2017.04.024"
+          },
+          {
+            "key": "e_1_2_12_47_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s12889-017-4819-1"
+          },
+          {
+            "key": "e_1_2_12_48_2",
+            "article-title": "The association between different kinds of fat intake and breast cancer risk in women",
+            "volume": "5",
+            "author": "Khodarahmi M.",
+            "year": "2014",
+            "journal-title": "International journal of preventive medicine"
+          },
+          {
+            "key": "e_1_2_12_49_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3945/ajcn.2010.29888"
+          },
+          {
+            "key": "e_1_2_12_50_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.15430/JCP.2013.18.3.193"
+          },
+          {
+            "key": "e_1_2_12_51_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1159/000488717"
+          },
+          {
+            "key": "e_1_2_12_52_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3322/caac.21405"
+          },
+          {
+            "key": "e_1_2_12_53_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1002/ijc.31394"
+          },
+          {
+            "key": "e_1_2_12_54_2",
+            "article-title": "Waist circumference and waist/hip ratio in relation to all-cause mortality, cancer and sleep apnea",
+            "volume": "64",
+            "author": "Seidell J. C.",
+            "journal-title": "European Journal of Clinical Nutrition"
+          },
+          {
+            "key": "e_1_2_12_55_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s13058-017-0931-5"
+          },
+          {
+            "key": "e_1_2_12_56_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s10549-017-4481-4"
+          },
+          {
+            "key": "e_1_2_12_57_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s12916-020-01877-3"
+          },
+          {
+            "key": "e_1_2_12_58_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.envres.2016.09.022"
+          },
+          {
+            "key": "e_1_2_12_59_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s12609-013-0114-z"
+          },
+          {
+            "key": "e_1_2_12_60_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1001/jama.279.7.535"
+          },
+          {
+            "key": "e_1_2_12_61_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1038/sj.bjc.6600596"
+          },
+          {
+            "key": "e_1_2_12_62_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1002/hep.1840060330"
+          },
+          {
+            "key": "e_1_2_12_63_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1079/PNS2003327"
+          },
+          {
+            "key": "e_1_2_12_64_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.2217/WHE.14.62"
+          },
+          {
+            "key": "e_1_2_12_65_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.alcohol.2005.04.005"
+          },
+          {
+            "key": "e_1_2_12_66_2",
+            "article-title": "Hormonal contraception and breast cancer risk",
+            "volume": "12",
+            "author": "Bjelic-Radisic V.",
+            "year": "2018",
+            "journal-title": "American Journal of Lifestyle Medicine"
+          },
+          {
+            "key": "e_1_2_12_67_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1159/000115969"
+          },
+          {
+            "key": "e_1_2_12_68_2",
+            "first-page": "1568",
+            "article-title": "Breast cancer in low-middle income countries: abnormality in splicing and lack of targeted treatment options",
+            "volume": "10",
+            "author": "Francies F. Z.",
+            "year": "2020",
+            "journal-title": "American Journal of Cancer Research"
+          },
+          {
+            "key": "e_1_2_12_69_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3322/caac.21660"
+          },
+          {
+            "key": "e_1_2_12_70_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s00268-007-9454-z"
+          },
+          {
+            "key": "e_1_2_12_71_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1159/000115288"
+          },
+          {
+            "key": "e_1_2_12_72_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s12262-020-02388-4"
+          },
+          {
+            "key": "e_1_2_12_73_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.3322/caac.21654"
+          },
+          {
+            "key": "e_1_2_12_74_2",
+            "unstructured": "Female breast cancer surpasses lung as the most commonly diagnosed cancer worldwide http://pressroom.cancer.org/GlobalCancerStats2020."
+          },
+          {
+            "key": "e_1_2_12_75_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/S2214-109X(20)30215-1"
+          },
+          {
+            "key": "e_1_2_12_76_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/S2214-109X(20)30307-7"
+          },
+          {
+            "key": "e_1_2_12_77_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/S0140-6736(12)60358-4"
+          },
+          {
+            "key": "e_1_2_12_78_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1111/ajco.12661"
+          },
+          {
+            "key": "e_1_2_12_79_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.4103/0019-557X.128150"
+          },
+          {
+            "key": "e_1_2_12_80_2",
+            "first-page": "3325",
+            "article-title": "Quality of life determinants in breast cancer patients in central rural India",
+            "volume": "18",
+            "author": "Gangane N.",
+            "year": "2017",
+            "journal-title": "Asian Pacific journal of cancer prevention"
+          },
+          {
+            "key": "e_1_2_12_81_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.4103/2278-330X.187561"
+          },
+          {
+            "key": "e_1_2_12_82_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/09638230500270776"
+          },
+          {
+            "key": "e_1_2_12_83_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.4103/0973-1482.31968"
+          },
+          {
+            "key": "e_1_2_12_84_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.apmr.2018.03.026"
+          },
+          {
+            "key": "e_1_2_12_85_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1200/GO.20.00122"
+          },
+          {
+            "key": "e_1_2_12_86_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1093/annonc/mdv022"
+          },
+          {
+            "key": "e_1_2_12_87_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1101/cshperspect.a003236"
+          },
+          {
+            "key": "e_1_2_12_88_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/s12920-015-0129-6"
+          },
+          {
+            "key": "e_1_2_12_89_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s10549-019-05446-y"
+          },
+          {
+            "key": "e_1_2_12_90_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ajpath.2017.08.002"
+          },
+          {
+            "key": "e_1_2_12_91_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1158/1078-0432.CCR-12-0286"
+          },
+          {
+            "key": "e_1_2_12_92_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ejca.2014.08.002"
+          },
+          {
+            "key": "e_1_2_12_93_2",
+            "article-title": "Oncotype DX: where does it stand in India",
+            "volume": "5",
+            "author": "Batra A.",
+            "year": "2019",
+            "journal-title": "Journal of Global Oncology"
+          },
+          {
+            "key": "e_1_2_12_94_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1038/s41598-019-56910-0"
+          },
+          {
+            "key": "e_1_2_12_95_2",
+            "article-title": "The utility of oncotype DX for adjuvant chemotherapy treatment decisions in estrogen receptor-positive, human epidermal growth factor receptor 2-negative, node-negative breast cancer",
+            "volume": "12",
+            "author": "Rizki H.",
+            "year": "2020",
+            "journal-title": "Cureus"
+          },
+          {
+            "key": "e_1_2_12_96_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1200/JCO.2007.15.8659"
+          },
+          {
+            "key": "e_1_2_12_97_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1038/bjc.2013.671"
+          },
+          {
+            "key": "e_1_2_12_98_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1186/bcr3642"
+          },
+          {
+            "key": "e_1_2_12_99_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1038/s41467-019-13817-8"
+          },
+          {
+            "key": "e_1_2_12_100_2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ejca.2020.04.020"
+          }
+        ],
+        "updated-by": [
+          {
+            "DOI": "10.1155/2023/9872034",
+            "type": "retraction",
+            "label": "Retraction",
+            "source": "retraction-watch",
+            "updated": {
+              "date-parts": [
+                [
+                  2023,
+                  12,
+                  29
+                ]
+              ],
+              "date-time": "2023-12-29T00:00:00Z",
+              "timestamp": 1703808000000
+            },
+            "record-id": "58075"
+          },
+          {
+            "DOI": "10.1155/2023/9872034",
+            "type": "retraction",
+            "label": "Retraction",
+            "source": "publisher",
+            "updated": {
+              "date-parts": [
+                [
+                  2023,
+                  12,
+                  29
+                ]
+              ],
+              "date-time": "2023-12-29T00:00:00Z",
+              "timestamp": 1703808000000
+            }
+          }
+        ],
+        "container-title": [
+          "BioMed Research International"
+        ],
+        "original-title": [],
+        "language": "en",
+        "link": [
+          {
+            "URL": "http://downloads.hindawi.com/journals/bmri/2022/9605439.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "http://downloads.hindawi.com/journals/bmri/2022/9605439.xml",
+            "content-type": "application/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1155/2022/9605439",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2025-01-01T00:10:00Z",
+          "timestamp": 1735690200000
+        },
+        "score": 1,
+        "resource": {
+          "primary": {
+            "URL": "https://onlinelibrary.wiley.com/doi/10.1155/2022/9605439"
+          }
+        },
+        "subtitle": [],
+        "editor": [
+          {
+            "given": "Yuvaraja",
+            "family": "Teekaraman",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "editor"
+              }
+            ]
+          }
+        ],
+        "short-title": [],
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              1
+            ]
+          ]
+        },
+        "references-count": 224,
+        "journal-issue": {
+          "issue": "1",
+          "published-print": {
+            "date-parts": [
+              [
+                2022,
+                1
+              ]
+            ]
+          }
+        },
+        "alternative-id": [
+          "10.1155/2022/9605439"
+        ],
+        "URL": "https://doi.org/10.1155/2022/9605439",
+        "archive": [
+          "Portico"
+        ],
+        "relation": {
+          "retraction": [
+            {
+              "id-type": "doi",
+              "id": "10.1155/2023/9872034",
+              "asserted-by": "object"
+            }
+          ]
+        },
+        "ISSN": [
+          "2314-6133",
+          "2314-6141"
+        ],
+        "issn-type": [
+          {
+            "value": "2314-6133",
+            "type": "print"
+          },
+          {
+            "value": "2314-6141",
+            "type": "electronic"
+          }
+        ],
+        "subject": [],
+        "published": "2022-01-01",
+        "assertion": [
+          {
+            "value": "2022-01-17",
+            "order": 0,
+            "name": "received",
+            "label": "Received",
+            "group": {
+              "name": "publication_history",
+              "label": "Publication History"
+            }
+          },
+          {
+            "value": "2022-03-21",
+            "order": 2,
+            "name": "accepted",
+            "label": "Accepted",
+            "group": {
+              "name": "publication_history",
+              "label": "Publication History"
+            }
+          },
+          {
+            "value": "2022-04-18",
+            "order": 3,
+            "name": "published",
+            "label": "Published",
+            "group": {
+              "name": "publication_history",
+              "label": "Publication History"
+            }
+          }
+        ],
+        "article-number": "9605439",
+        "_id": "10.1155_2022_9605439",
+        "licence": "cc-by-4.0",
+        "is_oa": true,
+        "reference_original_length": 224,
+        "year": "2022",
+        "publishedAt": 1640995200000,
+        "retrievedAt": 1792627200000
+      }
+    ]
+  }
+]
