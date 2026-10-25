@@ -1,0 +1,1456 @@
+{
+  "rec": {
+    "crossref": {
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            5,
+            22
+          ]
+        ],
+        "date-time": "2025-05-22T17:38:29Z",
+        "timestamp": 1747935509000
+      }
+    },
+    "DOI": "10.1371/journal.pone.0317477",
+    "published_year": 2025,
+    "published_date": "2025-05-22",
+    "issn": [
+      "1932-6203"
+    ],
+    "subject": [],
+    "subtitle": [],
+    "volume": "20",
+    "issue": "5",
+    "publisher": "Public Library of Science (PLoS)",
+    "funder": [
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "award": [
+          "ID- Grant INV-004511"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "ID- Grant INV-004511"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000865",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "relation": {},
+    "title": "Performance of four newly released cassava varieties in a fallowed land over two cropping seasons",
+    "journal": "PLOS One",
+    "reference-count": 28,
+    "crossref_license_url_vor": "http://creativecommons.org/licenses/by/4.0/",
+    "publisher_license_crossref": "http://creativecommons.org/licenses/by/4.0/",
+    "crossref_is_oa": true,
+    "openalx": {
+      "id": "https://openalex.org/W4410609536",
+      "doi": "https://doi.org/10.1371/journal.pone.0317477",
+      "title": "Performance of four newly released cassava varieties in a fallowed land over two cropping seasons",
+      "display_name": "Performance of four newly released cassava varieties in a fallowed land over two cropping seasons",
+      "publication_year": 2025,
+      "publication_date": "2025-05-22",
+      "ids": {
+        "openalex": "https://openalex.org/W4410609536",
+        "doi": "https://doi.org/10.1371/journal.pone.0317477",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/40403005"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1371/journal.pone.0317477",
+        "doi": "https://doi.org/10.1371/journal.pone.0317477",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1371/journal.pone.0317477",
+        "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+        "source": {
+          "id": "https://openalex.org/S202381698",
+          "display_name": "PLoS ONE",
+          "issn_l": "1932-6203",
+          "issn": [
+            "1932-6203"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "doyens",
+            "erih-plus",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310315706",
+          "host_organization_name": "Public Library of Science",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315706"
+          ],
+          "host_organization_lineage_names": [
+            "Public Library of Science"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "PLOS One",
+        "raw_type": "journal-article"
+      },
+      "volume": null,
+      "type": "article",
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5044760766",
+            "display_name": "Chukwunalu Okolie Ossai",
+            "orcid": "https://orcid.org/0000-0002-1924-5855",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1924-5855"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I193555791",
+              "display_name": "Delta State University",
+              "ror": "https://ror.org/04ty8dh37",
+              "country_code": "NG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I193555791"
+              ]
+            }
+          ],
+          "countries": [
+            "NG"
+          ],
+          "is_corresponding": true,
+          "raw_author_name": "Chukwunalu Okolie Ossai",
+          "raw_affiliation_strings": [
+            "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-1924-5855",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I193555791"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038551239",
+            "display_name": "S.A. Ojobor",
+            "orcid": "https://orcid.org/0000-0002-6835-6797",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6835-6797"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I193555791",
+              "display_name": "Delta State University",
+              "ror": "https://ror.org/04ty8dh37",
+              "country_code": "NG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I193555791"
+              ]
+            }
+          ],
+          "countries": [
+            "NG"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Smart Augustine Ojobor",
+          "raw_affiliation_strings": [
+            "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I193555791"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5060336120",
+            "display_name": "ThankGod Oche Ogwuche",
+            "orcid": "https://orcid.org/0009-0004-9086-7579",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-9086-7579"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210122440",
+              "display_name": "International Institute of Tropical Agriculture",
+              "ror": "https://ror.org/02smred28",
+              "country_code": "NG",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210122440"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I64180646",
+              "display_name": "International Institute of Tropical Agriculture",
+              "ror": "https://ror.org/00va88c89",
+              "country_code": "NG",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I1286583668",
+                "https://openalex.org/I64180646"
+              ]
+            }
+          ],
+          "countries": [
+            "NG"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "ThankGod Oche Ogwuche",
+          "raw_affiliation_strings": [
+            "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I4210122440",
+                "https://openalex.org/I64180646"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5042584276",
+            "display_name": "Stephanie Clara Akpeji",
+            "orcid": "https://orcid.org/0000-0003-2191-8032",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2191-8032"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I233754661",
+              "display_name": "Novena University",
+              "ror": "https://ror.org/05s8x6c38",
+              "country_code": "NG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I233754661"
+              ]
+            }
+          ],
+          "countries": [
+            "NG"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Stephanie Clara Akpeji",
+          "raw_affiliation_strings": [
+            "Department of Biological Sciences, Novena University, Ogume, Delta State, Nigeria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Biological Sciences, Novena University, Ogume, Delta State, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I233754661"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5058174708",
+            "display_name": "Alama Ifeakachukwu Sunday",
+            "orcid": "https://orcid.org/0000-0003-4968-686X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4968-686X"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4392738088",
+              "display_name": "Dennis Osadebay University",
+              "ror": "https://ror.org/03byxpy70",
+              "country_code": null,
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4392738088"
+              ]
+            }
+          ],
+          "countries": [],
+          "is_corresponding": false,
+          "raw_author_name": "Alama Ifeakachukwu Sunday",
+          "raw_affiliation_strings": [
+            "Department of Agronomy, Dennis Osadebe University, Asaba, Delta State, Nigeria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Agronomy, Dennis Osadebe University, Asaba, Delta State, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I4392738088"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5026409150",
+            "display_name": "Elohor Mercy Diebiru-Ojo",
+            "orcid": "https://orcid.org/0000-0002-7399-3870",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7399-3870"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210122440",
+              "display_name": "International Institute of Tropical Agriculture",
+              "ror": "https://ror.org/02smred28",
+              "country_code": "NG",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210122440"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I64180646",
+              "display_name": "International Institute of Tropical Agriculture",
+              "ror": "https://ror.org/00va88c89",
+              "country_code": "NG",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I1286583668",
+                "https://openalex.org/I64180646"
+              ]
+            }
+          ],
+          "countries": [
+            "NG"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Elohor Mercy Diebiru-Ojo",
+          "raw_affiliation_strings": [
+            "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-7399-3870",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria",
+              "institution_ids": [
+                "https://openalex.org/I4210122440",
+                "https://openalex.org/I64180646"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 5,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5044760766"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I193555791"
+      ],
+      "apc_list": {
+        "value": 2382,
+        "currency": "USD",
+        "value_usd": 2382
+      },
+      "apc_paid": {
+        "value": 2382,
+        "currency": "USD",
+        "value_usd": 2382
+      },
+      "fwci": 1.0047,
+      "has_fulltext": true,
+      "cited_by_count": 2,
+      "citation_normalized_percentile": {
+        "value": 0.74758939,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 96,
+        "max": 97
+      },
+      "biblio": {
+        "volume": "20",
+        "issue": "5",
+        "first_page": "e0317477",
+        "last_page": "e0317477"
+      },
+      "is_retracted": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "mesh": [
+        {
+          "descriptor_ui": "D000069600",
+          "descriptor_name": "Plant Breeding",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D000069600",
+          "descriptor_name": "Plant Breeding",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D000069600",
+          "descriptor_name": "Plant Breeding",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D000069600",
+          "descriptor_name": "Plant Breeding",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D000069600",
+          "descriptor_name": "Plant Breeding",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D000383",
+          "descriptor_name": "Agriculture",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000383",
+          "descriptor_name": "Agriculture",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000383",
+          "descriptor_name": "Agriculture",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000383",
+          "descriptor_name": "Agriculture",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000383",
+          "descriptor_name": "Agriculture",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D002365",
+          "descriptor_name": "Manihot",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D005308",
+          "descriptor_name": "Fertilizers",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005308",
+          "descriptor_name": "Fertilizers",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005308",
+          "descriptor_name": "Fertilizers",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005308",
+          "descriptor_name": "Fertilizers",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005308",
+          "descriptor_name": "Fertilizers",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005838",
+          "descriptor_name": "Genotype",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005838",
+          "descriptor_name": "Genotype",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005838",
+          "descriptor_name": "Genotype",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005838",
+          "descriptor_name": "Genotype",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D005838",
+          "descriptor_name": "Genotype",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012621",
+          "descriptor_name": "Seasons",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012621",
+          "descriptor_name": "Seasons",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012621",
+          "descriptor_name": "Seasons",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012621",
+          "descriptor_name": "Seasons",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012621",
+          "descriptor_name": "Seasons",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012987",
+          "descriptor_name": "Soil",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012987",
+          "descriptor_name": "Soil",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012987",
+          "descriptor_name": "Soil",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012987",
+          "descriptor_name": "Soil",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012987",
+          "descriptor_name": "Soil",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D018556",
+          "descriptor_name": "Crops, Agricultural",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D018556",
+          "descriptor_name": "Crops, Agricultural",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D018556",
+          "descriptor_name": "Crops, Agricultural",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D018556",
+          "descriptor_name": "Crops, Agricultural",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D018556",
+          "descriptor_name": "Crops, Agricultural",
+          "qualifier_ui": "Q000254",
+          "qualifier_name": "growth & development",
+          "is_major_topic": true
+        }
+      ],
+      "locations_count": 5,
+      "locations": [
+        {
+          "id": "doi:10.1371/journal.pone.0317477",
+          "doi": "https://doi.org/10.1371/journal.pone.0317477",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1371/journal.pone.0317477",
+          "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+          "source": {
+            "id": "https://openalex.org/S202381698",
+            "display_name": "PLoS ONE",
+            "issn_l": "1932-6203",
+            "issn": [
+              "1932-6203"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "dongbi-c",
+              "doyens",
+              "erih-plus",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "poland-100",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310315706",
+            "host_organization_name": "Public Library of Science",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310315706"
+            ],
+            "host_organization_lineage_names": [
+              "Public Library of Science"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "PLOS One",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmid:40403005",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/40403005",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "PloS one",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:12097589",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/12097589",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "PLoS One",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmh:oai:cgspace.cgiar.org:10568/175196",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://hdl.handle.net/10568/175196",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306402055",
+            "display_name": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1286583668",
+            "host_organization_name": "CGIAR",
+            "host_organization_lineage": [
+              "https://openalex.org/I1286583668"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Ossai, C.O., Ojobor, S.A., Ogwuche, T.O., Akpeji, S.C., Sunday, A.I. & Diebiru-Ojo, E.M. (2025). Performance of four newly released cassava varieties in a fallowed land over two cropping seasons. PLoS ONE, 20(5): e0317477, 1-11.",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:9d73498ccac44f2d9daeadba82a34cb1",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://doaj.org/article/9d73498ccac44f2d9daeadba82a34cb1",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-sa",
+          "license_id": "https://openalex.org/licenses/cc-by-sa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "PLoS ONE, Vol 20, Iss 5, p e0317477 (2025)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1371/journal.pone.0317477",
+        "doi": "https://doi.org/10.1371/journal.pone.0317477",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1371/journal.pone.0317477",
+        "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+        "source": {
+          "id": "https://openalex.org/S202381698",
+          "display_name": "PLoS ONE",
+          "issn_l": "1932-6203",
+          "issn": [
+            "1932-6203"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "doyens",
+            "erih-plus",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310315706",
+          "host_organization_name": "Public Library of Science",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315706"
+          ],
+          "host_organization_lineage_names": [
+            "Public Library of Science"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "PLOS One",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "score": 1,
+          "display_name": "Zero hunger",
+          "id": "https://metadata.un.org/sdg/2"
+        }
+      ],
+      "sustainable_development_goals_aurora": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G1405489960",
+          "display_name": "International Institute of Tropical Agriculture - to develop economically sustainable seed systems for cassava farmers in Africa to improve their reliable access to high quality planting materials ...",
+          "funder_award_id": "INV-004511",
+          "funder_id": "https://openalex.org/F4320306137",
+          "funder_display_name": "Bill and Melinda Gates Foundation"
+        },
+        {
+          "id": "https://openalex.org/G6361518086",
+          "display_name": null,
+          "funder_award_id": "ID- Grant INV-004511",
+          "funder_id": "https://openalex.org/F4320306137",
+          "funder_display_name": "Bill and Melinda Gates Foundation"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320306137",
+          "display_name": "Bill and Melinda Gates Foundation",
+          "ror": "https://ror.org/0456r8d26"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4410609536.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4410609536.grobid-xml"
+      },
+      "referenced_works_count": 20,
+      "referenced_works": [
+        "https://openalex.org/W1498989007",
+        "https://openalex.org/W1970354606",
+        "https://openalex.org/W2132910586",
+        "https://openalex.org/W2154225520",
+        "https://openalex.org/W2160784768",
+        "https://openalex.org/W2183313988",
+        "https://openalex.org/W2612510101",
+        "https://openalex.org/W2613793549",
+        "https://openalex.org/W2804746684",
+        "https://openalex.org/W2889486543",
+        "https://openalex.org/W2967556302",
+        "https://openalex.org/W3198594485",
+        "https://openalex.org/W4205885055",
+        "https://openalex.org/W4237647610",
+        "https://openalex.org/W4243452936",
+        "https://openalex.org/W4317033780",
+        "https://openalex.org/W4322628341",
+        "https://openalex.org/W4385498262",
+        "https://openalex.org/W4389639060",
+        "https://openalex.org/W4392516832"
+      ],
+      "related_works": [
+        "https://openalex.org/W40384069",
+        "https://openalex.org/W2168535420",
+        "https://openalex.org/W2407755208",
+        "https://openalex.org/W4301034225",
+        "https://openalex.org/W2002810708",
+        "https://openalex.org/W2499659685",
+        "https://openalex.org/W1973255026",
+        "https://openalex.org/W4212889776",
+        "https://openalex.org/W2588827671",
+        "https://openalex.org/W2332597991"
+      ],
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 2
+        }
+      ],
+      "updated_date": "2026-10-14T16:39:01.820549",
+      "created_date": "2025-10-10T00:00:00",
+      "_id": "10.1371/journal.pone.0317477",
+      "abstract": "Cassava (Manihot esculenta Crantz) is an important crop for humans due to its staple and industrial values. Currently the demand is more than the supply as the current output falls below the expected. This necessitated the breeding of superior genotypes that are high yielding. These superior genotypes also requires a fertile soil for optimum production. However, this has been primarily achieved through the application of organic manures and inorganic fertilizers. It is then important to evaluate four newly released cassava varieties in an organically enriched soil relative to the local best variety. Four newly released cassava varieties, Hope, Obasanjo2, Baba 70, and Game changer, and one Local Best (LB) was planted in 5-years fallowed farm lands at three plots (A, B and C) for 2 seasons. It was a three-way factorial (5-varieties*3-farms*2-seasons) arranged in a randomized complete block design and replicated three times. Data were taken on the Fresh Tuber Weight (FTW) and Stem Height (SH) per variety, and pre and post soil status. Data were analyzed using analysis of variance, while differences in varietal means were separated using least significant differences at 5% level of significance. The FTW and SH differed significantly across varieties, years and interaction between variety, farms and year, and ranged from 19.2 ± 0.5 (LB) to 41.0 ± 0.5 (Obasanjo2), 32.1 ± 0.4 (farm C) to 34.1 ± 0.4 (farm A), 30.4 ± 0.3 (year two) to 35.0 ± 0.3 (year one), and the interactions between variety and year, farms and year, and variety, year and farms were significant. The soil macro and micro elements declined in the post relative to the pre status. The fresh yield of the improved varieties Baba70, Game change, Hope and Obasanjo2 was 74%, 80.8%, 81%, and 113% higher than the local best, respectively. Yield declined in the second season due to decline inherent soil nutrient hitherto compensated by shifting cultivation in the farming community.",
+      "retrievedAt": 1792627200000,
+      "authors_count": 6
+    },
+    "publisher_license_v2": "cc-by",
+    "repository_license_v2": "cc-by",
+    "openalex": "W4410609536",
+    "PMID": "40403005",
+    "authorships": [
+      {
+        "author_position": "first",
+        "author": {
+          "id": "https://openalex.org/A5044760766",
+          "display_name": "Chukwunalu Okolie Ossai",
+          "orcid": "https://orcid.org/0000-0002-1924-5855",
+          "observed_orcids": [
+            "https://orcid.org/0000-0002-1924-5855"
+          ],
+          "orcid_number": "0000-0002-1924-5855"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I193555791",
+            "display_name": "Delta State University",
+            "ror": "https://ror.org/04ty8dh37",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I193555791"
+            ]
+          }
+        ],
+        "countries": [
+          "NG"
+        ],
+        "is_corresponding": true,
+        "raw_author_name": "Chukwunalu Okolie Ossai",
+        "raw_affiliation_strings": [
+          "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria"
+        ],
+        "raw_orcid": "https://orcid.org/0000-0002-1924-5855",
+        "affiliations": [
+          {
+            "raw_affiliation_string": "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I193555791"
+            ]
+          }
+        ]
+      },
+      {
+        "author_position": "middle",
+        "author": {
+          "id": "https://openalex.org/A5038551239",
+          "display_name": "S.A. Ojobor",
+          "orcid": "https://orcid.org/0000-0002-6835-6797",
+          "observed_orcids": [
+            "https://orcid.org/0000-0002-6835-6797"
+          ],
+          "orcid_number": "0000-0002-6835-6797"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I193555791",
+            "display_name": "Delta State University",
+            "ror": "https://ror.org/04ty8dh37",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I193555791"
+            ]
+          }
+        ],
+        "countries": [
+          "NG"
+        ],
+        "is_corresponding": false,
+        "raw_author_name": "Smart Augustine Ojobor",
+        "raw_affiliation_strings": [
+          "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria"
+        ],
+        "raw_orcid": null,
+        "affiliations": [
+          {
+            "raw_affiliation_string": "Department of Agronomy, Delta State University, Abraka, Delta State, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I193555791"
+            ]
+          }
+        ]
+      },
+      {
+        "author_position": "middle",
+        "author": {
+          "id": "https://openalex.org/A5060336120",
+          "display_name": "ThankGod Oche Ogwuche",
+          "orcid": "https://orcid.org/0009-0004-9086-7579",
+          "observed_orcids": [
+            "https://orcid.org/0009-0004-9086-7579"
+          ],
+          "orcid_number": "0009-0004-9086-7579"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I4210122440",
+            "display_name": "International Institute of Tropical Agriculture",
+            "ror": "https://ror.org/02smred28",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I4210122440"
+            ]
+          },
+          {
+            "id": "https://openalex.org/I64180646",
+            "display_name": "International Institute of Tropical Agriculture",
+            "ror": "https://ror.org/00va88c89",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I1286583668",
+              "https://openalex.org/I64180646"
+            ]
+          }
+        ],
+        "countries": [
+          "NG"
+        ],
+        "is_corresponding": false,
+        "raw_author_name": "ThankGod Oche Ogwuche",
+        "raw_affiliation_strings": [
+          "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria"
+        ],
+        "raw_orcid": null,
+        "affiliations": [
+          {
+            "raw_affiliation_string": "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I4210122440",
+              "https://openalex.org/I64180646"
+            ]
+          }
+        ]
+      },
+      {
+        "author_position": "middle",
+        "author": {
+          "id": "https://openalex.org/A5042584276",
+          "display_name": "Stephanie Clara Akpeji",
+          "orcid": "https://orcid.org/0000-0003-2191-8032",
+          "observed_orcids": [
+            "https://orcid.org/0000-0003-2191-8032"
+          ],
+          "orcid_number": "0000-0003-2191-8032"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I233754661",
+            "display_name": "Novena University",
+            "ror": "https://ror.org/05s8x6c38",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I233754661"
+            ]
+          }
+        ],
+        "countries": [
+          "NG"
+        ],
+        "is_corresponding": false,
+        "raw_author_name": "Stephanie Clara Akpeji",
+        "raw_affiliation_strings": [
+          "Department of Biological Sciences, Novena University, Ogume, Delta State, Nigeria"
+        ],
+        "raw_orcid": null,
+        "affiliations": [
+          {
+            "raw_affiliation_string": "Department of Biological Sciences, Novena University, Ogume, Delta State, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I233754661"
+            ]
+          }
+        ]
+      },
+      {
+        "author_position": "middle",
+        "author": {
+          "id": "https://openalex.org/A5058174708",
+          "display_name": "Alama Ifeakachukwu Sunday",
+          "orcid": "https://orcid.org/0000-0003-4968-686X",
+          "observed_orcids": [
+            "https://orcid.org/0000-0003-4968-686X"
+          ],
+          "orcid_number": "0000-0003-4968-686X"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I4392738088",
+            "display_name": "Dennis Osadebay University",
+            "ror": "https://ror.org/03byxpy70",
+            "country_code": null,
+            "lineage": [
+              "https://openalex.org/I4392738088"
+            ]
+          }
+        ],
+        "countries": [],
+        "is_corresponding": false,
+        "raw_author_name": "Alama Ifeakachukwu Sunday",
+        "raw_affiliation_strings": [
+          "Department of Agronomy, Dennis Osadebe University, Asaba, Delta State, Nigeria"
+        ],
+        "raw_orcid": null,
+        "affiliations": [
+          {
+            "raw_affiliation_string": "Department of Agronomy, Dennis Osadebe University, Asaba, Delta State, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I4392738088"
+            ]
+          }
+        ]
+      },
+      {
+        "author_position": "last",
+        "author": {
+          "id": "https://openalex.org/A5026409150",
+          "display_name": "Elohor Mercy Diebiru-Ojo",
+          "orcid": "https://orcid.org/0000-0002-7399-3870",
+          "observed_orcids": [
+            "https://orcid.org/0000-0002-7399-3870"
+          ],
+          "orcid_number": "0000-0002-7399-3870"
+        },
+        "institutions": [
+          {
+            "id": "https://openalex.org/I4210122440",
+            "display_name": "International Institute of Tropical Agriculture",
+            "ror": "https://ror.org/02smred28",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I4210122440"
+            ]
+          },
+          {
+            "id": "https://openalex.org/I64180646",
+            "display_name": "International Institute of Tropical Agriculture",
+            "ror": "https://ror.org/00va88c89",
+            "country_code": "NG",
+            "lineage": [
+              "https://openalex.org/I1286583668",
+              "https://openalex.org/I64180646"
+            ]
+          }
+        ],
+        "countries": [
+          "NG"
+        ],
+        "is_corresponding": false,
+        "raw_author_name": "Elohor Mercy Diebiru-Ojo",
+        "raw_affiliation_strings": [
+          "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria"
+        ],
+        "raw_orcid": "https://orcid.org/0000-0002-7399-3870",
+        "affiliations": [
+          {
+            "raw_affiliation_string": "GoSeed Unit of the International Institute of Tropical Agriculture, IITA, Ibadan, Nigeria",
+            "institution_ids": [
+              "https://openalex.org/I4210122440",
+              "https://openalex.org/I64180646"
+            ]
+          }
+        ]
+      }
+    ],
+    "concepts": [
+      {
+        "id": "https://openalex.org/C13558536",
+        "display_name": "Cropping",
+        "level": 3,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C144938864",
+        "display_name": "Randomized block design",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C137580998",
+        "display_name": "Crop",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C6557445",
+        "display_name": "Agronomy",
+        "level": 1,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C86803240",
+        "display_name": "Biology",
+        "level": 0,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C2781445593",
+        "display_name": "Manihot",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C197321923",
+        "display_name": "Cultivar",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C3018601027",
+        "display_name": "Manihot esculenta",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C118518473",
+        "display_name": "Agriculture",
+        "level": 2,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C59822182",
+        "display_name": "Botany",
+        "level": 1,
+        "score": 0
+      },
+      {
+        "id": "https://openalex.org/C18903297",
+        "display_name": "Ecology",
+        "level": 1,
+        "score": 0
+      }
+    ],
+    "cited_by_count": 2,
+    "type": "article",
+    "is_paratext": false,
+    "is_retracted": false,
+    "biblio": {
+      "volume": "20",
+      "issue": "5",
+      "first_page": "e0317477",
+      "last_page": "e0317477"
+    },
+    "referenced_works": 20,
+    "PMCID": "PMC12097589",
+    "oadoi": true,
+    "publisher_license": "cc-by",
+    "publisher_url_for_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+    "publisher_version": "publishedVersion",
+    "repository_license": "cc-by",
+    "repository_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/12097589",
+    "repository_version": "submittedVersion",
+    "repository_url_in_pmc": true,
+    "best_oa_location_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+    "best_oa_location_url_for_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0317477&type=printable",
+    "oa_status": "gold",
+    "has_repository_copy": true,
+    "has_oa_locations_embargoed": false,
+    "oadoi_is_oa": true,
+    "supplements": [],
+    "orgs": [],
+    "can_archive": true,
+    "version": "publishedVersion",
+    "journal_oa_type": "gold",
+    "pubtype": [
+      "Research Support, Non-U.S. Gov't",
+      "research-article",
+      "Journal Article"
+    ],
+    "has_epmc_fulltext": true,
+    "epmc_licence": "cc-by",
+    "data_availability_statement": [
+      "Data AvailabilityAll data used during the study are available in Open Science Framework (https://osf/s4j6w/)."
+    ],
+    "has_data_availability_statement": true,
+    "data_availability_url": [
+      "https://osf/s4j6w/"
+    ],
+    "submitted_date": "2024-12-29",
+    "is_oa": true,
+    "pmc_has_data_availability_statement": false,
+    "_id": "10.1371_journal.pone.0317477",
+    "supplemented": 1792627200000,
+    "updated": 1792627200000,
+    "took": 0,
+    "supplemented_date": "2026-10-22T00:00:00.000Z",
+    "updated_date": "2026-10-22T00:00:00.000Z"
+  }
+}

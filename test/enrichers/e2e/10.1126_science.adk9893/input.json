@@ -1,0 +1,418 @@
+{
+  "description": "New DOI with supplements from two organisations, a PubMed record and full text in Europe PMC",
+  "ident": "10.1126/science.adk9893",
+  "indexes": {
+    "index._for": {
+      "paradigm_b_report_orgs_supplements": [
+        {
+          "_id": "gates_foundation_email_cw__bmgf_10.1126_science.adk9893",
+          "osdid": "gates_foundation_email_cw__bmgf_10.1126_science.adk9893",
+          "org": "Gates Foundation",
+          "sheets": "email_cw__bmgf",
+          "ror": "",
+          "DOI": "10.1126/science.adk9893",
+          "doi": "10.1126/science.adk9893",
+          "updated": 1792540800000,
+          "email": "6e6f742d612d7265616c2d656d61696c",
+          "email_cw_batch_count": "1"
+        },
+        {
+          "_id": "all_paid_data-availability_ic__all_10.1126_science.adk9893",
+          "osdid": "all_paid_data-availability_ic__all_10.1126_science.adk9893",
+          "org": "all paid",
+          "sheets": "data-availability_ic__all",
+          "ror": "",
+          "DOI": "10.1126/science.adk9893",
+          "doi": "10.1126/science.adk9893",
+          "updated": 1792540800000,
+          "has_data_availability_statement_ic": true
+        }
+      ]
+    }
+  },
+  "services": {
+    "permissions": {
+      "best_permission": {
+        "can_archive": true,
+        "version": "publishedVersion",
+        "versions": [
+          "submittedVersion",
+          "acceptedVersion",
+          "publishedVersion"
+        ],
+        "licence": "cc-by",
+        "locations": [
+          "institutional repository"
+        ],
+        "issuer": {
+          "type": "article",
+          "has_policy": "yes",
+          "id": "10.1126/science.adk9893",
+          "journal_oa_type": "hybrid"
+        },
+        "meta": {
+          "creator": "support@unpaywall.org",
+          "contributors": [
+            "support@unpaywall.org"
+          ],
+          "monitoring": "Automatic"
+        },
+        "provenance": {},
+        "score": 1197,
+        "licences": [
+          {
+            "type": "cc-by"
+          }
+        ]
+      },
+      "all_permissions": [
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "submittedVersion",
+            "acceptedVersion",
+            "publishedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "institutional repository"
+          ],
+          "issuer": {
+            "type": "article",
+            "has_policy": "yes",
+            "id": "10.1126/science.adk9893",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "creator": "support@unpaywall.org",
+            "contributors": [
+              "support@unpaywall.org"
+            ],
+            "monitoring": "Automatic"
+          },
+          "provenance": {},
+          "score": 1197,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "other-closed",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository"
+          ],
+          "deposit_statement": "This is the author's version of the work. It is posted here by permission of the AAAS for personal use, not for redistribution. The definitive version was published in Science 386, 2024-11-28, doi: 10.1126/science.adk9893.",
+          "copyright_owner": "Authors (in name only)",
+          "copyright_name": "Madeline R. Luth et al",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "0036-8075",
+              "1095-9203"
+            ],
+            "has_policy": "Yes",
+            "journal_oa_type": "closed",
+            "parent_policy": "American Association for the Advancement of Science (AAAS)",
+            "type": "journal"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "sarah@oa.works",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "sarah@oa.works"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "25/05/2022 14:36:25",
+            "updated": "25/05/2022 14:49:39"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.sciencemag.org/authors/science-journals-editorial-policies",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/9ZUJ-B4HC",
+              "publishing_agreement_splash": "https://perma.cc/57XC-RB6W"
+            },
+            "author_rights": "https://perma.cc/437M-R8N3",
+            "archiving_policy": [
+              "https://perma.cc/57XC-RB6W"
+            ]
+          },
+          "score": 1100,
+          "licences": [
+            {
+              "type": "other-closed"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "other-closed",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository"
+          ],
+          "deposit_statement": "This is the author's version of the work. It is posted here by permission of the AAAS for personal use, not for redistribution. The definitive version was published in Science 386, 2024-11-28, doi: 10.1126/science.adk9893.",
+          "copyright_owner": "Authors (in name only)",
+          "copyright_name": "Madeline R. Luth et al",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "American Association for the Advancement of Science (AAAS)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "12/07/2017 00:00:00",
+            "updated": "30/06/2022 13:08:27"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.sciencemag.org/authors/science-journals-editorial-policies",
+            "example": "10.1126/sciadv.abc0496",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/9ZUJ-B4HC",
+              "publishing_agreement_splash": "https://perma.cc/57XC-RB6W"
+            },
+            "author_rights": "https://perma.cc/437M-R8N3",
+            "archiving_policy": [
+              "https://perma.cc/57XC-RB6W"
+            ]
+          },
+          "score": 1099,
+          "licences": [
+            {
+              "type": "other-closed"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "other-closed",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository"
+          ],
+          "deposit_statement": "This is the author's version of the work. It is posted here by permission of the AAAS for personal use, not for redistribution. The definitive version was published in Science 386, 2024-11-28, doi: 10.1126/science.adk9893.",
+          "copyright_owner": "Authors (in name only)",
+          "copyright_name": "Madeline R. Luth et al",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "American Association for the Advancement of Science (AAAS)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "12/07/2017 00:00:00",
+            "updated": "30/06/2022 13:08:27"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.sciencemag.org/authors/science-journals-editorial-policies",
+            "example": "10.1126/sciadv.abc0496",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/9ZUJ-B4HC",
+              "publishing_agreement_splash": "https://perma.cc/57XC-RB6W"
+            },
+            "author_rights": "https://perma.cc/437M-R8N3",
+            "archiving_policy": [
+              "https://perma.cc/57XC-RB6W"
+            ]
+          },
+          "score": 1099,
+          "licences": [
+            {
+              "type": "other-closed"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is the author's version of the work. The definitive version was published in Science 386, 2024-11-28, doi: 10.1126/science.adk9893.",
+          "copyright_owner": "Authors",
+          "copyright_name": "Madeline R. Luth et al",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "American Association for the Advancement of Science (AAAS)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "15/01/2021 00:00:00",
+            "updated": "25/05/2022 14:31:22"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.science.org/content/page/open-access-aaas",
+            "example": "10.1126/sciadv.abc0496",
+            "enforcement_from": "01/01/2021",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/9ZUJ-B4HC",
+              "publishing_agreement_splash": "https://perma.cc/57XC-RB6W"
+            },
+            "author_rights": "https://perma.cc/437M-R8N3",
+            "archiving_policy": [
+              "https://perma.cc/KWH4-L8GB"
+            ]
+          },
+          "requirements": {
+            "funder": [
+              "Plan S"
+            ]
+          },
+          "score": 989,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is the author's version of the work. The definitive version was published in Science 386, 2024-11-28, doi: 10.1126/science.adk9893.",
+          "copyright_owner": "Authors",
+          "copyright_name": "Madeline R. Luth et al",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "American Association for the Advancement of Science (AAAS)"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "15/01/2021 00:00:00",
+            "updated": "25/05/2022 14:31:22"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.science.org/content/page/open-access-aaas",
+            "example": "10.1126/sciadv.abc0496",
+            "enforcement_from": "01/01/2021",
+            "sample": {
+              "publishing_agreement": "https://perma.cc/9ZUJ-B4HC",
+              "publishing_agreement_splash": "https://perma.cc/57XC-RB6W"
+            },
+            "author_rights": "https://perma.cc/437M-R8N3",
+            "archiving_policy": [
+              "https://perma.cc/KWH4-L8GB"
+            ]
+          },
+          "requirements": {
+            "funder": [
+              "Plan S"
+            ]
+          },
+          "score": 989,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        }
+      ]
+    },
+    "permissions.journals.oa.type": "hybrid"
+  }
+}

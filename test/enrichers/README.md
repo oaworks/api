@@ -44,6 +44,12 @@ test/seeds/           # index fixtures shared between tests
 
 `NOCK_BACK_MODE=update npx vitest run test/enrichers/<stage>` re-records every cassette for that stage against the live APIs. To refresh an expected output, delete `expected.json` and record again. Upstream data changes, so review the diff before committing.
 
+## End to end
+
+`e2e.test.js` runs `P.report.works.process` as a whole on the cases in `e2e/`, with the same fakes and seeds as the stage tests. These cases were recorded against `process` before it was split into stages, and still pass, so they show the stages compose to the original behaviour.
+
+Unlike the stage tests, they record current behaviour, suspected bugs included. When fixing a bug, check the change in each `expected.json` here, then delete and re-record the affected cases.
+
 ## Suspected bugs
 
 Some cases expect the behaviour we believe is correct where we suspect a bug, so they fail until the code is fixed or the expectation is corrected. Their description ends with `(suspected bug: …)`.
