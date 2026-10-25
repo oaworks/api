@@ -42,6 +42,7 @@ const emptyDirectory = () => {
 export const testSettings = () => ({
   cron: false,
   directory: emptyDirectory(),
+  encrypt: { salt: 'test-key-of-thirty-two-bytes-000', iv: 'test-iv-16-bytes' },
   index: { url: process.env.TEST_OPENSEARCH_URL ?? 'http://localhost:9200' },
 })
 
