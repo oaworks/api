@@ -31,35 +31,64 @@ export const stageCases = (stage) => {
 }
 
 // The same test P._wrapper uses to tell a record key from a query.
-const isKey = (args) => args.length === 1 && typeof args[0] === 'string' && !/[\s*~?="]/.test(args[0])
+const isKeyLike = (value) => typeof value === 'string' && !/[\s*~?="]/.test(value)
+const isKeyRead = (args) => args.length === 1 && isKeyLike(args[0])
+const isSearch = (args) => typeof args[0] === 'string' && !isKeyLike(args[0])
 const idOf = (key) => key.replace(/\//g, '_').toLowerCase()
 
 // Real index calls are network I/O, so fakes yield to the event loop too: code that forgets to await one behaves as in production.
 const ioDelay = () => new Promise((resolve) => setImmediate(resolve))
 
+const valuesAt = (record, path) => path.split('.').reduce(
+  (values, key) => values.flatMap((value) => value?.[key] ?? []).flatMap((value) => (Array.isArray(value) ? value : [value])),
+  [record],
+)
+
+// Understands only the query forms the works stages use, and throws on anything else rather than quietly finding nothing.
+// A .keyword field matches exactly; any other field matches case-insensitively, standing in for OpenSearch's analysed match.
+const matcher = (query) => {
+  if (query === '*') return () => true
+  const clauses = query.split(' OR ').map((clause) => {
+    const [, field, value] = clause.match(/^([\w.-]+):"([^"]*)"$/) ?? []
+    if (!field) throw new Error(`Index fakes cannot evaluate the query ${query}`)
+    if (field.endsWith('.keyword')) return (record) => valuesAt(record, field.slice(0, -'.keyword'.length)).includes(value)
+    return (record) => valuesAt(record, field).some((found) => String(found).toLowerCase() === value.toLowerCase())
+  })
+  return (record) => clauses.some((matches) => matches(record))
+}
+
+const sorted = (records, sort) => {
+  const [[field, direction] = []] = Object.entries(sort ?? {})
+  if (!field) return records
+  const valueOf = (record) => String(valuesAt(record, field.replace(/\.keyword$/, ''))[0] ?? '')
+  return [...records].sort((a, b) => valueOf(a).localeCompare(valueOf(b)) * (direction === 'desc' ? -1 : 1))
+}
+
+// As P._wrapper does, a search of size 1 returns the record itself, and any other search returns OpenSearch's hits.
+const searchResult = (records, query, size) => {
+  const matches = records.filter(matcher(query)).map((record) => structuredClone(record))
+  if (size === 1) return matches[0]
+  return { hits: { total: matches.length, hits: matches.map(({ _id, ...source }) => ({ _id, _source: source })) } }
+}
+
 const fakeIndex = (calls, name, records) => async (...args) => {
   calls.push({ call: name, args })
   await ioDelay()
-  if (isKey(args)) return records.find((record) => record._id === idOf(args[0]))
-}
-
-const matcher = (query) => {
-  const [, field, value] = query.match(/^([\w.]+)\.keyword:"([^"]*)"$/) ?? []
-  if (!field) throw new Error(`The fake index._for cannot evaluate the query ${query}`)
-  return (row) => row[field] === value
+  if (isKeyRead(args)) return structuredClone(records.find((record) => record._id === idOf(args[0])))
+  if (isSearch(args)) return searchResult(records, args[0], typeof args[1] === 'number' ? args[1] : args[1]?.size)
 }
 
 const fakeScroll = (calls, rowsByIndex) => async function* (...args) {
   calls.push({ call: 'index._for', args })
   const matches = matcher(args[1])
-  for (const row of rowsByIndex[args[0]] ?? []) {
+  for (const row of sorted(rowsByIndex[args[0]] ?? [], args[2]?.sort)) {
     await ioDelay()
     if (matches(row)) yield structuredClone(row)
   }
 }
 
-// Replaces index functions with fakes that record every call. A key read finds a seeded record by _id;
-// every other call (searches, writes, deletes) finds nothing. 'index._for' scrolls yield the rows seeded for the index name.
+// Replaces index functions with fakes that record every call. A key read finds a seeded record by _id, a search
+// matches seeded records, and writes and deletes change nothing. 'index._for' scrolls yield the rows seeded for the index name.
 export const fakeIndexes = (app, seeds) => {
   const calls = []
   for (const [name, seed] of Object.entries(seeds)) {
