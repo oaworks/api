@@ -1,0 +1,14 @@
+{
+  "description": "Single author: the greeting uses their full name, and the plain email is encrypted",
+  "rec": {
+    "DOI": "10.1098/rstb.2024.0229",
+    "authorships": [
+      {
+        "author": {
+          "display_name": "Stephen P. Long"
+        }
+      }
+    ],
+    "email": "slong@example.org"
+  }
+}

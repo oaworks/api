@@ -1,0 +1,64 @@
+{
+  "description": "Previous record with authors and an email and no refresh, so no greeting name is worked out",
+  "rec": {
+    "DOI": "10.1038/s44264-024-00039-9",
+    "authorships": [
+      {
+        "author": {
+          "display_name": "John Okoth Omondi"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Mazvita Chiduwa"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Stephen Kyei‐Boahen"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Patricia Masikati"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Isaiah Nyagumbo"
+        }
+      }
+    ],
+    "email": "pmasikati@example.org"
+  },
+  "exists": {
+    "authorships": [
+      {
+        "author": {
+          "display_name": "John Okoth Omondi"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Mazvita Chiduwa"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Stephen Kyei‐Boahen"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Patricia Masikati"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Isaiah Nyagumbo"
+        }
+      }
+    ],
+    "email": "9960bee1d76beffc4647299a22d42f83c8c7402a57"
+  }
+}

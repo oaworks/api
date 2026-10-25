@@ -564,33 +564,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     @report.works.process._previous rec, exists, refresh
 
-    if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
-      email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
-      if rec.authorships.length is 1
-        rec.author_email_name = 'Dr. ' + rec.authorships[0].author?.display_name
-      else
-        ren = email.split('@')[0].toLowerCase().replace /[^a-z]/g, ''
-        best_initial = ''
-        best_name = ''
-        best_score = 1000000
-        for rn in rec.authorships
-          if ran = rn.author?.display_name
-            lvs = await @levenshtein ren, ran.toLowerCase().replace /[^a-z]/g, ''
-            score = lvs.distance / ran.length
-            if score < best_score
-              best_score = score
-              best_name = ran
-            if best_score > .2 and (ren.endsWith(ran.split(' ').pop().toLowerCase()) or (ran.split(' ')[0].length > 4 and ren.includes ran.split(' ')[0].toLowerCase()))
-              best_score = .1
-              best_name = ran
-            if not best_initial and ren.startsWith (ran.split(' ')[0].slice(0,1) + ran.split(' ').pop().slice(0,1)).toLowerCase()
-              best_initial = ran
-        if best_name and best_score < .7
-          rec.author_email_name = 'Dr. ' + best_name.split(' ').pop()
-        if not rec.author_email_name and best_initial
-          rec.author_email_name = 'Dr. ' + best_initial
-
-    rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
+    await @report.works.process._authorEmail rec, exists, refresh
 
     if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
       if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
@@ -893,6 +867,36 @@ P.report.works.process._previous = (rec, exists, refresh) ->
     rec.author_email_name = exists.author_email_name if not rec.author_email_name and exists.author_email_name and exists.email and rec.email and rec.email.toLowerCase() is exists.email.toLowerCase()
     rec[k] ?= exists[k] for k of exists when k not in ['orgs_by_query', 'PMCID']
   rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
+  return
+
+P.report.works.process._authorEmail = (rec, exists, refresh) ->
+  if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
+    email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
+    if rec.authorships.length is 1
+      rec.author_email_name = 'Dr. ' + rec.authorships[0].author?.display_name
+    else
+      ren = email.split('@')[0].toLowerCase().replace /[^a-z]/g, ''
+      best_initial = ''
+      best_name = ''
+      best_score = 1000000
+      for rn in rec.authorships
+        if ran = rn.author?.display_name
+          lvs = await @levenshtein ren, ran.toLowerCase().replace /[^a-z]/g, ''
+          score = lvs.distance / ran.length
+          if score < best_score
+            best_score = score
+            best_name = ran
+          if best_score > .2 and (ren.endsWith(ran.split(' ').pop().toLowerCase()) or (ran.split(' ')[0].length > 4 and ren.includes ran.split(' ')[0].toLowerCase()))
+            best_score = .1
+            best_name = ran
+          if not best_initial and ren.startsWith (ran.split(' ')[0].slice(0,1) + ran.split(' ').pop().slice(0,1)).toLowerCase()
+            best_initial = ran
+      if best_name and best_score < .7
+        rec.author_email_name = 'Dr. ' + best_name.split(' ').pop()
+      if not rec.author_email_name and best_initial
+        rec.author_email_name = 'Dr. ' + best_initial
+
+  rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
   return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
