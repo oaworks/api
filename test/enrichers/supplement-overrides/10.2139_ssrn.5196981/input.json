@@ -1,0 +1,33 @@
+{
+  "description": "Supplement funder tagging replaces the record's whole funder list with an object",
+  "rec": {
+    "DOI": "10.2139/ssrn.5196981",
+    "funder": [
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "award": [
+          "INV-000000"
+        ]
+      }
+    ],
+    "orgs": [
+      "all paid"
+    ],
+    "supplements": [
+      {
+        "_id": "all_paid_support_declarations__all_10.2139_ssrn.5196981",
+        "osdid": "all_paid_support_declarations__all_10.2139_ssrn.5196981",
+        "org": "all paid",
+        "sheets": "support_declarations__all",
+        "ror": "",
+        "DOI": "10.2139/ssrn.5196981",
+        "doi": "10.2139/ssrn.5196981",
+        "updated": 1792540800000,
+        "funder": {
+          "display_name_ic": "gates-foundation"
+        }
+      }
+    ]
+  }
+}

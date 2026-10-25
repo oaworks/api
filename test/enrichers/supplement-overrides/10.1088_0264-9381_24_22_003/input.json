@@ -1,0 +1,23 @@
+{
+  "description": "Supplement value NULL deletes the field from the record",
+  "rec": {
+    "DOI": "10.1088/0264-9381/24/22/003",
+    "publisher_license_v2": "cc-by",
+    "orgs": [
+      "Gates Foundation"
+    ],
+    "supplements": [
+      {
+        "_id": "gates_foundation_staff__bmgf_10.1088_0264-9381_24_22_003",
+        "osdid": "gates_foundation_staff__bmgf_10.1088_0264-9381_24_22_003",
+        "org": "Gates Foundation",
+        "sheets": "staff__bmgf",
+        "ror": "",
+        "DOI": "10.1088/0264-9381/24/22/003",
+        "doi": "10.1088/0264-9381/24/22/003",
+        "updated": 1792540800000,
+        "publisher_license_v2": "NULL"
+      }
+    ]
+  }
+}

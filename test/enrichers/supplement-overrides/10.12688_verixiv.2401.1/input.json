@@ -1,0 +1,35 @@
+{
+  "description": "Overwrite sheet sets the data availability flag, and of two supplements setting the same field the later one wins",
+  "rec": {
+    "DOI": "10.12688/verixiv.2401.1",
+    "has_data_availability_statement": true,
+    "orgs": [
+      "Gates Foundation",
+      "all paid"
+    ],
+    "supplements": [
+      {
+        "_id": "all_paid_data-availability_cw__all_10.12688_verixiv.2401.1",
+        "osdid": "all_paid_data-availability_cw__all_10.12688_verixiv.2401.1",
+        "org": "all paid",
+        "sheets": "data-availability_cw__all",
+        "ror": "",
+        "DOI": "10.12688/verixiv.2401.1",
+        "doi": "10.12688/verixiv.2401.1",
+        "updated": 1792540800000,
+        "has_data_availability_statement": true
+      },
+      {
+        "_id": "gates_foundation_verixiv_has_data_availability_statement_overwrite__bmgf_10.12688_verixiv.2401.1",
+        "osdid": "gates_foundation_verixiv_has_data_availability_statement_overwrite__bmgf_10.12688_verixiv.2401.1",
+        "org": "Gates Foundation",
+        "sheets": "verixiv_has_data_availability_statement_overwrite__bmgf",
+        "ror": "",
+        "DOI": "10.12688/verixiv.2401.1",
+        "doi": "10.12688/verixiv.2401.1",
+        "updated": 1792540800000,
+        "has_data_availability_statement": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "rec": {
+    "DOI": "10.2139/ssrn.5196981",
+    "funder": {
+      "display_name_ic": "gates-foundation"
+    },
+    "orgs": [
+      "all paid"
+    ],
+    "supplements": [
+      {
+        "_id": "all_paid_support_declarations__all_10.2139_ssrn.5196981",
+        "osdid": "all_paid_support_declarations__all_10.2139_ssrn.5196981",
+        "org": "all paid",
+        "sheets": "support_declarations__all",
+        "ror": "",
+        "DOI": "10.2139/ssrn.5196981",
+        "doi": "10.2139/ssrn.5196981",
+        "updated": 1792540800000,
+        "funder": {
+          "display_name_ic": "gates-foundation"
+        }
+      }
+    ]
+  }
+}

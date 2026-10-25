@@ -1,0 +1,26 @@
+{
+  "description": "Supplement value for a field the record has replaces it; fields the record lacks, and fields on the skip list, are not copied onto the record",
+  "rec": {
+    "DOI": "10.1371/journal.pmed.0040348",
+    "publisher_license_v2": "cc-by",
+    "publisher_simple": "PLOS",
+    "orgs": [
+      "Gates Foundation"
+    ],
+    "supplements": [
+      {
+        "_id": "gates_foundation_staff__bmgf_10.1371_journal.pmed.0040348",
+        "osdid": "gates_foundation_staff__bmgf_10.1371_journal.pmed.0040348",
+        "org": "Gates Foundation",
+        "sheets": "staff__bmgf",
+        "ror": "",
+        "DOI": "10.1371/journal.pmed.0040348",
+        "doi": "10.1371/journal.pmed.0040348",
+        "updated": 1792540800000,
+        "publisher_license_v2": "cc-by-nc-nd",
+        "publisher_simple": "Public Library of Science",
+        "program__bmgf": "Synthetic programme"
+      }
+    ]
+  }
+}

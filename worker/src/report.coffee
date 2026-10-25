@@ -576,11 +576,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     @report.works.process._derived rec
 
-    for sup in rec.supplements
-      for k of sup
-        if k not in ['_id', 'updated', 'DOI', 'doi', 'email', 'has_open_data', 'is_preprint', 'openalex', 'paid', 'pmc_has_data_availability_statement', 'pmcid', 'publisher_license_crossref', 'publisher_simple']
-          rec[k] = sup[k] if rec[k]?
-          delete rec[k] if rec[k]? and sup[k] is 'NULL'
+    @report.works.process._supplementOverrides rec
 
     rec._id ?= if rec.DOI then rec.DOI.toLowerCase().replace(/\//g, '_') else if rec.openalex then rec.openalex.toLowerCase() else if rec.PMCID then rec.PMCID.toLowerCase() else undefined # and if no openalex it will get a default ID
     rec.supplemented = await @epoch()
@@ -908,6 +904,14 @@ P.report.works.process._derived = (rec) ->
   rec.has_data_availability_statement = true if rec.data_availability_statement # probably unnecessary
   rec.has_data_availability_statement = true if rec.DOI and (rec.DOI.startsWith('10.1186') or rec.DOI.startsWith('10.12688') or rec.DOI.startsWith('10.1371'))
   rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
+  return
+
+P.report.works.process._supplementOverrides = (rec) ->
+  for sup in rec.supplements
+    for k of sup
+      if k not in ['_id', 'updated', 'DOI', 'doi', 'email', 'has_open_data', 'is_preprint', 'openalex', 'paid', 'pmc_has_data_availability_statement', 'pmcid', 'publisher_license_crossref', 'publisher_simple']
+        rec[k] = sup[k] if rec[k]?
+        delete rec[k] if rec[k]? and sup[k] is 'NULL'
   return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
