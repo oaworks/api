@@ -11,18 +11,30 @@ stateDiagram-v2
     direction TB
     state "Read inputs and normalise refresh" as inputs
     state "_identify" as identify
+    identify : Find the work and its previous record
     state "_crossref" as crossref
+    crossref : Map the Crossref record and handle replaced versions
     state "_openalex" as openalex
+    openalex : Map the OpenAlex record
     state "Fill in a missing DOI and PMCID from identification" as fallbacks
     state "_unpaywall" as unpaywall
+    unpaywall : Map open access status and locations
     state "_supplements" as supplements
+    supplements : Gather the organisations' supplement data
     state "_previous" as previous
+    previous : Carry over values from the previous record
     state "_authorEmail" as authorEmail
+    authorEmail : Choose a greeting name and encrypt the email
     state "_pubmed" as pubmed
+    pubmed : Fill in PubMed identifiers, types and dates
     state "_permissions" as permissions
+    permissions : Work out archiving rights and journal OA type
     state "_europepmc" as europepmc
+    europepmc : Add the full-text licence and data availability
     state "_derived" as derived
+    derived : Derive the OA and data availability flags
     state "_supplementOverrides" as overrides
+    overrides : Apply the organisations' corrections
     state "Set _id and timestamps" as stamp
     state finish <<choice>>
     state "Save to report_works" as save
@@ -137,7 +149,7 @@ The steps:
 
 - **Look up** in a source: read its mirror index first, and call its API when the mirror has no fresh enough copy (see `src.*` in [src/sources/](src/sources/)). Crossref must answer: if it doesn't, the work fails.
 - **Search the OpenAlex mirror**: from a PMCID only, search the `src_openalex_works` mirror for the PMCID's landing page. The OpenAlex API is never called for a PMCID.
-- **Load the previous record**: read the work's existing record from `report_works`. From an OpenAlex ID, finding one forces a full refresh.
+- **Load the previous record**: read the record an earlier run of this pipeline saved for the work in `report_works`. It is found by DOI only (records are keyed by the DOI, lower-cased with `/` as `_`), so works without a DOI, which are saved under their OpenAlex ID or PMCID, never have one. From an OpenAlex ID, or a PMCID found in the mirror, finding one forces a full refresh.
 - **Apply the refresh rules**: unless a full refresh is already forced, copy the previous record's PMCID, publication types and data availability onto the new record, and force a full refresh if there was no previous record.
 
 ## What each stage does
