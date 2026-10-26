@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fakeIndexes } from './stages.js'
+import { fakeIndexes, fakeServices } from './stages.js'
 
 const records = [
   { _id: '10.1_b', DOI: '10.1/B', title: 'Second', ids: { pmid: ['2'] } },
@@ -55,5 +55,33 @@ describe('index fakes', () => {
     const { app } = fakeApp()
     const rows = await collect(app.index._for('works_index', 'DOI.keyword:"10.1/a" OR DOI.keyword:"10.1/B"', { sort: { 'title.keyword': 'asc' } }))
     expect(rows.map((row) => row.title)).toEqual(['First', 'Second'])
+  })
+})
+
+describe('service fakes', () => {
+  it('answers every call with the canned response, recording a snapshot of the arguments', async () => {
+    const app = { permissions: () => {} }
+    app.permissions.journals = { oa: { type: () => {} } }
+    const calls = fakeServices(app, { permissions: { best_permission: { can_archive: true } }, 'permissions.journals.oa.type': 'gold' })
+    const meta = { DOI: '10.1/a' }
+
+    expect(await app.permissions(meta)).toEqual({ best_permission: { can_archive: true } })
+    meta.DOI = 'changed afterwards'
+    expect(await app.permissions.journals.oa.type(['1234-5678'])).toBe('gold')
+    expect(calls).toEqual([
+      { call: 'permissions', args: [{ DOI: '10.1/a' }] },
+      { call: 'permissions.journals.oa.type', args: [['1234-5678']] },
+    ])
+  })
+
+  it('records into the list from fakeIndexes, in the order calls happen', async () => {
+    const { app, calls } = fakeApp()
+    app.permissions = () => {}
+    fakeServices(app, { permissions: 'answer' }, calls)
+
+    await app.works('10.1/a')
+    await app.permissions('10.1/a')
+    await app.works('10.1/b')
+    expect(calls.map(({ call }) => call)).toEqual(['works', 'permissions', 'works'])
   })
 })

@@ -87,15 +87,32 @@ const fakeScroll = (calls, rowsByIndex) => async function* (...args) {
   }
 }
 
+const replace = (app, name, fake) => {
+  const keys = name.split('.')
+  const parent = keys.slice(0, -1).reduce((node, key) => node[key], app)
+  parent[keys.at(-1)] = Object.assign(fake, parent[keys.at(-1)])
+}
+
 // Replaces index functions with fakes that record every call. A key read finds a seeded record by _id, a search
 // matches seeded records, and writes and deletes change nothing. 'index._for' scrolls yield the rows seeded for the index name.
 export const fakeIndexes = (app, seeds) => {
   const calls = []
   for (const [name, seed] of Object.entries(seeds)) {
-    const keys = name.split('.')
-    const parent = keys.slice(0, -1).reduce((node, key) => node[key], app)
-    const fake = name === 'index._for' ? fakeScroll(calls, seed) : fakeIndex(calls, name, seed)
-    parent[keys.at(-1)] = Object.assign(fake, parent[keys.at(-1)])
+    replace(app, name, name === 'index._for' ? fakeScroll(calls, seed) : fakeIndex(calls, name, seed))
+  }
+  return calls
+}
+
+// Replaces whole services with fakes that record every call and answer with a canned response. For stages that only
+// glue a service in, when the service itself needs more than index fakes can provide. Passing the list returned by
+// fakeIndexes as calls records both kinds of call in one list, in the order they happen.
+export const fakeServices = (app, responses, calls = []) => {
+  for (const [name, response] of Object.entries(responses)) {
+    replace(app, name, async (...args) => {
+      calls.push({ call: name, args: structuredClone(args) })
+      await ioDelay()
+      return structuredClone(response)
+    })
   }
   return calls
 }
