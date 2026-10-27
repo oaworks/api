@@ -9,7 +9,7 @@ npm install               # test tooling (Vitest, nock)
 (cd worker && npm install) # app dependencies the tests load
 ```
 
-Stages that read mirrors as datasets (permissions, PubMed) also need an OpenSearch to seed. Point the tests at one with `TEST_OPENSEARCH_URL` (default `http://localhost:9200`). `scripts/install_opensearch.sh` sets one up.
+No test needs OpenSearch or network access: indexes are faked, seeded where needed from `test/seeds/`, and third-party HTTP is replayed from cassettes.
 
 ## Running
 
@@ -18,7 +18,11 @@ npm test                               # everything, replaying cassettes
 npx vitest run test/enrichers/crossref # one stage
 ```
 
-Tests never reach a third party. Any request that isn't in the test's cassette fails the test, and so does a recorded request that is never made. OpenSearch traffic is passed through.
+Tests never reach a third party. Any request that isn't in the test's cassette fails the test, and so does a recorded request that is never made.
+
+## Continuous integration
+
+On a pull request, CI comments on each failure ([docs/continuous-integration.md](../../docs/continuous-integration.md)). A case test's failure is attributed to a file in its case folder: the `expected.json` or `calls.json` that didn't match, the `cassette.json` when a request wasn't recorded or a recording wasn't used, or `input.json` when none of those accounts for it (for example, the stage threw). Most failures are in case files the pull request doesn't change, so they appear in the summary comment, linked to the exact file.
 
 ## Layout
 
