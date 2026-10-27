@@ -1,14 +1,14 @@
-import { afterEach, beforeEach, describe, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, vi } from 'vitest'
 import { createContext } from '../support/app.js'
 import { withCassette } from '../support/cassette.js'
-import { expectToMatchFile, fakeIndexes, stageCases, useFixedClock } from '../support/stages.js'
+import { caseTest, expectToMatchFile, fakeIndexes, stageCases, useFixedClock } from '../support/stages.js'
 
 describe('Crossref stage', () => {
   beforeEach(useFixedClock)
   afterEach(() => vi.useRealTimers())
 
   for (const testCase of stageCases('crossref')) {
-    it(testCase.input.description, async () => {
+    caseTest(testCase.input.description, async () => {
       const app = await createContext()
       const { rec, cr, exists, refresh: givenRefresh, indexes } = structuredClone(testCase.input)
       const calls = fakeIndexes(app, { 'report.works': [], 'report.orgs.supplements': [], 'index._for': {}, ...indexes })

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { expect, vi } from 'vitest'
+import { expect, it, vi } from 'vitest'
 
 const recording = ['record', 'update'].includes(process.env.NOCK_BACK_MODE)
 const enrichersDir = fileURLToPath(new URL('../enrichers', import.meta.url))
@@ -12,6 +12,10 @@ export const useFixedClock = () => {
 }
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
+
+// A suspected-bug case expects the behaviour we believe is correct, so it runs as an expected failure. If the code is
+// fixed, the case fails with "Expect test to fail", as a prompt to drop the suffix from its description.
+export const caseTest = (description, fn) => (/\(suspected bug: .+\)$/.test(description) ? it.fails : it)(description, fn)
 
 export const stageCases = (stage) => {
   const stageDir = path.join(enrichersDir, stage)

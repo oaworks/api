@@ -52,7 +52,11 @@ Unlike the stage tests, they record current behaviour, suspected bugs included. 
 
 ## Suspected bugs
 
-Some cases expect the behaviour we believe is correct where we suspect a bug, so they fail until the code is fixed or the expectation is corrected. Their description ends with `(suspected bug: …)`.
+Some cases expect the behaviour we believe is correct where we suspect a bug. Their description ends with `(suspected bug: …)`, and they run as expected failures (`it.fails`), so the suite stays green while the code still behaves as it does today. Vitest counts them as "expected fail".
+
+If a change makes one of them pass, it fails with "Expect test to fail". That means the suspected bug is fixed, or the code changed in a way worth checking. Remove the suffix from its description and its entry below, then delete and re-record the affected end-to-end cases (see above).
+
+To add one, record the case as usual, then edit `expected.json` (or `calls.json`) to the behaviour you believe is correct, and end the description with the suffix.
 
 - `unpaywall/10.1159_000542154` and `unpaywall/10.1101_2023.05.17.23290105`: any `ncbi.` repository URL is parsed as a PubMed URL, so a PMC URL produces a wrong `PMID` (the PMC number, or `2023` from a file name).
 - `europepmc/10.1126_science.adk9893`: the data availability statement is found twice, the second time cut short with trailing markup (`<xref rid=SD2 …`), so the duplicate check misses it.

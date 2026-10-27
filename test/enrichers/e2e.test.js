@@ -1,8 +1,8 @@
 import fs from 'node:fs'
-import { afterEach, beforeEach, describe, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, vi } from 'vitest'
 import { createContext } from '../support/app.js'
 import { withCassette } from '../support/cassette.js'
-import { expectToMatchFile, fakeIndexes, fakeServices, stageCases, useFixedClock } from '../support/stages.js'
+import { caseTest, expectToMatchFile, fakeIndexes, fakeServices, stageCases, useFixedClock } from '../support/stages.js'
 
 const seed = (name) => JSON.parse(fs.readFileSync(new URL(`../seeds/${name}.json`, import.meta.url), 'utf8'))
 
@@ -12,7 +12,7 @@ describe('Works processing end to end', () => {
   afterEach(() => vi.useRealTimers())
 
   for (const testCase of stageCases('e2e')) {
-    it(testCase.input.description, async () => {
+    caseTest(testCase.input.description, async () => {
       const app = await createContext()
       const { ident, indexes, services } = structuredClone(testCase.input)
       const calls = fakeIndexes(app, {

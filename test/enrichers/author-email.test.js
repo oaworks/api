@@ -1,11 +1,11 @@
-import { describe, it } from 'vitest'
+import { describe } from 'vitest'
 import { createContext } from '../support/app.js'
 import { withCassette } from '../support/cassette.js'
-import { expectToMatchFile, fakeIndexes, stageCases } from '../support/stages.js'
+import { caseTest, expectToMatchFile, fakeIndexes, stageCases } from '../support/stages.js'
 
 describe('Author email stage', () => {
   for (const testCase of stageCases('author-email')) {
-    it(testCase.input.description, async () => {
+    caseTest(testCase.input.description, async () => {
       const app = await createContext()
       const calls = fakeIndexes(app, {})
       const { rec, exists, refresh } = structuredClone(testCase.input)

@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, vi } from 'vitest'
 import { createContext } from '../support/app.js'
 import { withCassette } from '../support/cassette.js'
-import { expectToMatchFile, fakeIndexes, stageCases, useFixedClock } from '../support/stages.js'
+import { caseTest, expectToMatchFile, fakeIndexes, stageCases, useFixedClock } from '../support/stages.js'
 
 // The full source records are in the cassette and in the recorded mirror writes; expected.json only needs to say which was chosen.
 const identified = ({ cr, openalex, epmc, givenpmcid, exists, refresh }) => ({
@@ -18,7 +18,7 @@ describe('Identify stage', () => {
   afterEach(() => vi.useRealTimers())
 
   for (const testCase of stageCases('identify')) {
-    it(testCase.input.description, async () => {
+    caseTest(testCase.input.description, async () => {
       const app = await createContext()
       const { ident, openalex, refresh, everything, indexes } = structuredClone(testCase.input)
       const calls = fakeIndexes(app, {
