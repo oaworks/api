@@ -634,6 +634,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     return
 P.report.works.process._log = false
 
+# Finds the work from a DOI, PMCID or OpenAlex ID: looks it up in Europe PMC, OpenAlex and Crossref, loads its previous record from `report_works`, and decides whether to refresh. Later stages use the records it returns rather than fetching their own
 P.report.works.process._identify = (rec, cr, openalex, refresh, everything) ->
   givenpmcid = false
   if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
@@ -689,6 +690,7 @@ P.report.works.process._identify = (rec, cr, openalex, refresh, everything) ->
   openalex = undefined if typeof openalex is 'string' or not openalex?.id
   return {cr, openalex, epmc, givenpmcid, exists, refresh}
 
+# Transfers useful data from the Crossref record retrieved by `_identify` into the record, deletes the earlier versions it replaces and moves their supplements to this DOI, and refreshes if Crossref's record is newer than the previous one
 P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
   return refresh if typeof cr isnt 'object' or not cr.DOI
   refresh = true if exists?.updated and cr.indexed?.timestamp and exists.updated < cr.indexed.timestamp
@@ -744,6 +746,7 @@ P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
     rec.replaces.push DOI: replaced, type: 'relation'
   return refresh
 
+# Transfers useful data from the OpenAlex record retrieved by `_identify` into the record, and refreshes if OpenAlex's record is newer than the previous one
 P.report.works.process._openalex = (rec, openalex, exists, refresh) ->
   return refresh if not openalex?
   try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
@@ -772,6 +775,7 @@ P.report.works.process._openalex = (rec, openalex, exists, refresh) ->
     a.author.orcid_number = a.author.orcid.split('/').pop() if a.author?.orcid and a.author.orcid.includes 'orcid.org/'
   return refresh
 
+# Fetches the work's Unpaywall record and transfers its open access status and locations into the record. Returns the Unpaywall record for `_permissions`
 P.report.works.process._unpaywall = (rec) ->
   return if not rec.DOI
   oadoi = await @src.oadoi.doi rec.DOI, (if rec.published_year and rec.published_year > 2023 then 4838400000 else undefined) # adding the refresh here to force some 2025 updates to anything over 8 weeks old but prob don't do long term because of rate limits
@@ -814,6 +818,7 @@ P.report.works.process._unpaywall = (rec) ->
     rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
   return oadoi
 
+# Reads the organisations' supplements for the work and sets its orgs, email, greeting name and data availability from them, then counts its authors
 P.report.works.process._supplements = (rec) ->
   rec.supplements = []
   rec.orgs = []
@@ -839,6 +844,7 @@ P.report.works.process._supplements = (rec) ->
   rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
   return
 
+# Carries over values from the work's previous record: every field the record lacks when refresh isn't set, and a missing PMCID always
 P.report.works.process._previous = (rec, exists, refresh) ->
   return if not exists?
   if not refresh?
@@ -847,6 +853,7 @@ P.report.works.process._previous = (rec, exists, refresh) ->
   rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
   return
 
+# Works out a greeting name ("Dr. …") for the contact email by matching it to the authors' names, then encrypts the email
 P.report.works.process._authorEmail = (rec, exists, refresh) ->
   if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
     email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
@@ -877,6 +884,7 @@ P.report.works.process._authorEmail = (rec, exists, refresh) ->
   rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
   return
 
+# Fills in a missing PMCID, PMID, publication types and dates from the PubMed mirror, which is bulk-loaded and never calls PubMed. Returns the PubMed record
 P.report.works.process._pubmed = (rec) ->
   if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
     if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
@@ -887,6 +895,7 @@ P.report.works.process._pubmed = (rec) ->
       rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
   return pubmed
 
+# Asks the permissions service whether the work can be archived and which version, and sets the journal's OA type
 P.report.works.process._permissions = (rec, oadoi, cr) ->
   return if not rec.DOI or rec.journal_oa_type
   permissions = await @permissions (await @copy rec), undefined, undefined, oadoi, cr
@@ -897,6 +906,7 @@ P.report.works.process._permissions = (rec, oadoi, cr) ->
   rec.journal_oa_type ?= 'unsuccessful'
   return
 
+# Derives `is_oa`, `has_repository_copy` and the data availability flags from what the earlier stages found
 P.report.works.process._derived = (rec) ->
   rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
   rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
@@ -906,6 +916,7 @@ P.report.works.process._derived = (rec) ->
   rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
   return
 
+# Lets the organisations' supplement values replace fields the record already has, except for a list of skipped fields. A value of 'NULL' deletes the field
 P.report.works.process._supplementOverrides = (rec) ->
   for sup in rec.supplements
     for k of sup
@@ -914,6 +925,7 @@ P.report.works.process._supplementOverrides = (rec) ->
         delete rec[k] if rec[k]? and sup[k] is 'NULL'
   return
 
+# Fetches the work from Europe PMC, unless `_identify` already did, and sets its PMCID, publication types, full-text availability, licence, data availability statement and submitted date. Returns the Europe PMC record
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
   if rec.DOI or rec.PMCID
     # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
