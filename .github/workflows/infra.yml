@@ -33,6 +33,8 @@ jobs:
         working-directory: deploy/ansible
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Install Ansible
         run: |
@@ -50,6 +52,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq openssh-server
 
+      # The api role clones as oaw, and git refuses to clone a repository on
+      # disk owned by another user, so serve this commit with git daemon.
+      - name: Serve this commit as the API's repository
+        run: |
+          git init --bare -q "$RUNNER_TEMP/repos/api.git"
+          git push -q "$RUNNER_TEMP/repos/api.git" HEAD:refs/heads/under-test
+          git daemon --detach --export-all --listen=127.0.0.1 --base-path="$RUNNER_TEMP/repos"
+
       - name: Write an inventory for the runner
         run: |
           cat > inventory.local.yml <<'YAML'
@@ -58,6 +68,8 @@ jobs:
               runner:
                 ansible_connection: local
                 ansible_python_interpreter: /usr/bin/python3
+                api_repo: git://127.0.0.1/api.git
+                api_ref: under-test
                 api_start: true
           YAML
 
