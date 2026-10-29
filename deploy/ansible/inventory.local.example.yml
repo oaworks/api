@@ -9,8 +9,7 @@ local:
       ansible_host: 192.168.64.10
       ansible_user: oaw
 
-    # The machine Ansible runs on. base hardens its sshd and enables ufw, as
-    # configure_vm.sh did in local mode.
+    # The machine Ansible runs on. base hardens its sshd and enables ufw.
     # this-machine:
     #   ansible_connection: local
     #   ansible_python_interpreter: /usr/bin/python3  # not Ansible's own, which oaw may not be able to run

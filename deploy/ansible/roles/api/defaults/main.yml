@@ -4,7 +4,7 @@ api_dir: "/home/{{ api_user }}/api"
 api_repo: https://github.com/oaworks/api.git
 api_ref: develop
 api_clone: true
-# Like configure_vm.sh, leave an existing checkout where it is.
+# Leave an existing checkout where it is. true moves it to api_ref.
 api_update: false
 api_write_settings: true
 api_settings:

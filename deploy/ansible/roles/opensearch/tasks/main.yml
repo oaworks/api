@@ -12,7 +12,7 @@
   failed_when: false
   when: not opensearch_binary.stat.exists
 
-# Like install_opensearch.sh, leave an OpenSearch installed some other way alone.
+# Leave alone an OpenSearch installed some other way.
 - name: Skip the install because another OpenSearch is running
   ansible.builtin.debug:
     msg: Something already answers on localhost:9200, so OpenSearch was not installed.
@@ -86,7 +86,7 @@
         path: "{{ opensearch_dir }}/config/opensearch.yml"
       register: opensearch_config
 
-    # install_opensearch.sh names the cluster after the install date. Keep that name on later runs.
+    # The first install names the cluster after the day it ran. Keep that name on later runs.
     - name: Choose the cluster name
       ansible.builtin.set_fact:
         opensearch_cluster_name_in_use: >-

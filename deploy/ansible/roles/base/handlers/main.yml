@@ -1,5 +1,5 @@
 ---
-# Reload only a running sshd, as configure_vm.sh does. The service module would start a socket-activated one.
+# Reload only a running sshd. The service module would start a socket-activated one.
 - name: Reload ssh
   ansible.builtin.command: systemctl try-reload-or-restart ssh # noqa: command-instead-of-module
   changed_when: true
