@@ -1,6 +1,6 @@
 ---
 opensearch_user: "{{ api_user | default('oaw') }}"
-opensearch_version: 2.9.0
+opensearch_version: 2.19.6
 opensearch_dir: "/home/{{ opensearch_user }}/opensearch"
 opensearch_data_dir: ""
 opensearch_heap: "{{ [[ansible_facts['memtotal_mb'] // 2 // 1024, 1] | max, 31] | min }}g"

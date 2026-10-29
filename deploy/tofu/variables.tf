@@ -47,8 +47,9 @@ variable "ssh_key_names" {
 }
 
 variable "opensearch_version" {
-  type    = string
-  default = "2"
+  description = "DigitalOcean offers 2.19, 3.3 and 3.6."
+  type        = string
+  default     = "2.19"
 }
 
 variable "opensearch_size" {
