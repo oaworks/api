@@ -76,6 +76,12 @@ resource "digitalocean_database_cluster" "opensearch" {
   size       = var.opensearch_size
   region     = var.region
   node_count = var.opensearch_node_count
+
+  # Destroying the cluster deletes its data. Renaming the instance would
+  # replace it, so any plan that destroys it fails instead.
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "digitalocean_database_firewall" "opensearch" {

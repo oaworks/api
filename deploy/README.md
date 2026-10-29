@@ -64,11 +64,20 @@ ansible-playbook -i inventory.yml verify.yml
 
 On a Droplet, `site.yml` writes the cluster's URI into `worker/secrets/settings.json` as `index.url`, before building. The cloud firewall replaces ufw.
 
-To remove everything, including the OpenSearch cluster and its data:
+`tofu apply` can be run again. With the same settings it changes nothing.
+- Changing `opensearch_size`, `opensearch_node_count`, `opensearch_version` or `region` changes the cluster in place.
+- OpenTofu refuses any plan that would delete the cluster, such as one that renames the instance with `name`.
+- Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
+
+To remove everything, tell OpenTofu to forget the cluster, since it refuses to delete it, then destroy the rest:
 
 ```bash
-cd deploy/tofu && tofu destroy
+cd deploy/tofu
+tofu state rm digitalocean_database_cluster.opensearch
+tofu destroy
 ```
+
+Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel. That deletes its data.
 
 ## A local VM
 
