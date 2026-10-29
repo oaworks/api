@@ -1,0 +1,71 @@
+name: Deployment
+
+on:
+  pull_request:
+    paths:
+      - deploy/**
+      - .github/workflows/infra.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tofu:
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        working-directory: deploy/tofu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.1
+          tofu_wrapper: false
+      - run: tofu fmt -check -recursive
+      - run: tofu init -backend=false -input=false
+      - run: tofu validate
+
+  ansible:
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        working-directory: deploy/ansible
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ansible
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ansible"
+          "$RUNNER_TEMP/ansible/bin/pip" install --quiet -r requirements.txt
+          echo "$RUNNER_TEMP/ansible/bin" >> "$GITHUB_PATH"
+      - run: ansible-galaxy collection install -r requirements.yml
+      - run: ansible-lint
+
+      # The runner image has its own Node.js in /usr/local/bin, ahead of the
+      # one the node role installs, and no sshd. A new host has neither.
+      - name: Make the runner look like a new host
+        run: |
+          sudo rm -f /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openssh-server
+
+      - name: Write an inventory for the runner
+        run: |
+          cat > inventory.local.yml <<'YAML'
+          local:
+            hosts:
+              runner:
+                ansible_connection: local
+                ansible_python_interpreter: /usr/bin/python3
+                api_start: true
+          YAML
+
+      - run: ansible-playbook -i inventory.local.yml site.yml
+
+      - name: Check that a second run changes nothing
+        run: |
+          ansible-playbook -i inventory.local.yml site.yml | tee second-run.log
+          grep -Eq 'runner +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0' second-run.log
+
+      - run: ansible-playbook -i inventory.local.yml verify.yml
