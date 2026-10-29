@@ -91,7 +91,7 @@ Local hosts don't get `worker/secrets/settings.json` written, so connecting the 
 
 ## Which repository hosts clone
 
-Hosts clone `https://github.com/oaworks/api.git` at `develop` unless told otherwise. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
+Hosts clone `https://github.com/oaworks/api.git` at `master` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
 
 ```yaml
 api_repo: git@github.com:inflection-engineering/oaworks-api.git
@@ -108,7 +108,7 @@ api_ref: develop
 
   GitHub only lets a deploy key read one repository. The api role copies the key to `~oaw/.ssh/api_repo_key`, and accepts GitHub's host key the first time it connects.
 
-An existing checkout stays on its repository and commit. Run with `-e api_update=true` to move it to the current `api_repo` and `api_ref`.
+A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
 
 ## Re-running and variables
 
@@ -118,8 +118,8 @@ An existing checkout stays on its repository and commit. Run with `-e api_update
 | --- | --- | --- |
 | `api_repo` | `https://github.com/oaworks/api.git` | Repository to clone. |
 | `api_repo_key` | none | Private key on this machine for cloning a private `api_repo` over SSH. |
-| `api_ref` | `develop` | Branch, tag or commit to check out. |
-| `api_update` | `false` | Move an existing checkout to `api_repo` and `api_ref`. |
+| `api_ref` | `master` | Branch, tag or commit to check out. |
+| `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. |
 | `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for port 4000. |

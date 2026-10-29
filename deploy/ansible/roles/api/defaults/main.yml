@@ -5,10 +5,10 @@ api_dir: "{{ api_home }}/api"
 api_repo: https://github.com/oaworks/api.git
 # A private key on this machine, such as a GitHub deploy key, for cloning a private api_repo over SSH.
 api_repo_key: ""
-api_ref: develop
+api_ref: master
 api_clone: true
-# Leave an existing checkout where it is. true moves it to api_ref.
-api_update: false
+# Move the checkout to the tip of api_ref on every run. Git refuses, failing the run, if it has local changes.
+api_update: true
 api_write_settings: true
 api_settings:
   index:
