@@ -7,4 +7,4 @@
     - node
     - api
     - role: opensearch
-      when: opensearch_install | default(false)
+      when: opensearch_install | default(false) | bool

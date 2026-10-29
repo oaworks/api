@@ -14,10 +14,10 @@
   become: true
   become_user: "{{ api_user }}"
   register: api_checkout
-  when: api_clone
+  when: api_clone | bool
 
 - name: Write the settings
-  when: api_write_settings
+  when: api_write_settings | bool
   block:
     - name: Create the settings directory
       ansible.builtin.file:
@@ -65,7 +65,7 @@
     or api_npm is changed
 
 - name: Start the API
-  when: api_start
+  when: api_start | bool
   block:
     - name: Check whether the API is running
       ansible.builtin.uri:
@@ -97,4 +97,4 @@
     rule: allow
     port: "4000"
     proto: tcp
-  when: api_expose_port and base_ufw | default(false)
+  when: api_expose_port | bool and base_ufw | default(false) | bool

@@ -30,4 +30,4 @@
     - name: Check that the API answers
       ansible.builtin.uri:
         url: http://localhost:4000
-      when: api_start | default(false)
+      when: api_start | default(false) | bool

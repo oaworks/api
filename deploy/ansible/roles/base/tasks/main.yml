@@ -35,7 +35,7 @@
     dest: /root/.ssh/authorized_keys
     content: ""
     mode: "0600"
-  when: base_ssh_disable_root and base_root_keys.stat.exists
+  when: base_ssh_disable_root | bool and base_root_keys.stat.exists
 
 - name: Harden sshd
   ansible.builtin.template:
@@ -45,7 +45,7 @@
   notify: Reload ssh
 
 - name: Configure ufw
-  when: base_ufw
+  when: base_ufw | bool
   block:
     - name: Install ufw
       ansible.builtin.apt:
@@ -83,7 +83,7 @@
     name: "{{ base_timezone }}"
 
 - name: Enable unattended upgrades
-  when: base_unattended_upgrades
+  when: base_unattended_upgrades | bool
   block:
     - name: Install unattended-upgrades
       ansible.builtin.apt:
