@@ -5,12 +5,34 @@
     update_cache: true
     cache_valid_time: 3600
 
+- name: Install the key for a private repository
+  when: api_clone | bool and api_repo_key | length > 0
+  block:
+    - name: Create the SSH directory
+      ansible.builtin.file:
+        path: "{{ api_home }}/.ssh"
+        state: directory
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0700"
+
+    - name: Copy the repository key
+      ansible.builtin.copy:
+        src: "{{ api_repo_key }}"
+        dest: "{{ api_home }}/.ssh/api_repo_key"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0600"
+      diff: false
+
 - name: Check out the API
   ansible.builtin.git:
     repo: "{{ api_repo }}"
     dest: "{{ api_dir }}"
     version: "{{ api_ref }}"
     update: "{{ api_update }}"
+    key_file: "{{ (api_home ~ '/.ssh/api_repo_key') if api_repo_key | length > 0 else omit }}"
+    accept_newhostkey: true
   become: true
   become_user: "{{ api_user }}"
   register: api_checkout
