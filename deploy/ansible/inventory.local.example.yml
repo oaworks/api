@@ -8,14 +8,13 @@ local:
     dev-vm:
       ansible_host: 192.168.64.10
       ansible_user: oaw
+      # Set variables on the host. group_vars/local.yml overrides a group's vars: here.
+      # api_clone: false              # use the checkout already in api_dir
+      # api_dir: /home/oaw/api
+      # api_write_settings: true      # write index_url into worker/secrets/settings.json
+      # opensearch_data_dir: /mnt/data/opensearch
 
     # The machine Ansible runs on. base hardens its sshd and enables ufw.
     # this-machine:
     #   ansible_connection: local
     #   ansible_python_interpreter: /usr/bin/python3  # not Ansible's own, which oaw may not be able to run
-
-  # vars:
-  #   api_clone: false              # use the checkout already in api_dir
-  #   api_dir: /home/oaw/api
-  #   api_write_settings: true      # write index_url into worker/secrets/settings.json
-  #   opensearch_data_dir: /mnt/data/opensearch

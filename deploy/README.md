@@ -112,7 +112,7 @@ An existing checkout stays on its repository and commit. Run with `-e api_update
 
 ## Re-running and variables
 
-`site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. Override variables in the inventory or with `-e`:
+`site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. Override variables on a host in the inventory, or with `-e`. A group's `vars:` in the inventory don't override `group_vars/droplet.yml` or `group_vars/local.yml`:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
