@@ -1,0 +1,18 @@
+terraform {
+  required_version = "1.13.1"
+
+  required_providers {
+    digitalocean = {
+      source  = "digitalocean/digitalocean"
+      version = "2.106.0"
+    }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "5.28.0"
+    }
+    local = {
+      source  = "hashicorp/local"
+      version = "2.9.1"
+    }
+  }
+}

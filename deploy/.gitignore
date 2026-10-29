@@ -1,0 +1,6 @@
+tofu/.terraform/
+tofu/*.tfstate
+tofu/*.tfstate.*
+tofu/*.tfvars
+ansible/inventory.yml
+ansible/inventory.local.yml
