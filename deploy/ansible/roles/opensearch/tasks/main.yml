@@ -4,6 +4,11 @@
     path: "{{ opensearch_dir }}/bin/opensearch"
   register: opensearch_binary
 
+- name: Find what the OpenSearch service runs
+  ansible.builtin.systemd:
+    name: opensearch
+  register: opensearch_service
+
 - name: Check for another OpenSearch on port 9200
   ansible.builtin.uri:
     url: http://localhost:9200
@@ -12,14 +17,29 @@
   failed_when: false
   when: not opensearch_binary.stat.exists
 
-# Leave alone an OpenSearch installed some other way.
-- name: Skip the install because another OpenSearch is running
+- name: Read the program the OpenSearch service runs
+  ansible.builtin.set_fact:
+    opensearch_service_program: "{{ (opensearch_service.status.ExecStart | default('') | regex_search('path=(\\S+)', '\\1') or ['']) | first }}"
+
+# Leave alone an OpenSearch installed some other way, even a stopped one.
+# Replacing its service would leave its data behind.
+- name: Look for an OpenSearch installed some other way
+  ansible.builtin.set_fact:
+    opensearch_elsewhere: >-
+      {{ opensearch_service_program not in ['', opensearch_dir ~ '/bin/opensearch']
+         or opensearch_other.status | default(-1) > 0 }}
+
+- name: Skip the install because another OpenSearch is installed
   ansible.builtin.debug:
-    msg: Something already answers on localhost:9200, so OpenSearch was not installed.
-  when: opensearch_other is not skipped and opensearch_other.status > 0
+    msg: >-
+      OpenSearch was not installed, because
+      {{ ('opensearch.service runs ' ~ opensearch_service_program)
+         if opensearch_service_program not in ['', opensearch_dir ~ '/bin/opensearch']
+         else 'something answers on localhost:9200' }}.
+  when: opensearch_elsewhere
 
 - name: Install OpenSearch
-  when: opensearch_other is skipped or opensearch_other.status == -1
+  when: not opensearch_elsewhere
   block:
     - name: Install the download tools
       ansible.builtin.apt:
@@ -37,15 +57,6 @@
         owner: "{{ opensearch_user }}"
         group: "{{ opensearch_user }}"
         mode: "0755"
-
-    - name: Create the data directory
-      ansible.builtin.file:
-        path: "{{ opensearch_data_dir }}"
-        state: directory
-        owner: "{{ opensearch_user }}"
-        group: "{{ opensearch_user }}"
-        mode: "0755"
-      when: opensearch_data_dir | length > 0
 
     - name: Download and unpack OpenSearch
       when: not opensearch_binary.stat.exists
@@ -87,12 +98,35 @@
       register: opensearch_config
 
     # The first install names the cluster after the day it ran. Keep that name on later runs.
-    - name: Choose the cluster name
+    - name: Read the cluster name and data directory
       ansible.builtin.set_fact:
         opensearch_cluster_name_in_use: >-
           {{ opensearch_cluster_name
              | default((opensearch_config.content | b64decode | regex_search('^cluster\.name: *(\S+)', '\1', multiline=True) or [none]) | first, true)
              | default('idx_' + now(fmt='%Y%m%d'), true) }}
+        opensearch_existing_data_dir: >-
+          {{ (opensearch_config.content | b64decode | regex_search('^path\.data: *(\S+)', '\1', multiline=True) or ['']) | first }}
+
+    # Pointing an existing install at another data directory would hide its data.
+    - name: Check that the data directory stays where it is
+      ansible.builtin.assert:
+        that: >-
+          not opensearch_binary.stat.exists
+          or opensearch_data_dir | length == 0
+          or opensearch_data_dir == opensearch_existing_data_dir
+        fail_msg: >-
+          OpenSearch keeps its data in {{ opensearch_existing_data_dir or opensearch_dir ~ '/data' }}.
+          To use {{ opensearch_data_dir }}, stop OpenSearch, move the data there and set path.data in
+          {{ opensearch_dir }}/config/opensearch.yml first.
+
+    - name: Create the data directory
+      ansible.builtin.file:
+        path: "{{ opensearch_data_dir }}"
+        state: directory
+        owner: "{{ opensearch_user }}"
+        group: "{{ opensearch_user }}"
+        mode: "0755"
+      when: opensearch_data_dir | length > 0
 
     - name: Configure OpenSearch
       ansible.builtin.template:

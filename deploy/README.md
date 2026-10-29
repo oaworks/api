@@ -94,6 +94,8 @@ ansible-playbook -i inventory.local.yml verify.yml
 
 Hosts in the `local` group also get OpenSearch, installed as a systemd service from the release tarball and listening on `127.0.0.1:9200`. Its security plugin is off, so don't expose it.
 
+The role leaves alone an OpenSearch installed some other way, running or not. That means an `opensearch.service` that runs a different program, or something already answering on port 9200. On later runs it keeps the install's cluster name and data directory.
+
 Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://localhost:9200`).
 
 `base` hardens SSH, so the first run on a new VM may need `ansible_user: root`. It gives `oaw` root's keys and then removes root's, so connect as `oaw` afterwards.
@@ -136,7 +138,7 @@ A run also moves an existing checkout to a changed `api_repo`. Git refuses to mo
 | `api_expose_port` | `false` | Open port 4000 in ufw. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
-| `opensearch_data_dir` | packaged default | Separate data directory. |
+| `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures

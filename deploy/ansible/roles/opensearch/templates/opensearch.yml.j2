@@ -7,6 +7,6 @@ indices.query.bool.max_clause_count: 20000
 cluster.routing.allocation.disk.threshold_enabled: false
 node.max_local_storage_nodes: 3
 bootstrap.memory_lock: true
-{% if opensearch_data_dir %}
-path.data: {{ opensearch_data_dir }}
+{% if opensearch_data_dir or opensearch_existing_data_dir %}
+path.data: {{ opensearch_data_dir or opensearch_existing_data_dir }}
 {% endif %}
