@@ -47,6 +47,7 @@ memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
 # cloudflare_zone_id         = "…"
 # dns_name                   = "api-test"
 # opensearch_trusted_sources = ["203.0.113.7"]  # empty: reachable from anywhere
+# opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
 ```
 
 ```bash
@@ -88,20 +89,43 @@ Local hosts don't get `worker/secrets/settings.json` written, so connecting the 
 
 `base` hardens SSH, so the first run on a new VM may need `ansible_user: root`. It gives `oaw` root's keys and then removes root's, so connect as `oaw` afterwards.
 
+## Which repository hosts clone
+
+Hosts clone `https://github.com/oaworks/api.git` at `develop` unless told otherwise. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
+
+```yaml
+api_repo: git@github.com:inflection-engineering/oaworks-api.git
+api_repo_key: ~/.ssh/oaworks-api-deploy   # only for a private repository
+api_ref: develop
+```
+
+- **A public repository** needs only `api_repo`, as an HTTPS URL.
+- **A private repository** needs an SSH URL and `api_repo_key`: a private key on the machine running Ansible that can read the repository. On GitHub, a read-only deploy key is the simplest. Create one, then add the `.pub` file under the repository's Settings → Deploy keys:
+
+  ```bash
+  ssh-keygen -t ed25519 -N '' -f ~/.ssh/oaworks-api-deploy -C "oaworks-api deploy key"
+  ```
+
+  GitHub only lets a deploy key read one repository. The api role copies the key to `~oaw/.ssh/api_repo_key`, and accepts GitHub's host key the first time it connects.
+
+An existing checkout stays on its repository and commit. Run with `-e api_update=true` to move it to the current `api_repo` and `api_ref`.
+
 ## Re-running and variables
 
 `site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. Override variables in the inventory or with `-e`:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `api_ref` | `develop` | Branch or tag to check out. |
-| `api_update` | `false` | Move an existing checkout to `api_ref`. |
+| `api_repo` | `https://github.com/oaworks/api.git` | Repository to clone. |
+| `api_repo_key` | none | Private key on this machine for cloning a private `api_repo` over SSH. |
+| `api_ref` | `develop` | Branch, tag or commit to check out. |
+| `api_update` | `false` | Move an existing checkout to `api_repo` and `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. |
 | `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for port 4000. |
 | `api_write_settings` | `true` (`false` locally) | Write `api_settings`, by default only `index.url`. |
 | `api_expose_port` | `false` | Open port 4000 in ufw. |
-| `opensearch_version` | `2.9.0` | Release installed on local hosts. A later change doesn't upgrade an existing install. |
+| `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
@@ -142,7 +166,7 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 `.github/workflows/infra.yml` runs on pull requests that change `deploy/`:
 - It checks OpenTofu's formatting and validates the configuration.
 - It lints the playbooks.
-- It configures an `ubuntu-26.04` runner as a `local` host with `site.yml`, OpenSearch included.
+- It configures an `ubuntu-26.04` runner as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
 - It runs `site.yml` a second time and requires `changed=0`.
 - It runs `verify.yml`.
 
