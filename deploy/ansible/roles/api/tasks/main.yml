@@ -89,12 +89,20 @@
 - name: Start the API
   when: api_start | bool
   block:
-    - name: Check whether the API is running
+    # After a rebuild, node --watch is restarting and the port doesn't answer yet.
+    - name: Find a running npm start
+      ansible.builtin.command: pgrep -u {{ api_user }} -f "node --watch server/dist/server.min.js"
+      register: api_watcher
+      changed_when: false
+      failed_when: api_watcher.rc > 1
+
+    - name: Check whether something else serves the API
       ansible.builtin.uri:
         url: http://localhost:4000
         status_code: "{{ range(100, 600) | list }}"
       register: api_probe
       failed_when: false
+      when: api_watcher.rc == 1
 
     - name: Run npm start in the background
       ansible.builtin.shell:
@@ -103,7 +111,7 @@
       become: true
       become_user: "{{ api_user }}"
       changed_when: true
-      when: api_probe.status == -1
+      when: api_watcher.rc == 1 and api_probe.status == -1
 
     - name: Wait for the API to answer
       ansible.builtin.uri:
