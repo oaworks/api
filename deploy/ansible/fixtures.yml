@@ -1,0 +1,132 @@
+---
+# Downloads fixtures (tag: get) and loads them into the API's index (tag: load).
+# Loading needs the API running with npm run start, settings with dev: true,
+# and an index. It loads into whatever index the API is configured with.
+- name: Get and load fixtures
+  hosts: all
+  become: true
+  vars:
+    api_user: oaw
+    api_dir: "/home/{{ api_user }}/api"
+    fixtures_url: https://static.oa.works
+    fixtures_trigger_url: http://localhost:4000/fixtures/load?trigger
+    fixtures_clear: false
+    fixtures_timeout: 3600
+    fixtures_dir: "{{ api_dir }}/fixtures"
+  tasks:
+    - name: Download fixtures
+      tags: [get]
+      block:
+        - name: Read the fixtures' metadata
+          ansible.builtin.uri:
+            url: "{{ fixtures_url | regex_replace('/$', '') }}/fixtures/_meta.json"
+            return_content: true
+          register: fixtures_meta
+          failed_when: false
+
+        - name: Check that fixtures are available
+          ansible.builtin.assert:
+            that:
+              - fixtures_meta.status == 200
+              - (fixtures_meta.content | from_json).finished is defined
+              - (fixtures_meta.content | from_json).finished is not none
+            fail_msg: >-
+              There are no fixtures at {{ fixtures_url }}/fixtures. Set fixtures_url
+              to a running instance of the API that has generated fixtures.
+
+        - name: Create the fixtures directory
+          ansible.builtin.file:
+            path: "{{ fixtures_dir }}"
+            state: directory
+            owner: "{{ api_user }}"
+            group: "{{ api_user }}"
+            mode: "0755"
+
+        # _meta.json records each dataset as a count keyed by its name.
+        - name: Download the fixture files
+          ansible.builtin.get_url:
+            url: "{{ fixtures_url | regex_replace('/$', '') }}/fixtures/{{ item }}"
+            dest: "{{ fixtures_dir }}/{{ item }}"
+            owner: "{{ api_user }}"
+            group: "{{ api_user }}"
+            mode: "0644"
+            force: true
+          loop: >-
+            {{ ['_meta.json'] + (fixtures_meta.content | from_json | dict2items
+               | rejectattr('key', 'in', ['started', 'restarted', 'finished', 'break', 'took'])
+               | selectattr('value', 'number')
+               | map(attribute='key')
+               | select('match', '^[A-Za-z0-9_-]+$')
+               | map('regex_replace', '$', '.jsonl')
+               | list) }}
+
+    - name: Load fixtures
+      tags: [load]
+      vars:
+        fixtures_injected_file: "{{ api_dir }}/server/src/fixtures_load.coffee"
+        fixtures_ready_url: "{{ fixtures_trigger_url | regex_replace('\\?.*$', '') }}"
+        fixtures_clear_param: >-
+          {{ '' if fixtures_trigger_url is match('.*[?&]$') else ('&' if '?' in fixtures_trigger_url or '&' in fixtures_trigger_url else '?') }}clear=true
+        fixtures_load_url: "{{ fixtures_trigger_url ~ (fixtures_clear_param if fixtures_clear | bool else '') }}"
+      block:
+        - name: Find the fixture files
+          ansible.builtin.find:
+            paths: "{{ fixtures_dir }}"
+          register: fixtures_files
+
+        - name: Check that there are fixtures to load
+          ansible.builtin.assert:
+            that: fixtures_files.matched > 0
+            fail_msg: No fixture files in {{ fixtures_dir }}. Run this playbook with --tags get first.
+
+        - name: Load the fixtures through the API
+          block:
+            - name: Add the fixtures loader to the API
+              ansible.builtin.copy:
+                src: fixtures_load.coffee
+                dest: "{{ fixtures_injected_file }}"
+                owner: "{{ api_user }}"
+                group: "{{ api_user }}"
+                mode: "0644"
+
+            - name: Build the API with the loader
+              ansible.builtin.command:
+                cmd: npm run build
+                chdir: "{{ api_dir }}"
+              become: true
+              become_user: "{{ api_user }}"
+              changed_when: true
+
+            # Without ?trigger the route only returns a note, which shows node --watch has reloaded.
+            - name: Wait for the API to serve the loader
+              ansible.builtin.uri:
+                url: "{{ fixtures_ready_url }}"
+                return_content: true
+              register: fixtures_ready
+              until: "'Fixtures can only be loaded' in (fixtures_ready.content | default(''))"
+              retries: 30
+              delay: 2
+
+            - name: Load the fixtures
+              ansible.builtin.uri:
+                url: "{{ fixtures_load_url }}"
+                return_content: true
+                timeout: "{{ fixtures_timeout }}"
+              register: fixtures_loaded
+
+            - name: Show what was loaded
+              ansible.builtin.debug:
+                msg: "{{ fixtures_loaded.json | default(fixtures_loaded.content) }}"
+          always:
+            - name: Remove the fixtures loader
+              ansible.builtin.file:
+                path: "{{ fixtures_injected_file }}"
+                state: absent
+
+            - name: Rebuild the API without the loader
+              ansible.builtin.command:
+                cmd: npm run build
+                chdir: "{{ api_dir }}"
+              become: true
+              become_user: "{{ api_user }}"
+              changed_when: true
