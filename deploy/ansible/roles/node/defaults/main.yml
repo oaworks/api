@@ -1,0 +1,4 @@
+---
+node_major: 24
+node_version: 24.22.1
+node_pm2_version: 7.0.4

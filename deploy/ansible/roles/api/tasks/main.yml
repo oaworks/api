@@ -1,0 +1,100 @@
+---
+- name: Install the document tools
+  ansible.builtin.apt:
+    name: "{{ api_packages }}"
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Check out the API
+  ansible.builtin.git:
+    repo: "{{ api_repo }}"
+    dest: "{{ api_dir }}"
+    version: "{{ api_ref }}"
+    update: "{{ api_update }}"
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_checkout
+  when: api_clone
+
+- name: Write the settings
+  when: api_write_settings
+  block:
+    - name: Create the settings directory
+      ansible.builtin.file:
+        path: "{{ api_dir }}/worker/secrets"
+        state: directory
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0700"
+
+    - name: Write worker/secrets/settings.json
+      ansible.builtin.copy:
+        dest: "{{ api_dir }}/worker/secrets/settings.json"
+        content: "{{ api_settings | to_nice_json }}\n"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0600"
+      no_log: true
+      diff: false
+      register: api_settings_file
+
+- name: Install the build dependencies
+  community.general.npm:
+    path: "{{ api_dir }}"
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_npm
+
+- name: Find the server bundle
+  ansible.builtin.stat:
+    path: "{{ api_dir }}/server/dist/server.min.js"
+  register: api_bundle
+
+# The build writes the settings into the server bundle, so it reruns when they change.
+- name: Build the API
+  ansible.builtin.command:
+    cmd: npm run build
+    chdir: "{{ api_dir }}"
+  become: true
+  become_user: "{{ api_user }}"
+  changed_when: true
+  when: >-
+    not api_bundle.stat.exists
+    or api_checkout is changed
+    or api_settings_file is changed
+    or api_npm is changed
+
+- name: Start the API
+  when: api_start
+  block:
+    - name: Check whether the API is running
+      ansible.builtin.uri:
+        url: http://localhost:4000
+        status_code: "{{ range(100, 600) | list }}"
+      register: api_probe
+      failed_when: false
+
+    - name: Run npm start in the background
+      ansible.builtin.shell:
+        cmd: setsid nohup npm run start >> api.log 2>&1 < /dev/null &
+        chdir: "{{ api_dir }}"
+      become: true
+      become_user: "{{ api_user }}"
+      changed_when: true
+      when: api_probe.status == -1
+
+    - name: Wait for the API to answer
+      ansible.builtin.uri:
+        url: http://localhost:4000
+        status_code: "{{ range(100, 600) | list }}"
+      register: api_answer
+      until: api_answer.status > 0
+      retries: 15
+      delay: 2
+
+- name: Allow inbound traffic on port 4000
+  community.general.ufw:
+    rule: allow
+    port: "4000"
+    proto: tcp
+  when: api_expose_port and base_ufw | default(false)

@@ -1,0 +1,3 @@
+---
+# DigitalOcean's cloud firewall replaces ufw.
+base_ufw: false

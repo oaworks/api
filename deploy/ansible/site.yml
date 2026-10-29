@@ -1,0 +1,8 @@
+---
+- name: Configure an API host
+  hosts: all
+  become: true
+  roles:
+    - base
+    - node
+    - api

@@ -1,0 +1,151 @@
+---
+- name: Create the user
+  ansible.builtin.user:
+    name: "{{ base_user }}"
+    shell: /bin/bash
+    groups: sudo
+    append: true
+
+- name: Give the user passwordless sudo
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/90-{{ base_user }}-init"
+    content: "{{ base_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    mode: "0440"
+    validate: visudo -cf %s
+
+- name: Find root's authorized keys
+  ansible.builtin.stat:
+    path: /root/.ssh/authorized_keys
+  register: base_root_keys
+
+- name: Read root's authorized keys
+  ansible.builtin.slurp:
+    path: /root/.ssh/authorized_keys
+  register: base_root_keys_content
+  when: base_root_keys.stat.exists and base_root_keys.stat.size > 0
+
+- name: Give the user root's authorized keys
+  ansible.posix.authorized_key:
+    user: "{{ base_user }}"
+    key: "{{ base_root_keys_content.content | b64decode }}"
+  when: base_root_keys_content is not skipped
+
+- name: Remove root's authorized keys
+  ansible.builtin.copy:
+    dest: /root/.ssh/authorized_keys
+    content: ""
+    mode: "0600"
+  when: base_ssh_disable_root and base_root_keys.stat.exists
+
+- name: Harden sshd
+  ansible.builtin.template:
+    src: 99-hardened.conf.j2
+    dest: /etc/ssh/sshd_config.d/99-hardened.conf
+    mode: "0644"
+  notify: Reload ssh
+
+- name: Configure ufw
+  when: base_ufw
+  block:
+    - name: Install ufw
+      ansible.builtin.apt:
+        name: ufw
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Deny incoming traffic by default
+      community.general.ufw:
+        default: deny
+        direction: incoming
+
+    - name: Allow outgoing traffic by default
+      community.general.ufw:
+        default: allow
+        direction: outgoing
+
+    - name: Allow SSH, HTTP and HTTPS
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.port }}"
+        proto: tcp
+        comment: "{{ item.comment }}"
+      loop:
+        - { port: "22", comment: SSH }
+        - { port: "80", comment: HTTP }
+        - { port: "443", comment: HTTPS }
+
+    - name: Enable ufw
+      community.general.ufw:
+        state: enabled
+
+- name: Set the timezone
+  community.general.timezone:
+    name: "{{ base_timezone }}"
+
+- name: Enable unattended upgrades
+  when: base_unattended_upgrades
+  block:
+    - name: Install unattended-upgrades
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Turn on periodic upgrades
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+        mode: "0644"
+      notify: Restart unattended-upgrades
+
+- name: Install gnupg for the 1Password signing key
+  ansible.builtin.apt:
+    name:
+      - gnupg
+      - ca-certificates
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Add the 1Password CLI apt repository
+  ansible.builtin.deb822_repository:
+    name: 1password
+    uris: "https://downloads.1password.com/linux/debian/{{ base_dpkg_architecture }}"
+    suites: stable
+    components: main
+    architectures: "{{ base_dpkg_architecture }}"
+    signed_by: https://downloads.1password.com/linux/keys/1password.asc
+    install_python_debian: true
+
+- name: Create the 1Password debsig directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /etc/debsig/policies/AC2D62742012EA22
+    - /usr/share/debsig/keyrings/AC2D62742012EA22
+
+- name: Download the 1Password debsig policy
+  ansible.builtin.get_url:
+    url: https://downloads.1password.com/linux/debian/debsig/1password.pol
+    dest: /etc/debsig/policies/AC2D62742012EA22/1password.pol
+    mode: "0644"
+
+- name: Download the 1Password signing key
+  ansible.builtin.get_url:
+    url: https://downloads.1password.com/linux/keys/1password.asc
+    dest: /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.asc
+    mode: "0644"
+
+- name: Convert the 1Password signing key for debsig
+  ansible.builtin.command:
+    cmd: gpg --dearmor --yes --output debsig.gpg debsig.asc
+    chdir: /usr/share/debsig/keyrings/AC2D62742012EA22
+    creates: debsig.gpg
+
+- name: Install the base packages
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    update_cache: true

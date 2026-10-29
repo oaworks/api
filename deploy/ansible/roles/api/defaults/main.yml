@@ -1,0 +1,21 @@
+---
+api_user: oaw
+api_dir: "/home/{{ api_user }}/api"
+api_repo: https://github.com/oaworks/api.git
+api_ref: develop
+api_clone: true
+# Like configure_vm.sh, leave an existing checkout where it is.
+api_update: false
+api_write_settings: true
+api_settings:
+  index:
+    url: "{{ index_url }}"
+api_start: false
+api_expose_port: false
+api_packages:
+  - curl
+  - pdftk
+  - poppler-utils
+  - antiword
+  - unoconv
+  - unzip
