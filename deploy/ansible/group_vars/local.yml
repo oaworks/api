@@ -1,0 +1,5 @@
+---
+opensearch_install: true
+index_url: http://localhost:9200
+# Like install_oaworks_api.sh, leave connecting the API to an index to you.
+api_write_settings: false

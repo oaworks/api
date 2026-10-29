@@ -6,3 +6,5 @@
     - base
     - node
     - api
+    - role: opensearch
+      when: opensearch_install | default(false)
