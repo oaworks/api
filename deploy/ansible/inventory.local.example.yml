@@ -13,6 +13,7 @@ local:
     # configure_vm.sh did in local mode.
     # this-machine:
     #   ansible_connection: local
+    #   ansible_python_interpreter: /usr/bin/python3  # not Ansible's own, which oaw may not be able to run
 
   # vars:
   #   api_clone: false              # use the checkout already in api_dir

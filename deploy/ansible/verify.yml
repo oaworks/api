@@ -1,6 +1,7 @@
 ---
 - name: Verify an API host
   hosts: all
+  become: true
   vars:
     api_dir: "/home/{{ api_user | default('oaw') }}/api"
   tasks:
