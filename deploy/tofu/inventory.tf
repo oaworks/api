@@ -5,11 +5,14 @@ resource "local_sensitive_file" "inventory" {
   content = yamlencode({
     droplet = {
       hosts = {
-        (var.name) = {
-          ansible_host = digitalocean_droplet.api.ipv4_address
-          ansible_user = "oaw"
-          index_url    = digitalocean_database_cluster.opensearch.uri
-        }
+        (var.name) = merge(
+          {
+            ansible_host = digitalocean_droplet.api.ipv4_address
+            ansible_user = "oaw"
+            index_url    = digitalocean_database_cluster.opensearch.uri
+          },
+          var.domain == null ? {} : { api_domain = var.domain },
+        )
       }
     }
   })

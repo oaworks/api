@@ -40,12 +40,13 @@ Put your settings in `terraform.tfvars`, which git ignores:
 
 ```hcl
 name          = "api-test"
-ssh_key_names = ["jp laptop"]   # names of keys in the DigitalOcean account
+ssh_key_names = ["my laptop"]   # names of keys in the DigitalOcean account
 memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
+domain        = "example.com"   # the domain the API runs under
 # region                     = "nyc1"
 # disk_multiplier            = "3x"           # 1x, 3x or 6x, for 16 GB or more
-# cloudflare_zone_id         = "…"
-# dns_name                   = "api-test"
+# cloudflare_zone_id         = "…"            # the zone holding domain: creates bg.api.<domain>
+# dns_name                   = "bg.beta"      # default bg.api; bg.beta for a dev API
 # opensearch_trusted_sources = ["203.0.113.7"]  # empty: reachable from anywhere
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
 ```
@@ -54,7 +55,7 @@ memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address and the OpenSearch URI, password included. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch URI, password included, and `domain` as `api_domain`. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
@@ -148,7 +149,7 @@ With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that
 # group_vars/all/overrides.yml
 api_env: live
 api_onepassword_vault: Backend Secrets
-api_domain: dev.example.net   # default oa.works
+api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain sets it
 ```
 
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:

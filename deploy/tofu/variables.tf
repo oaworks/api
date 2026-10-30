@@ -68,16 +68,22 @@ variable "opensearch_trusted_sources" {
   default     = []
 }
 
+variable "domain" {
+  description = "Domain the API runs under, such as \"example.com\". Ansible takes the API's addresses from it."
+  type        = string
+  default     = null
+}
+
 variable "cloudflare_zone_id" {
-  description = "Cloudflare zone for the Droplet's DNS records. Null creates no records."
+  description = "Cloudflare zone that holds domain, for the Droplet's DNS records. Null creates no records."
   type        = string
   default     = null
 }
 
 variable "dns_name" {
-  description = "Record name within the zone, for example \"api\"."
+  description = "The Droplet's name within domain: bg.api for a live API, as production's bg.api.oa.works, or bg.beta for dev."
   type        = string
-  default     = null
+  default     = "bg.api"
 }
 
 variable "dns_proxied" {

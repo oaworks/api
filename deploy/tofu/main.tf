@@ -109,9 +109,16 @@ resource "cloudflare_dns_record" "api" {
   }
 
   zone_id = var.cloudflare_zone_id
-  name    = var.dns_name
+  name    = "${var.dns_name}.${var.domain}"
   type    = each.key
   content = each.value
   ttl     = 1
   proxied = var.dns_proxied
+
+  lifecycle {
+    precondition {
+      condition     = var.domain != null
+      error_message = "Set domain, which the DNS records are named in."
+    }
+  }
 }
