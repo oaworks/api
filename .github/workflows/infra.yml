@@ -1,4 +1,4 @@
-name: Deployment
+name: Deployment tests
 
 on:
   pull_request:
@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   tofu:
+    name: OpenTofu checks
     runs-on: ubuntu-26.04
     defaults:
       run:
@@ -22,11 +23,15 @@ jobs:
         with:
           tofu_version: 1.13.1
           tofu_wrapper: false
-      - run: tofu fmt -check -recursive
-      - run: tofu init -backend=false -input=false
-      - run: tofu validate
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+      - name: Install the providers
+        run: tofu init -backend=false -input=false
+      - name: Validate the configuration
+        run: tofu validate
 
   ansible:
+    name: Ansible tests on the CI runner
     runs-on: ubuntu-26.04
     defaults:
       run:
@@ -41,8 +46,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/ansible"
           "$RUNNER_TEMP/ansible/bin/pip" install --quiet -r requirements.txt
           echo "$RUNNER_TEMP/ansible/bin" >> "$GITHUB_PATH"
-      - run: ansible-galaxy collection install -r requirements.yml
-      - run: ansible-lint
+      - name: Install the Ansible collections
+        run: ansible-galaxy collection install -r requirements.yml
+      - name: Lint the playbooks
+        run: ansible-lint
 
       # The runner image has its own Node.js in /usr/local/bin, ahead of the
       # one the node role installs, and no sshd. A new host has neither.
@@ -62,7 +69,7 @@ jobs:
 
       - name: Write an inventory for the runner
         run: |
-          cat > inventory.local.yml <<'YAML'
+          cat > inventory.runner.yml <<'YAML'
           local:
             hosts:
               runner:
@@ -73,11 +80,13 @@ jobs:
                 api_start: true
           YAML
 
-      - run: ansible-playbook -i inventory.local.yml site.yml
+      - name: Configure the runner with site.yml
+        run: ansible-playbook -i inventory.runner.yml site.yml
 
       - name: Check that a second run changes nothing
         run: |
-          ansible-playbook -i inventory.local.yml site.yml | tee second-run.log
+          ansible-playbook -i inventory.runner.yml site.yml | tee second-run.log
           grep -Eq 'runner +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0' second-run.log
 
-      - run: ansible-playbook -i inventory.local.yml verify.yml
+      - name: Check the runner with verify.yml
+        run: ansible-playbook -i inventory.runner.yml verify.yml

@@ -174,7 +174,7 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 
 ## Continuous integration
 
-`.github/workflows/infra.yml` runs on pull requests that change `deploy/`:
+The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/`. It creates nothing outside its runner:
 - It checks OpenTofu's formatting and validates the configuration.
 - It lints the playbooks.
 - It configures an `ubuntu-26.04` runner as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
