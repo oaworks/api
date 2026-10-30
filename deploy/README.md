@@ -148,6 +148,7 @@ With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that
 # group_vars/all/overrides.yml
 api_env: live
 api_onepassword_vault: Backend Secrets
+api_domain: dev.example.net   # default oa.works
 ```
 
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
@@ -157,12 +158,14 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 
 The vault needs an API Credential item for each `op://` value in `api_files.yml`. Each is named after the file and key it fills, such as `mail.apikey`, or `dev.server.kv` for a value that only one environment uses. As well as the secrets, the vault holds the values that would give access or name someone if published here: the Google Sheet IDs, `root` and `nolog`.
 
-Change any value with `api_files_overrides`. **`live` points at production:**
+The API's addresses come from `api_domain`: its static files at `static.<domain>`, live's backend at `bg.api.<domain>` and key-value store at `api.<domain>/kv`, and the mailboxes that get its logs. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
+
+Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
 - Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
 - Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
 - Both environments send log emails to OA.Works' addresses.
 
-For a clone, for example:
+With another domain, the build still fails until that domain's backend answers. For a clone without one yet, for example:
 
 ```yaml
 api_files_overrides:
@@ -186,6 +189,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
+| `api_domain` | `oa.works` | The domain the API runs under, which its addresses in the settings files come from. |
 | `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
 | `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
 | `api_releases_kept` | `1` | How many old releases to keep, besides the running one and the one before it. |
@@ -213,7 +217,7 @@ ansible-playbook -i inventory.local.yml fixtures.yml --tags load   # load them i
 ansible-playbook -i inventory.local.yml fixtures.yml               # both
 ```
 
-`get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
+`get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`, where production's dumps are, whatever `api_domain` is). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
 
 `load` puts every file in `~/api/fixtures` into the index of the same name. It needs:
 - A local host, whose pm2 restarts the API when it's rebuilt (`api_watch`).

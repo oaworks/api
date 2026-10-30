@@ -17,27 +17,28 @@ api_files:
       - "op://{{ api_onepassword_vault }}/settings.root/credential"
     log:
       level: debug
-      from: system@oa.works
-      logs: routing+backend-logs@oa.works
-      alert: routing+uptime.alerts@oa.works
-      notify: routing+backend-system-info@oa.works
+      from: "system@{{ api_domain }}"
+      logs: "routing+backend-logs@{{ api_domain }}"
+      alert: "routing+uptime.alerts@{{ api_domain }}"
+      notify: "routing+backend-system-info@{{ api_domain }}"
     encrypt:
       salt: "op://{{ api_onepassword_vault }}/settings.encrypt.salt/credential"
       iv: "op://{{ api_onepassword_vault }}/settings.encrypt.iv/credential"
     static:
       folder: "{{ api_home }}/static"
-      url: https://static.oa.works
+      url: "https://static.{{ api_domain }}"
   worker/secrets/report.json:
     oapolicy_sheet: "op://{{ api_onepassword_vault }}/report.oapolicy_sheet/credential"
     orgs_sheet: "op://{{ api_onepassword_vault }}/dev.report.orgs_sheet/credential"
     emails_sheet: "op://{{ api_onepassword_vault }}/report.emails_sheet/credential"
   worker/secrets/mail.json:
     url: "op://{{ api_onepassword_vault }}/mail.url/credential"
+    # Mailgun's sending domain, which mail.apikey belongs to.
     domain: mg.openaccessbutton.org
     apikey: "op://{{ api_onepassword_vault }}/mail.apikey/credential"
     pubkey: "op://{{ api_onepassword_vault }}/mail.pubkey/credential"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
-    to: sysadmin@oa.works
+    to: "sysadmin@{{ api_domain }}"
   worker/secrets/zenodo.json:
     token: "op://{{ api_onepassword_vault }}/zenodo.token/credential"
     sandbox: "op://{{ api_onepassword_vault }}/zenodo.sandbox/credential"
@@ -68,19 +69,19 @@ api_files:
       _makecsv: http://localhost:4011
     directory: "{{ api_data_dir }}"
 
-# Live talks to production's key-value store (kv), and both send log emails to OA.Works.
+# With api_domain oa.works, live talks to production's key-value store (kv) and backend (bg), and both send log emails to OA.Works.
 api_files_live:
   worker/secrets/settings.json:
     dev: false
     name: Paradigm
     kv: Paradigm
-    bg: https://bg.api.oa.works
-    limiter: https://bg.api.oa.works
+    bg: "https://bg.api.{{ api_domain }}"
+    limiter: "https://bg.api.{{ api_domain }}"
     nolog: "op://{{ api_onepassword_vault }}/settings.nolog/credential"
   worker/secrets/report.json:
     orgs_sheet: "op://{{ api_onepassword_vault }}/live.report.orgs_sheet/credential"
   server/secrets/server.json:
-    kv: https://api.oa.works/kv
+    kv: "https://api.{{ api_domain }}/kv"
     port: 3000
     async: http://localhost:3001
     async_loop: http://localhost:3002
