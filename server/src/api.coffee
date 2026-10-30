@@ -106,6 +106,9 @@ else if pen = process.env.name
 S.port ?= if S.dev then 4000 else 3000
 server.listen S.port, 'localhost'
 
+# pm2 sends SIGINT to stop or reload a process: finish the requests in progress first.
+process.on 'SIGINT', -> server.close -> process.exit 0
+
 fetch 'http://localhost:' + S.port + '/status'
 
 console.log S.name + ' v' + S.version + ' ' + pen + ' pmid ' + pmid + ' built ' + S.built + ', available on http://localhost:' + S.port
