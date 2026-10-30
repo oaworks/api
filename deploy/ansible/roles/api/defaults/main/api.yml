@@ -18,8 +18,16 @@ api_onepassword_vault: Backend Secrets
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
+# Build each version in its own folder beside the running one, and switch to it once it builds.
+api_releases: false
+# How many old releases to keep, besides the running one and the one before it.
+api_releases_kept: 1
+# Where the API keeps data that must outlive a release, such as imports and Europe PMC's full texts.
+api_data_dir: "{{ api_home }}/data"
 # Have pm2 restart the API whenever its bundle is rebuilt, as node --watch would.
 api_watch: false
+# How long a new process may take to answer, in seconds. Until then, pm2 keeps the old one running.
+api_start_timeout: 30
 # How long pm2 gives a process to finish its requests before killing it, in milliseconds.
 api_kill_timeout: 60000
 api_expose_port: false

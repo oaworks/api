@@ -123,6 +123,23 @@ api_ref: develop
 
 A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
 
+## Running the API, and deploying a new version
+
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` set, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Without it, only the main process runs.
+
+On a Droplet (`api_releases`), each run of `site.yml`:
+1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
+2. Builds that commit with its settings in a folder of its own, `~oaw/releases/<commit>-<settings>`, unless that's already built. The running API is untouched while it builds. A build that fails changes nothing that runs, and the next run builds it again.
+3. Points `api_dir` at the release and reloads pm2. The main process runs in pm2's cluster mode, so a reload starts the new process before stopping the old one, which finishes its requests first: there's no downtime. The background processes restart one at a time.
+4. Checks that `/status` reports the new build. If it doesn't, the run points `api_dir` back at the previous release, reloads, and fails. A release that builds but then fails to start still causes a brief outage, because pm2 stops the old process anyway. The run switches back at the first refused connection, which took about two seconds in tests.
+5. Removes old releases, keeping the running one, the one before it and `api_releases_kept` more.
+
+A run with the same commit and settings changes nothing. Changed settings, including a secret changed in 1Password, make a new release, because the build embeds them. To roll back, run with `-e api_ref=<an earlier commit>`: if its release is still there, switching to it needs no build.
+
+Data that must outlive a release, such as imports and Europe PMC's full texts, goes in `api_data_dir` (`~oaw/data`). On a Droplet set up before releases, where `api_dir` is a folder, the run fails until it's moved aside.
+
+On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever it's rebuilt.
+
 ## The API's settings and secrets
 
 With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/<field>`:
@@ -170,7 +187,11 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
 | `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
+| `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
+| `api_releases_kept` | `1` | How many old releases to keep, besides the running one and the one before it. |
+| `api_data_dir` | `/home/oaw/data` | Where the API keeps data that must outlive a release (`directory` in `server.json`). |
 | `api_watch` | `false` (`true` locally) | Have pm2 restart the API whenever its bundle is rebuilt. |
+| `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
@@ -209,7 +230,7 @@ To generate fixtures from your own instance, add `static.folder` to its settings
 ansible-playbook -i inventory.local.yml api-tests.yml -e test_file=test.jsonl
 ```
 
-This calls `http://localhost:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~/api/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
+This calls `http://localhost:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~oaw/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
 
 Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per line, as in `fixtures/test.jsonl`. The team keeps many more tests in a Google Sheet, so ask before writing new ones.
 
@@ -228,3 +249,4 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 - The schedules, pm2 processes, nginx sites and TLS certificates in `api_config`.
 - Remote OpenTofu state. State is local, and it contains the OpenSearch password.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
+- Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

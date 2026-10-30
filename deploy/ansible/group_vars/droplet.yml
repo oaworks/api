@@ -1,3 +1,5 @@
 ---
 # DigitalOcean's cloud firewall replaces ufw.
 base_ufw: false
+# Build each version beside the running one, so an upgrade has no downtime.
+api_releases: true

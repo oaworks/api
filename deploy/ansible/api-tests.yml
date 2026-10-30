@@ -35,7 +35,7 @@
 
     - name: Create the results directory
       ansible.builtin.file:
-        path: "{{ api_dir }}/results"
+        path: "{{ api_home }}/results"
         state: directory
         owner: "{{ api_user }}"
         group: "{{ api_user }}"
@@ -49,7 +49,7 @@
         group: "{{ api_user }}"
         mode: "0644"
       vars:
-        api_tests_result: "{{ api_dir }}/results/{{ test_file | regex_replace('\\.jsonl$', '') }}_{{ now(fmt='%Y%m%d_%H%M%S') }}.json"
+        api_tests_result: "{{ api_home }}/results/{{ test_file | regex_replace('\\.jsonl$', '') }}_{{ now(fmt='%Y%m%d_%H%M%S') }}.json"
       register: api_tests_saved
 
     - name: Copy the results to this machine

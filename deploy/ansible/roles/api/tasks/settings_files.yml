@@ -1,0 +1,21 @@
+---
+# Writes the settings files into api_settings_dest.
+- name: Create the settings directories
+  ansible.builtin.file:
+    path: "{{ api_settings_dest }}/{{ item }}"
+    state: directory
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0700"
+  loop: "{{ api_settings_files | map('dirname') | unique }}"
+
+- name: Write the settings files
+  ansible.builtin.copy:
+    dest: "{{ api_settings_dest }}/{{ item.key }}"
+    content: "{{ item.value | to_nice_json(sort_keys=false) }}\n"
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0600"
+  loop: "{{ api_settings_resolved | dict2items }}"
+  no_log: true
+  diff: false

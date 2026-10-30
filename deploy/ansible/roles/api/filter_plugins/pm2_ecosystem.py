@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 
-def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill_timeout=60000):
+def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill_timeout=60000, listen_timeout=30000):
     """Write pm2's process list for the API.
 
     Each process is named <name><suffix>, which decides its role. A process that serves a
@@ -30,6 +30,7 @@ def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill
             'exec_mode': 'fork' if serves else 'cluster',
             'instances': 1,
             'kill_timeout': kill_timeout,
+            'listen_timeout': listen_timeout,
             'env': {'port': str(process_port)},
         }
         if process.get('heap'):

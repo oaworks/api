@@ -37,6 +37,7 @@ class Pm2EcosystemTest(unittest.TestCase):
         self.assertEqual(app['script'], 'server/dist/server.min.js')
         self.assertEqual(app['node_args'], ['--max_old_space_size=3072'])
         self.assertEqual(app['kill_timeout'], 5000)
+        self.assertEqual(app['listen_timeout'], 30000)
         self.assertNotIn('watch', app)
 
     def test_watches_the_bundle_when_asked(self):

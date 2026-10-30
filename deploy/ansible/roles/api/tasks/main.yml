@@ -25,139 +25,29 @@
         mode: "0600"
       diff: false
 
-- name: Check out the API
-  ansible.builtin.git:
-    repo: "{{ api_repo }}"
-    dest: "{{ api_dir }}"
-    version: "{{ api_ref }}"
-    update: "{{ api_update }}"
-    key_file: "{{ (api_home ~ '/.ssh/api_repo_key') if api_repo_key | length > 0 else omit }}"
-    accept_newhostkey: true
-  become: true
-  become_user: "{{ api_user }}"
-  when: api_clone | bool
-
-- name: Write the settings
+- name: Choose the settings and fill in their secrets
+  ansible.builtin.include_tasks: settings.yml
   when: api_write_settings | bool
-  block:
-    - name: Check api_env
-      ansible.builtin.assert:
-        that: api_env in ['', 'dev', 'live']
-        fail_msg: api_env is {{ api_env }}, but must be dev, live or empty.
-        quiet: true
 
-    # api_settings comes last, so the API always uses this host's index.
-    - name: Choose the settings files
-      vars:
-        api_env_files: "{{ (api_files | combine(api_files_live if api_env == 'live' else {}, recursive=True)) if api_env else {} }}"
-      ansible.builtin.set_fact:
-        api_settings_files: >-
-          {{ api_env_files
-             | combine(api_files_overrides, recursive=True)
-             | combine({'worker/secrets/settings.json': api_settings}, recursive=True)
-             | combine({'server/secrets/server.json': api_settings} if 'server/secrets/server.json' in api_env_files else {}, recursive=True) }}
+- name: Create the folders for the API's data
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0755"
+  loop:
+    - "{{ api_data_dir }}"
+    - "{{ api_data_dir }}/epmc"
+    - "{{ api_data_dir }}/epmc/fulltext"
 
-    # op runs here, so the host needs no access to 1Password.
-    - name: Read the secrets from 1Password
-      when: api_settings_files | onepassword_references | length > 0
-      delegate_to: localhost
-      become: false
-      check_mode: false
-      block:
-        - name: List the items in each vault
-          ansible.builtin.command:
-            argv: [op, item, list, --vault, "{{ item }}", --format, json]
-          loop: "{{ api_settings_files | onepassword_references | map('regex_replace', '^op://([^/]+)/.*$', '\\1') | unique }}"
-          register: api_vault_lists
-          changed_when: false
+- name: Build and run the API in api_dir
+  ansible.builtin.include_tasks: checkout.yml
+  when: not api_releases | bool
 
-        - name: Read the items' secrets
-          ansible.builtin.command:
-            argv: [op, item, get, "-", --reveal, --format, json]
-            stdin: "{{ item.stdout }}"
-          loop: "{{ api_vault_lists.results }}"
-          register: api_vault_items
-          changed_when: false
-          no_log: true
-
-    - name: Fill in the secrets
-      vars:
-        api_vault_results: "{{ api_vault_items.results | default([]) }}"
-        api_vaults: "{{ dict(api_vault_results | map(attribute='item.item') | zip(api_vault_results | map(attribute='stdout'))) }}"
-      ansible.builtin.set_fact:
-        api_settings_resolved: "{{ api_settings_files | onepassword_resolve(api_vaults) }}"
-      no_log: true
-
-    - name: Create the settings directories
-      ansible.builtin.file:
-        path: "{{ api_dir }}/{{ item }}"
-        state: directory
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0700"
-      loop: "{{ api_settings_files | map('dirname') | unique }}"
-
-    - name: Write the settings files
-      ansible.builtin.copy:
-        dest: "{{ api_dir }}/{{ item.key }}"
-        content: "{{ item.value | to_nice_json(sort_keys=false) }}\n"
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0600"
-      loop: "{{ api_settings_resolved | dict2items }}"
-      no_log: true
-      diff: false
-
-- name: Install the build dependencies
-  community.general.npm:
-    path: "{{ api_dir }}"
-  become: true
-  become_user: "{{ api_user }}"
-
-- name: Find the commit to build
-  ansible.builtin.command: git -C {{ api_dir }} rev-parse HEAD  # noqa: command-instead-of-module (the git module only reads a commit while updating)
-  become: true
-  become_user: "{{ api_user }}"
-  register: api_commit
-  changed_when: false
-  check_mode: false
-
-# The bundle embeds the settings. The marker is only written once a build succeeds, so a failed build is retried.
-- name: Read what the last successful build was of
-  ansible.builtin.slurp:
-    path: "{{ api_dir }}/server/dist/.ansible-build"
-  register: api_last_build
-  failed_when: false
-
-- name: Build the API
-  vars:
-    api_build: >-
-      commit {{ api_commit.stdout }}
-      settings {{ (api_settings_resolved if api_write_settings | bool else {}) | to_json | hash('sha256') }}
-  when: api_last_build.content | default('') | b64decode != api_build ~ '\n'
-  block:
-    - name: Run npm run build
-      ansible.builtin.command:
-        cmd: npm run build
-        chdir: "{{ api_dir }}"
-      become: true
-      become_user: "{{ api_user }}"
-      changed_when: true
-      register: api_built
-
-    - name: Record what was built
-      ansible.builtin.copy:
-        dest: "{{ api_dir }}/server/dist/.ansible-build"
-        content: "{{ api_build }}\n"
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0600"
-
-# A watching pm2 restarts the processes itself when the bundle changes.
-- name: Run the API under pm2
-  ansible.builtin.include_tasks: pm2.yml
-  vars:
-    api_reload: "{{ api_built is changed and not api_watch | bool }}"
+- name: Build each release beside the running one, and run it
+  ansible.builtin.include_tasks: release.yml
+  when: api_releases | bool
 
 - name: Allow inbound traffic to the API
   community.general.ufw:
