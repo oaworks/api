@@ -1,7 +1,4 @@
 ---
-api_user: oaw
-api_home: "/home/{{ api_user }}"
-api_dir: "{{ api_home }}/api"
 api_repo: https://github.com/oaworks/api.git
 # A private key on this machine, such as a GitHub deploy key, for cloning a private api_repo over SSH.
 api_repo_key: ""

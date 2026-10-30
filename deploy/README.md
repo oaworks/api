@@ -153,8 +153,6 @@ api_files_overrides:
     bg: ""      # no backend to ping
 ```
 
-`live` listens on port 3000, but `api_start` and `verify.yml` expect 4000.
-
 The files don't include `secrets/construct.json`, since every build would then deploy the Worker to the Cloudflare account it names. Local hosts write settings only with `api_write_settings: true`.
 
 ## Re-running and variables
@@ -168,13 +166,14 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_ref` | `master` | Branch, tag or commit to check out. |
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
-| `api_dir` | `/home/oaw/api` | Where the API lives. |
-| `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for port 4000. |
+| `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
+| `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
+| `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for `api_port`. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
 | `api_onepassword_vault` | `Backend Secrets` | The vault that the settings files' references name. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
-| `api_expose_port` | `false` | Open port 4000 in ufw. |
+| `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
@@ -207,7 +206,7 @@ To generate fixtures from your own instance, add `static.folder` to its settings
 ansible-playbook -i inventory.local.yml api-tests.yml -e test_file=test.jsonl
 ```
 
-This calls `http://localhost:4000/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~/api/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
+This calls `http://localhost:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~/api/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
 
 Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per line, as in `fixtures/test.jsonl`. The team keeps many more tests in a Google Sheet, so ask before writing new ones.
 

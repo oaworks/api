@@ -6,8 +6,6 @@
   hosts: all
   become: true
   vars:
-    api_user: oaw
-    api_dir: "/home/{{ api_user }}/api"
     api_tests_fetch: false
     api_tests_timeout: 3600
   tasks:
@@ -30,7 +28,7 @@
 
     - name: Run the tests
       ansible.builtin.uri:
-        url: "http://localhost:4000/test?sheet={{ test_file | urlencode }}"
+        url: "http://localhost:{{ api_port }}/test?sheet={{ test_file | urlencode }}"
         return_content: true
         timeout: "{{ api_tests_timeout }}"
       register: api_tests_response

@@ -2,8 +2,6 @@
 - name: Verify an API host
   hosts: all
   become: true
-  vars:
-    api_dir: "/home/{{ api_user | default('oaw') }}/api"
   tasks:
     - name: Check that OpenSearch answers
       ansible.builtin.uri:
@@ -29,5 +27,5 @@
 
     - name: Check that the API answers
       ansible.builtin.uri:
-        url: http://localhost:4000
+        url: "http://localhost:{{ api_port }}"
       when: api_start | default(false) | bool

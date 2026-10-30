@@ -148,7 +148,7 @@
 
     - name: Check whether something else serves the API
       ansible.builtin.uri:
-        url: http://localhost:4000
+        url: "http://localhost:{{ api_port }}"
         status_code: "{{ range(100, 600) | list }}"
       register: api_probe
       failed_when: false
@@ -165,16 +165,16 @@
 
     - name: Wait for the API to answer
       ansible.builtin.uri:
-        url: http://localhost:4000
+        url: "http://localhost:{{ api_port }}"
         status_code: "{{ range(100, 600) | list }}"
       register: api_answer
       until: api_answer.status > 0
       retries: 15
       delay: 2
 
-- name: Allow inbound traffic on port 4000
+- name: Allow inbound traffic to the API
   community.general.ufw:
     rule: allow
-    port: "4000"
+    port: "{{ api_port }}"
     proto: tcp
   when: api_expose_port | bool and base_ufw | default(false) | bool
