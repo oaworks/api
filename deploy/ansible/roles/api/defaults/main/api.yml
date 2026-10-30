@@ -18,7 +18,10 @@ api_onepassword_vault: Backend Secrets
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
-api_start: false
+# Have pm2 restart the API whenever its bundle is rebuilt, as node --watch would.
+api_watch: false
+# How long pm2 gives a process to finish its requests before killing it, in milliseconds.
+api_kill_timeout: 60000
 api_expose_port: false
 api_packages:
   - curl

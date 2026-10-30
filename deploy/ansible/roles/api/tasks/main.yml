@@ -143,6 +143,7 @@
       become: true
       become_user: "{{ api_user }}"
       changed_when: true
+      register: api_built
 
     - name: Record what was built
       ansible.builtin.copy:
@@ -152,41 +153,11 @@
         group: "{{ api_user }}"
         mode: "0600"
 
-- name: Start the API
-  when: api_start | bool
-  block:
-    # After a rebuild, node --watch is restarting and the port doesn't answer yet.
-    - name: Find a running npm start
-      ansible.builtin.command: pgrep -u {{ api_user }} -f "node --watch server/dist/server.min.js"
-      register: api_watcher
-      changed_when: false
-      failed_when: api_watcher.rc > 1
-
-    - name: Check whether something else serves the API
-      ansible.builtin.uri:
-        url: "http://localhost:{{ api_port }}"
-        status_code: "{{ range(100, 600) | list }}"
-      register: api_probe
-      failed_when: false
-      when: api_watcher.rc == 1
-
-    - name: Run npm start in the background
-      ansible.builtin.shell:
-        cmd: setsid nohup npm run start >> api.log 2>&1 < /dev/null &
-        chdir: "{{ api_dir }}"
-      become: true
-      become_user: "{{ api_user }}"
-      changed_when: true
-      when: api_watcher.rc == 1 and api_probe.status == -1
-
-    - name: Wait for the API to answer
-      ansible.builtin.uri:
-        url: "http://localhost:{{ api_port }}"
-        status_code: "{{ range(100, 600) | list }}"
-      register: api_answer
-      until: api_answer.status > 0
-      retries: 15
-      delay: 2
+# A watching pm2 restarts the processes itself when the bundle changes.
+- name: Run the API under pm2
+  ansible.builtin.include_tasks: pm2.yml
+  vars:
+    api_reload: "{{ api_built is changed and not api_watch | bool }}"
 
 - name: Allow inbound traffic to the API
   community.general.ufw:

@@ -98,6 +98,8 @@ The role leaves alone an OpenSearch installed some other way, running or not. Th
 
 Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://localhost:9200`).
 
+The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever its bundle is rebuilt (`api_watch`). After changing the code, run `npm run build` in `api_dir`. Use `sudo -u oaw pm2 status` and `sudo -u oaw pm2 logs` to see it.
+
 `base` hardens SSH, so the first run on a new VM may need `ansible_user: root`. It gives `oaw` root's keys and then removes root's, so connect as `oaw` afterwards.
 
 ## Which repository hosts clone
@@ -168,7 +170,8 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
 | `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
-| `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for `api_port`. |
+| `api_watch` | `false` (`true` locally) | Have pm2 restart the API whenever its bundle is rebuilt. |
+| `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
 | `api_onepassword_vault` | `Backend Secrets` | The vault that the settings files' references name. |
@@ -192,7 +195,7 @@ ansible-playbook -i inventory.local.yml fixtures.yml               # both
 `get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
 
 `load` puts every file in `~/api/fixtures` into the index of the same name. It needs:
-- The API running with `npm run start` (`api_start=true`), so a rebuild reloads it.
+- A local host, whose pm2 restarts the API when it's rebuilt (`api_watch`).
 - The API in development mode.
 - The API configured with an index. **It loads into whatever index the API is configured with.**
 

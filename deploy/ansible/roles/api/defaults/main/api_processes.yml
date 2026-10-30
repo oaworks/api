@@ -1,0 +1,21 @@
+---
+# The pm2 processes that production runs each API with, and their heap caps in MB. A process's name
+# decides its role. One that serves a server.json setting, such as async, listens on that setting's port.
+api_processes:
+  dev:
+    - {suffix: "", heap: 16384}
+    - {suffix: _async, heap: 8192, serves: [async]}
+    - {suffix: _loop, heap: 8192, serves: [async_loop]}
+    - {suffix: _schedule, heap: 8192, serves: [async_schedule]}
+    - {suffix: _report_doqueue, heap: 8192, serves: [async_runner, report._doqueue]}
+    - {suffix: _report_doreversequeue, heap: 6072, serves: [async_runner, report._doreversequeue]}
+    - {suffix: _makecsv, heap: 8192, serves: [async_runner, _makecsv]}
+  live:
+    - {suffix: "", heap: 8192}
+    - {suffix: _async, heap: 3072, serves: [async]}
+    - {suffix: _loop, heap: 3072, serves: [async_loop]}
+    - {suffix: _schedule, heap: 8192, serves: [async_schedule]}
+    - {suffix: _report_doqueue, heap: 8192, serves: [async_runner, report._doqueue]}
+    - {suffix: _report_doreversequeue, heap: 6072, serves: [async_runner, report._doreversequeue]}
+    - {suffix: _makecsv, heap: 8192, serves: [async_runner, _makecsv]}
+api_pm2_name: "{{ 'paradigm' if api_env == 'live' else 'paradigm_b' }}"

@@ -84,7 +84,6 @@ jobs:
                 ansible_python_interpreter: /usr/bin/python3
                 api_repo: git://127.0.0.1/api.git
                 api_ref: under-test
-                api_start: true
                 api_write_settings: true
                 api_env: dev
           YAML

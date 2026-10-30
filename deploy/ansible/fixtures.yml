@@ -1,7 +1,7 @@
 ---
 # Downloads fixtures (tag: get) and loads them into the API's index (tag: load).
-# Loading needs the API running with npm run start, settings with dev: true,
-# and an index. It loads into whatever index the API is configured with.
+# Loading needs a local host, whose pm2 restarts the API when it's rebuilt,
+# settings with dev: true, and an index. It loads into whatever index the API is configured with.
 - name: Get and load fixtures
   hosts: all
   become: true
@@ -95,7 +95,7 @@
               become_user: "{{ api_user }}"
               changed_when: true
 
-            # Without ?trigger the route only returns a note, which shows node --watch has reloaded.
+            # Without ?trigger the route only returns a note, which shows pm2 has restarted the API.
             - name: Wait for the API to serve the loader
               ansible.builtin.uri:
                 url: "{{ fixtures_ready_url }}"

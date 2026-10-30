@@ -5,3 +5,5 @@ index_url: http://localhost:9200
 api_write_settings: false
 # Leave a developer's existing checkout on whatever they have checked out.
 api_update: false
+# Restart the API when a developer rebuilds it.
+api_watch: true
