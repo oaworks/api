@@ -35,7 +35,6 @@
     accept_newhostkey: true
   become: true
   become_user: "{{ api_user }}"
-  register: api_checkout
   when: api_clone | bool
 
 - name: Write the settings
@@ -108,33 +107,50 @@
       loop: "{{ api_settings_resolved | dict2items }}"
       no_log: true
       diff: false
-      register: api_settings_written
 
 - name: Install the build dependencies
   community.general.npm:
     path: "{{ api_dir }}"
   become: true
   become_user: "{{ api_user }}"
-  register: api_npm
 
-- name: Find the server bundle
-  ansible.builtin.stat:
-    path: "{{ api_dir }}/server/dist/server.min.js"
-  register: api_bundle
-
-# The build writes the settings into the server bundle, so it reruns when they change.
-- name: Build the API
-  ansible.builtin.command:
-    cmd: npm run build
-    chdir: "{{ api_dir }}"
+- name: Find the commit to build
+  ansible.builtin.command: git -C {{ api_dir }} rev-parse HEAD  # noqa: command-instead-of-module (the git module only reads a commit while updating)
   become: true
   become_user: "{{ api_user }}"
-  changed_when: true
-  when: >-
-    not api_bundle.stat.exists
-    or api_checkout is changed
-    or api_settings_written is changed
-    or api_npm is changed
+  register: api_commit
+  changed_when: false
+  check_mode: false
+
+# The bundle embeds the settings. The marker is only written once a build succeeds, so a failed build is retried.
+- name: Read what the last successful build was of
+  ansible.builtin.slurp:
+    path: "{{ api_dir }}/server/dist/.ansible-build"
+  register: api_last_build
+  failed_when: false
+
+- name: Build the API
+  vars:
+    api_build: >-
+      commit {{ api_commit.stdout }}
+      settings {{ (api_settings_resolved if api_write_settings | bool else {}) | to_json | hash('sha256') }}
+  when: api_last_build.content | default('') | b64decode != api_build ~ '\n'
+  block:
+    - name: Run npm run build
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: "{{ api_dir }}"
+      become: true
+      become_user: "{{ api_user }}"
+      changed_when: true
+
+    - name: Record what was built
+      ansible.builtin.copy:
+        dest: "{{ api_dir }}/server/dist/.ansible-build"
+        content: "{{ api_build }}\n"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0600"
 
 - name: Start the API
   when: api_start | bool

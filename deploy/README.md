@@ -157,7 +157,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 
 ## Re-running and variables
 
-`site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. Override variables on a host in the inventory, or with `-e`. A group's `vars:` in the inventory don't override `group_vars/droplet.yml` or `group_vars/local.yml`:
+`site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. It builds the API whenever its last successful build was of another commit or other settings, so the next run retries a build that failed. Override variables on a host in the inventory, or with `-e`. A group's `vars:` in the inventory don't override `group_vars/droplet.yml` or `group_vars/local.yml`:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
