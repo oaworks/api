@@ -31,7 +31,7 @@ For a development VM with OpenSearch, see "A local VM" in [deploy/README.md](dep
 An instance here is a DigitalOcean Droplet running the API's server under pm2 behind nginx, with a managed OpenSearch cluster, served through Cloudflare at `bg.api.<domain>`. These steps use `example.com`.
 
 You need:
-- **DigitalOcean:** an API token, and your SSH key added to the account.
+- **DigitalOcean:** an API token, your SSH key added to the account, and a private Spaces bucket, with versioning on, and an access key for it. OpenTofu keeps its state there, so that any machine can deploy.
 - **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, and an API token that can edit its DNS, and its SSL and certificates.
 - **1Password:** a vault with the API's secrets, a service account token that can read it, and the `op` CLI on your machine.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
@@ -51,6 +51,7 @@ grep -o '}}/[^/]*/credential' deploy/ansible/roles/api/defaults/main/api_files.y
 ```bash
 cd deploy/tofu
 cat > terraform.tfvars <<'EOF'
+state_bucket       = "example-tofu-state"
 name               = "example-api"
 ssh_key_names      = ["my laptop"]
 memory_gb          = 8
@@ -58,6 +59,8 @@ domain             = "example.com"
 cloudflare_zone_id = "…"
 EOF
 export DIGITALOCEAN_TOKEN=… CLOUDFLARE_API_TOKEN=…
+export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
+export TF_VAR_state_passphrase=…   # encrypts the state: at least 16 characters, kept in 1Password
 tofu init
 tofu apply
 ```
@@ -108,6 +111,8 @@ Push to `api_ref`, then run `site.yml` again. It builds the new commit beside th
 
 - **The Cloudflare Worker for `api.example.com`,** which `npm run build` deploys from `secrets/construct.json`.
 - **Loading data,** because `fixtures.yml` only loads into local VMs so far, and scheduled jobs.
+
+To deploy from another machine, see "Running from another machine" in [deploy/README.md](deploy/README.md).
 
 ### Removing it
 

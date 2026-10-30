@@ -29,16 +29,24 @@ Run `ansible-playbook` from `deploy/ansible`, so it picks up `ansible.cfg`.
 
 ## A Droplet
 
+OpenTofu keeps its state in a DigitalOcean Spaces bucket, so that it can run from any machine. Each instance has its own file there, `<name>/terraform.tfstate`, which OpenTofu encrypts with a passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password. Once, before the first instance:
+1. Create a private Spaces bucket, with versioning on, so that earlier states can be recovered.
+2. Create a Spaces access key that can write to it.
+
 ```bash
 cd deploy/tofu
 export DIGITALOCEAN_TOKEN=…
 export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, and its SSL and certificates
+export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
+export TF_VAR_state_passphrase=…                     # at least 16 characters
 tofu init
 ```
 
 Put your settings in `terraform.tfvars`, which git ignores:
 
 ```hcl
+state_bucket  = "example-tofu-state"
+# state_region = "nyc3"         # the bucket's region
 name          = "api-test"
 ssh_key_names = ["my laptop"]   # names of keys in the DigitalOcean account
 memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
@@ -79,6 +87,16 @@ tofu destroy
 ```
 
 Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel. That deletes its data.
+
+## Running from another machine
+
+OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
+- **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
+- **The instance's `terraform.tfvars`, and `deploy/ansible/group_vars/all/overrides.yml`,** which git ignores. Keep them in 1Password too.
+- **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
+- **An SSH key the Droplet accepts,** and the repository's deploy key, if it's private.
+
+`tofu init`, then `tofu apply`, write `deploy/ansible/inventory.yml` there, changing nothing else. Then run `site.yml` as usual.
 
 ## A local VM
 
@@ -274,6 +292,5 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 ## Not covered yet
 
 - The schedules in `api_config`, and the Cloudflare Worker.
-- Remote OpenTofu state. State is local, and it contains the OpenSearch password.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
 - Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.
