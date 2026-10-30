@@ -14,5 +14,9 @@ terraform {
       source  = "hashicorp/local"
       version = "2.9.1"
     }
+    tls = {
+      source  = "hashicorp/tls"
+      version = "4.4.2"
+    }
   }
 }

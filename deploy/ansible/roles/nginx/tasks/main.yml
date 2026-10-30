@@ -1,0 +1,104 @@
+---
+# Serves the API, as production does: backend and static through Cloudflare, with the Origin certificate
+# that OpenTofu creates, and test directly, with a Let's Encrypt certificate.
+- name: Check that OpenTofu made a certificate for nginx
+  ansible.builtin.assert:
+    that:
+      - api_origin_certificate is defined
+      - api_origin_key is defined
+    fail_msg: >-
+      nginx needs the Cloudflare Origin certificate that OpenTofu creates with cloudflare_zone_id set.
+      Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
+    quiet: true
+
+- name: Install the Origin certificate
+  ansible.builtin.copy:
+    dest: "{{ nginx_origin_certificate }}"
+    content: "{{ api_origin_certificate | trim }}\n"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Install the Origin certificate's key
+  ansible.builtin.copy:
+    dest: "{{ nginx_origin_key }}"
+    content: "{{ api_origin_key | trim }}\n"
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
+# nginx serves the static files and the API's client scripts from api_user's home.
+- name: Let nginx read api_user's files
+  ansible.builtin.user:
+    name: www-data
+    groups: "{{ api_user }}"
+    append: true
+  notify: Reload nginx
+
+- name: Create the folders nginx serves
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.owner }}"
+    mode: "0755"
+  loop:
+    - {path: "{{ api_home }}/static", owner: "{{ api_user }}"}
+    - {path: "{{ nginx_webroot }}", owner: root}
+
+- name: Find the test hostname's certificate
+  ansible.builtin.stat:
+    path: /etc/letsencrypt/live/{{ api_hostnames.test }}/fullchain.pem
+  register: nginx_test_certificate
+
+- name: Configure the API's site
+  ansible.builtin.template:
+    src: api.conf.j2
+    dest: /etc/nginx/sites-available/api
+    mode: "0644"
+  vars:
+    nginx_test_tls: "{{ nginx_test_certificate.stat.exists }}"
+  notify: Reload nginx
+
+- name: Enable the API's site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/api
+    dest: /etc/nginx/sites-enabled/api
+    state: link
+  notify: Reload nginx
+
+- name: Disable nginx's default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Start nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: started
+    enabled: true
+
+# Let's Encrypt checks the test hostname over port 80, so nginx must serve it first.
+- name: Apply nginx's configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Serve the test hostname over HTTPS
+  when: nginx_letsencrypt | bool and not nginx_test_certificate.stat.exists
+  block:
+    - name: Get a Let's Encrypt certificate for the test hostname
+      ansible.builtin.command:
+        argv: >-
+          {{ ['certbot', 'certonly', '--webroot', '--webroot-path', nginx_webroot, '--domain', api_hostnames.test,
+              '--non-interactive', '--agree-tos', '--deploy-hook', 'systemctl reload nginx']
+             + (['--email', nginx_letsencrypt_email] if nginx_letsencrypt_email else ['--register-unsafely-without-email']) }}
+        creates: /etc/letsencrypt/live/{{ api_hostnames.test }}/fullchain.pem
+
+    - name: Add the test hostname to the API's site
+      ansible.builtin.template:
+        src: api.conf.j2
+        dest: /etc/nginx/sites-available/api
+        mode: "0644"
+      vars:
+        nginx_test_tls: true
+      notify: Reload nginx

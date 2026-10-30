@@ -26,7 +26,7 @@ api_files:
       iv: "op://{{ api_onepassword_vault }}/settings.encrypt.iv/credential"
     static:
       folder: "{{ api_home }}/static"
-      url: "https://static.{{ api_domain }}"
+      url: "https://{{ api_hostnames.static }}"
   worker/secrets/report.json:
     oapolicy_sheet: "op://{{ api_onepassword_vault }}/report.oapolicy_sheet/credential"
     orgs_sheet: "op://{{ api_onepassword_vault }}/dev.report.orgs_sheet/credential"
@@ -75,13 +75,13 @@ api_files_live:
     dev: false
     name: Paradigm
     kv: Paradigm
-    bg: "https://bg.api.{{ api_domain }}"
-    limiter: "https://bg.api.{{ api_domain }}"
+    bg: "https://{{ api_hostnames.backend }}"
+    limiter: "https://{{ api_hostnames.backend }}"
     nolog: "op://{{ api_onepassword_vault }}/settings.nolog/credential"
   worker/secrets/report.json:
     orgs_sheet: "op://{{ api_onepassword_vault }}/live.report.orgs_sheet/credential"
   server/secrets/server.json:
-    kv: "https://api.{{ api_domain }}/kv"
+    kv: "https://{{ api_hostnames.api }}/kv"
     port: 3000
     async: http://localhost:3001
     async_loop: http://localhost:3002

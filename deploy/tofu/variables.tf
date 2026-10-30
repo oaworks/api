@@ -74,19 +74,24 @@ variable "domain" {
   default     = null
 }
 
+variable "hostnames" {
+  description = <<-EOT
+    The API's hostnames, as production's follow oa.works: api.<domain> for the Worker, bg.api.<domain>
+    for this server through Cloudflare, test.api.<domain> for this server directly, for requests longer
+    than Cloudflare's 100 seconds, and static.<domain>. Cloudflare's free certificate only covers the
+    proxied names, backend and static, if they sit directly under its zone, such as bg-api.example.com.
+  EOT
+  type = object({
+    api     = optional(string)
+    backend = optional(string)
+    test    = optional(string)
+    static  = optional(string)
+  })
+  default = {}
+}
+
 variable "cloudflare_zone_id" {
-  description = "Cloudflare zone that holds domain, for the Droplet's DNS records. Null creates no records."
+  description = "Cloudflare zone that holds the hostnames. Null creates no DNS records or certificate."
   type        = string
   default     = null
-}
-
-variable "dns_name" {
-  description = "The Droplet's name within domain: bg.api for a live API, as production's bg.api.oa.works, or bg.beta for dev."
-  type        = string
-  default     = "bg.api"
-}
-
-variable "dns_proxied" {
-  type    = bool
-  default = false
 }

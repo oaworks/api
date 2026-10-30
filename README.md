@@ -28,11 +28,11 @@ For a development VM with OpenSearch, see "A local VM" in [deploy/README.md](dep
 
 ## Creating a new instance under a new domain
 
-An instance here is a DigitalOcean Droplet running the API's server under pm2, with a managed OpenSearch cluster and a DNS record, `bg.api.<domain>`. These steps use `example.com`.
+An instance here is a DigitalOcean Droplet running the API's server under pm2 behind nginx, with a managed OpenSearch cluster, served through Cloudflare at `bg.api.<domain>`. These steps use `example.com`.
 
 You need:
 - **DigitalOcean:** an API token, and your SSH key added to the account.
-- **Cloudflare:** the zone that holds `example.com`, its zone ID, and an API token that can edit the zone's DNS.
+- **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, and an API token that can edit its DNS, and its SSL and certificates.
 - **1Password:** a vault with the API's secrets, a service account token that can read it, and the `op` CLI on your machine.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
 
@@ -62,7 +62,13 @@ tofu init
 tofu apply
 ```
 
-This creates `bg.api.example.com`, and writes `deploy/ansible/inventory.yml` with the Droplet's address, the OpenSearch URI and the domain.
+This creates DNS records for `bg.api.example.com` and `static.example.com`, which go through Cloudflare, and `test.api.example.com`, which doesn't. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch URI.
+
+Cloudflare's free certificate only covers names directly under the zone. For a domain under it, such as `dev.example.com`, add names like these to `terraform.tfvars` (see "Serving the API" in [deploy/README.md](deploy/README.md)):
+
+```hcl
+hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.com" }
+```
 
 ### 3. Choose what to run
 
@@ -71,11 +77,10 @@ Put these in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores:
 ```yaml
 api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
+nginx_letsencrypt_email: you@example.com   # for warnings about test.api.example.com's certificate
 api_files_overrides:
   server/secrets/server.json:
     kv: false   # no key-value store, until the Worker serves api.example.com/kv
-  worker/secrets/settings.json:
-    bg: ""      # the build pings this, and fails until bg.api.example.com answers over HTTPS
 ```
 
 To deploy from a fork or a private repository, set `api_repo`, `api_ref` and `api_repo_key` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
@@ -89,11 +94,10 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml verify.yml
 ```
 
-The API listens only on the Droplet's own `localhost`, on port 3000 for live and 4000 for dev. To check it from your machine:
+nginx gets `test.api.example.com`'s certificate from Let's Encrypt, then serves the API:
 
 ```bash
-ssh -L 3000:localhost:3000 oaw@<the Droplet's address>
-curl http://localhost:3000/status   # in another terminal
+curl https://bg.api.example.com/status
 ```
 
 ### 5. Deploy new versions
@@ -102,7 +106,6 @@ Push to `api_ref`, then run `site.yml` again. It builds the new commit beside th
 
 ### Not automated yet
 
-- **nginx and TLS for `bg.api.example.com`,** so that the server can be reached from outside the Droplet.
 - **The Cloudflare Worker for `api.example.com`,** which `npm run build` deploys from `secrets/construct.json`.
 - **Loading data,** because `fixtures.yml` only loads into local VMs so far, and scheduled jobs.
 

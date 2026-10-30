@@ -32,7 +32,7 @@ Run `ansible-playbook` from `deploy/ansible`, so it picks up `ansible.cfg`.
 ```bash
 cd deploy/tofu
 export DIGITALOCEAN_TOKEN=…
-export CLOUDFLARE_API_TOKEN=…   # only needed with cloudflare_zone_id
+export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, and its SSL and certificates
 tofu init
 ```
 
@@ -45,8 +45,8 @@ memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
 domain        = "example.com"   # the domain the API runs under
 # region                     = "nyc1"
 # disk_multiplier            = "3x"           # 1x, 3x or 6x, for 16 GB or more
-# cloudflare_zone_id         = "…"            # the zone holding domain: creates bg.api.<domain>
-# dns_name                   = "bg.beta"      # default bg.api; bg.beta for a dev API
+# cloudflare_zone_id         = "…"            # the zone that holds the hostnames
+# hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
 # opensearch_trusted_sources = ["203.0.113.7"]  # empty: reachable from anywhere
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
 ```
@@ -55,7 +55,7 @@ domain        = "example.com"   # the domain the API runs under
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch URI, password included, and `domain` as `api_domain`. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch URI with its password, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
@@ -141,6 +141,26 @@ Data that must outlive a release, such as imports and Europe PMC's full texts, g
 
 On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever it's rebuilt.
 
+## Serving the API
+
+On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
+- **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
+- **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
+- **`test`** (`test.api.<domain>`) proxies to the API with hour-long timeouts. It bypasses Cloudflare, which cuts proxied requests off after 100 seconds.
+
+`api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
+
+For the names that go through Cloudflare, OpenTofu creates a Cloudflare Origin certificate, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)". For `test`, certbot gets a Let's Encrypt certificate on the first run and renews it; set `nginx_letsencrypt_email` to get its warnings.
+
+Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names that go through Cloudflare directly under the zone:
+
+```hcl
+domain    = "dev.example.net"
+hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net" }
+```
+
+`test` can be at any depth, because it bypasses Cloudflare.
+
 ## The API's settings and secrets
 
 With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/<field>`:
@@ -159,21 +179,19 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 
 The vault needs an API Credential item for each `op://` value in `api_files.yml`. Each is named after the file and key it fills, such as `mail.apikey`, or `dev.server.kv` for a value that only one environment uses. As well as the secrets, the vault holds the values that would give access or name someone if published here: the Google Sheet IDs, `root` and `nolog`.
 
-The API's addresses come from `api_domain`: its static files at `static.<domain>`, live's backend at `bg.api.<domain>` and key-value store at `api.<domain>/kv`, and the mailboxes that get its logs. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
+The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
 
 Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
 - Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
 - Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
 - Both environments send log emails to OA.Works' addresses.
 
-With another domain, the build still fails until that domain's backend answers. For a clone without one yet, for example:
+Under another domain, there's no key-value store until its Worker serves `api`. For example:
 
 ```yaml
 api_files_overrides:
   server/secrets/server.json:
     kv: false   # no key-value store
-  worker/secrets/settings.json:
-    bg: ""      # no backend to ping
 ```
 
 The files don't include `secrets/construct.json`, since every build would then deploy the Worker to the Cloudflare account it names. Local hosts write settings only with `api_write_settings: true`.
@@ -191,6 +209,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
 | `api_domain` | `oa.works` | The domain the API runs under, which its addresses in the settings files come from. |
+| `api_hostnames` | from `api_domain` | The API's names (see "Serving the API"). OpenTofu sets them on a Droplet. |
 | `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
 | `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
 | `api_releases_kept` | `1` | How many old releases to keep, besides the running one and the one before it. |
@@ -206,6 +225,9 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
+| `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_letsencrypt` | `true` | Get a Let's Encrypt certificate for the `test` name. |
+| `nginx_letsencrypt_email` | none | Where Let's Encrypt sends its warnings. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures
@@ -251,7 +273,7 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 
 ## Not covered yet
 
-- The schedules, pm2 processes, nginx sites and TLS certificates in `api_config`.
+- The schedules in `api_config`, and the Cloudflare Worker.
 - Remote OpenTofu state. State is local, and it contains the OpenSearch password.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
 - Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

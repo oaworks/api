@@ -102,23 +102,62 @@ resource "digitalocean_database_firewall" "opensearch" {
   }
 }
 
-resource "cloudflare_dns_record" "api" {
-  for_each = var.cloudflare_zone_id == null ? {} : {
-    A    = digitalocean_droplet.api.ipv4_address
-    AAAA = digitalocean_droplet.api.ipv6_address
+locals {
+  hostnames = var.domain == null ? null : {
+    api     = coalesce(var.hostnames.api, "api.${var.domain}")
+    backend = coalesce(var.hostnames.backend, "bg.api.${var.domain}")
+    test    = coalesce(var.hostnames.test, "test.api.${var.domain}")
+    static  = coalesce(var.hostnames.static, "static.${var.domain}")
   }
 
+  # backend and static go through Cloudflare. test bypasses it, so long requests aren't cut off.
+  dns_records = var.cloudflare_zone_id == null ? {} : merge([
+    for name, proxied in { backend = true, static = true, test = false } : {
+      for type, address in { A = digitalocean_droplet.api.ipv4_address, AAAA = digitalocean_droplet.api.ipv6_address } :
+      "${name}-${type}" => { name = name, type = type, address = address, proxied = proxied }
+    }
+  ]...)
+}
+
+resource "cloudflare_dns_record" "api" {
+  for_each = local.dns_records
+
   zone_id = var.cloudflare_zone_id
-  name    = "${var.dns_name}.${var.domain}"
-  type    = each.key
-  content = each.value
+  name    = local.hostnames[each.value.name]
+  type    = each.value.type
+  content = each.value.address
   ttl     = 1
-  proxied = var.dns_proxied
+  proxied = each.value.proxied
 
   lifecycle {
     precondition {
       condition     = var.domain != null
-      error_message = "Set domain, which the DNS records are named in."
+      error_message = "Set domain, which the hostnames follow."
     }
   }
+}
+
+# nginx serves the proxied names with a certificate that only Cloudflare trusts, as production does.
+resource "tls_private_key" "origin" {
+  count     = var.cloudflare_zone_id == null ? 0 : 1
+  algorithm = "RSA"
+  rsa_bits  = 2048
+}
+
+resource "tls_cert_request" "origin" {
+  count           = var.cloudflare_zone_id == null ? 0 : 1
+  private_key_pem = tls_private_key.origin[0].private_key_pem
+  dns_names       = [local.hostnames.backend, local.hostnames.static]
+
+  subject {
+    common_name = local.hostnames.backend
+  }
+}
+
+resource "cloudflare_origin_ca_certificate" "origin" {
+  count              = var.cloudflare_zone_id == null ? 0 : 1
+  csr                = tls_cert_request.origin[0].cert_request_pem
+  hostnames          = [local.hostnames.backend, local.hostnames.static]
+  request_type       = "origin-rsa"
+  requested_validity = 5475
 }
