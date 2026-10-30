@@ -86,6 +86,7 @@ jobs:
                 api_ref: under-test
                 api_write_settings: true
                 api_env: dev
+                api_releases: true
           YAML
 
       - name: Configure the runner with site.yml
@@ -96,7 +97,7 @@ jobs:
           sudo jq -e '.index.url == "http://localhost:9200" and .encrypt == {"salt": "test-salt", "iv": "test-iv"} and .root == ["root@example.org"]' /home/oaw/api/worker/secrets/settings.json
           sudo jq -e '.apikey == "test-mail-key" and .domain == "mg.openaccessbutton.org"' /home/oaw/api/worker/secrets/mail.json
           sudo jq -e '.index.url == "http://localhost:9200" and .kv == "test-server-kv" and .pm2 == "/usr/bin/pm2"' /home/oaw/api/server/secrets/server.json
-          ! sudo grep -rl 'op://' /home/oaw/api/worker/secrets /home/oaw/api/server/secrets
+          if sudo grep -rl 'op://' /home/oaw/api/worker/secrets /home/oaw/api/server/secrets; then exit 1; fi
           curl -fsS http://localhost:4000/status | jq -e '.name == "Paradigm_b" and .kv == "test-server-kv"'
 
       - name: Check that a second run changes nothing
@@ -106,3 +107,37 @@ jobs:
 
       - name: Check the runner with verify.yml
         run: ansible-playbook -i inventory.runner.yml verify.yml
+
+      - name: Deploy a new version while requests keep coming
+        run: |
+          git clone -q --branch under-test "$RUNNER_TEMP/repos/api.git" "$RUNNER_TEMP/src"
+          sed -i "s/^S.version ?= '\(.*\)'/S.version ?= '\1-upgraded'/" "$RUNNER_TEMP/src/worker/src/api.coffee"
+          git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org commit -qam "Upgrade"
+          git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
+          (while true; do curl -s -o /dev/null --max-time 5 -w '%{http_code}\n' http://localhost:4000/status; sleep 0.05; done) > responses.txt &
+          requests=$!
+          ansible-playbook -i inventory.runner.yml site.yml
+          kill "$requests"
+          sort responses.txt | uniq -c
+          if grep -qv '^200$' responses.txt; then echo "Some requests failed during the deploy"; exit 1; fi
+          curl -fsS http://localhost:4000/status | jq -e '.version | endswith("-upgraded")'
+
+      - name: Keep the running version when a build fails
+        run: |
+          echo "broken = (" >> "$RUNNER_TEMP/src/worker/src/api.coffee"
+          git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org commit -qam "Break the build"
+          git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
+          for attempt in 1 2; do
+            if ansible-playbook -i inventory.runner.yml site.yml > failed-build.log; then
+              echo "Run $attempt deployed a broken build"; exit 1
+            fi
+            grep -A1 'TASK \[api : Run npm run build\]' failed-build.log | grep -q '^fatal'
+          done
+          curl -fsS http://localhost:4000/status | jq -e '.version | endswith("-upgraded")'
+
+      - name: Deploy the fix
+        run: |
+          git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org revert -q --no-edit HEAD
+          git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
+          ansible-playbook -i inventory.runner.yml site.yml
+          ansible-playbook -i inventory.runner.yml verify.yml
