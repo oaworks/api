@@ -10,9 +10,17 @@ api_clone: true
 # Move the checkout to the tip of api_ref on every run. Git refuses, failing the run, if it has local changes.
 api_update: true
 api_write_settings: true
+# Written last into worker/secrets/settings.json, and into server/secrets/server.json, which overrides it on the server.
 api_settings:
   index:
     url: "{{ index_url }}"
+# dev or live writes the settings files (api_files.yml) that production runs that API with. Empty writes only api_settings.
+api_env: ""
+api_onepassword_vault: Backend Secrets
+# Values to write over api_files', by file. For example:
+#   server/secrets/server.json:
+#     kv: false
+api_files_overrides: {}
 api_start: false
 api_expose_port: false
 api_packages:

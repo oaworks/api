@@ -5,3 +5,4 @@ tofu/*.tfvars
 ansible/inventory.yml
 ansible/inventory.local.yml
 ansible/group_vars/all/overrides.yml
+__pycache__/

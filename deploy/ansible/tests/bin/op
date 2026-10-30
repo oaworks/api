@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Stands in for the 1Password CLI in tests. Serves $OP_TEST_ITEMS, a JSON object of titles and values, as the items in the "Backend Secrets" vault."""
+import json
+import os
+import sys
+
+VAULT = 'Backend Secrets'
+
+
+def fail(message):
+    print('[ERROR] ' + message, file=sys.stderr)
+    sys.exit(1)
+
+
+args = sys.argv[1:]
+with open(os.environ['OP_TEST_ITEMS']) as file:
+    items = json.load(file)
+
+if args[:2] == ['item', 'list'] and '--vault' in args:
+    vault = args[args.index('--vault') + 1]
+    if vault != VAULT:
+        fail('"' + vault + '" isn\'t a vault in this account.')
+    print(json.dumps([{'id': str(n), 'title': title, 'vault': {'name': VAULT}} for n, title in enumerate(items)]))
+elif args[:3] == ['item', 'get', '-'] and '--reveal' in args:
+    for listed in json.load(sys.stdin):
+        field = {'id': 'credential', 'type': 'CONCEALED', 'label': 'credential', 'value': items[listed['title']]}
+        print(json.dumps({'id': listed['id'], 'title': listed['title'], 'category': 'API_CREDENTIAL', 'fields': [field]}, indent=2))
+else:
+    fail('unexpected arguments: ' + ' '.join(args))

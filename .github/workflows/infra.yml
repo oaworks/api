@@ -50,6 +50,8 @@ jobs:
         run: ansible-galaxy collection install -r requirements.yml
       - name: Lint the playbooks
         run: ansible-lint
+      - name: Test the 1Password filters
+        run: python3 -m unittest discover -s tests
 
       # The runner image has its own Node.js in /usr/local/bin, ahead of the
       # one the node role installs, and no sshd. A new host has neither.
@@ -67,6 +69,11 @@ jobs:
           git push -q "$RUNNER_TEMP/repos/api.git" HEAD:refs/heads/under-test
           git daemon --detach --export-all --listen=127.0.0.1 --base-path="$RUNNER_TEMP/repos"
 
+      - name: Stand in for 1Password
+        run: |
+          echo "$PWD/tests/bin" >> "$GITHUB_PATH"
+          echo "OP_TEST_ITEMS=$PWD/tests/onepassword-items.json" >> "$GITHUB_ENV"
+
       - name: Write an inventory for the runner
         run: |
           cat > inventory.runner.yml <<'YAML'
@@ -78,10 +85,20 @@ jobs:
                 api_repo: git://127.0.0.1/api.git
                 api_ref: under-test
                 api_start: true
+                api_write_settings: true
+                api_env: dev
           YAML
 
       - name: Configure the runner with site.yml
         run: ansible-playbook -i inventory.runner.yml site.yml
+
+      - name: Check the settings files on the runner
+        run: |
+          sudo jq -e '.index.url == "http://localhost:9200" and .encrypt == {"salt": "test-salt", "iv": "test-iv"} and .root == ["root@example.org"]' /home/oaw/api/worker/secrets/settings.json
+          sudo jq -e '.apikey == "test-mail-key" and .domain == "mg.openaccessbutton.org"' /home/oaw/api/worker/secrets/mail.json
+          sudo jq -e '.index.url == "http://localhost:9200" and .kv == "test-server-kv" and .pm2 == "/usr/bin/pm2"' /home/oaw/api/server/secrets/server.json
+          ! sudo grep -rl 'op://' /home/oaw/api/worker/secrets /home/oaw/api/server/secrets
+          curl -fsS http://localhost:4000/status | jq -e '.name == "Paradigm_b" and .kv == "test-server-kv"'
 
       - name: Check that a second run changes nothing
         run: |

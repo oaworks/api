@@ -121,6 +121,42 @@ api_ref: develop
 
 A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
 
+## The API's settings and secrets
+
+With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/<field>`:
+
+```yaml
+# group_vars/all/overrides.yml
+api_env: live
+api_onepassword_vault: Backend Secrets
+```
+
+Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
+1. Reads the items in each vault that the files name, with `op` on the machine running Ansible. Hosts need no access to 1Password.
+2. Fails, listing them, if any reference has no value.
+3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over them, so the API always uses this host's index. It rebuilds the API if they changed.
+
+The vault needs an API Credential item for each `op://` value in `api_files.yml`. Each is named after the file and key it fills, such as `mail.apikey`, or `dev.server.kv` for a value that only one environment uses. As well as the secrets, the vault holds the values that would give access or name someone if published here: the Google Sheet IDs, `root` and `nolog`.
+
+Change any value with `api_files_overrides`. **`live` points at production:**
+- Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
+- Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
+- Both environments send log emails to OA.Works' addresses.
+
+For a clone, for example:
+
+```yaml
+api_files_overrides:
+  server/secrets/server.json:
+    kv: false   # no key-value store
+  worker/secrets/settings.json:
+    bg: ""      # no backend to ping
+```
+
+`live` listens on port 3000, but `api_start` and `verify.yml` expect 4000.
+
+The files don't include `secrets/construct.json`, since every build would then deploy the Worker to the Cloudflare account it names. Local hosts write settings only with `api_write_settings: true`.
+
 ## Re-running and variables
 
 `site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. Override variables on a host in the inventory, or with `-e`. A group's `vars:` in the inventory don't override `group_vars/droplet.yml` or `group_vars/local.yml`:
@@ -134,7 +170,10 @@ A run also moves an existing checkout to a changed `api_repo`. Git refuses to mo
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. |
 | `api_start` | `false` | Run `npm run start` (`node --watch`) in the background and wait for port 4000. |
-| `api_write_settings` | `true` (`false` locally) | Write `api_settings`, by default only `index.url`. |
+| `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
+| `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
+| `api_onepassword_vault` | `Backend Secrets` | The vault that the settings files' references name. |
+| `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open port 4000 in ufw. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
@@ -176,13 +215,14 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 
 The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/`. It creates nothing outside its runner:
 - It checks OpenTofu's formatting and validates the configuration.
-- It lints the playbooks.
+- It lints the playbooks and runs the 1Password filters' tests.
 - It configures an `ubuntu-26.04` runner as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
+- It writes the `dev` settings files with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and checks them.
 - It runs `site.yml` a second time and requires `changed=0`.
 - It runs `verify.yml`.
 
 ## Not covered yet
 
-- pm2 processes, the full settings and secrets, and nginx sites, which live in `api_config`.
+- The schedules, pm2 processes, nginx sites and TLS certificates in `api_config`.
 - Remote OpenTofu state. State is local, and it contains the OpenSearch password.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
