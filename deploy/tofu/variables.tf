@@ -11,13 +11,13 @@ variable "region" {
 
 variable "image" {
   type    = string
-  default = "ubuntu-26-04-x64"
+  default = "ubuntu-22-04-x64"
 }
 
 variable "memory_gb" {
   description = "Droplet memory in GB."
   type        = number
-  default     = 4
+  default     = 8
 
   validation {
     condition     = contains([4, 8, 16, 32, 64, 128, 192, 256], var.memory_gb)
@@ -54,7 +54,7 @@ variable "opensearch_version" {
 
 variable "opensearch_size" {
   type    = string
-  default = "db-s-1vcpu-2gb"
+  default = "c2-4vcpu-8gb"
 }
 
 variable "opensearch_node_count" {
