@@ -212,7 +212,9 @@ jobs:
             if ansible-playbook -i inventory.runner.yml site.yml > failed-build.log; then
               echo "Run $attempt deployed a broken build"; exit 1
             fi
-            grep -A1 'TASK \[api : Run npm run build\]' failed-build.log | grep -q '^fatal'
+            if ! awk '/^TASK \[/ { build = /^TASK \[api : Run npm run build\]/ } build && /^fatal: \[runner\]/ { found = 1 } END { exit !found }' failed-build.log; then
+              echo "Run $attempt failed, but not at the build:"; tail -n 40 failed-build.log; exit 1
+            fi
           done
           curl -fsS http://localhost:4000/status | jq -e '.version | endswith("-upgraded")'
           jq -s -e 'map(select(.method == "PUT" and (.path | endswith("/scripts/ci-api")))) | length == 2' "$STAND_INS/cloudflare.log"
