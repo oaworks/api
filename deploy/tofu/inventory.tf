@@ -10,11 +10,17 @@ resource "local_sensitive_file" "inventory" {
           for name, value in {
             ansible_host           = digitalocean_droplet.api.ipv4_address
             ansible_user           = "oaw"
-            index_url              = digitalocean_database_cluster.opensearch.uri
             api_domain             = var.domain
             api_hostnames          = local.hostnames
             api_origin_certificate = one(cloudflare_origin_ca_certificate.origin[*].certificate)
             api_origin_key         = one(tls_private_key.origin[*].private_key_pem)
+            api_opensearch = {
+              host           = digitalocean_database_cluster.opensearch.host
+              port           = digitalocean_database_cluster.opensearch.port
+              user           = digitalocean_database_cluster.opensearch.user
+              password       = digitalocean_database_cluster.opensearch.password
+              ca_certificate = data.digitalocean_database_ca.opensearch.certificate
+            }
           } : name => value if value != null
         }
       }

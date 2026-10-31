@@ -27,6 +27,31 @@ upstream api {
     keepalive 64;
 }
 
+resolver {{ nginx_resolver }};
+
+upstream opensearch {
+    zone opensearch 64k;
+    server {{ api_opensearch.host }}:{{ api_opensearch.port }} resolve;
+    keepalive 16;
+}
+
+# The API's index, at http://localhost:{{ nginx_opensearch_port }} as on production's host. Like a direct
+# connection, it has no limit on request size and doesn't buffer.
+server {
+    listen 127.0.0.1:{{ nginx_opensearch_port }};
+
+    client_max_body_size 0;
+    proxy_request_buffering off;
+    proxy_buffering off;
+    proxy_send_timeout 3600s;
+    proxy_read_timeout 3600s;
+    send_timeout 3600s;
+
+    location / {
+        include {{ nginx_opensearch_proxy }};
+    }
+}
+
 server {
     listen 80;
     listen [::]:80;

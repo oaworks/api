@@ -84,6 +84,11 @@ resource "digitalocean_database_cluster" "opensearch" {
   }
 }
 
+# The cluster's certificate is signed by DigitalOcean's own CA, which nginx checks it against.
+data "digitalocean_database_ca" "opensearch" {
+  cluster_id = digitalocean_database_cluster.opensearch.id
+}
+
 resource "digitalocean_database_firewall" "opensearch" {
   count      = length(var.opensearch_trusted_sources) > 0 ? 1 : 0
   cluster_id = digitalocean_database_cluster.opensearch.id

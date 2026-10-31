@@ -1,0 +1,10 @@
+# Written by Ansible (the nginx role). Passes requests on to the managed OpenSearch cluster, with its login.
+proxy_pass https://opensearch;
+proxy_set_header Host {{ api_opensearch.host }};
+proxy_set_header Connection "";
+proxy_set_header Authorization "Basic {{ (api_opensearch.user ~ ':' ~ api_opensearch.password) | b64encode }}";
+proxy_ssl_server_name on;
+proxy_ssl_name {{ api_opensearch.host }};
+proxy_ssl_verify on;
+proxy_ssl_verify_depth 2;
+proxy_ssl_trusted_certificate {{ nginx_opensearch_ca_certificate }};

@@ -10,6 +10,12 @@
       Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
     quiet: true
 
+- name: Check that OpenTofu passed on the OpenSearch cluster
+  ansible.builtin.assert:
+    that: api_opensearch is defined
+    fail_msg: nginx needs the OpenSearch cluster's details, which tofu apply writes into the inventory.
+    quiet: true
+
 - name: Install the Origin certificate
   ansible.builtin.copy:
     dest: "{{ nginx_origin_certificate }}"
@@ -21,6 +27,22 @@
   ansible.builtin.copy:
     dest: "{{ nginx_origin_key }}"
     content: "{{ api_origin_key | trim }}\n"
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
+- name: Install the OpenSearch cluster's CA certificate
+  ansible.builtin.copy:
+    dest: "{{ nginx_opensearch_ca_certificate }}"
+    content: "{{ api_opensearch.ca_certificate | trim }}\n"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Configure the proxy to the OpenSearch cluster
+  ansible.builtin.template:
+    src: opensearch-proxy.conf.j2
+    dest: "{{ nginx_opensearch_proxy }}"
     mode: "0600"
   no_log: true
   diff: false

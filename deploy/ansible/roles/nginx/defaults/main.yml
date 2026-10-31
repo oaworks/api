@@ -1,3 +1,10 @@
 ---
 nginx_origin_certificate: /etc/ssl/certs/api-origin.pem
 nginx_origin_key: /etc/ssl/private/api-origin.key
+# Where the API reaches the managed OpenSearch cluster, at http://localhost:<port>.
+nginx_opensearch_port: 9200
+nginx_opensearch_ca_certificate: /etc/ssl/certs/api-opensearch-ca.pem
+# Holds the cluster's password, so only root can read it.
+nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
+# nginx looks the cluster's address up again when its DNS changes. This is systemd-resolved's.
+nginx_resolver: 127.0.0.53

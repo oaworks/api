@@ -63,7 +63,7 @@ domain        = "example.com"   # the domain the API runs under
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch URI with its password, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address, login and CA certificate, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
@@ -71,7 +71,7 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml verify.yml
 ```
 
-On a Droplet, `site.yml` writes the cluster's URI into `worker/secrets/settings.json` as `index.url`, before building. The cloud firewall replaces ufw.
+On a Droplet, the API reaches OpenSearch at `http://localhost:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
 
 `tofu apply` can be run again. With the same settings it changes nothing.
 - Changing `opensearch_size`, `opensearch_node_count`, `opensearch_version` or `region` changes the cluster in place.
@@ -167,6 +167,8 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 
 `api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
 
+nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour.
+
 OpenTofu creates a Cloudflare Origin certificate for `backend` and `static`, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
@@ -256,6 +258,8 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
+| `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the cluster's address up with, as it changes. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures
