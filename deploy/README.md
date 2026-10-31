@@ -173,6 +173,8 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 
+Ubuntu 22.04's nginx 1.18 only looks the cluster's address up when it starts or reloads. If DigitalOcean changes the address, the API and `idx.<domain>` lose OpenSearch until nginx reloads: `ssh oaw@<droplet> sudo systemctl reload nginx`.
+
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
@@ -285,7 +287,6 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
-| `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the cluster's address up with, as it changes. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures

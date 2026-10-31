@@ -10,5 +10,3 @@ nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
 # and its value the password.
 nginx_index_logins: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nginx.htpasswd"
 nginx_index_htpasswd: /etc/nginx/htpasswd
-# nginx looks the cluster's address up again when its DNS changes. This is systemd-resolved's.
-nginx_resolver: 127.0.0.53
