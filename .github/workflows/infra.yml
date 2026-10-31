@@ -97,7 +97,6 @@ jobs:
                 api_domain: example.org
                 api_releases: true
                 nginx_install: true
-                nginx_letsencrypt: false
                 api_origin_certificate: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.pem') }}"
                 api_origin_key: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.key') }}"
           YAML

@@ -10,7 +10,6 @@ base_packages:
   - nginx
   - git
   - 1password-cli
-  - certbot
   # Lets Ansible become an unprivileged user, as the api role does.
   - acl
 base_dpkg_architecture: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"

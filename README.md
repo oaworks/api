@@ -65,7 +65,7 @@ tofu init
 tofu apply
 ```
 
-This creates DNS records for `bg.api.example.com` and `static.example.com`, which go through Cloudflare, and `test.api.example.com`, which doesn't. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch URI.
+This creates DNS records for `bg.api.example.com` and `static.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch URI.
 
 Cloudflare's free certificate only covers names directly under the zone. For a domain under it, such as `dev.example.com`, add names like these to `terraform.tfvars` (see "Serving the API" in [deploy/README.md](deploy/README.md)):
 
@@ -80,7 +80,6 @@ Put these in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores:
 ```yaml
 api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
-nginx_letsencrypt_email: you@example.com   # for warnings about test.api.example.com's certificate
 api_files_overrides:
   server/secrets/server.json:
     kv: false   # no key-value store, until the Worker serves api.example.com/kv
@@ -97,7 +96,7 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml verify.yml
 ```
 
-nginx gets `test.api.example.com`'s certificate from Let's Encrypt, then serves the API:
+nginx then serves the API:
 
 ```bash
 curl https://bg.api.example.com/status

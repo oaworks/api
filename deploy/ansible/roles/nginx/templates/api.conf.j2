@@ -19,7 +19,6 @@ underscores_in_headers on;
 
 # Requests through Cloudflare carry the client's address in CF-Connecting-IP. Ones without it aren't limited.
 limit_req_zone $http_cf_connecting_ip zone=api:200m rate=5r/s;
-limit_req_zone $http_cf_connecting_ip zone=test:500m rate=2r/s;
 limit_conn_status 429;
 limit_req_status 429;
 
@@ -32,15 +31,9 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name {{ api_hostnames.backend }} {{ api_hostnames.test }} {{ api_hostnames.static }};
+    server_name {{ api_hostnames.backend }} {{ api_hostnames.static }};
 
-    location /.well-known/acme-challenge/ {
-        root {{ nginx_webroot }};
-    }
-
-    location / {
-        return 301 https://$host$request_uri;
-    }
+    return 301 https://$host$request_uri;
 }
 
 server {
@@ -95,30 +88,3 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 }
-{% if nginx_test_tls %}
-
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
-
-    ssl_certificate     /etc/letsencrypt/live/{{ api_hostnames.test }}/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/{{ api_hostnames.test }}/privkey.pem;
-
-    server_name {{ api_hostnames.test }};
-
-    proxy_send_timeout 3600s;
-    proxy_read_timeout 3600s;
-    send_timeout 360s;
-    keepalive_timeout 3600s;
-
-    location / {
-        limit_req zone=test burst=100 nodelay;
-        proxy_pass http://api;
-        proxy_redirect off;
-        proxy_set_header Connection "";
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
-{% endif %}

@@ -164,20 +164,17 @@ On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever 
 On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
 - **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
-- **`test`** (`test.api.<domain>`) proxies to the API with hour-long timeouts. It bypasses Cloudflare, which cuts proxied requests off after 100 seconds.
 
 `api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
 
-For the names that go through Cloudflare, OpenTofu creates a Cloudflare Origin certificate, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)". For `test`, certbot gets a Let's Encrypt certificate on the first run and renews it; set `nginx_letsencrypt_email` to get its warnings.
+OpenTofu creates a Cloudflare Origin certificate for `backend` and `static`, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
-Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names that go through Cloudflare directly under the zone:
+Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
 
 ```hcl
 domain    = "dev.example.net"
 hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net" }
 ```
-
-`test` can be at any depth, because it bypasses Cloudflare.
 
 ## The API's settings and secrets
 
@@ -244,8 +241,6 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
-| `nginx_letsencrypt` | `true` | Get a Let's Encrypt certificate for the `test` name. |
-| `nginx_letsencrypt_email` | none | Where Let's Encrypt sends its warnings. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures
@@ -292,5 +287,6 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 ## Not covered yet
 
 - The schedules in `api_config`, and the Cloudflare Worker.
+- `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
 - Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

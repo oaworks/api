@@ -11,5 +11,4 @@ api_domain: oa.works
 api_hostnames:
   api: "api.{{ api_domain }}"            # the Worker
   backend: "bg.api.{{ api_domain }}"     # this server, through Cloudflare
-  test: "test.api.{{ api_domain }}"      # this server directly, for requests longer than Cloudflare's 100 seconds
   static: "static.{{ api_domain }}"

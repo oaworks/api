@@ -77,14 +77,12 @@ variable "domain" {
 variable "hostnames" {
   description = <<-EOT
     The API's hostnames, as production's follow oa.works: api.<domain> for the Worker, bg.api.<domain>
-    for this server through Cloudflare, test.api.<domain> for this server directly, for requests longer
-    than Cloudflare's 100 seconds, and static.<domain>. Cloudflare's free certificate only covers the
-    proxied names, backend and static, if they sit directly under its zone, such as bg-api.example.com.
+    for this server and static.<domain>. Cloudflare's free certificate only covers backend and static
+    if they sit directly under its zone, such as bg-api.example.com.
   EOT
   type = object({
     api     = optional(string)
     backend = optional(string)
-    test    = optional(string)
     static  = optional(string)
   })
   default = {}

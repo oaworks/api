@@ -106,15 +106,13 @@ locals {
   hostnames = var.domain == null ? null : {
     api     = coalesce(var.hostnames.api, "api.${var.domain}")
     backend = coalesce(var.hostnames.backend, "bg.api.${var.domain}")
-    test    = coalesce(var.hostnames.test, "test.api.${var.domain}")
     static  = coalesce(var.hostnames.static, "static.${var.domain}")
   }
 
-  # backend and static go through Cloudflare. test bypasses it, so long requests aren't cut off.
   dns_records = var.cloudflare_zone_id == null ? {} : merge([
-    for name, proxied in { backend = true, static = true, test = false } : {
+    for name in ["backend", "static"] : {
       for type, address in { A = digitalocean_droplet.api.ipv4_address, AAAA = digitalocean_droplet.api.ipv6_address } :
-      "${name}-${type}" => { name = name, type = type, address = address, proxied = proxied }
+      "${name}-${type}" => { name = name, type = type, address = address }
     }
   ]...)
 }
@@ -127,7 +125,7 @@ resource "cloudflare_dns_record" "api" {
   type    = each.value.type
   content = each.value.address
   ttl     = 1
-  proxied = each.value.proxied
+  proxied = true
 
   lifecycle {
     precondition {
