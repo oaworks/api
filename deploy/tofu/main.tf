@@ -112,10 +112,11 @@ locals {
     api     = coalesce(var.hostnames.api, "api.${var.domain}")
     backend = coalesce(var.hostnames.backend, "bg.api.${var.domain}")
     static  = coalesce(var.hostnames.static, "static.${var.domain}")
+    index   = coalesce(var.hostnames.index, "idx.${var.domain}")
   }
 
   dns_records = var.cloudflare_zone_id == null ? {} : merge([
-    for name in ["backend", "static"] : {
+    for name in ["backend", "static", "index"] : {
       for type, address in { A = digitalocean_droplet.api.ipv4_address, AAAA = digitalocean_droplet.api.ipv6_address } :
       "${name}-${type}" => { name = name, type = type, address = address }
     }
@@ -150,7 +151,7 @@ resource "tls_private_key" "origin" {
 resource "tls_cert_request" "origin" {
   count           = var.cloudflare_zone_id == null ? 0 : 1
   private_key_pem = tls_private_key.origin[0].private_key_pem
-  dns_names       = [local.hostnames.backend, local.hostnames.static]
+  dns_names       = [local.hostnames.backend, local.hostnames.static, local.hostnames.index]
 
   subject {
     common_name = local.hostnames.backend
@@ -160,7 +161,7 @@ resource "tls_cert_request" "origin" {
 resource "cloudflare_origin_ca_certificate" "origin" {
   count              = var.cloudflare_zone_id == null ? 0 : 1
   csr                = tls_cert_request.origin[0].cert_request_pem
-  hostnames          = [local.hostnames.backend, local.hostnames.static]
+  hostnames          = [local.hostnames.backend, local.hostnames.static, local.hostnames.index]
   request_type       = "origin-rsa"
   requested_validity = 5475
 }

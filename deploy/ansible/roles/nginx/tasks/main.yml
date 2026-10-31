@@ -48,6 +48,38 @@
   diff: false
   notify: Reload nginx
 
+# op runs here, so the host needs no access to 1Password.
+- name: Read the logins for OpenSearch
+  ansible.builtin.command:
+    argv: [op, read, "{{ nginx_index_logins }}"]
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  no_log: true
+  register: nginx_index_logins_read
+
+- name: Check that 1Password has the logins for OpenSearch
+  ansible.builtin.assert:
+    that: nginx_index_logins_read.rc == 0
+    fail_msg: >-
+      Couldn't read {{ nginx_index_logins }}: {{ nginx_index_logins_read.stderr | trim }}.
+      nginx needs a Secure Note titled nginx.htpasswd in that vault, whose notes are an htpasswd file
+      with the logins for {{ api_hostnames.index }}.
+    quiet: true
+
+- name: Install the logins for OpenSearch
+  ansible.builtin.copy:
+    dest: "{{ nginx_index_htpasswd }}"
+    content: "{{ nginx_index_logins_read.stdout | trim }}\n"
+    owner: root
+    group: www-data
+    mode: "0640"
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
 # nginx serves the static files and the API's client scripts from api_user's home.
 - name: Let nginx read api_user's files
   ansible.builtin.user:

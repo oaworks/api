@@ -46,6 +46,8 @@ grep -o '}}/[^/]*/credential' deploy/ansible/roles/api/defaults/main/api_files.y
 
 `settings.encrypt.salt` and `settings.encrypt.iv` encrypt the email addresses the API stores. To read data copied from production, they must be production's.
 
+The vault also needs a Secure Note titled `nginx.htpasswd`, whose notes are an htpasswd file: one line for each login to OpenSearch at `idx.example.com`. `htpasswd -nB <name>`, from Apache's tools, makes a line. To keep production's logins, copy its `/etc/nginx/htpasswd`.
+
 ### 2. Create the Droplet, OpenSearch and DNS
 
 ```bash
@@ -65,14 +67,14 @@ tofu init
 tofu apply
 ```
 
-This creates DNS records for `bg.api.example.com` and `static.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch cluster's details.
+This creates DNS records for `bg.api.example.com`, `static.example.com` and `idx.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch cluster's details.
 
 The Droplet starts protected, so that playbooks that could change or delete its data, such as `fixtures.yml`, refuse to run on it. See "Protected hosts" in [deploy/README.md](deploy/README.md).
 
 Cloudflare's free certificate only covers names directly under the zone. For a domain under it, such as `dev.example.com`, add names like these to `terraform.tfvars` (see "Serving the API" in [deploy/README.md](deploy/README.md)):
 
 ```hcl
-hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.com" }
+hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.com", index = "idx-dev.example.com" }
 ```
 
 ### 3. Choose what to run

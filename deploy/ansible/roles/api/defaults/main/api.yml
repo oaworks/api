@@ -13,7 +13,6 @@ api_settings:
     url: "{{ index_url }}"
 # dev or live writes the settings files (api_files.yml) that production runs that API with. Empty writes only api_settings.
 api_env: ""
-api_onepassword_vault: Backend Secrets
 # Values to write over api_files', by file. For example:
 #   server/secrets/server.json:
 #     kv: false

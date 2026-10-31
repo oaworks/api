@@ -6,5 +6,8 @@ nginx_opensearch_port: 9200
 nginx_opensearch_ca_certificate: /etc/ssl/certs/api-opensearch-ca.pem
 # Holds the cluster's password, so only root can read it.
 nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
+# The logins for api_hostnames.index: a 1Password Secure Note whose notes are an htpasswd file.
+nginx_index_logins: "op://{{ api_onepassword_vault }}/nginx.htpasswd/notesPlain"
+nginx_index_htpasswd: /etc/nginx/htpasswd
 # nginx looks the cluster's address up again when its DNS changes. This is systemd-resolved's.
 nginx_resolver: 127.0.0.53

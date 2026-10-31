@@ -56,7 +56,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name {{ api_hostnames.backend }} {{ api_hostnames.static }};
+    server_name {{ api_hostnames.backend }} {{ api_hostnames.static }} {{ api_hostnames.index }};
 
     return 301 https://$host$request_uri;
 }
@@ -110,6 +110,27 @@ server {
         proxy_redirect off;
         proxy_set_header Connection "";
         proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+
+# OpenSearch for people and other servers, behind logins, as production's idx.oa.works is.
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+
+    ssl_certificate     {{ nginx_origin_certificate }};
+    ssl_certificate_key {{ nginx_origin_key }};
+
+    server_name {{ api_hostnames.index }};
+
+    auth_basic "Restricted";
+    auth_basic_user_file {{ nginx_index_htpasswd }};
+
+    location / {
+        include {{ nginx_opensearch_proxy }};
+        proxy_redirect off;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 }

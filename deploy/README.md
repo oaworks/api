@@ -164,18 +164,19 @@ On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever 
 On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
 - **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
+- **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password Secure Note `nginx.htpasswd` (`nginx_index_logins`), as production's `idx.oa.works` does. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
 
 `api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour.
 
-OpenTofu creates a Cloudflare Origin certificate for `backend` and `static`, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
+OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
 
 ```hcl
 domain    = "dev.example.net"
-hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net" }
+hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net", index = "idx-dev.example.net" }
 ```
 
 ## Protected hosts
@@ -251,13 +252,14 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
-| `api_onepassword_vault` | `Backend Secrets` | The vault that the settings files' references name. |
+| `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_index_logins` | `op://<vault>/nginx.htpasswd/notesPlain` | The 1Password reference to an htpasswd file with the logins for `idx.<domain>`. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the cluster's address up with, as it changes. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |

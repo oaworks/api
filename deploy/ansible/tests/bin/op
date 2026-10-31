@@ -25,5 +25,10 @@ elif args[:3] == ['item', 'get', '-'] and '--reveal' in args:
     for listed in json.load(sys.stdin):
         field = {'id': 'credential', 'type': 'CONCEALED', 'label': 'credential', 'value': items[listed['title']]}
         print(json.dumps({'id': listed['id'], 'title': listed['title'], 'category': 'API_CREDENTIAL', 'fields': [field]}, indent=2))
+elif args[:1] == ['read'] and len(args) == 2:
+    vault, title = args[1].removeprefix('op://').split('/')[:2]
+    if vault != VAULT or title not in items:
+        fail('could not read secret \'' + args[1] + '\'')
+    print(items[title])
 else:
     fail('unexpected arguments: ' + ' '.join(args))
