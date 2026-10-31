@@ -176,6 +176,21 @@ domain    = "dev.example.net"
 hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net" }
 ```
 
+## Protected hosts
+
+Playbooks that could change or delete an API's data refuse to run on a host that has the file `/etc/oaworks/protected`. `fixtures.yml` is the only one so far.
+
+Every Droplet has the file from the start: cloud-init writes it when OpenTofu creates the Droplet. Local VMs don't. No playbook writes or removes it, and no setting turns the check off. It guards against mistakes: anyone who can use `sudo` on the host can still delete the file.
+
+To allow risky playbooks on a host, delete the file. To protect a host again, put it back:
+
+```bash
+ssh oaw@<droplet> sudo rm /etc/oaworks/protected
+ssh oaw@<host> sudo install -D -m 0644 /dev/null /etc/oaworks/protected
+```
+
+A new risky playbook imports the `protection` role before its other tasks, with `tags: [always]`, as `fixtures.yml` does.
+
 ## The API's settings and secrets
 
 With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/<field>`:
@@ -256,6 +271,7 @@ ansible-playbook -i inventory.local.yml fixtures.yml               # both
 `get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`, where production's dumps are, whatever `api_domain` is). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
 
 `load` puts every file in `~/api/fixtures` into the index of the same name. It needs:
+- A host that isn't protected (see "Protected hosts").
 - A local host, whose pm2 restarts the API when it's rebuilt (`api_watch`).
 - The API in development mode.
 - The API configured with an index. **It loads into whatever index the API is configured with.**

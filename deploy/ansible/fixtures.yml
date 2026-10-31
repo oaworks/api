@@ -5,6 +5,11 @@
 - name: Get and load fixtures
   hosts: all
   become: true
+  pre_tasks:
+    - name: Refuse to load fixtures on a protected host
+      ansible.builtin.import_role:
+        name: protection
+      tags: [always]
   vars:
     fixtures_url: https://static.oa.works
     fixtures_trigger_url: "http://localhost:{{ api_port }}/fixtures/load?trigger"

@@ -160,3 +160,16 @@ jobs:
           git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
           ansible-playbook -i inventory.runner.yml site.yml
           ansible-playbook -i inventory.runner.yml verify.yml
+
+      - name: Refuse fixtures.yml on a protected host
+        run: |
+          refused() {
+            if ansible-playbook -i inventory.runner.yml fixtures.yml "$@" > refused.log; then
+              echo "fixtures.yml ran on a protected host"; exit 1
+            fi
+            grep -q 'is protected by the file /etc/oaworks/protected' refused.log || { cat refused.log; exit 1; }
+          }
+          sudo install -D -m 0644 /dev/null /etc/oaworks/protected
+          refused
+          refused --tags load
+          grep -q 'sudo rm /etc/oaworks/protected' refused.log

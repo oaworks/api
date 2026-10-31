@@ -67,6 +67,8 @@ tofu apply
 
 This creates DNS records for `bg.api.example.com` and `static.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch URI.
 
+The Droplet starts protected, so that playbooks that could change or delete its data, such as `fixtures.yml`, refuse to run on it. See "Protected hosts" in [deploy/README.md](deploy/README.md).
+
 Cloudflare's free certificate only covers names directly under the zone. For a domain under it, such as `dev.example.com`, add names like these to `terraform.tfvars` (see "Serving the API" in [deploy/README.md](deploy/README.md)):
 
 ```hcl

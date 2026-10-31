@@ -1,0 +1,15 @@
+---
+# Import this with tags: [always], so that running a playbook with --tags doesn't skip it.
+# The path isn't a variable, because a variable could be overridden with -e.
+- name: Find the protection marker
+  ansible.builtin.stat:
+    path: /etc/oaworks/protected
+  register: protection_marker
+
+- name: Refuse to run on a protected host
+  ansible.builtin.fail:
+    msg: >-
+      {{ inventory_hostname }} is protected by the file /etc/oaworks/protected, and this playbook could change
+      or delete the API's data, so it won't run there. To allow risky playbooks on this host, delete that file
+      on it: sudo rm /etc/oaworks/protected
+  when: protection_marker.stat.exists
