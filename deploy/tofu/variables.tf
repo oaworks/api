@@ -53,8 +53,9 @@ variable "opensearch_version" {
 }
 
 variable "opensearch_size" {
-  type    = string
-  default = "c2-4vcpu-8gb"
+  description = "The OpenSearch cluster's node size. DigitalOcean's API lists them under options.opensearch at /v2/databases/options."
+  type        = string
+  default     = "db-s-4vcpu-8gb"
 }
 
 variable "opensearch_node_count" {
