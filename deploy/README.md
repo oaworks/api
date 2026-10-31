@@ -36,7 +36,8 @@ OpenTofu keeps its state in a DigitalOcean Spaces bucket, so that it can run fro
 ```bash
 cd deploy/tofu
 export DIGITALOCEAN_TOKEN=…
-export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, and its SSL and certificates
+export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, SSL and certificates, and Workers routes,
+                                # and with cloudflare_account_id, the account's Workers scripts and Workers KV storage
 export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
 export TF_VAR_state_passphrase=…                     # at least 16 characters
 tofu init
@@ -54,6 +55,8 @@ domain        = "example.com"   # the domain the API runs under
 # region                     = "nyc1"
 # disk_multiplier            = "3x"           # 1x, 3x or 6x, for 16 GB or more
 # cloudflare_zone_id         = "…"            # the zone that holds the hostnames
+# cloudflare_account_id      = "…"            # the account that runs the Worker at api.<domain>
+# worker_name                = "example-api"  # the Worker's name, name by default
 # hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
 # opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
@@ -166,7 +169,7 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
 - **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password Secure Note `nginx.htpasswd` (`nginx_index_logins`), as production's `idx.oa.works` does. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
 
-`api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
+`api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 

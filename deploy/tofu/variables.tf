@@ -89,6 +89,18 @@ variable "hostnames" {
   default = {}
 }
 
+variable "cloudflare_account_id" {
+  description = "Cloudflare account that runs the Worker at api.<domain>, with cloudflare_zone_id. Null sets up no Worker."
+  type        = string
+  default     = null
+}
+
+variable "worker_name" {
+  description = "The Worker's name in the Cloudflare account, name by default. Production's are paradigm (live) and paradigm_b (dev)."
+  type        = string
+  default     = null
+}
+
 variable "cloudflare_zone_id" {
   description = "Cloudflare zone that holds the hostnames. Null creates no DNS records or certificate."
   type        = string

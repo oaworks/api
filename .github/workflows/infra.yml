@@ -78,7 +78,7 @@ jobs:
       - name: Make a certificate for nginx
         run: |
           openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=bg.api.example.org" \
-            -addext "subjectAltName=DNS:bg.api.example.org,DNS:static.example.org,DNS:idx.example.org" \
+            -addext "subjectAltName=DNS:api.example.org,DNS:bg.api.example.org,DNS:static.example.org,DNS:idx.example.org" \
             -keyout "$RUNNER_TEMP/origin.key" -out "$RUNNER_TEMP/origin.pem"
           echo "ORIGIN_CERTIFICATE_DIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
 
@@ -139,6 +139,7 @@ jobs:
         run: |
           curl -fsSk --resolve bg.api.example.org:443:127.0.0.1 https://bg.api.example.org/status | jq -e '.name == "Paradigm_b"'
           curl -fsSk --resolve bg.api.example.org:443:127.0.0.1 -o /dev/null https://bg.api.example.org/client/oaworksLogin.min.js
+          curl -fsSk --resolve api.example.org:443:127.0.0.1 https://api.example.org/status | jq -e '.name == "Paradigm_b"'
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: bg.api.example.org' http://127.0.0.1/)" = 301
 
       - name: Check that nginx passes requests on to the OpenSearch cluster

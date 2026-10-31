@@ -69,13 +69,28 @@
       with the logins for {{ api_hostnames.index }}.
     quiet: true
 
+# The salt comes from the password, so that the line, and the file, stay the same from run to run.
+- name: Hash the Worker's login for OpenSearch
+  ansible.builtin.command:
+    argv: [openssl, passwd, -6, -salt, "{{ (api_worker.index_password | hash('sha256'))[:16] }}", -stdin]
+    stdin: "{{ api_worker.index_password }}"
+  when: api_worker is defined
+  changed_when: false
+  check_mode: false
+  no_log: true
+  register: nginx_worker_login
+
 - name: Install the logins for OpenSearch
   ansible.builtin.copy:
     dest: "{{ nginx_index_htpasswd }}"
-    content: "{{ nginx_index_logins_read.stdout | trim }}\n"
+    content: "{{ nginx_index_logins_lines | join('\n') }}\n"
     owner: root
     group: www-data
     mode: "0640"
+  vars:
+    nginx_index_logins_lines: >-
+      {{ [nginx_index_logins_read.stdout | trim]
+         + ([api_worker_index_user ~ ':' ~ nginx_worker_login.stdout] if api_worker is defined else []) }}
   no_log: true
   diff: false
   notify: Reload nginx

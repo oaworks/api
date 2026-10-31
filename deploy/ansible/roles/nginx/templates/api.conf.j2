@@ -56,7 +56,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name {{ api_hostnames.backend }} {{ api_hostnames.static }} {{ api_hostnames.index }};
+    server_name {{ api_hostnames.api }} {{ api_hostnames.backend }} {{ api_hostnames.static }} {{ api_hostnames.index }};
 
     return 301 https://$host$request_uri;
 }
@@ -89,7 +89,8 @@ server {
     ssl_certificate     {{ nginx_origin_certificate }};
     ssl_certificate_key {{ nginx_origin_key }};
 
-    server_name {{ api_hostnames.backend }};
+    # The Worker at api_hostnames.api hands on the requests it can't serve, which arrive here.
+    server_name {{ api_hostnames.api }} {{ api_hostnames.backend }};
 
     location /docs {
         alias {{ api_dir }}/docs;

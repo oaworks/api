@@ -32,7 +32,7 @@ An instance here is a DigitalOcean Droplet running the API's server under pm2 be
 
 You need:
 - **DigitalOcean:** an API token, your SSH key added to the account, and a private Spaces bucket, with versioning on, and an access key for it. OpenTofu keeps its state there, so that any machine can deploy.
-- **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, and an API token that can edit its DNS, and its SSL and certificates.
+- **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, its account's ID, and an API token that can edit the zone's DNS, SSL and certificates, and Workers routes, and the account's Workers scripts and Workers KV storage.
 - **1Password:** a vault with the API's secrets, a service account token that can read it, and the `op` CLI on your machine.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
 
@@ -53,12 +53,13 @@ The vault also needs a Secure Note titled `nginx.htpasswd`, whose notes are an h
 ```bash
 cd deploy/tofu
 cat > terraform.tfvars <<'EOF'
-state_bucket       = "example-tofu-state"
-name               = "example-api"
-ssh_key_names      = ["my laptop"]
-memory_gb          = 8
-domain             = "example.com"
-cloudflare_zone_id = "…"
+state_bucket          = "example-tofu-state"
+name                  = "example-api"
+ssh_key_names         = ["my laptop"]
+memory_gb             = 8
+domain                = "example.com"
+cloudflare_zone_id    = "…"
+cloudflare_account_id = "…"
 EOF
 export DIGITALOCEAN_TOKEN=… CLOUDFLARE_API_TOKEN=…
 export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
