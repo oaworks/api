@@ -223,6 +223,8 @@ jobs:
           git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
           ansible-playbook -i inventory.runner.yml site.yml
           ansible-playbook -i inventory.runner.yml verify.yml
+          ansible-playbook -i inventory.runner.yml site.yml | tee after-deploy.log
+          grep -Eq 'runner +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0' after-deploy.log
 
       - name: Refuse fixtures.yml on a protected host
         run: |

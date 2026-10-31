@@ -204,9 +204,24 @@
           {{ ('The API is back on ' ~ api_dir_before.stat.lnk_source ~ '.')
              if api_switched is changed and api_dir_before.stat.islnk | default(false) else '' }}
 
+- name: Record the release that ran before this one
+  ansible.builtin.copy:
+    dest: "{{ api_home }}/.previous-release"
+    content: "{{ api_dir_before.stat.lnk_source }}\n"
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0644"
+  when: api_switched is changed and api_dir_before.stat.islnk | default(false)
+
 - name: Deploy the release's Worker
   ansible.builtin.include_tasks: worker.yml
   when: api_worker is defined and api_env != ''
+
+- name: Find the release that ran before this one
+  ansible.builtin.slurp:
+    path: "{{ api_home }}/.previous-release"
+  register: api_previous_release
+  failed_when: false
 
 - name: Find the releases
   ansible.builtin.find:
@@ -225,7 +240,7 @@
 
 - name: Remove old releases
   vars:
-    api_releases_in_use: "{{ [api_release, api_dir_before.stat.lnk_source | default('')] }}"
+    api_releases_in_use: "{{ [api_release, api_previous_release.content | default('') | b64decode | trim] }}"
     api_releases_complete: "{{ api_releases_built.files | map(attribute='path') | map('dirname') | list }}"
     api_releases_old: >-
       {{ api_releases_found.files | sort(attribute='mtime', reverse=true) | map(attribute='path')
