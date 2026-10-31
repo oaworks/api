@@ -190,6 +190,14 @@ When OpenTofu has set up a Worker, each run deploys the running release's Worker
 
 The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://localhost:9200`, as in production.
 
+## Schedules
+
+Production's server runs scheduled jobs, which `api_config` adds to it as `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, emailing reports to organisations, and running the report queues. Copies for `dev` and `live` are in `ansible/roles/api/files/schedules/`.
+
+With `api_schedules: true`, each release gets the copy for `api_env`, and the server runs its jobs. It's off by default, so that only the instance that replaces production emails anyone. It needs releases, so it only runs on Droplets.
+
+A scheduled job that the code doesn't define stops the server starting, so before building, each run checks that the commit defines every job, and names any that it doesn't. `oaworks/api` removed `P.report.emails` in 9fee372, which both copies still schedule, as production's do. So with `api_schedules: true`, a commit from 9fee372 on doesn't deploy until the copies are updated.
+
 ## Protected hosts
 
 Playbooks that could change or delete an API's data refuse to run on a host that has the file `/etc/oaworks/protected`. `fixtures.yml` is the only one so far.
@@ -263,6 +271,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
+| `api_schedules` | `false` | Run production's scheduled jobs for `api_env` (see "Schedules"). Only on the instance that replaces production. |
 | `api_worker_token` | `op://<vault>/construct.api_token/credential` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
@@ -321,7 +330,8 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 
 ## Not covered yet
 
-- The schedules in `api_config`.
 - `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds.
+- Dev and live on one host, as production runs them. Each Droplet runs one `api_env`.
+- Copying production's data into a new instance.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
 - Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

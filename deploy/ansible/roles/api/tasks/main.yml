@@ -5,6 +5,12 @@
     update_cache: true
     cache_valid_time: 3600
 
+- name: Check that schedules are asked for only where they can run
+  ansible.builtin.assert:
+    that: not api_schedules | bool or (api_releases | bool and api_env in ['dev', 'live'])
+    fail_msg: api_schedules needs api_env dev or live, and releases (api_releases), as on a Droplet.
+    quiet: true
+
 - name: Install the key for a private repository
   when: api_clone | bool and api_repo_key | length > 0
   block:

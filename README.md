@@ -89,6 +89,8 @@ api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
 ```
 
+To run production's scheduled jobs, such as its daily report emails to organisations, add `api_schedules: true`, but only on the instance that replaces production, so that nobody is emailed twice. See "Schedules" in [deploy/README.md](deploy/README.md).
+
 To deploy from a fork or a private repository, set `api_repo`, `api_ref` and `api_repo_key` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
 
 ### 4. Configure the Droplet and start the API
@@ -113,7 +115,7 @@ Push to `api_ref`, then run `site.yml` again. It builds the new commit beside th
 
 ### Not automated yet
 
-- **Loading data,** because `fixtures.yml` only loads into local VMs so far, and scheduled jobs.
+- **Loading data,** because `fixtures.yml` only loads into local VMs so far.
 
 To deploy from another machine, see "Running from another machine" in [deploy/README.md](deploy/README.md).
 

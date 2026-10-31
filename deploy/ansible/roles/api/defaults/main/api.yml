@@ -25,6 +25,9 @@ api_worker_index_url: >-
 api_worker_token: "op://{{ api_onepassword_vault }}/construct.api_token/credential"
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
+# Run production's scheduled jobs for api_env (files/schedules), such as the daily report emails to
+# organisations. Only the instance that replaces production should, so that nobody is emailed twice.
+api_schedules: false
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.
