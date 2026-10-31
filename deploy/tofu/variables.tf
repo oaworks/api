@@ -6,7 +6,7 @@ variable "name" {
 variable "region" {
   description = "DigitalOcean region slug, for the Droplet and the OpenSearch cluster."
   type        = string
-  default     = "nyc1"
+  default     = "nyc3"
 }
 
 variable "image" {
