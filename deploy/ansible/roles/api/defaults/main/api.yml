@@ -22,7 +22,7 @@ api_worker_index_url: >-
   {{ ('https://' ~ api_worker_index_user ~ ':' ~ api_worker.index_password ~ '@' ~ api_hostnames.index)
      if api_worker is defined else index_url }}
 # The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts.
-api_worker_token: "op://{{ api_onepassword_vault }}/construct.api_token/credential"
+api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/construct/api_token"
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
 # Run production's scheduled jobs for api_env (files/schedules), such as the daily report emails to

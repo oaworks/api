@@ -184,7 +184,7 @@ hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.n
 
 ## The Worker
 
-When OpenTofu has set up a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the 1Password item `construct.api_token` (`api_worker_token`). It must be able to edit the account's Workers scripts.
+When OpenTofu has set up a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the field `api_token` in the 1Password item's `construct` section (`api_worker_token`). It must be able to edit the account's Workers scripts. It's read with the settings, so that if it's missing, the run stops before building.
 
 `construct.coffee` reports Cloudflare's refusals but exits successfully, so the run checks what it printed. Then it checks that Cloudflare lists the key-value store and every secret among the Worker's bindings. If either check fails, so does the run, and the next run tries again. `~oaw/.worker-release` records the release the Worker runs: a run with nothing new doesn't deploy it, and switching back to an earlier release deploys that release's Worker.
 
@@ -215,12 +215,13 @@ A new destructive playbook imports the `protection` role before its other tasks,
 
 ## The API's settings and secrets
 
-With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/<field>`:
+With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
 
 ```yaml
 # group_vars/all/overrides.yml
 api_env: live
 api_onepassword_vault: Backend Secrets
+api_onepassword_item: Example API   # by title or ID
 api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain sets it
 ```
 
@@ -229,7 +230,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 2. Fails, listing them, if any reference has no value.
 3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
 
-The vault needs an API Credential item for each `op://` value in `api_files.yml`. Each is named after the file and key it fills, such as `mail.apikey`, or `dev.server.kv` for a value that only one environment uses. As well as the secrets, the vault holds the values that would give access or name someone if published here: the Google Sheet IDs, `root` and `nolog`.
+The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). A reference without a section only matches a field outside every section, and one that matches two fields counts as missing. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet IDs, `root_email` and `nolog`.
 
 The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
 
@@ -272,9 +273,10 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
 | `api_schedules` | `false` | Run production's scheduled jobs for `api_env` (see "Schedules"). Only on the instance that replaces production. |
-| `api_worker_token` | `op://<vault>/construct.api_token/credential` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
+| `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
+| `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |

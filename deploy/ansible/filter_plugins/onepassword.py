@@ -40,19 +40,27 @@ def _named(entry, name, *keys):
     return name.lower() in (str(entry.get(key, '')).lower() for key in keys)
 
 
+def _in_section(field, section):
+    """Whether the field is in the section, or with section None, outside every section.
+
+    op shows a field outside sections with no section, or in one with no label, such as {"id": "add more"}.
+    """
+    field_section = field.get('section') or {}
+    if section is None:
+        return not field_section.get('label')
+    return _named(field_section, section, 'label', 'id')
+
+
 def _value(items, reference):
     vault, item_name, section, field_name = REFERENCE.fullmatch(reference).groups()
     matches = [item for item in items.get(vault, []) if _named(item, item_name, 'title', 'id')]
     if len(matches) != 1:
         return None
-    fields = [
-        field for field in matches[0].get('fields') or []
-        if section is None or _named(field.get('section') or {}, section, 'label', 'id')
-    ]
+    fields = [field for field in matches[0].get('fields') or [] if _in_section(field, section)]
     for key in ('label', 'id'):
-        for field in fields:
-            if _named(field, field_name, key) and field.get('value') not in (None, ''):
-                return field['value']
+        named = [field for field in fields if _named(field, field_name, key)]
+        if named:
+            return named[0]['value'] if len(named) == 1 and named[0].get('value') not in (None, '') else None
     return None
 
 
@@ -78,7 +86,7 @@ def onepassword_resolve(data, vaults):
 
     resolved = resolve(data)
     if missing:
-        raise ValueError('1Password has no single item with a value for ' + ', '.join(sorted(missing)))
+        raise ValueError('1Password has no single item and field with a value for ' + ', '.join(sorted(missing)))
     return resolved
 
 

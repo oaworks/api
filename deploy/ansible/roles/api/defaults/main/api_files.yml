@@ -1,7 +1,9 @@
 ---
 # The settings files of production's dev API, by path in the API; api_files_live changes them for live.
 # Each value of the form op://<vault>/<item>/[<section>/]<field> is read from 1Password. That covers
-# the secrets, and the values that would give access or name a person if published here.
+# the secrets, and the values that would give access or name a person if published here. They all come
+# from the environment's own item. Its fields outside any section fill settings.json, and each of its
+# sections fills the file of the same name, or settings.json's encrypt.
 api_files:
   worker/secrets/settings.json:
     name: Paradigm_b
@@ -10,11 +12,11 @@ api_files:
     alias:
       src_openalex_works: "22022026"
       logs: "28112025"
-    kv: "op://{{ api_onepassword_vault }}/dev.settings.kv/credential"
-    bg: "op://{{ api_onepassword_vault }}/dev.settings.bg/credential"
-    limiter: "op://{{ api_onepassword_vault }}/dev.settings.limiter/credential"
+    kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/kv"
+    bg: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/bg"
+    limiter: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/limiter"
     root:
-      - "op://{{ api_onepassword_vault }}/settings.root/credential"
+      - "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/root_email"
     log:
       level: debug
       from: "system@{{ api_domain }}"
@@ -22,39 +24,39 @@ api_files:
       alert: "routing+uptime.alerts@{{ api_domain }}"
       notify: "routing+backend-system-info@{{ api_domain }}"
     encrypt:
-      salt: "op://{{ api_onepassword_vault }}/settings.encrypt.salt/credential"
-      iv: "op://{{ api_onepassword_vault }}/settings.encrypt.iv/credential"
+      salt: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/salt"
+      iv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/iv"
     static:
       folder: "{{ api_home }}/static"
       url: "https://{{ api_hostnames.static }}"
   worker/secrets/report.json:
-    oapolicy_sheet: "op://{{ api_onepassword_vault }}/report.oapolicy_sheet/credential"
-    orgs_sheet: "op://{{ api_onepassword_vault }}/dev.report.orgs_sheet/credential"
-    emails_sheet: "op://{{ api_onepassword_vault }}/report.emails_sheet/credential"
+    oapolicy_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/oapolicy_sheet"
+    orgs_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/orgs_sheet"
+    emails_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/emails_sheet"
   worker/secrets/mail.json:
-    url: "op://{{ api_onepassword_vault }}/mail.url/credential"
+    url: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/url"
     # Mailgun's sending domain, which mail.apikey belongs to.
     domain: mg.openaccessbutton.org
-    apikey: "op://{{ api_onepassword_vault }}/mail.apikey/credential"
-    pubkey: "op://{{ api_onepassword_vault }}/mail.pubkey/credential"
+    apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/apikey"
+    pubkey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/pubkey"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
     to: "sysadmin@{{ api_domain }}"
   worker/secrets/zenodo.json:
-    token: "op://{{ api_onepassword_vault }}/zenodo.token/credential"
-    sandbox: "op://{{ api_onepassword_vault }}/zenodo.sandbox/credential"
+    token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/token"
+    sandbox: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/sandbox"
   worker/secrets/doaj.json:
-    apikey: "op://{{ api_onepassword_vault }}/doaj.apikey/credential"
+    apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/doaj/apikey"
   worker/secrets/google.json:
-    apikey: "op://{{ api_onepassword_vault }}/google.apikey/credential"
+    apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/google/apikey"
   worker/secrets/oadoi.json:
-    apikey: "op://{{ api_onepassword_vault }}/oadoi.apikey/credential"
+    apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/oadoi/apikey"
   worker/secrets/openalex.json:
-    apikey: "op://{{ api_onepassword_vault }}/openalex.apikey/credential"
+    apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/openalex/apikey"
   # The server uses these over settings.json's.
   server/secrets/server.json:
     index:
       url: "{{ index_url }}"
-    kv: "op://{{ api_onepassword_vault }}/dev.server.kv/credential"
+    kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/kv"
     bg: true
     # Production runs pm2 from nvm's Node 20.5.1; the node role installs it globally.
     pm2: /usr/bin/pm2
@@ -77,9 +79,7 @@ api_files_live:
     kv: Paradigm
     bg: "https://{{ api_hostnames.backend }}"
     limiter: "https://{{ api_hostnames.backend }}"
-    nolog: "op://{{ api_onepassword_vault }}/settings.nolog/credential"
-  worker/secrets/report.json:
-    orgs_sheet: "op://{{ api_onepassword_vault }}/live.report.orgs_sheet/credential"
+    nolog: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nolog"
   server/secrets/server.json:
     kv: "https://{{ api_hostnames.api }}/kv"
     port: 3000
@@ -90,4 +90,4 @@ api_files_live:
       report._doqueue: http://localhost:3143
       report._doreversequeue: http://localhost:3147
       _makecsv: http://localhost:3144
-    crossref: "op://{{ api_onepassword_vault }}/server.crossref/credential"
+    crossref: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/crossref"

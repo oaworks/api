@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Stands in for the 1Password CLI in tests. Serves $OP_TEST_ITEMS, a JSON object of titles and values, as the items in the "Backend Secrets" vault."""
+"""Stands in for the 1Password CLI in tests. Serves $OP_TEST_ITEMS as the items in the "Backend Secrets" vault.
+
+$OP_TEST_ITEMS is a JSON object of items by title, each an object of sections by label ("" for fields outside
+sections), each an object of fields' values by label.
+"""
 import json
 import os
 import sys
@@ -10,6 +14,18 @@ VAULT = 'Backend Secrets'
 def fail(message):
     print('[ERROR] ' + message, file=sys.stderr)
     sys.exit(1)
+
+
+# op shows a field outside sections either with no section or in one with only an ID, so the fake does both.
+def fields(sections):
+    labelled = [(section, label, value) for section, labels in sections.items() for label, value in labels.items()]
+    for n, (section, label, value) in enumerate(labelled):
+        field = {'id': 'f' + str(n), 'type': 'CONCEALED', 'label': label, 'value': value}
+        if section:
+            field['section'] = {'id': 's' + str(list(sections).index(section)), 'label': section}
+        elif n % 2:
+            field['section'] = {'id': 'add more'}
+        yield field
 
 
 args = sys.argv[1:]
@@ -23,12 +39,14 @@ if args[:2] == ['item', 'list'] and '--vault' in args:
     print(json.dumps([{'id': str(n), 'title': title, 'vault': {'name': VAULT}} for n, title in enumerate(items)]))
 elif args[:3] == ['item', 'get', '-'] and '--reveal' in args:
     for listed in json.load(sys.stdin):
-        field = {'id': 'credential', 'type': 'CONCEALED', 'label': 'credential', 'value': items[listed['title']]}
-        print(json.dumps({'id': listed['id'], 'title': listed['title'], 'category': 'API_CREDENTIAL', 'fields': [field]}, indent=2))
+        item = {'id': listed['id'], 'title': listed['title'], 'category': 'SERVER', 'fields': list(fields(items[listed['title']]))}
+        print(json.dumps(item, indent=2))
 elif args[:1] == ['read'] and len(args) == 2:
-    vault, title = args[1].removeprefix('op://').split('/')[:2]
-    if vault != VAULT or title not in items:
+    vault, title, *path = args[1].removeprefix('op://').split('/')
+    section, label = path if len(path) == 2 else ('', path[0])
+    value = items.get(title, {}).get(section, {}).get(label) if vault == VAULT else None
+    if value is None:
         fail('could not read secret \'' + args[1] + '\'')
-    print(items[title])
+    print(value)
 else:
     fail('unexpected arguments: ' + ' '.join(args))

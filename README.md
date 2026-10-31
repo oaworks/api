@@ -33,22 +33,27 @@ An instance here is a DigitalOcean Droplet running the API's server under pm2 be
 You need:
 - **DigitalOcean:** an API token, your SSH key added to the account, and a private Spaces bucket, with versioning on, and an access key for it. OpenTofu keeps its state there, so that any machine can deploy.
 - **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, its account's ID, and an API token that can edit the zone's DNS, SSL and certificates, and Workers routes, and the account's Workers scripts and Workers KV storage.
-- **1Password:** a vault with the API's secrets, a service account token that can read it, and the `op` CLI on your machine.
+- **1Password:** a vault with an item holding the API's secrets, a service account token that can read the vault, and the `op` CLI on your machine.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
 
 ### 1. Put the secrets in 1Password
 
-The vault needs an API Credential item for each secret, titled after the file and key it fills, with the value in its `credential` field. To list the items a live API needs:
+Make one item in the vault for the instance, of any category, with a field for each secret. Fields outside any section fill `settings.json`. Each section fills the settings file of the same name, or `settings.json`'s `encrypt`. A live API reads these:
 
-```bash
-grep -o '}}/[^/]*/credential' deploy/ansible/roles/api/defaults/main/api_files.yml | cut -d/ -f2 | grep -v '^dev\.' | sort -u
-```
+| Section | Fields |
+| --- | --- |
+| none | `root_email`, the root user's email address, and `nolog` |
+| `encrypt` | `salt` and `iv`, which encrypt the email addresses the API stores. To read data copied from production, they must be production's. |
+| `report` | `oapolicy_sheet`, `orgs_sheet` and `emails_sheet`: Google Sheets' IDs |
+| `mail` | `url`, `apikey` and `pubkey`: Mailgun's |
+| `zenodo` | `token` and `sandbox` |
+| `doaj`, `google`, `oadoi` and `openalex` | `apikey` |
+| `server` | `crossref` |
+| `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
 
-`settings.encrypt.salt` and `settings.encrypt.iv` encrypt the email addresses the API stores. To read data copied from production, they must be production's.
+A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`, but not `nolog` or `crossref`.
 
 The vault also needs a Secure Note titled `nginx.htpasswd`, whose notes are an htpasswd file: one line for each login to OpenSearch at `idx.example.com`. `htpasswd -nB <name>`, from Apache's tools, makes a line. To keep production's logins, copy its `/etc/nginx/htpasswd`.
-
-To deploy the Worker, it needs an API Credential item titled `construct.api_token`, holding a Cloudflare API token that can edit the account's Workers scripts.
 
 ### 2. Create the Droplet, OpenSearch and DNS
 
@@ -87,6 +92,7 @@ Put these in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores:
 ```yaml
 api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
+api_onepassword_item: Example API        # the item from step 1, by title or ID
 ```
 
 To run production's scheduled jobs, such as its daily report emails to organisations, add `api_schedules: true`, but only on the instance that replaces production, so that nobody is emailed twice. See "Schedules" in [deploy/README.md](deploy/README.md).

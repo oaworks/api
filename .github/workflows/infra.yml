@@ -120,6 +120,7 @@ jobs:
                 api_ref: under-test
                 api_write_settings: true
                 api_env: dev
+                api_onepassword_item: CI
                 api_domain: example.org
                 api_releases: true
                 nginx_install: true

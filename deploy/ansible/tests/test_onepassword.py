@@ -24,6 +24,16 @@ VAULT = output(
         {'id': 'one', 'label': 'token', 'section': {'id': 's1', 'label': 'Sandbox'}, 'value': 'sandbox'},
         {'id': 'two', 'label': 'token', 'section': {'id': 's2', 'label': 'Live'}, 'value': 'live'},
     ),
+    item('google', {'id': 'key1', 'label': 'API key', 'value': 'g'}),
+    item(
+        'live',
+        {'id': 'f1', 'label': 'kv', 'value': 'settings-kv'},
+        {'id': 'f2', 'label': 'bg', 'section': {'id': 'add more'}, 'value': 'settings-bg'},
+        {'id': 'f3', 'label': 'kv', 'section': {'id': 's3', 'label': 'server'}, 'value': 'server-kv'},
+        {'id': 'f4', 'label': 'crossref', 'section': {'id': 's3', 'label': 'server'}, 'value': 'c'},
+        {'id': 'f5', 'label': 'twice', 'value': 'one'},
+        {'id': 'f6', 'label': 'twice', 'value': 'two'},
+    ),
     item('empty', {'id': 'credential', 'label': 'credential', 'value': ''}),
     item('twice', {'label': 'credential', 'value': 'one'}),
     item('twice', {'label': 'credential', 'value': 'two'}),
@@ -66,11 +76,20 @@ class OnepasswordResolveTest(unittest.TestCase):
     def test_finds_items_by_title_or_id_and_fields_by_label_or_id_ignoring_case(self):
         self.assertEqual(self.resolve('op://Backend Secrets/DOAJ/Password'), 'd')
         self.assertEqual(self.resolve('op://Backend Secrets/abc123/password'), 'd')
-        self.assertEqual(self.resolve('op://Backend Secrets/zenodo/one'), 'sandbox')
+        self.assertEqual(self.resolve('op://Backend Secrets/google/key1'), 'g')
 
     def test_finds_fields_in_a_section(self):
         self.assertEqual(self.resolve('op://Backend Secrets/zenodo/Live/token'), 'live')
         self.assertEqual(self.resolve('op://Backend Secrets/zenodo/s1/token'), 'sandbox')
+        self.assertEqual(self.resolve('op://Backend Secrets/zenodo/s1/one'), 'sandbox')
+        self.assertEqual(self.resolve('op://Backend Secrets/live/server/kv'), 'server-kv')
+
+    def test_finds_fields_without_a_section_only_outside_sections(self):
+        self.assertEqual(self.resolve('op://Backend Secrets/live/kv'), 'settings-kv')
+        self.assertEqual(self.resolve('op://Backend Secrets/live/bg'), 'settings-bg')
+        for reference in ['op://Backend Secrets/live/crossref', 'op://Backend Secrets/zenodo/token', 'op://Backend Secrets/zenodo/one']:
+            with self.assertRaises(ValueError, msg=reference):
+                self.resolve(reference)
 
     def test_reports_every_reference_without_a_single_value(self):
         data = [
@@ -78,6 +97,7 @@ class OnepasswordResolveTest(unittest.TestCase):
             'op://Backend Secrets/mail.apikey/password',
             'op://Backend Secrets/empty/credential',
             'op://Backend Secrets/twice/credential',
+            'op://Backend Secrets/live/twice',
             'op://Unread/mail.apikey/credential',
             'op://Backend Secrets/mail.apikey/credential',
         ]

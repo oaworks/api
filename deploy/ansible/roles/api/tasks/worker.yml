@@ -15,26 +15,6 @@
          | map('regex_replace', '^worker/secrets/([^.]+)\.json$', '\1') | map('upper') | map('regex_replace', '^', 'SECRETS_') | list }}
     api_worker_api: https://api.cloudflare.com/client/v4/accounts/{{ api_worker.account_id }}/workers/scripts/{{ api_worker.name }}
   block:
-    # op runs here, so the host needs no access to 1Password.
-    - name: Read the token for deploying the Worker
-      ansible.builtin.command:
-        argv: [op, read, "{{ api_worker_token }}"]
-      delegate_to: localhost
-      become: false
-      check_mode: false
-      changed_when: false
-      failed_when: false
-      no_log: true
-      register: api_worker_token_read
-
-    - name: Check that 1Password has the token for deploying the Worker
-      ansible.builtin.assert:
-        that: api_worker_token_read.rc == 0
-        fail_msg: >-
-          Couldn't read {{ api_worker_token }}: {{ api_worker_token_read.stderr | trim }}.
-          Deploying the Worker needs a Cloudflare API token that can edit the account's Workers scripts.
-        quiet: true
-
     - name: Upload the Worker and its secrets
       block:
         - name: Create the release's folder for construct.coffee's settings
@@ -50,7 +30,7 @@
             dest: "{{ api_release }}/secrets/construct.json"
             content: >-
               {{ [{'NAME': api_hostnames.api, 'ACCOUNT_ID': api_worker.account_id, 'SCRIPT_ID': api_worker.name,
-                   'API_TOKEN': api_worker_token_read.stdout | trim}] | to_json }}
+                   'API_TOKEN': api_worker_token_resolved}] | to_json }}
             owner: "{{ api_user }}"
             group: "{{ api_user }}"
             mode: "0600"
@@ -94,7 +74,7 @@
       ansible.builtin.uri:
         url: "{{ api_worker_api }}/settings"
         headers:
-          Authorization: Bearer {{ api_worker_token_read.stdout | trim }}
+          Authorization: Bearer {{ api_worker_token_resolved }}
         return_content: true
       no_log: true
       register: api_worker_settings

@@ -1,5 +1,5 @@
 ---
-# Chooses the settings files for api_env and fills in their secrets from 1Password.
+# Chooses the settings files for api_env and fills in their secrets, and the Worker's token, from 1Password.
 - name: Check api_env
   ansible.builtin.assert:
     that: api_env in ['', 'dev', 'live']
@@ -18,14 +18,24 @@
          | combine(api_files_overrides, recursive=True)
          | combine({api_settings_file: api_settings}, recursive=True) }}
 
-- name: Read the secrets from 1Password
-  when: api_settings_files | onepassword_references | length > 0
-  ansible.builtin.include_role:
-    name: onepassword
-  vars:
-    onepassword_vault_names: "{{ api_settings_files | onepassword_references | map('regex_replace', '^op://([^/]+)/.*$', '\\1') | unique }}"
-
+# The Worker's token is read with the settings, so that if it's missing, the run stops before building.
 - name: Fill in the secrets
-  ansible.builtin.set_fact:
-    api_settings_resolved: "{{ api_settings_files | onepassword_resolve(onepassword_vaults | default({})) }}"
-  no_log: true
+  vars:
+    api_secrets:
+      files: "{{ api_settings_files }}"
+      worker_token: "{{ api_worker_token if api_worker is defined else '' }}"
+  block:
+    - name: Read the secrets from 1Password
+      when: api_secrets | onepassword_references | length > 0
+      ansible.builtin.include_role:
+        name: onepassword
+      vars:
+        onepassword_vault_names: "{{ api_secrets | onepassword_references | map('regex_replace', '^op://([^/]+)/.*$', '\\1') | unique }}"
+
+    - name: Keep the settings files and the Worker's token
+      vars:
+        api_secrets_resolved: "{{ api_secrets | onepassword_resolve(onepassword_vaults | default({})) }}"
+      ansible.builtin.set_fact:
+        api_settings_resolved: "{{ api_secrets_resolved.files }}"
+        api_worker_token_resolved: "{{ api_secrets_resolved.worker_token }}"
+      no_log: true
