@@ -83,23 +83,25 @@ jobs:
           echo "ORIGIN_CERTIFICATE_DIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       # HTTPS servers with their own CA stand in for the managed OpenSearch cluster and for Cloudflare's API.
-      # construct.coffee only calls Cloudflare on port 443, so nginx serves that stand-in, once installed.
+      # nginx looks the cluster up with systemd-resolved, which answers names under .localhost itself, and
+      # the runner's doesn't answer from /etc/hosts. construct.coffee and Ansible read /etc/hosts, and only
+      # call Cloudflare on port 443, so nginx serves that stand-in, once installed.
       - name: Stand in for the OpenSearch cluster and Cloudflare's API
         run: |
           d="$RUNNER_TEMP/stand-ins"
           mkdir "$d"
           openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=Test CA" -keyout "$d/ca.key" -out "$d/ca.pem" \
             -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
-          for host in opensearch.example.org api.cloudflare.com; do
+          for host in opensearch.localhost api.cloudflare.com; do
             openssl req -newkey rsa:2048 -nodes -subj "/CN=$host" -keyout "$d/$host.key" -out "$d/$host.csr"
             openssl x509 -req -in "$d/$host.csr" -CA "$d/ca.pem" -CAkey "$d/ca.key" -days 2 -out "$d/$host.pem" \
               -extfile <(printf 'subjectAltName=DNS:%s\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nauthorityKeyIdentifier=keyid,issuer\nsubjectKeyIdentifier=hash\n' "$host")
-            echo "127.0.0.1 $host" | sudo tee -a /etc/hosts
           done
-          resolvectl query opensearch.example.org
+          echo "127.0.0.1 api.cloudflare.com" | sudo tee -a /etc/hosts
+          resolvectl query opensearch.localhost
           sudo cp "$d/ca.pem" /usr/local/share/ca-certificates/test-ca.crt
           sudo update-ca-certificates
-          setsid nohup python3 tests/fake_opensearch.py 25060 "$d/opensearch.example.org.pem" "$d/opensearch.example.org.key" > "$d/opensearch.out" 2>&1 &
+          setsid nohup python3 tests/fake_opensearch.py 25060 "$d/opensearch.localhost.pem" "$d/opensearch.localhost.key" > "$d/opensearch.out" 2>&1 &
           setsid nohup python3 tests/fake_cloudflare.py 8787 test-cloudflare-token "$d/cloudflare.log" > "$d/cloudflare.out" 2>&1 &
           sudo mkdir -p /etc/nginx/conf.d
           printf 'server {\n    listen 443 ssl;\n    server_name api.cloudflare.com;\n    ssl_certificate %s;\n    ssl_certificate_key %s;\n    location / {\n        proxy_pass http://127.0.0.1:8787;\n    }\n}\n' \
@@ -124,7 +126,7 @@ jobs:
                 api_origin_certificate: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.pem') }}"
                 api_origin_key: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.key') }}"
                 api_opensearch:
-                  host: opensearch.example.org
+                  host: opensearch.localhost
                   port: 25060
                   user: doadmin
                   password: test-doadmin-password
@@ -162,7 +164,7 @@ jobs:
         run: |
           login="Basic $(printf doadmin:test-doadmin-password | base64)"
           curl -fsS http://127.0.0.1:9201/_cat/indices \
-            | jq -e --arg login "$login" '.received.authorization == $login and .received.host == "opensearch.example.org"'
+            | jq -e --arg login "$login" '.received.authorization == $login and .received.host == "opensearch.localhost"'
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 "$@" https://idx.example.org/_cluster/health; }
           test "$(idx -o /dev/null -w '%{http_code}')" = 401
           test "$(idx -o /dev/null -w '%{http_code}' -u ci:wrong-password)" = 401
