@@ -137,7 +137,6 @@ jobs:
                   port: 25060
                   user: doadmin
                   password: test-doadmin-password
-                  ca_certificate: "{{ lookup('file', lookup('env', 'STAND_INS') ~ '/ca.pem') }}"
                 api_worker:
                   account_id: 0123456789abcdef0123456789abcdef
                   name: ci-api

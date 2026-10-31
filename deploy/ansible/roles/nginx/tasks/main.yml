@@ -32,13 +32,6 @@
   diff: false
   notify: Reload nginx
 
-- name: Install the OpenSearch cluster's CA certificate
-  ansible.builtin.copy:
-    dest: "{{ nginx_opensearch_ca_certificate }}"
-    content: "{{ api_opensearch.ca_certificate | trim }}\n"
-    mode: "0644"
-  notify: Reload nginx
-
 - name: Configure the proxy to the OpenSearch cluster
   ansible.builtin.template:
     src: opensearch-proxy.conf.j2

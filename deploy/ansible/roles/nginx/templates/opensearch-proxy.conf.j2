@@ -6,5 +6,6 @@ proxy_set_header Authorization "Basic {{ (api_opensearch.user ~ ':' ~ api_opense
 proxy_ssl_server_name on;
 proxy_ssl_name {{ api_opensearch.host }};
 proxy_ssl_verify on;
+# Let's Encrypt's chain has two intermediates below ISRG Root X1.
 proxy_ssl_verify_depth 2;
-proxy_ssl_trusted_certificate {{ nginx_opensearch_ca_certificate }};
+proxy_ssl_trusted_certificate {{ nginx_opensearch_trusted_certificates }};

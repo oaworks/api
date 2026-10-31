@@ -20,11 +20,10 @@ resource "local_sensitive_file" "inventory" {
               index_password = random_password.worker_index[0].result
             } : null
             api_opensearch = {
-              host           = digitalocean_database_cluster.opensearch.host
-              port           = digitalocean_database_cluster.opensearch.port
-              user           = digitalocean_database_cluster.opensearch.user
-              password       = digitalocean_database_cluster.opensearch.password
-              ca_certificate = data.digitalocean_database_ca.opensearch.certificate
+              host     = digitalocean_database_cluster.opensearch.host
+              port     = digitalocean_database_cluster.opensearch.port
+              user     = digitalocean_database_cluster.opensearch.user
+              password = digitalocean_database_cluster.opensearch.password
             }
           } : name => value if value != null
         }
