@@ -63,7 +63,7 @@ variable "opensearch_node_count" {
 }
 
 variable "opensearch_trusted_sources" {
-  description = "IPv4 addresses or CIDR ranges allowed to reach OpenSearch, alongside the Droplet. Empty leaves the cluster reachable from anywhere."
+  description = "IPv4 addresses or CIDR ranges also allowed to reach the OpenSearch cluster directly, besides the Droplet."
   type        = list(string)
   default     = []
 }

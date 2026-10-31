@@ -55,7 +55,7 @@ domain        = "example.com"   # the domain the API runs under
 # disk_multiplier            = "3x"           # 1x, 3x or 6x, for 16 GB or more
 # cloudflare_zone_id         = "…"            # the zone that holds the hostnames
 # hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
-# opensearch_trusted_sources = ["203.0.113.7"]  # empty: reachable from anywhere
+# opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
 ```
 
@@ -168,7 +168,7 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 
 `api` (`api.<domain>`) is the Cloudflare Worker's name, which `deploy/` doesn't set up yet.
 
-nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour.
+nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate against DigitalOcean's CA, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 

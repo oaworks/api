@@ -89,8 +89,8 @@ data "digitalocean_database_ca" "opensearch" {
   cluster_id = digitalocean_database_cluster.opensearch.id
 }
 
+# Everyone else reaches the cluster through nginx, at idx.<domain>.
 resource "digitalocean_database_firewall" "opensearch" {
-  count      = length(var.opensearch_trusted_sources) > 0 ? 1 : 0
   cluster_id = digitalocean_database_cluster.opensearch.id
 
   rule {
