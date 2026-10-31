@@ -32,7 +32,8 @@ jobs:
 
   ansible:
     name: Ansible tests on the CI runner
-    runs-on: ubuntu-26.04
+    # Droplets run Ubuntu 22.04, as production does.
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: deploy/ansible
@@ -40,6 +41,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+
+      # ansible-core 2.21 needs Python 3.12 or later, and Ubuntu 22.04 has 3.10. Hosts keep their own.
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
 
       - name: Install Ansible
         run: |

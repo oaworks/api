@@ -327,7 +327,7 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/`. It creates nothing outside its runner:
 - It checks OpenTofu's formatting and validates the configuration.
 - It lints the playbooks and runs the 1Password filters' tests.
-- It configures an `ubuntu-26.04` runner as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
+- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
 - It writes the `dev` settings files with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and checks them.
 - It runs `site.yml` a second time and requires `changed=0`.
 - It runs `verify.yml`.
