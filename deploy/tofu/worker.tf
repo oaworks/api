@@ -16,8 +16,9 @@ resource "cloudflare_workers_script" "api" {
   count       = local.worker ? 1 : 0
   account_id  = var.cloudflare_account_id
   script_name = local.worker_name
-  body_part   = "worker.js"
-  content     = "addEventListener('fetch', event => event.respondWith(new Response('The API is not deployed yet.', { status: 503 })))"
+  # The provider reads any other name back as script, and fails the apply.
+  body_part = "script"
+  content   = "addEventListener('fetch', event => event.respondWith(new Response('The API is not deployed yet.', { status: 503 })))"
 
   # The API's kv setting names the binding: Paradigm, in production's live settings.
   bindings = [{
