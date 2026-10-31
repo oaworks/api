@@ -221,7 +221,7 @@ jobs:
 
       - name: Deploy the fix
         run: |
-          git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org revert -q --no-edit HEAD
+          git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org revert --no-edit HEAD > /dev/null
           git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
           ansible-playbook -i inventory.runner.yml site.yml
           ansible-playbook -i inventory.runner.yml verify.yml
