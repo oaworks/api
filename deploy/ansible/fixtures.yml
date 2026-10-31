@@ -6,7 +6,7 @@
   hosts: all
   become: true
   pre_tasks:
-    - name: Refuse to load fixtures on a protected host
+    - name: Refuse to load fixtures unless the host allows destructive playbooks
       ansible.builtin.import_role:
         name: protection
       tags: [always]

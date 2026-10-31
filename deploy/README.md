@@ -198,20 +198,20 @@ With `api_schedules: true`, each release gets the copy for `api_env`, and the se
 
 A scheduled job that the code doesn't define stops the server starting, so before building, each run checks that the commit defines every job, and names any that it doesn't. `oaworks/api` removed `P.report.emails` in 9fee372, which both copies still schedule, as production's do. So with `api_schedules: true`, a commit from 9fee372 on doesn't deploy until the copies are updated.
 
-## Protected hosts
+## Destructive playbooks
 
-Playbooks that could change or delete an API's data refuse to run on a host that has the file `/etc/oaworks/protected`. `fixtures.yml` is the only one so far.
+Playbooks that could change or delete an API's data only run on a host that has the file `/etc/oaworks/allow-destructive-playbooks`. `fixtures.yml` is the only one so far.
 
-Every Droplet has the file from the start: cloud-init writes it when OpenTofu creates the Droplet. Local VMs don't. No playbook writes or removes it, and no setting turns the check off. It guards against mistakes: anyone who can use `sudo` on the host can still delete the file.
+No host has the file to start with, so a playbook pointed at the wrong host, such as production, refuses to run there. No playbook writes or removes the file, and no setting turns the check off. It guards against mistakes: anyone who can use `sudo` on the host can still create the file.
 
-To allow risky playbooks on a host, delete the file. To protect a host again, put it back:
+To allow destructive playbooks on a host whose data you can lose, such as a local VM, create the file once. To stop them again, delete it:
 
 ```bash
-ssh oaw@<droplet> sudo rm /etc/oaworks/protected
-ssh oaw@<host> sudo install -D -m 0644 /dev/null /etc/oaworks/protected
+ssh oaw@<host> sudo install -D -m 0644 /dev/null /etc/oaworks/allow-destructive-playbooks
+ssh oaw@<host> sudo rm /etc/oaworks/allow-destructive-playbooks
 ```
 
-A new risky playbook imports the `protection` role before its other tasks, with `tags: [always]`, as `fixtures.yml` does.
+A new destructive playbook imports the `protection` role before its other tasks, with `tags: [always]`, as `fixtures.yml` does.
 
 ## The API's settings and secrets
 
@@ -290,6 +290,8 @@ The files don't include `secrets/construct.json`, since every build would then d
 
 Fixtures are JSON Lines dumps of the API's indexes, about 2 GB in total, which give a development API realistic data. They contain encrypted emails and organisations' data, so keep them on machines you trust.
 
+`fixtures.yml` can overwrite the API's data, so it only runs on a host that allows destructive playbooks (see "Destructive playbooks").
+
 ```bash
 ansible-playbook -i inventory.local.yml fixtures.yml --tags get    # download into ~/api/fixtures
 ansible-playbook -i inventory.local.yml fixtures.yml --tags load   # load them into the API's index
@@ -299,7 +301,6 @@ ansible-playbook -i inventory.local.yml fixtures.yml               # both
 `get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`, where production's dumps are, whatever `api_domain` is). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
 
 `load` puts every file in `~/api/fixtures` into the index of the same name. It needs:
-- A host that isn't protected (see "Protected hosts").
 - A local host, whose pm2 restarts the API when it's rebuilt (`api_watch`).
 - The API in development mode.
 - The API configured with an index. **It loads into whatever index the API is configured with.**

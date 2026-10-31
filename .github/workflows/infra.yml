@@ -230,15 +230,22 @@ jobs:
           ansible-playbook -i inventory.runner.yml site.yml | tee after-deploy.log
           grep -Eq 'runner +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0' after-deploy.log
 
-      - name: Refuse fixtures.yml on a protected host
+      - name: Run fixtures.yml only on a host that allows destructive playbooks
         run: |
           refused() {
             if ansible-playbook -i inventory.runner.yml fixtures.yml "$@" > refused.log; then
-              echo "fixtures.yml ran on a protected host"; exit 1
+              echo "fixtures.yml ran on a host that doesn't allow destructive playbooks"; exit 1
             fi
-            grep -q 'is protected by the file /etc/oaworks/protected' refused.log || { cat refused.log; exit 1; }
+            grep -q 'only runs on hosts that have the file /etc/oaworks/allow-destructive-playbooks' refused.log || { cat refused.log; exit 1; }
           }
-          sudo install -D -m 0644 /dev/null /etc/oaworks/protected
           refused
           refused --tags load
-          grep -q 'sudo rm /etc/oaworks/protected' refused.log
+          refused --check
+          grep -q 'sudo install -D -m 0644 /dev/null /etc/oaworks/allow-destructive-playbooks' refused.log
+          # Allowed, it goes on to download fixtures, and finds none at an address nothing listens on.
+          sudo install -D -m 0644 /dev/null /etc/oaworks/allow-destructive-playbooks
+          if ansible-playbook -i inventory.runner.yml fixtures.yml --tags get -e fixtures_url=http://127.0.0.1:9 > allowed.log; then
+            echo "fixtures.yml found fixtures where there are none"; exit 1
+          fi
+          grep -q 'There are no fixtures at http://127.0.0.1:9/fixtures' allowed.log || { cat allowed.log; exit 1; }
+          sudo rm /etc/oaworks/allow-destructive-playbooks

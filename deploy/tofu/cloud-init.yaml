@@ -7,10 +7,3 @@ users:
     ssh_authorized_keys: ${jsonencode(ssh_public_keys)}
 packages:
   - python3
-# Every Droplet starts protected. deploy/ansible/roles/protection checks for this file.
-write_files:
-  - path: /etc/oaworks/protected
-    permissions: "0644"
-    content: |
-      Ansible's risky playbooks, such as fixtures.yml, refuse to run on this host while this file exists,
-      because they could change or delete the API's data. To allow them, delete this file.
