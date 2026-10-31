@@ -50,10 +50,11 @@ Make one item in the vault for the instance, of any category, with a field for e
 | `doaj`, `google`, `oadoi` and `openalex` | `apikey` |
 | `server` | `crossref` |
 | `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
+| `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
 
 A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`, but not `nolog` or `crossref`.
 
-The vault also needs a Secure Note titled `nginx.htpasswd`, whose notes are an htpasswd file: one line for each login to OpenSearch at `idx.example.com`. `htpasswd -nB <name>`, from Apache's tools, makes a line. To keep production's logins, copy its `/etc/nginx/htpasswd`.
+Ansible hashes the logins' passwords into nginx's htpasswd file. Production's logins are kept only as hashes, so the instance that replaces it needs a new password for each.
 
 ### 2. Create the Droplet, OpenSearch and DNS
 

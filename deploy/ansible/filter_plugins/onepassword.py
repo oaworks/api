@@ -1,9 +1,10 @@
-"""Read the values of 1Password secret references, op://<vault>/<item>/[<section>/]<field>."""
+"""Read the values of 1Password secret references, op://<vault>/<item>/[<section>/]<field>, and sections' fields."""
 
 import json
 import re
 
 REFERENCE = re.compile(r'op://([^/]+)/([^/]+)/(?:([^/]+)/)?([^/]+)')
+SECTION = re.compile(r'op://([^/]+)/([^/]+)/([^/]+)')
 
 
 def _strings(value):
@@ -51,12 +52,18 @@ def _in_section(field, section):
     return _named(field_section, section, 'label', 'id')
 
 
+def _item(items, name):
+    matches = [item for item in items if _named(item, name, 'title', 'id')]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _fields(item, section):
+    return [field for field in (item or {}).get('fields') or [] if _in_section(field, section)]
+
+
 def _value(items, reference):
     vault, item_name, section, field_name = REFERENCE.fullmatch(reference).groups()
-    matches = [item for item in items.get(vault, []) if _named(item, item_name, 'title', 'id')]
-    if len(matches) != 1:
-        return None
-    fields = [field for field in matches[0].get('fields') or [] if _in_section(field, section)]
+    fields = _fields(_item(items.get(vault, []), item_name), section)
     for key in ('label', 'id'):
         named = [field for field in fields if _named(field, field_name, key)]
         if named:
@@ -90,9 +97,27 @@ def onepassword_resolve(data, vaults):
     return resolved
 
 
+def onepassword_section(vaults, reference):
+    """Read the fields of a section, op://<vault>/<item>/<section>, as {label: value}.
+
+    vaults is as for onepassword_resolve. It's empty if 1Password has no single such item, or it has no such section.
+    """
+    match = SECTION.fullmatch(reference)
+    if not match:
+        raise ValueError(reference + " isn't a reference to a section, op://<vault>/<item>/<section>")
+    vault, item_name, section = match.groups()
+    fields = _fields(_item(_items(vaults.get(vault, '')), item_name), section)
+    labels = [field.get('label', '') for field in fields]
+    twice = sorted({label for label in labels if labels.count(label) > 1})
+    if twice:
+        raise ValueError(reference + ' has more than one field labelled ' + ', '.join(twice))
+    return {field.get('label', ''): field.get('value') for field in fields}
+
+
 class FilterModule:
     def filters(self):
         return {
             'onepassword_references': onepassword_references,
             'onepassword_resolve': onepassword_resolve,
+            'onepassword_section': onepassword_section,
         }

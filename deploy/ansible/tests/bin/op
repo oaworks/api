@@ -41,12 +41,5 @@ elif args[:3] == ['item', 'get', '-'] and '--reveal' in args:
     for listed in json.load(sys.stdin):
         item = {'id': listed['id'], 'title': listed['title'], 'category': 'SERVER', 'fields': list(fields(items[listed['title']]))}
         print(json.dumps(item, indent=2))
-elif args[:1] == ['read'] and len(args) == 2:
-    vault, title, *path = args[1].removeprefix('op://').split('/')
-    section, label = path if len(path) == 2 else ('', path[0])
-    value = items.get(title, {}).get(section, {}).get(label) if vault == VAULT else None
-    if value is None:
-        fail('could not read secret \'' + args[1] + '\'')
-    print(value)
 else:
     fail('unexpected arguments: ' + ' '.join(args))

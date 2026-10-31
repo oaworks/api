@@ -48,49 +48,70 @@
   diff: false
   notify: Reload nginx
 
-# op runs here, so the host needs no access to 1Password.
-- name: Read the logins for OpenSearch
-  ansible.builtin.command:
-    argv: [op, read, "{{ nginx_index_logins }}"]
-  delegate_to: localhost
-  become: false
-  check_mode: false
-  changed_when: false
-  failed_when: false
-  no_log: true
-  register: nginx_index_logins_read
+- name: Read the logins for OpenSearch from 1Password
+  ansible.builtin.include_role:
+    name: onepassword
+  vars:
+    onepassword_vault_names: ["{{ nginx_index_logins | regex_replace('^op://([^/]+)/.*$', '\\1') }}"]
 
-- name: Check that 1Password has the logins for OpenSearch
+- name: Keep the logins for OpenSearch
+  ansible.builtin.set_fact:
+    nginx_index_passwords: "{{ onepassword_vaults | onepassword_section(nginx_index_logins) }}"
+  no_log: true
+
+- name: Check that 1Password has logins for OpenSearch
   ansible.builtin.assert:
-    that: nginx_index_logins_read.rc == 0
+    that: nginx_index_passwords | length > 0
     fail_msg: >-
-      Couldn't read {{ nginx_index_logins }}: {{ nginx_index_logins_read.stderr | trim }}.
-      nginx needs a Secure Note titled nginx.htpasswd in that vault, whose notes are an htpasswd file
-      with the logins for {{ api_hostnames.index }}.
+      1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
+      with a field for each login: the field's label is the username, and its value the password.
     quiet: true
 
-# The salt comes from the password, so that the line, and the file, stay the same from run to run.
-- name: Hash the Worker's login for OpenSearch
+- name: Check the usernames and passwords for OpenSearch
+  vars:
+    nginx_index_usernames: "{{ nginx_index_passwords | list }}"
+    nginx_index_invalid: "{{ nginx_index_usernames | reject('match', '^[^:\\s]+$') | list }}"
+    nginx_index_empty: "{{ nginx_index_passwords | dict2items | rejectattr('value') | map(attribute='key') | list }}"
+    nginx_index_workers: "{{ nginx_index_usernames | select('equalto', api_worker_index_user) | list }}"
+  ansible.builtin.assert:
+    that:
+      - nginx_index_invalid | length == 0
+      - nginx_index_empty | length == 0
+      - nginx_index_workers | length == 0
+    fail_msg: >-
+      {{ ("Usernames can't contain colons or spaces: " ~ nginx_index_invalid | join(', ') ~ '.') if nginx_index_invalid else '' }}
+      {{ ('These logins have no password: ' ~ nginx_index_empty | join(', ') ~ '.') if nginx_index_empty else '' }}
+      {{ (api_worker_index_user ~ " is the Worker's login, which OpenTofu makes, so use another username.")
+         if nginx_index_workers else '' }}
+      Each field in {{ nginx_index_logins }} is a login to {{ api_hostnames.index }}.
+    quiet: true
+
+# The salt is in the file for anyone who can read it, so it comes from the hostname and username, not the password.
+# It stays the same from run to run, so the file does too.
+- name: Hash the logins for OpenSearch
   ansible.builtin.command:
-    argv: [openssl, passwd, -6, -salt, "{{ (api_worker.index_password | hash('sha256'))[:16] }}", -stdin]
-    stdin: "{{ api_worker.index_password }}"
-  when: api_worker is defined
+    argv: [openssl, passwd, -6, -salt, "{{ ((api_hostnames.index ~ ':' ~ item.key) | hash('sha256'))[:16] }}", -stdin]
+    stdin: "{{ item.value }}"
+  loop: >-
+    {{ nginx_index_passwords
+       | combine({api_worker_index_user: api_worker.index_password} if api_worker is defined else {})
+       | dict2items | sort(attribute='key') }}
   changed_when: false
   check_mode: false
   no_log: true
-  register: nginx_worker_login
+  register: nginx_index_hashes
 
 - name: Install the logins for OpenSearch
   ansible.builtin.copy:
     dest: "{{ nginx_index_htpasswd }}"
-    content: "{{ nginx_index_logins_lines | join('\n') }}\n"
+    content: "{{ nginx_index_lines | join('\n') }}\n"
     owner: root
     group: www-data
     mode: "0640"
   vars:
-    nginx_index_logins_lines: >-
-      {{ [nginx_index_logins_read.stdout | trim]
-         + ([api_worker_index_user ~ ':' ~ nginx_worker_login.stdout] if api_worker is defined else []) }}
+    nginx_index_lines: >-
+      {{ nginx_index_hashes.results | map(attribute='item.key')
+         | zip(nginx_index_hashes.results | map(attribute='stdout')) | map('join', ':') | list }}
   no_log: true
   diff: false
   notify: Reload nginx

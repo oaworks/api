@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'filter_plugins'))
 
-from onepassword import onepassword_references, onepassword_resolve  # noqa: E402
+from onepassword import onepassword_references, onepassword_resolve, onepassword_section  # noqa: E402
 
 
 def item(title, *fields, id=None):
@@ -117,6 +117,42 @@ class OnepasswordResolveTest(unittest.TestCase):
         data = {'mail': {'apikey': 'op://Backend Secrets/mail.apikey/credential'}}
         self.resolve(data)
         self.assertEqual(data, {'mail': {'apikey': 'op://Backend Secrets/mail.apikey/credential'}})
+
+
+
+class OnepasswordSectionTest(unittest.TestCase):
+    VAULTS = {'V': output(
+        item(
+            'instance',
+            {'id': 'f1', 'label': 'root_email', 'value': 'root@example.org'},
+            {'id': 'f2', 'label': 'ci', 'section': {'id': 's1', 'label': 'nginx.htpasswd'}, 'value': 'one'},
+            {'id': 'f3', 'label': 'ci2', 'section': {'id': 's1', 'label': 'nginx.htpasswd'}, 'value': ''},
+            {'id': 'f4', 'label': 'salt', 'section': {'id': 's2', 'label': 'encrypt'}, 'value': 's'},
+        ),
+        item(
+            'twice',
+            {'label': 'ci', 'section': {'id': 's1', 'label': 'logins'}, 'value': 'one'},
+            {'label': 'ci', 'section': {'id': 's1', 'label': 'logins'}, 'value': 'two'},
+        ),
+    )}
+
+    def test_reads_a_sections_fields_by_label(self):
+        self.assertEqual(onepassword_section(self.VAULTS, 'op://V/instance/nginx.htpasswd'), {'ci': 'one', 'ci2': ''})
+        self.assertEqual(onepassword_section(self.VAULTS, 'op://V/INSTANCE/s1'), {'ci': 'one', 'ci2': ''})
+
+    def test_is_empty_without_the_item_or_the_section(self):
+        self.assertEqual(onepassword_section(self.VAULTS, 'op://V/missing/nginx.htpasswd'), {})
+        self.assertEqual(onepassword_section(self.VAULTS, 'op://V/instance/missing'), {})
+        self.assertEqual(onepassword_section(self.VAULTS, 'op://Unread/instance/nginx.htpasswd'), {})
+
+    def test_refuses_two_fields_with_one_label(self):
+        with self.assertRaisesRegex(ValueError, 'more than one field labelled ci$'):
+            onepassword_section(self.VAULTS, 'op://V/twice/logins')
+
+    def test_refuses_a_reference_that_isnt_to_a_section(self):
+        for reference in ['op://V/instance', 'op://V/instance/nginx.htpasswd/ci']:
+            with self.assertRaises(ValueError, msg=reference):
+                onepassword_section(self.VAULTS, reference)
 
 
 if __name__ == '__main__':

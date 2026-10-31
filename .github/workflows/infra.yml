@@ -170,6 +170,11 @@ jobs:
           test "$(idx -o /dev/null -w '%{http_code}')" = 401
           test "$(idx -o /dev/null -w '%{http_code}' -u ci:wrong-password)" = 401
           idx -f -u ci:test-index-password | jq -e --arg login "$login" '.received.authorization == $login'
+          idx -f -u ci2:test-index-password-2 > /dev/null
+          test "$(idx -o /dev/null -w '%{http_code}' -u ci2:test-index-password)" = 401
+          test "$(sudo cut -d: -f1 /etc/nginx/htpasswd | paste -sd,)" = ci,ci2,worker
+          sudo awk -F: '$2 !~ /^\$6\$/ { exit 1 }' /etc/nginx/htpasswd
+          if sudo grep -E 'test-index-password|ci-worker-password' /etc/nginx/htpasswd; then exit 1; fi
 
       - name: Check that the Worker was deployed with the release
         run: |

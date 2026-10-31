@@ -167,7 +167,7 @@ On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever 
 On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
 - **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
-- **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password Secure Note `nginx.htpasswd` (`nginx_index_logins`), as production's `idx.oa.works` does. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
+- **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password item's `nginx.htpasswd` section (`nginx_index_logins`), as production's `idx.oa.works` does. Each field there is a login: its label is the username, and its value the password. Ansible hashes them into `/etc/nginx/htpasswd`, salted by `idx.<domain>` and the username, so the file only changes when a login does. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
 
 `api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
 
@@ -283,7 +283,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
-| `nginx_index_logins` | `op://<vault>/nginx.htpasswd/notesPlain` | The 1Password reference to an htpasswd file with the logins for `idx.<domain>`. |
+| `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the cluster's address up with, as it changes. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
