@@ -3,9 +3,9 @@ import pathlib
 import sys
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'roles' / 'api' / 'filter_plugins'))
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'filter_plugins'))
 
-from onepassword_references import onepassword_references, onepassword_resolve  # noqa: E402
+from onepassword import onepassword_references, onepassword_resolve  # noqa: E402
 
 
 def item(title, *fields, id=None):
