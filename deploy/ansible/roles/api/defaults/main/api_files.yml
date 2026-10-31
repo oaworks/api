@@ -6,7 +6,7 @@ api_files:
   worker/secrets/settings.json:
     name: Paradigm_b
     index:
-      url: "{{ index_url }}"
+      url: "{{ api_worker_index_url }}"
     alias:
       src_openalex_works: "22022026"
       logs: "28112025"

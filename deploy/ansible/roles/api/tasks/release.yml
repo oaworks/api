@@ -161,6 +161,10 @@
           {{ ('The API is back on ' ~ api_dir_before.stat.lnk_source ~ '.')
              if api_switched is changed and api_dir_before.stat.islnk | default(false) else '' }}
 
+- name: Deploy the release's Worker
+  ansible.builtin.include_tasks: worker.yml
+  when: api_worker is defined and api_env != ''
+
 - name: Find the releases
   ansible.builtin.find:
     paths: "{{ api_home }}/releases"

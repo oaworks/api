@@ -6,7 +6,7 @@ OpenTofu (`tofu/`) creates the cloud resources:
 
 Ansible (`ansible/`) configures the software on a host, which is either that Droplet or a local VM. It also runs tasks against a host: loading fixtures and running the API's tests.
 
-The Cloudflare Worker is still deployed with `npm run build` / `construct.coffee`.
+With a Cloudflare account, OpenTofu also sets up the Worker at `api.<domain>`, and Ansible deploys it with each release (see "The Worker").
 
 ## Tools
 
@@ -182,6 +182,14 @@ domain    = "dev.example.net"
 hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net", index = "idx-dev.example.net" }
 ```
 
+## The Worker
+
+When OpenTofu has set up a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the 1Password item `construct.api_token` (`api_worker_token`). It must be able to edit the account's Workers scripts.
+
+`construct.coffee` reports Cloudflare's refusals but exits successfully, so the run checks what it printed. Then it checks that Cloudflare lists the key-value store and every secret among the Worker's bindings. If either check fails, so does the run, and the next run tries again. `~oaw/.worker-release` records the release the Worker runs: a run with nothing new doesn't deploy it, and switching back to an earlier release deploys that release's Worker.
+
+The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://localhost:9200`, as in production.
+
 ## Protected hosts
 
 Playbooks that could change or delete an API's data refuse to run on a host that has the file `/etc/oaworks/protected`. `fixtures.yml` is the only one so far.
@@ -211,7 +219,7 @@ api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain se
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
 1. Reads the items in each vault that the files name, with `op` on the machine running Ansible. Hosts need no access to 1Password.
 2. Fails, listing them, if any reference has no value.
-3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over them, so the API always uses this host's index. It rebuilds the API if they changed.
+3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
 
 The vault needs an API Credential item for each `op://` value in `api_files.yml`. Each is named after the file and key it fills, such as `mail.apikey`, or `dev.server.kv` for a value that only one environment uses. As well as the secrets, the vault holds the values that would give access or name someone if published here: the Google Sheet IDs, `root` and `nolog`.
 
@@ -222,7 +230,7 @@ Change any value with `api_files_overrides`. **With `api_domain` left as `oa.wor
 - Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
 - Both environments send log emails to OA.Works' addresses.
 
-Under another domain, there's no key-value store until its Worker serves `api`. For example:
+Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (no `cloudflare_account_id`), turn it off:
 
 ```yaml
 api_files_overrides:
@@ -230,7 +238,7 @@ api_files_overrides:
     kv: false   # no key-value store
 ```
 
-The files don't include `secrets/construct.json`, since every build would then deploy the Worker to the Cloudflare account it names. Local hosts write settings only with `api_write_settings: true`.
+The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`.
 
 ## Re-running and variables
 
@@ -255,6 +263,8 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
+| `api_worker_token` | `op://<vault>/construct.api_token/credential` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
+| `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
@@ -311,7 +321,7 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 
 ## Not covered yet
 
-- The schedules in `api_config`, and the Cloudflare Worker.
+- The schedules in `api_config`.
 - `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
 - Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

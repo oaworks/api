@@ -1,0 +1,121 @@
+---
+# Uploads the running release's Worker and its secrets to Cloudflare, as production's build does, once the
+# release answers. construct.coffee keeps the system token that the release's server was built with.
+- name: Find which release the Worker runs
+  ansible.builtin.slurp:
+    path: "{{ api_home }}/.worker-release"
+  register: api_worker_release
+  failed_when: false
+
+- name: Deploy the Worker
+  when: (api_worker_release.content | default('') | b64decode | trim) != api_release
+  vars:
+    api_worker_secrets: >-
+      {{ api_settings_resolved | default({}) | dict2items | map(attribute='key') | select('match', '^worker/secrets/[^/]+\.json$')
+         | map('regex_replace', '^worker/secrets/([^.]+)\.json$', '\1') | map('upper') | map('regex_replace', '^', 'SECRETS_') | list }}
+    api_worker_api: https://api.cloudflare.com/client/v4/accounts/{{ api_worker.account_id }}/workers/scripts/{{ api_worker.name }}
+  block:
+    # op runs here, so the host needs no access to 1Password.
+    - name: Read the token for deploying the Worker
+      ansible.builtin.command:
+        argv: [op, read, "{{ api_worker_token }}"]
+      delegate_to: localhost
+      become: false
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      no_log: true
+      register: api_worker_token_read
+
+    - name: Check that 1Password has the token for deploying the Worker
+      ansible.builtin.assert:
+        that: api_worker_token_read.rc == 0
+        fail_msg: >-
+          Couldn't read {{ api_worker_token }}: {{ api_worker_token_read.stderr | trim }}.
+          Deploying the Worker needs a Cloudflare API token that can edit the account's Workers scripts.
+        quiet: true
+
+    - name: Upload the Worker and its secrets
+      block:
+        - name: Create the release's folder for construct.coffee's settings
+          ansible.builtin.file:
+            path: "{{ api_release }}/secrets"
+            state: directory
+            owner: "{{ api_user }}"
+            group: "{{ api_user }}"
+            mode: "0700"
+
+        - name: Tell construct.coffee where to deploy the Worker
+          ansible.builtin.copy:
+            dest: "{{ api_release }}/secrets/construct.json"
+            content: >-
+              {{ [{'NAME': api_hostnames.api, 'ACCOUNT_ID': api_worker.account_id, 'SCRIPT_ID': api_worker.name,
+                   'API_TOKEN': api_worker_token_read.stdout | trim}] | to_json }}
+            owner: "{{ api_user }}"
+            group: "{{ api_user }}"
+            mode: "0600"
+          no_log: true
+
+        # construct.coffee prints the system token.
+        - name: Run construct.coffee deploy worker secrets
+          ansible.builtin.command:
+            cmd: node_modules/.bin/coffee construct.coffee deploy worker secrets
+            chdir: "{{ api_release }}"
+          environment: "{{ api_worker_environment }}"
+          become: true
+          become_user: "{{ api_user }}"
+          register: api_worker_deploy
+          changed_when: true
+          no_log: true
+      always:
+        - name: Remove construct.coffee's settings
+          ansible.builtin.file:
+            path: "{{ api_release }}/secrets/construct.json"
+            state: absent
+
+    # construct.coffee prints "true <Worker> <name> <secret>" for each upload Cloudflare accepts, and
+    # exits successfully even when it doesn't.
+    - name: Check that Cloudflare accepted the Worker and each of its secrets
+      vars:
+        api_worker_output: "{{ api_worker_deploy.stdout_lines | default([]) | reject('search', 'system token') | list }}"
+        api_worker_accepted: "{{ api_worker_output | select('match', '^true ' ~ api_worker.name ~ ' ') | list }}"
+        api_worker_refused: "{{ api_worker_output | select('match', '^(ERROR|false|SYNC PUT ERROR)') | list }}"
+      ansible.builtin.assert:
+        that:
+          - api_worker_deploy.rc | default(1) == 0
+          - api_worker_accepted | length == api_worker_secrets | length + 1
+          - api_worker_refused | length == 0
+        fail_msg: >-
+          Cloudflare didn't accept every upload. construct.coffee printed:
+          {{ (api_worker_refused or api_worker_output) | unique | join(' | ') }}
+        quiet: true
+
+    - name: Read the Worker's bindings from Cloudflare
+      ansible.builtin.uri:
+        url: "{{ api_worker_api }}/settings"
+        headers:
+          Authorization: Bearer {{ api_worker_token_read.stdout | trim }}
+        return_content: true
+      no_log: true
+      register: api_worker_settings
+
+    - name: Check that the Worker has its key-value store and secrets
+      vars:
+        api_worker_bindings: "{{ api_worker_settings.json.result.bindings }}"
+      ansible.builtin.assert:
+        that:
+          - "'Paradigm' in (api_worker_bindings | selectattr('type', 'equalto', 'kv_namespace') | map(attribute='name'))"
+          - api_worker_secrets | difference(api_worker_bindings | selectattr('type', 'equalto', 'secret_text') | map(attribute='name')) | length == 0
+        fail_msg: >-
+          After the upload, Cloudflare lists these bindings for {{ api_worker.name }}:
+          {{ api_worker_bindings | map(attribute='name') | join(', ') or 'none' }}. It needs a key-value store bound as Paradigm,
+          and the secrets {{ api_worker_secrets | join(', ') }}.
+        quiet: true
+
+    - name: Record which release the Worker runs
+      ansible.builtin.copy:
+        dest: "{{ api_home }}/.worker-release"
+        content: "{{ api_release }}\n"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"

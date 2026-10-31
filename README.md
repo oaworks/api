@@ -48,6 +48,8 @@ grep -o '}}/[^/]*/credential' deploy/ansible/roles/api/defaults/main/api_files.y
 
 The vault also needs a Secure Note titled `nginx.htpasswd`, whose notes are an htpasswd file: one line for each login to OpenSearch at `idx.example.com`. `htpasswd -nB <name>`, from Apache's tools, makes a line. To keep production's logins, copy its `/etc/nginx/htpasswd`.
 
+To deploy the Worker, it needs an API Credential item titled `construct.api_token`, holding a Cloudflare API token that can edit the account's Workers scripts.
+
 ### 2. Create the Droplet, OpenSearch and DNS
 
 ```bash
@@ -85,9 +87,6 @@ Put these in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores:
 ```yaml
 api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
-api_files_overrides:
-  server/secrets/server.json:
-    kv: false   # no key-value store, until the Worker serves api.example.com/kv
 ```
 
 To deploy from a fork or a private repository, set `api_repo`, `api_ref` and `api_repo_key` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
@@ -101,19 +100,19 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml verify.yml
 ```
 
-nginx then serves the API:
+nginx then serves the API. Once it answers, Ansible deploys the same release to the Worker:
 
 ```bash
 curl https://bg.api.example.com/status
+curl https://api.example.com/status
 ```
 
 ### 5. Deploy new versions
 
-Push to `api_ref`, then run `site.yml` again. It builds the new commit beside the running one, then switches to it with no downtime. A run with nothing new changes nothing.
+Push to `api_ref`, then run `site.yml` again. It builds the new commit beside the running one, then switches to it with no downtime, and deploys its Worker. A run with nothing new changes nothing.
 
 ### Not automated yet
 
-- **The Cloudflare Worker for `api.example.com`,** which `npm run build` deploys from `secrets/construct.json`.
 - **Loading data,** because `fixtures.yml` only loads into local VMs so far, and scheduled jobs.
 
 To deploy from another machine, see "Running from another machine" in [deploy/README.md](deploy/README.md).

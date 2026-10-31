@@ -7,7 +7,7 @@ api_clone: true
 # Move the checkout to the tip of api_ref on every run. Git refuses, failing the run, if it has local changes.
 api_update: true
 api_write_settings: true
-# Written last into worker/secrets/settings.json, and into server/secrets/server.json, which overrides it on the server.
+# Written last into server/secrets/server.json, or into worker/secrets/settings.json if there's no server.json.
 api_settings:
   index:
     url: "{{ index_url }}"
@@ -17,6 +17,14 @@ api_env: ""
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
+# Where the Worker finds OpenSearch: idx.<domain> with its own login, when OpenTofu sets up a Worker.
+api_worker_index_url: >-
+  {{ ('https://' ~ api_worker_index_user ~ ':' ~ api_worker.index_password ~ '@' ~ api_hostnames.index)
+     if api_worker is defined else index_url }}
+# The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts.
+api_worker_token: "op://{{ api_onepassword_vault }}/construct.api_token/credential"
+# Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
+api_worker_environment: {}
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.

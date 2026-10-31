@@ -6,16 +6,17 @@
     fail_msg: api_env is {{ api_env }}, but must be dev, live or empty.
     quiet: true
 
-# api_settings comes last, so the API always uses this host's index.
+# api_settings comes last, so the server always uses this host's index. The Worker's settings.json keeps
+# its own, as in production.
 - name: Choose the settings files
   vars:
     api_env_files: "{{ (api_files | combine(api_files_live if api_env == 'live' else {}, recursive=True)) if api_env else {} }}"
+    api_settings_file: "{{ 'server/secrets/server.json' if 'server/secrets/server.json' in api_env_files else 'worker/secrets/settings.json' }}"
   ansible.builtin.set_fact:
     api_settings_files: >-
       {{ api_env_files
          | combine(api_files_overrides, recursive=True)
-         | combine({'worker/secrets/settings.json': api_settings}, recursive=True)
-         | combine({'server/secrets/server.json': api_settings} if 'server/secrets/server.json' in api_env_files else {}, recursive=True) }}
+         | combine({api_settings_file: api_settings}, recursive=True) }}
 
 # op runs here, so the host needs no access to 1Password.
 - name: Read the secrets from 1Password
