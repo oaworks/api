@@ -149,6 +149,7 @@
       ansible.builtin.command: sysctl -n vm.max_map_count
       register: opensearch_max_map_count
       changed_when: false
+      check_mode: false
 
     - name: Raise vm.max_map_count
       ansible.posix.sysctl:

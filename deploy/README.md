@@ -162,6 +162,20 @@ Data that must outlive a release, such as imports and Europe PMC's full texts, g
 
 On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever it's rebuilt.
 
+### Checking what a run would change
+
+Check mode reports what each task would change, and changes nothing on the host. `--diff` also shows the changes in files, except those that hold secrets:
+
+```bash
+ansible-playbook -i inventory.yml site.yml --check --diff
+```
+
+It still reads 1Password, and git's and pm2's state on the host. On a Droplet:
+- **A new commit at `api_ref`, or changed settings:** check mode can't build the release, so it reports it as one change, "Would build `<release>` from commit `<commit>`, switch to it, deploy its Worker, and remove old releases", and stops checking the api role. It doesn't show what the release would change in pm2 or Cloudflare, or check its scheduled jobs.
+- **A release that's already built,** as when rolling back: it shows the switch and "Would deploy `<release>`'s Worker", but not pm2's reload.
+
+A host that `site.yml` hasn't configured yet may fail in check mode, which can't install what later tasks need. CI checks check mode on Droplet-style releases, not on local VMs' checkouts.
+
 ## Serving the API
 
 On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:

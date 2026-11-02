@@ -7,8 +7,19 @@
   register: api_worker_release
   failed_when: false
 
+# Check mode can't run construct.coffee, so it reports the deploy instead.
+- name: Report that a run would deploy the Worker
+  when:
+    - ansible_check_mode
+    - (api_worker_release.content | default('') | b64decode | trim) != api_release
+  ansible.builtin.debug:
+    msg: Would deploy {{ api_release | basename }}'s Worker and secrets to {{ api_worker.name }}.
+  changed_when: true
+
 - name: Deploy the Worker
-  when: (api_worker_release.content | default('') | b64decode | trim) != api_release
+  when:
+    - not ansible_check_mode
+    - (api_worker_release.content | default('') | b64decode | trim) != api_release
   vars:
     api_worker_secrets: >-
       {{ api_settings_resolved | default({}) | dict2items | map(attribute='key') | select('match', '^worker/secrets/[^/]+\.json$')

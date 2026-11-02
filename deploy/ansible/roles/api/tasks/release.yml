@@ -28,7 +28,9 @@
     group: "{{ api_user }}"
     mode: "0755"
 
+# With --diff, the git module fetches even in check mode, to show the changes in the code.
 - name: Fetch the API's repository
+  diff: false
   ansible.builtin.git:
     repo: "{{ api_repo }}"
     dest: "{{ api_home }}/repo.git"
@@ -39,15 +41,22 @@
     accept_newhostkey: true
   become: true
   become_user: "{{ api_user }}"
+  register: api_fetch
 
-# The git module can't resolve a ref in a bare repository.
+# The git module can't resolve a ref in a bare repository. In check mode it doesn't fetch, but reports the
+# commit that api_ref names in api_repo, unless api_ref is a commit, as it was given.
 - name: Find the commit to deploy
   ansible.builtin.command: git --git-dir {{ api_home }}/repo.git rev-parse --verify {{ api_ref }}^{commit}  # noqa: command-instead-of-module
   become: true
   become_user: "{{ api_user }}"
-  register: api_commit
+  register: api_commit_found
   changed_when: false
   check_mode: false
+  when: not (ansible_check_mode and api_fetch.after | default('') is match('^[0-9a-f]{40}$'))
+
+- name: Keep the commit to deploy
+  ansible.builtin.set_fact:
+    api_commit: "{{ api_fetch.after if api_commit_found is skipped else api_commit_found.stdout }}"
 
 - name: Read production's schedules for api_env
   ansible.builtin.set_fact:
@@ -59,44 +68,57 @@
     api_build_inputs: "{{ (api_settings_resolved | default({}) | to_json) ~ api_schedule }}"
   ansible.builtin.set_fact:
     api_release: >-
-      {{ api_home }}/releases/{{ api_commit.stdout[:12] }}-{{ api_build_inputs | hash('sha256') | truncate(8, true, '') }}
-
-# A job the code doesn't define would stop the server starting.
-- name: Check that the commit defines every scheduled job
-  when: api_schedule | length > 0
-  vars:
-    api_scheduled_jobs: "{{ api_schedule | regex_findall('(?m)^(P\\.[A-Za-z0-9_.]+)\\._schedule') }}"
-  block:
-    - name: Find the scheduled jobs that the commit doesn't define
-      ansible.builtin.shell:
-        cmd: >-
-          for job in {{ api_scheduled_jobs | map('quote') | join(' ') }}; do
-          git --git-dir {{ api_home }}/repo.git grep -qE "^${job//./\\.} ?=" {{ api_commit.stdout }} -- worker/src server/src || echo "$job";
-          done
-        executable: /bin/bash
-      become: true
-      become_user: "{{ api_user }}"
-      register: api_schedule_undefined
-      changed_when: false
-      check_mode: false
-
-    - name: Report scheduled jobs that the commit doesn't define
-      ansible.builtin.assert:
-        that: api_schedule_undefined.stdout_lines | length == 0
-        fail_msg: >-
-          files/schedules/{{ api_env }}.coffee schedules jobs that {{ api_commit.stdout[:12] }} doesn't define:
-          {{ api_schedule_undefined.stdout_lines | join(', ') }}. Remove them from the schedules,
-          or deploy a commit that defines them.
-        quiet: true
+      {{ api_home }}/releases/{{ api_commit[:12] }}-{{ api_build_inputs | hash('sha256') | truncate(8, true, '') }}
 
 - name: Find whether the release is built
   ansible.builtin.stat:
     path: "{{ api_release }}/.built"
   register: api_release_built
 
+# Check mode can't build a release, or run one that isn't built.
+- name: Report the release that a run would build and switch to
+  when: ansible_check_mode and not api_release_built.stat.exists
+  ansible.builtin.debug:
+    msg: >-
+      Would build {{ api_release | basename }} from commit {{ api_commit[:12] }}, switch to it,
+      {{ 'deploy its Worker, ' if api_worker is defined and api_env != '' else '' }}and remove old releases.
+      Check mode doesn't show what that would change in pm2 or Cloudflare.
+  changed_when: true
+
+- name: Stop checking the API
+  when: ansible_check_mode and not api_release_built.stat.exists
+  ansible.builtin.meta: end_role
+
 - name: Build the release
   when: not api_release_built.stat.exists
   block:
+    # A job the code doesn't define would stop the server starting.
+    - name: Check that the commit defines every scheduled job
+      when: api_schedule | length > 0
+      vars:
+        api_scheduled_jobs: "{{ api_schedule | regex_findall('(?m)^(P\\.[A-Za-z0-9_.]+)\\._schedule') }}"
+      block:
+        - name: Find the scheduled jobs that the commit doesn't define
+          ansible.builtin.shell:
+            cmd: >-
+              for job in {{ api_scheduled_jobs | map('quote') | join(' ') }}; do
+              git --git-dir {{ api_home }}/repo.git grep -qE "^${job//./\\.} ?=" {{ api_commit }} -- worker/src server/src || echo "$job";
+              done
+            executable: /bin/bash
+          become: true
+          become_user: "{{ api_user }}"
+          register: api_schedule_undefined
+          changed_when: false
+
+        - name: Report scheduled jobs that the commit doesn't define
+          ansible.builtin.assert:
+            that: api_schedule_undefined.stdout_lines | length == 0
+            fail_msg: >-
+              files/schedules/{{ api_env }}.coffee schedules jobs that {{ api_commit[:12] }} doesn't define:
+              {{ api_schedule_undefined.stdout_lines | join(', ') }}. Remove them from the schedules,
+              or deploy a commit that defines them.
+            quiet: true
+
     - name: Remove a release that didn't finish building
       ansible.builtin.file:
         path: "{{ api_release }}"
@@ -112,7 +134,7 @@
 
     - name: Export the commit into the release
       ansible.builtin.shell:
-        cmd: set -o pipefail && git --git-dir {{ api_home }}/repo.git archive {{ api_commit.stdout }} | tar -x -C {{ api_release }}
+        cmd: set -o pipefail && git --git-dir {{ api_home }}/repo.git archive {{ api_commit }} | tar -x -C {{ api_release }}
         executable: /bin/bash
       become: true
       become_user: "{{ api_user }}"
