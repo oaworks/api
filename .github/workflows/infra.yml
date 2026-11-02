@@ -187,8 +187,8 @@ jobs:
           jq -e '.index.url == "https://worker:ci-worker-password@idx.example.org"' <<< "$settings"
           sudo grep -q "\"system\":\"$(jq -r .system <<< "$settings")\"" /home/oaw/api/server/dist/server.js
           jq -s -e 'map(select(.method == "PUT" and (.path | endswith("/scripts/ci-api")))) | length == 1' "$STAND_INS/cloudflare.log"
-          test "$(sudo cat /home/oaw/.worker-release)" = "$(readlink /home/oaw/api)"
-          test ! -e /home/oaw/api/secrets/construct.json
+          test "$(sudo cat /home/oaw/.worker-release)" = "$(sudo readlink /home/oaw/api)"
+          sudo test ! -e /home/oaw/api/secrets/construct.json
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
           test "$(idx -u worker:ci-worker-password)" = 200
 
@@ -213,7 +213,7 @@ jobs:
           sort responses.txt | uniq -c
           if grep -qv '^200$' responses.txt; then echo "Some requests failed during the deploy"; exit 1; fi
           curl -fsS http://localhost:4000/status | jq -e '.version | endswith("-upgraded")'
-          test "$(sudo cat /home/oaw/.worker-release)" = "$(readlink /home/oaw/api)"
+          test "$(sudo cat /home/oaw/.worker-release)" = "$(sudo readlink /home/oaw/api)"
           jq -s -e 'map(select(.method == "PUT" and (.path | endswith("/scripts/ci-api")))) | length == 2' "$STAND_INS/cloudflare.log"
 
       - name: Keep the running version when a build fails
