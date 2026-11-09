@@ -252,11 +252,14 @@ jobs:
           before=$(state)
           ansible-playbook -i inventory.runner.yml site.yml --check --diff | tee check.log
           grep -Eq 'runner +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0' check.log
+          sudo sed -i 's/test-mail-key/set-by-hand/' /home/oaw/api/worker/secrets/mail.json
           sed -i "s/-upgraded'/-planned'/" "$RUNNER_TEMP/src/worker/src/api.coffee"
           git -C "$RUNNER_TEMP/src" -c user.name=CI -c user.email=ci@example.org commit -qam "Plan a new version"
           git -C "$RUNNER_TEMP/src" push -q origin HEAD:under-test
           ansible-playbook -i inventory.runner.yml site.yml --check --diff | tee planned.log
           grep -q "Would build $(git -C "$RUNNER_TEMP/src" rev-parse --short=12 HEAD)-" planned.log
+          grep -q 'worker/secrets/mail.json: apikey differs on the host' planned.log
+          if grep -q 'set-by-hand' planned.log; then echo "The plan printed a setting's value"; exit 1; fi
           test "$(state)" = "$before"
 
       - name: Run fixtures.yml only on a host that allows destructive playbooks

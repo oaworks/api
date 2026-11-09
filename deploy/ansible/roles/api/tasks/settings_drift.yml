@@ -1,0 +1,26 @@
+---
+# Reports how the running release's settings differ from what Ansible would write, by name only.
+- name: Find the running release's settings files
+  ansible.builtin.find:
+    paths: "{{ api_settings_resolved | map('dirname') | unique | map('regex_replace', '^', api_dir ~ '/') | list }}"
+    patterns: "*.json"
+  register: api_live_settings_files
+
+- name: Read the running release's settings files
+  ansible.builtin.slurp:
+    path: "{{ item.path }}"
+  loop: "{{ api_live_settings_files.files }}"
+  register: api_live_settings
+  no_log: true
+
+- name: Report the settings a new release would change
+  vars:
+    api_settings_drift: "{{ api_settings_resolved | settings_drift(api_live_settings.results, api_dir) }}"
+    api_stays_on_release: "{{ api_dir_before.stat.lnk_source == api_release }}"
+    api_settings_drift_heading: >-
+      {{ 'These settings have changed on the host since the running release was built. This run leaves them alone, but a new release would change them:'
+         if api_stays_on_release else 'The release this run would switch to would change these settings:' }}
+  ansible.builtin.debug:
+    msg: "{{ [api_settings_drift_heading] + api_settings_drift }}"
+  changed_when: not api_stays_on_release
+  when: api_settings_drift | length > 0

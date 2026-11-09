@@ -174,6 +174,8 @@ It still reads 1Password, and git's and pm2's state on the host. On a Droplet:
 - **A new commit at `api_ref`, or changed settings:** check mode can't build the release, so it reports it as one change, "Would build `<release>` from commit `<commit>`, switch to it, deploy its Worker, and remove old releases", and stops checking the api role. It doesn't show what the release would change in pm2 or Cloudflare, or check its scheduled jobs.
 - **A release that's already built,** as when rolling back: it shows the switch and "Would deploy `<release>`'s Worker", but not pm2's reload.
 
+Ansible only writes a release's settings when it builds it, so a real run never notices a setting changed by hand on the host. Check mode compares the running release's settings files with what Ansible would write, and lists any that differ, by name only, such as `worker/secrets/google.json: apikey has a value on the host, and would be emptied`. A new release replaces those files, so to keep a value, put it in 1Password. It can't see secrets set directly in Cloudflare, because Cloudflare doesn't reveal them.
+
 A host that `site.yml` hasn't configured yet may fail in check mode, which can't install what later tasks need. CI checks check mode on Droplet-style releases, not on local VMs' checkouts.
 
 ## Serving the API

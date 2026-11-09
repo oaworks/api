@@ -75,6 +75,11 @@
     path: "{{ api_release }}/.built"
   register: api_release_built
 
+# Ansible only writes settings when it builds a release, so it doesn't otherwise see changes made on the host.
+- name: Report how the running release's settings differ
+  ansible.builtin.include_tasks: settings_drift.yml
+  when: ansible_check_mode and api_write_settings | bool and api_dir_before.stat.islnk | default(false)
+
 # Check mode can't build a release, or run one that isn't built.
 - name: Report the release that a run would build and switch to
   when: ansible_check_mode and not api_release_built.stat.exists
