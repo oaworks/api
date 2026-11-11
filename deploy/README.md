@@ -67,7 +67,7 @@ domain        = "example.com"   # the domain the API runs under
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address, login and CA certificate, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
