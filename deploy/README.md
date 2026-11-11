@@ -60,6 +60,7 @@ domain        = "example.com"   # the domain the API runs under
 # hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
 # opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
+# opensearch_storage_gib     = 400            # within the range DigitalOcean allows for opensearch_size
 ```
 
 ```bash
@@ -77,7 +78,7 @@ ansible-playbook -i inventory.yml verify.yml
 On a Droplet, the API reaches OpenSearch at `http://localhost:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
 
 `tofu apply` can be run again. With the same settings it changes nothing.
-- Changing `opensearch_size`, `opensearch_node_count`, `opensearch_version` or `region` changes the cluster in place.
+- Changing `opensearch_size`, `opensearch_node_count`, `opensearch_storage_gib`, `opensearch_version` or `region` changes the cluster in place.
 - OpenTofu refuses any plan that would delete the cluster, such as one that renames the instance with `name`.
 - Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
 

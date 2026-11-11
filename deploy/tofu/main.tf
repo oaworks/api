@@ -77,6 +77,8 @@ resource "digitalocean_database_cluster" "opensearch" {
   region     = var.region
   node_count = var.opensearch_node_count
 
+  storage_size_mib = var.opensearch_storage_gib == null ? null : var.opensearch_storage_gib * 1024
+
   # Destroying the cluster deletes its data. Renaming the instance would
   # replace it, so any plan that destroys it fails instead.
   lifecycle {

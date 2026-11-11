@@ -63,6 +63,12 @@ variable "opensearch_node_count" {
   default = 1
 }
 
+variable "opensearch_storage_gib" {
+  description = "The OpenSearch cluster's storage, within the range DigitalOcean allows for opensearch_size. Unset, DigitalOcean chooses it."
+  type        = number
+  default     = null
+}
+
 variable "opensearch_trusted_sources" {
   description = "IPv4 addresses or CIDR ranges also allowed to reach the OpenSearch cluster directly, besides the Droplet."
   type        = list(string)
