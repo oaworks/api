@@ -96,7 +96,7 @@ api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
 ```
 
-To run production's scheduled jobs, such as its daily report emails to organisations, add `api_schedules: true`, but only on the instance that replaces production, so that nobody is emailed twice. See "Schedules" in [deploy/README.md](deploy/README.md).
+To run the scheduled jobs in `server/src/schedule.coffee`, such as reloading journals and fetching sources' changes, add `api_schedules: true`, but only on the instance that replaces production. See "Schedules" in [deploy/README.md](deploy/README.md).
 
 To deploy from a fork or a private repository, set `api_repo`, `api_ref` and `api_repo_key` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
 

@@ -25,8 +25,8 @@ api_worker_index_url: >-
 api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/construct/api_token"
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
-# Run production's scheduled jobs for api_env (files/schedules), such as the daily report emails to
-# organisations. Only the instance that replaces production should, so that nobody is emailed twice.
+# Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
+# cron: false, which stops it running any. Only the instance that replaces production should run them.
 api_schedules: false
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false

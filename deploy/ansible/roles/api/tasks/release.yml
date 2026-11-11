@@ -58,14 +58,10 @@
   ansible.builtin.set_fact:
     api_commit: "{{ api_fetch.after if api_commit_found is skipped else api_commit_found.stdout }}"
 
-- name: Read production's schedules for api_env
-  ansible.builtin.set_fact:
-    api_schedule: "{{ (lookup('ansible.builtin.file', 'schedules/' ~ api_env ~ '.coffee') ~ '\n') if api_schedules | bool else '' }}"
-
-# The bundle embeds the settings and the schedules, so other settings or schedules make another release.
+# The bundle embeds the settings, so other settings make another release.
 - name: Name the release
   vars:
-    api_build_inputs: "{{ (api_settings_resolved | default({}) | to_json) ~ api_schedule }}"
+    api_build_inputs: "{{ api_settings_resolved | default({}) | to_json }}"
   ansible.builtin.set_fact:
     api_release: >-
       {{ api_home }}/releases/{{ api_commit[:12] }}-{{ api_build_inputs | hash('sha256') | truncate(8, true, '') }}
@@ -97,11 +93,27 @@
 - name: Build the release
   when: not api_release_built.stat.exists
   block:
-    # A job the code doesn't define would stop the server starting.
+    # Older commits have no schedule.
+    - name: Read the commit's schedule
+      ansible.builtin.command: git --git-dir {{ api_home }}/repo.git show {{ api_commit }}:server/src/schedule.coffee  # noqa: command-instead-of-module
+      become: true
+      become_user: "{{ api_user }}"
+      register: api_schedule
+      changed_when: false
+      failed_when: api_schedule.rc != 0 and 'does not exist' not in api_schedule.stderr
+
+    - name: Check that the commit has a schedule for api_schedules to run
+      when: api_schedules | bool
+      ansible.builtin.assert:
+        that: api_schedule.rc == 0
+        fail_msg: api_schedules runs the jobs in the commit's server/src/schedule.coffee, but {{ api_commit[:12] }} doesn't have one.
+        quiet: true
+
+    # A job the code doesn't define stops the server starting, even with cron false.
     - name: Check that the commit defines every scheduled job
-      when: api_schedule | length > 0
+      when: api_schedule.rc == 0
       vars:
-        api_scheduled_jobs: "{{ api_schedule | regex_findall('(?m)^(P\\.[A-Za-z0-9_.]+)\\._schedule') }}"
+        api_scheduled_jobs: "{{ api_schedule.stdout | regex_findall('(?m)^(P\\.[A-Za-z0-9_.]+)\\._schedule') }}"
       block:
         - name: Find the scheduled jobs that the commit doesn't define
           ansible.builtin.shell:
@@ -119,9 +131,9 @@
           ansible.builtin.assert:
             that: api_schedule_undefined.stdout_lines | length == 0
             fail_msg: >-
-              files/schedules/{{ api_env }}.coffee schedules jobs that {{ api_commit[:12] }} doesn't define:
-              {{ api_schedule_undefined.stdout_lines | join(', ') }}. Remove them from the schedules,
-              or deploy a commit that defines them.
+              {{ api_commit[:12] }}'s server/src/schedule.coffee schedules jobs that it doesn't define:
+              {{ api_schedule_undefined.stdout_lines | join(', ') }}. Its server wouldn't start, so deploy a commit
+              that defines them.
             quiet: true
 
     - name: Remove a release that didn't finish building
@@ -150,15 +162,6 @@
       vars:
         api_settings_dest: "{{ api_release }}"
       when: api_write_settings | bool
-
-    - name: Add production's schedules to the release
-      ansible.builtin.copy:
-        dest: "{{ api_release }}/server/src/schedule.coffee"
-        content: "{{ api_schedule }}"
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0644"
-      when: api_schedule | length > 0
 
     - name: Install the build dependencies
       community.general.npm:

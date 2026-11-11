@@ -155,9 +155,9 @@ jobs:
           sudo jq -e '.index.url == "https://worker:ci-worker-password@idx.example.org" and .encrypt == {"salt": "test-salt", "iv": "test-iv"} and .root == ["root@example.org"]' /home/oaw/api/worker/secrets/settings.json
           sudo jq -e '.static.url == "https://static.example.org" and .log.logs == "routing+backend-logs@example.org"' /home/oaw/api/worker/secrets/settings.json
           sudo jq -e '.apikey == "test-mail-key" and .domain == "mg.openaccessbutton.org" and .to == "sysadmin@example.org"' /home/oaw/api/worker/secrets/mail.json
-          sudo jq -e '.index.url == "http://localhost:9200" and .kv == "test-server-kv" and .pm2 == "/usr/bin/pm2"' /home/oaw/api/server/secrets/server.json
+          sudo jq -e '.index.url == "http://localhost:9200" and .kv == "test-server-kv" and .pm2 == "/usr/bin/pm2" and .cron == false' /home/oaw/api/server/secrets/server.json
           if sudo grep -rl 'op://' /home/oaw/api/worker/secrets /home/oaw/api/server/secrets; then exit 1; fi
-          curl -fsS http://localhost:4000/status | jq -e '.name == "Paradigm_b" and .kv == "test-server-kv"'
+          curl -fsS http://localhost:4000/status | jq -e '.name == "Paradigm_b" and .kv == "test-server-kv" and .schedule == {}'
 
       - name: Check that nginx serves the API
         run: |
