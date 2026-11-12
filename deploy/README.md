@@ -1,0 +1,364 @@
+# Deploying the API
+
+OpenTofu (`tofu/`) creates the cloud resources:
+- On DigitalOcean: a Droplet with a cloud firewall, and a managed OpenSearch cluster.
+- On Cloudflare: DNS records, if you give it a zone.
+
+Ansible (`ansible/`) configures the software on a host, which is either that Droplet or a local VM. It also runs tasks against a host: loading fixtures and running the API's tests.
+
+With a Cloudflare account, OpenTofu also sets up the Worker at `api.<domain>`, and Ansible deploys it with each release (see "The Worker").
+
+## Tools
+
+- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13.1, for Droplets. `versions.tf` requires that exact version.
+- Python 3.12 or later. Install Ansible's pinned versions with either of these:
+
+  ```bash
+  pipx install ansible-core==2.21.5 && pipx inject --include-apps ansible-core ansible-lint==26.10.1
+  # or, in a virtualenv:
+  pip install -r deploy/ansible/requirements.txt
+  ```
+
+  Then install the collections:
+
+  ```bash
+  ansible-galaxy collection install -r deploy/ansible/requirements.yml
+  ```
+
+Run `ansible-playbook` from `deploy/ansible`, so it picks up `ansible.cfg`.
+
+## A Droplet
+
+OpenTofu keeps its state in a DigitalOcean Spaces bucket, so that it can run from any machine. Each instance has its own file there, `<name>/terraform.tfstate`, which OpenTofu encrypts with a passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password. Once, before the first instance:
+1. Create a private Spaces bucket, with versioning on, so that earlier states can be recovered.
+2. Create a Spaces access key that can write to it.
+
+```bash
+cd deploy/tofu
+export DIGITALOCEAN_TOKEN=…
+export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, SSL and certificates, and Workers routes,
+                                # and with cloudflare_account_id, the account's Workers scripts and Workers KV storage
+export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
+export TF_VAR_state_passphrase=…                     # at least 16 characters
+tofu init
+```
+
+Put your settings in `terraform.tfvars`, which git ignores:
+
+```hcl
+state_bucket  = "example-tofu-state"
+# state_region = "nyc3"         # the bucket's region
+name          = "api-test"
+ssh_key_names = ["my laptop"]   # names of keys in the DigitalOcean account
+memory_gb     = 8               # 4, 8, 16, 32, 64, 128, 192 or 256
+domain        = "example.com"   # the domain the API runs under
+# region                     = "nyc3"
+# disk_multiplier            = "3x"           # 1x, 3x or 6x, for 16 GB or more
+# cloudflare_zone_id         = "…"            # the zone that holds the hostnames
+# cloudflare_account_id      = "…"            # the account that runs the Worker at api.<domain>
+# worker_name                = "example-api"  # the Worker's name, name by default
+# hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
+# opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
+# opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
+# opensearch_storage_gib     = 400            # within the range DigitalOcean allows for opensearch_size
+```
+
+```bash
+tofu apply
+```
+
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+
+```bash
+cd ../ansible
+ansible-playbook -i inventory.yml site.yml
+ansible-playbook -i inventory.yml verify.yml
+```
+
+On a Droplet, the API reaches OpenSearch at `http://localhost:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
+
+`tofu apply` can be run again. With the same settings it changes nothing.
+- Changing `opensearch_size`, `opensearch_node_count`, `opensearch_storage_gib`, `opensearch_version` or `region` changes the cluster in place.
+- OpenTofu refuses any plan that would delete the cluster, such as one that renames the instance with `name`.
+- Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
+
+To remove everything, tell OpenTofu to forget the cluster, since it refuses to delete it, then destroy the rest:
+
+```bash
+cd deploy/tofu
+tofu state rm digitalocean_database_cluster.opensearch
+tofu destroy
+```
+
+Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel. That deletes its data.
+
+## Running from another machine
+
+OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
+- **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
+- **The instance's `terraform.tfvars`, and `deploy/ansible/group_vars/all/overrides.yml`,** which git ignores. Keep them in 1Password too.
+- **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
+- **An SSH key the Droplet accepts,** and the repository's deploy key, if it's private.
+
+`tofu init`, then `tofu apply`, write `deploy/ansible/inventory.yml` there, changing nothing else. Then run `site.yml` as usual.
+
+## A local VM
+
+Use a Linux VM running Ubuntu with systemd. For development, give it:
+- 4 GB of memory: 2 GB is enough without OpenSearch.
+- 2 GB of disk for fixtures, and about 5 GB for the indexes.
+
+```bash
+cd deploy/ansible
+cp inventory.local.example.yml inventory.local.yml   # then edit it
+ansible-playbook -i inventory.local.yml site.yml
+ansible-playbook -i inventory.local.yml verify.yml
+```
+
+Hosts in the `local` group also get OpenSearch, installed as a systemd service from the release tarball and listening on `127.0.0.1:9200`. Its security plugin is off, so don't expose it.
+
+The role leaves alone an OpenSearch installed some other way, running or not. That means an `opensearch.service` that runs a different program, or something already answering on port 9200. On later runs it keeps the install's cluster name and data directory.
+
+Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://localhost:9200`).
+
+The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever its bundle is rebuilt (`api_watch`). After changing the code, run `npm run build` in `api_dir`. Use `sudo -u oaw pm2 status` and `sudo -u oaw pm2 logs` to see it.
+
+`base` hardens SSH, so the first run on a new VM may need `ansible_user: root`. It gives `oaw` root's keys and then removes root's, so connect as `oaw` afterwards.
+
+## Which repository hosts clone
+
+Hosts clone `https://github.com/oaworks/api.git` at `master` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
+
+```yaml
+api_repo: git@github.com:inflection-engineering/oaworks-api.git
+api_repo_key: ~/.ssh/oaworks-api-deploy   # only for a private repository
+api_ref: develop
+```
+
+- **A public repository** needs only `api_repo`, as an HTTPS URL.
+- **A private repository** needs an SSH URL and `api_repo_key`: a private key on the machine running Ansible that can read the repository. On GitHub, a read-only deploy key is the simplest. Create one, then add the `.pub` file under the repository's Settings → Deploy keys:
+
+  ```bash
+  ssh-keygen -t ed25519 -N '' -f ~/.ssh/oaworks-api-deploy -C "oaworks-api deploy key"
+  ```
+
+  GitHub only lets a deploy key read one repository. The api role copies the key to `~oaw/.ssh/api_repo_key`, and accepts GitHub's host key the first time it connects.
+
+A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
+
+## Running the API, and deploying a new version
+
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` set, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Without it, only the main process runs.
+
+On a Droplet (`api_releases`), each run of `site.yml`:
+1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
+2. Builds that commit with its settings in a folder of its own, `~oaw/releases/<commit>-<settings>`, unless that's already built. The running API is untouched while it builds. A build that fails changes nothing that runs, and the next run builds it again.
+3. Points `api_dir` at the release and reloads pm2. The main process runs in pm2's cluster mode, so a reload starts the new process before stopping the old one, which finishes its requests first: there's no downtime. The background processes restart one at a time.
+4. Checks that `/status` reports the new build. If it doesn't, the run points `api_dir` back at the previous release, reloads, and fails. A release that builds but then fails to start still causes a brief outage, because pm2 stops the old process anyway. The run switches back at the first refused connection, which took about two seconds in tests.
+5. Removes old releases, keeping the running one, the one before it and `api_releases_kept` more.
+
+A run with the same commit and settings changes nothing. Changed settings, including a secret changed in 1Password, make a new release, because the build embeds them. To roll back, run with `-e api_ref=<an earlier commit>`: if its release is still there, switching to it needs no build.
+
+Data that must outlive a release, such as imports and Europe PMC's full texts, goes in `api_data_dir` (`~oaw/data`). On a Droplet set up before releases, where `api_dir` is a folder, the run fails until it's moved aside.
+
+On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever it's rebuilt.
+
+### Checking what a run would change
+
+Check mode reports what each task would change, and changes nothing on the host. `--diff` also shows the changes in files, except those that hold secrets:
+
+```bash
+ansible-playbook -i inventory.yml site.yml --check --diff
+```
+
+It still reads 1Password, and git's and pm2's state on the host. On a Droplet:
+- **A new commit at `api_ref`, or changed settings:** check mode can't build the release, so it reports it as one change, "Would build `<release>` from commit `<commit>`, switch to it, deploy its Worker, and remove old releases", and stops checking the api role. It doesn't show what the release would change in pm2 or Cloudflare, or check its scheduled jobs.
+- **A release that's already built,** as when rolling back: it shows the switch and "Would deploy `<release>`'s Worker", but not pm2's reload.
+
+Ansible only writes a release's settings when it builds it, so a real run never notices a setting changed by hand on the host. Check mode compares the running release's settings files with what Ansible would write, and lists any that differ, by name only, such as `worker/secrets/google.json: apikey has a value on the host, and would be emptied`. A new release replaces those files, so to keep a value, put it in 1Password. It can't see secrets set directly in Cloudflare, because Cloudflare doesn't reveal them.
+
+A host that `site.yml` hasn't configured yet may fail in check mode, which can't install what later tasks need. CI checks check mode on Droplet-style releases, not on local VMs' checkouts.
+
+## Serving the API
+
+On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
+- **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
+- **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
+- **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password item's `nginx.htpasswd` section (`nginx_index_logins`), as production's `idx.oa.works` does. Each field there is a login: its label is the username, and its value the password. Ansible hashes them into `/etc/nginx/htpasswd`, salted by `idx.<domain>` and the username, so the file only changes when a login does. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
+
+`api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
+
+nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate, which is from Let's Encrypt, against the system's CAs, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
+
+Ubuntu 22.04's nginx 1.18 only looks the cluster's address up when it starts or reloads. If DigitalOcean changes the address, the API and `idx.<domain>` lose OpenSearch until nginx reloads: `ssh oaw@<droplet> sudo systemctl reload nginx`.
+
+OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
+
+Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
+
+```hcl
+domain    = "dev.example.net"
+hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net", index = "idx-dev.example.net" }
+```
+
+## The Worker
+
+When OpenTofu has set up a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the field `api_token` in the 1Password item's `construct` section (`api_worker_token`). It must be able to edit the account's Workers scripts. It's read with the settings, so that if it's missing, the run stops before building.
+
+`construct.coffee` reports Cloudflare's refusals but exits successfully, so the run checks what it printed. Then it checks that Cloudflare lists the key-value store and every secret among the Worker's bindings. If either check fails, so does the run, and the next run tries again. `~oaw/.worker-release` records the release the Worker runs: a run with nothing new doesn't deploy it, and switching back to an earlier release deploys that release's Worker.
+
+The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://localhost:9200`, as in production.
+
+## Schedules
+
+The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live`, and as dev otherwise.
+
+With `api_schedules: true`, the server runs them. It's off by default, so that only the instance that replaces production runs them. Then `site.yml` writes `cron: false` into the server's settings, which stops it running any. It needs releases, so it only runs on Droplets.
+
+A scheduled job that the code doesn't define stops the server starting, even with `cron: false`. So before building, each run checks that the commit defines every job in its schedule, and names any that it doesn't.
+
+## Destructive playbooks
+
+Playbooks that could change or delete an API's data only run on a host that has the file `/etc/oaworks/allow-destructive-playbooks`. `fixtures.yml` is the only one so far.
+
+No host has the file to start with, so a playbook pointed at the wrong host, such as production, refuses to run there. No playbook writes or removes the file, and no setting turns the check off. It guards against mistakes: anyone who can use `sudo` on the host can still create the file.
+
+To allow destructive playbooks on a host whose data you can lose, such as a local VM, create the file once. To stop them again, delete it:
+
+```bash
+ssh oaw@<host> sudo install -D -m 0644 /dev/null /etc/oaworks/allow-destructive-playbooks
+ssh oaw@<host> sudo rm /etc/oaworks/allow-destructive-playbooks
+```
+
+A new destructive playbook imports the `protection` role before its other tasks, with `tags: [always]`, as `fixtures.yml` does.
+
+## The API's settings and secrets
+
+With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
+
+```yaml
+# group_vars/all/overrides.yml
+api_env: live
+api_onepassword_vault: Backend Secrets
+api_onepassword_item: Example API   # by title or ID
+api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain sets it
+```
+
+Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
+1. Reads each reference that the files name with `op read`, on the machine running Ansible. Hosts need no access to 1Password.
+2. Fails, listing them, if any reference has no value.
+3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
+
+The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet IDs, `root_email` and `nolog`.
+
+The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
+
+Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
+- Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
+- Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
+- Both environments send log emails to OA.Works' addresses.
+
+Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (no `cloudflare_account_id`), turn it off:
+
+```yaml
+api_files_overrides:
+  server/secrets/server.json:
+    kv: false   # no key-value store
+```
+
+The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`.
+
+## Re-running and variables
+
+`site.yml` can be run again at any time. A run that changes nothing reports `changed=0`. It builds the API whenever its last successful build was of another commit or other settings, so the next run retries a build that failed. Override variables on a host in the inventory, or with `-e`. A group's `vars:` in the inventory don't override `group_vars/droplet.yml` or `group_vars/local.yml`:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `api_repo` | `https://github.com/oaworks/api.git` | Repository to clone. |
+| `api_repo_key` | none | Private key on this machine for cloning a private `api_repo` over SSH. |
+| `api_ref` | `master` | Branch, tag or commit to check out. |
+| `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
+| `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
+| `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
+| `api_domain` | `oa.works` | The domain the API runs under, which its addresses in the settings files come from. |
+| `api_hostnames` | from `api_domain` | The API's names (see "Serving the API"). OpenTofu sets them on a Droplet. |
+| `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
+| `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
+| `api_releases_kept` | `1` | How many old releases to keep, besides the running one and the one before it. |
+| `api_data_dir` | `/home/oaw/data` | Where the API keeps data that must outlive a release (`directory` in `server.json`). |
+| `api_watch` | `false` (`true` locally) | Have pm2 restart the API whenever its bundle is rebuilt. |
+| `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
+| `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
+| `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
+| `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
+| `api_schedules` | `false` | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. Only on the instance that replaces production. |
+| `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
+| `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
+| `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
+| `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
+| `api_files_overrides` | none | Values to write over the settings files', by file. |
+| `api_expose_port` | `false` | Open `api_port` in ufw. |
+| `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
+| `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
+| `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
+| `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username. |
+| `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
+| `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
+
+## Fixtures
+
+Fixtures are JSON Lines dumps of the API's indexes, about 2 GB in total, which give a development API realistic data. They contain encrypted emails and organisations' data, so keep them on machines you trust.
+
+`fixtures.yml` can overwrite the API's data, so it only runs on a host that allows destructive playbooks (see "Destructive playbooks").
+
+```bash
+ansible-playbook -i inventory.local.yml fixtures.yml --tags get    # download into ~/api/fixtures
+ansible-playbook -i inventory.local.yml fixtures.yml --tags load   # load them into the API's index
+ansible-playbook -i inventory.local.yml fixtures.yml               # both
+```
+
+`get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`, where production's dumps are, whatever `api_domain` is). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
+
+`load` puts every file in `~/api/fixtures` into the index of the same name. It needs:
+- A local host, whose pm2 restarts the API when it's rebuilt (`api_watch`).
+- The API in development mode.
+- The API configured with an index. **It loads into whatever index the API is configured with.**
+
+It copies `files/fixtures_load.coffee` into `server/src` and rebuilds. Then it waits for the route, triggers the load and prints the count per index. It always removes the loader and rebuilds again, even if an earlier step fails. `-e fixtures_clear=true` empties each index before loading into it.
+
+To generate fixtures from your own instance, add `static.folder` to its settings, rebuild, and call `/fixtures?trigger`.
+
+## Tests
+
+```bash
+ansible-playbook -i inventory.local.yml api-tests.yml -e test_file=test.jsonl
+```
+
+This calls `http://localhost:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~oaw/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
+
+Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per line, as in `fixtures/test.jsonl`. The team keeps many more tests in a Google Sheet, so ask before writing new ones.
+
+## Continuous integration
+
+The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/` or the workflow, whose longer steps are scripts in `.github/workflows/infra/`. It creates nothing outside its runner:
+- It checks OpenTofu's formatting and validates the configuration.
+- It lints the playbooks and runs the filters' unit tests.
+- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`, with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and a stand-in for Cloudflare's API (`ansible/tests/fake_cloudflare.py`).
+
+It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
+- `idx.<domain>` refuses requests without a valid login.
+- The server uses the host's own index, and runs no scheduled jobs.
+- The Worker gets the release's settings and system token, once per release.
+- Check mode changes nothing, on the host or in Cloudflare.
+- A deploy keeps the release it replaced, on the next run too.
+- A failed build leaves the running release serving, and deploys no Worker.
+- `fixtures.yml` refuses to run on a host that doesn't allow it, even with `--tags`.
+
+## Not covered yet
+
+- `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds.
+- Dev and live on one host, as production runs them. Each Droplet runs one `api_env`.
+- Copying production's data into a new instance.
+- macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
+- Loading fixtures on a Droplet. `fixtures.yml` relies on pm2 restarting the API when it's rebuilt, which only local hosts do.

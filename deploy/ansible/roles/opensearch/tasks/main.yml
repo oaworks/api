@@ -1,0 +1,184 @@
+---
+- name: Find an installed OpenSearch
+  ansible.builtin.stat:
+    path: "{{ opensearch_dir }}/bin/opensearch"
+  register: opensearch_binary
+
+- name: Find what the OpenSearch service runs
+  ansible.builtin.systemd:
+    name: opensearch
+  register: opensearch_service
+
+- name: Check for another OpenSearch on port 9200
+  ansible.builtin.uri:
+    url: http://localhost:9200
+    status_code: "{{ range(100, 600) | list }}"
+  register: opensearch_other
+  failed_when: false
+  when: not opensearch_binary.stat.exists
+
+- name: Read the program the OpenSearch service runs
+  ansible.builtin.set_fact:
+    opensearch_service_program: "{{ (opensearch_service.status.ExecStart | default('') | regex_search('path=(\\S+)', '\\1') or ['']) | first }}"
+
+# Leave alone an OpenSearch installed some other way, even a stopped one.
+# Replacing its service would leave its data behind.
+- name: Look for an OpenSearch installed some other way
+  ansible.builtin.set_fact:
+    opensearch_elsewhere: >-
+      {{ opensearch_service_program not in ['', opensearch_dir ~ '/bin/opensearch']
+         or opensearch_other.status | default(-1) > 0 }}
+
+- name: Skip the install because another OpenSearch is installed
+  ansible.builtin.debug:
+    msg: >-
+      OpenSearch was not installed, because
+      {{ ('opensearch.service runs ' ~ opensearch_service_program)
+         if opensearch_service_program not in ['', opensearch_dir ~ '/bin/opensearch']
+         else 'something answers on localhost:9200' }}.
+  when: opensearch_elsewhere
+
+- name: Install OpenSearch
+  when: not opensearch_elsewhere
+  block:
+    - name: Install the download tools
+      ansible.builtin.apt:
+        name:
+          - curl
+          - tar
+          - procps
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create the install directory
+      ansible.builtin.file:
+        path: "{{ opensearch_dir }}"
+        state: directory
+        owner: "{{ opensearch_user }}"
+        group: "{{ opensearch_user }}"
+        mode: "0755"
+
+    - name: Download and unpack OpenSearch
+      when: not opensearch_binary.stat.exists
+      vars:
+        opensearch_tarball: "opensearch-{{ opensearch_version }}-linux-{{ opensearch_architecture }}.tar.gz"
+        opensearch_url: "https://artifacts.opensearch.org/releases/bundle/opensearch/{{ opensearch_version }}/{{ opensearch_tarball }}"
+      block:
+        - name: Create a download directory
+          ansible.builtin.tempfile:
+            state: directory
+          become: true
+          become_user: "{{ opensearch_user }}"
+          register: opensearch_download_dir
+
+        - name: Download OpenSearch
+          ansible.builtin.get_url:
+            url: "{{ opensearch_url }}"
+            checksum: "sha512:{{ opensearch_url }}.sha512"
+            dest: "{{ opensearch_download_dir.path }}/{{ opensearch_tarball }}"
+            mode: "0644"
+
+        - name: Unpack OpenSearch
+          ansible.builtin.unarchive:
+            src: "{{ opensearch_download_dir.path }}/{{ opensearch_tarball }}"
+            dest: "{{ opensearch_dir }}"
+            remote_src: true
+            extra_opts: [--strip-components=1]
+          become: true
+          become_user: "{{ opensearch_user }}"
+
+        - name: Remove the download
+          ansible.builtin.file:
+            path: "{{ opensearch_download_dir.path }}"
+            state: absent
+
+    - name: Read the existing configuration
+      ansible.builtin.slurp:
+        path: "{{ opensearch_dir }}/config/opensearch.yml"
+      register: opensearch_config
+
+    # The first install names the cluster after the day it ran. Keep that name on later runs.
+    - name: Read the cluster name and data directory
+      ansible.builtin.set_fact:
+        opensearch_cluster_name_in_use: >-
+          {{ opensearch_cluster_name
+             | default((opensearch_config.content | b64decode | regex_search('^cluster\.name: *(\S+)', '\1', multiline=True) or [none]) | first, true)
+             | default('idx_' + now(fmt='%Y%m%d'), true) }}
+        opensearch_existing_data_dir: >-
+          {{ (opensearch_config.content | b64decode | regex_search('^path\.data: *(\S+)', '\1', multiline=True) or ['']) | first }}
+
+    # Pointing an existing install at another data directory would hide its data.
+    - name: Check that the data directory stays where it is
+      ansible.builtin.assert:
+        that: >-
+          not opensearch_binary.stat.exists
+          or opensearch_data_dir | length == 0
+          or opensearch_data_dir == opensearch_existing_data_dir
+        fail_msg: >-
+          OpenSearch keeps its data in {{ opensearch_existing_data_dir or opensearch_dir ~ '/data' }}.
+          To use {{ opensearch_data_dir }}, stop OpenSearch, move the data there and set path.data in
+          {{ opensearch_dir }}/config/opensearch.yml first.
+
+    - name: Create the data directory
+      ansible.builtin.file:
+        path: "{{ opensearch_data_dir }}"
+        state: directory
+        owner: "{{ opensearch_user }}"
+        group: "{{ opensearch_user }}"
+        mode: "0755"
+      when: opensearch_data_dir | length > 0
+
+    - name: Configure OpenSearch
+      ansible.builtin.template:
+        src: opensearch.yml.j2
+        dest: "{{ opensearch_dir }}/config/opensearch.yml"
+        owner: "{{ opensearch_user }}"
+        group: "{{ opensearch_user }}"
+        mode: "0644"
+      notify: Restart opensearch
+
+    - name: Set the JVM heap size
+      ansible.builtin.lineinfile:
+        path: "{{ opensearch_dir }}/config/jvm.options"
+        regexp: "^{{ item }}"
+        line: "{{ item }}{{ opensearch_heap }}"
+      loop: [-Xms, -Xmx]
+      notify: Restart opensearch
+
+    - name: Read vm.max_map_count
+      ansible.builtin.command: sysctl -n vm.max_map_count
+      register: opensearch_max_map_count
+      changed_when: false
+      check_mode: false
+
+    - name: Raise vm.max_map_count
+      ansible.posix.sysctl:
+        name: vm.max_map_count
+        value: "262144"
+        sysctl_file: /etc/sysctl.conf
+      when: opensearch_max_map_count.stdout | int < 262144
+
+    - name: Install the systemd service
+      ansible.builtin.template:
+        src: opensearch.service.j2
+        dest: /etc/systemd/system/opensearch.service
+        mode: "0644"
+      notify: Restart opensearch
+
+    - name: Apply configuration changes
+      ansible.builtin.meta: flush_handlers
+
+    - name: Enable and start OpenSearch
+      ansible.builtin.systemd:
+        name: opensearch
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: Wait for OpenSearch to answer
+      ansible.builtin.uri:
+        url: http://localhost:9200
+      register: opensearch_answer
+      until: opensearch_answer.status == 200
+      retries: 30
+      delay: 2

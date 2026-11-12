@@ -1,0 +1,30 @@
+---
+- name: Verify an API host
+  hosts: all
+  become: true
+  tasks:
+    - name: Check that OpenSearch answers
+      ansible.builtin.uri:
+        url: "{{ index_url }}"
+        force_basic_auth: true
+        return_content: true
+      no_log: true
+      register: verify_index
+
+    - name: Show the OpenSearch version
+      ansible.builtin.debug:
+        msg: "OpenSearch {{ (verify_index.content | from_json).version.number }}"
+
+    - name: Find the server bundle
+      ansible.builtin.stat:
+        path: "{{ api_dir }}/server/dist/server.min.js"
+      register: verify_bundle
+
+    - name: Check that the server bundle was built
+      ansible.builtin.assert:
+        that: verify_bundle.stat.exists
+        fail_msg: "{{ api_dir }}/server/dist/server.min.js is missing"
+
+    - name: Check that the API answers
+      ansible.builtin.uri:
+        url: "http://localhost:{{ api_port }}/status"

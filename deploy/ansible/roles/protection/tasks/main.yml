@@ -1,0 +1,14 @@
+---
+# Import this with tags: [always], so that running a playbook with --tags doesn't skip it.
+# wait_for checks for the file because -e can fake a registered stat result in later tasks, and
+# check_mode: false stops it skipping itself under --check. The path isn't a variable for the same reason.
+- name: Refuse to run unless this host allows destructive playbooks
+  ansible.builtin.wait_for:
+    path: /etc/oaworks/allow-destructive-playbooks
+    timeout: 1
+    msg: >-
+      This playbook could change or delete the API's data, so it only runs on hosts that have the file
+      /etc/oaworks/allow-destructive-playbooks, and {{ inventory_hostname }} doesn't. If losing this host's data
+      is fine, as on a local VM, create that file on it:
+      sudo install -D -m 0644 /dev/null /etc/oaworks/allow-destructive-playbooks
+  check_mode: false

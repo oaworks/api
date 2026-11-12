@@ -1,0 +1,9 @@
+---
+# DigitalOcean's cloud firewall replaces ufw.
+base_ufw: false
+# Build each version beside the running one, so an upgrade has no downtime.
+api_releases: true
+# Serve the API through Cloudflare, with the certificate OpenTofu creates.
+nginx_install: true
+# nginx passes this on to the managed OpenSearch cluster, so the API's settings match production's.
+index_url: http://localhost:9200

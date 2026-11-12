@@ -1,0 +1,295 @@
+---
+# Builds each version in its own folder beside the running one, then points api_dir at it and
+# reloads pm2. A failed build changes nothing that runs, and the next run builds it again.
+- name: Check that the API is cloned
+  ansible.builtin.assert:
+    that: api_clone | bool
+    fail_msg: api_releases builds each release from api_repo, so it needs api_clone.
+    quiet: true
+
+- name: Find what api_dir is
+  ansible.builtin.stat:
+    path: "{{ api_dir }}"
+  register: api_dir_before
+
+- name: Check that api_dir can point at a release
+  ansible.builtin.assert:
+    that: not api_dir_before.stat.exists or api_dir_before.stat.islnk
+    fail_msg: >-
+      {{ api_dir }} is a folder, but with api_releases it becomes a link to the running release.
+      Move it aside, for example to {{ api_dir }}.old, and run again.
+    quiet: true
+
+- name: Create the releases folder
+  ansible.builtin.file:
+    path: "{{ api_home }}/releases"
+    state: directory
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0755"
+
+# With --diff, the git module fetches even in check mode, to show the changes in the code.
+# It decides whether it changed anything from the bare repository's HEAD, which follows the remote's
+# default branch, not api_ref. "Report the release that a run would build" reports a new commit instead.
+- name: Fetch the API's repository
+  diff: false
+  changed_when: false
+  ansible.builtin.git:
+    repo: "{{ api_repo }}"
+    dest: "{{ api_home }}/repo.git"
+    bare: true
+    version: "{{ api_ref }}"
+    update: true
+    key_file: "{{ (api_home ~ '/.ssh/api_repo_key') if api_repo_key | length > 0 else omit }}"
+    accept_newhostkey: true
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_fetch
+
+# The git module can't resolve a ref in a bare repository. In check mode it doesn't fetch, but reports the
+# commit that api_ref names in api_repo, unless api_ref is a commit, as it was given.
+- name: Find the commit to deploy
+  ansible.builtin.command: git --git-dir {{ api_home }}/repo.git rev-parse --verify {{ api_ref }}^{commit}  # noqa: command-instead-of-module
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_commit_found
+  changed_when: false
+  check_mode: false
+  when: not (ansible_check_mode and api_fetch.after | default('') is match('^[0-9a-f]{40}$'))
+
+- name: Keep the commit to deploy
+  ansible.builtin.set_fact:
+    api_commit: "{{ api_fetch.after if api_commit_found is skipped else api_commit_found.stdout }}"
+
+# The bundle embeds the settings, so other settings make another release.
+- name: Name the release
+  vars:
+    api_build_inputs: "{{ api_settings_resolved | default({}) | to_json }}"
+  ansible.builtin.set_fact:
+    api_release: >-
+      {{ api_home }}/releases/{{ api_commit[:12] }}-{{ api_build_inputs | hash('sha256') | truncate(8, true, '') }}
+
+- name: Find whether the release is built
+  ansible.builtin.stat:
+    path: "{{ api_release }}/.built"
+  register: api_release_built
+
+# Ansible only writes settings when it builds a release, so it doesn't otherwise see changes made on the host.
+- name: Report how the running release's settings differ
+  ansible.builtin.include_tasks: settings_drift.yml
+  when: ansible_check_mode and api_write_settings | bool and api_dir_before.stat.islnk | default(false)
+
+# Check mode can't build a release, or run one that isn't built.
+- name: Report the release that a run would build and switch to
+  when: ansible_check_mode and not api_release_built.stat.exists
+  ansible.builtin.debug:
+    msg: >-
+      Would build {{ api_release | basename }} from commit {{ api_commit[:12] }}, switch to it,
+      {{ 'deploy its Worker, ' if api_worker is defined and api_env != '' else '' }}and remove old releases.
+      Check mode doesn't show what that would change in pm2 or Cloudflare.
+  changed_when: true
+
+- name: Stop checking the API
+  when: ansible_check_mode and not api_release_built.stat.exists
+  ansible.builtin.meta: end_role
+
+- name: Build the release
+  when: not api_release_built.stat.exists
+  block:
+    # Older commits have no schedule.
+    - name: Read the commit's schedule
+      ansible.builtin.command: git --git-dir {{ api_home }}/repo.git show {{ api_commit }}:server/src/schedule.coffee  # noqa: command-instead-of-module
+      become: true
+      become_user: "{{ api_user }}"
+      register: api_schedule
+      changed_when: false
+      failed_when: api_schedule.rc != 0 and 'does not exist' not in api_schedule.stderr
+
+    - name: Check that the commit has a schedule for api_schedules to run
+      when: api_schedules | bool
+      ansible.builtin.assert:
+        that: api_schedule.rc == 0
+        fail_msg: api_schedules runs the jobs in the commit's server/src/schedule.coffee, but {{ api_commit[:12] }} doesn't have one.
+        quiet: true
+
+    # A job the code doesn't define stops the server starting, even with cron false.
+    - name: Check that the commit defines every scheduled job
+      when: api_schedule.rc == 0
+      vars:
+        api_scheduled_jobs: "{{ api_schedule.stdout | regex_findall('(?m)^(P\\.[A-Za-z0-9_.]+)\\._schedule') }}"
+      block:
+        - name: Find the scheduled jobs that the commit doesn't define
+          ansible.builtin.shell:
+            cmd: >-
+              for job in {{ api_scheduled_jobs | map('quote') | join(' ') }}; do
+              git --git-dir {{ api_home }}/repo.git grep -qE "^${job//./\\.} ?=" {{ api_commit }} -- worker/src server/src || echo "$job";
+              done
+            executable: /bin/bash
+          become: true
+          become_user: "{{ api_user }}"
+          register: api_schedule_undefined
+          changed_when: false
+
+        - name: Report scheduled jobs that the commit doesn't define
+          ansible.builtin.assert:
+            that: api_schedule_undefined.stdout_lines | length == 0
+            fail_msg: >-
+              {{ api_commit[:12] }}'s server/src/schedule.coffee schedules jobs that it doesn't define:
+              {{ api_schedule_undefined.stdout_lines | join(', ') }}. Its server wouldn't start, so deploy a commit
+              that defines them.
+            quiet: true
+
+    - name: Remove a release that didn't finish building
+      ansible.builtin.file:
+        path: "{{ api_release }}"
+        state: absent
+
+    - name: Create the release's folder
+      ansible.builtin.file:
+        path: "{{ api_release }}"
+        state: directory
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0755"
+
+    - name: Export the commit into the release
+      ansible.builtin.shell:
+        cmd: set -o pipefail && git --git-dir {{ api_home }}/repo.git archive {{ api_commit }} | tar -x -C {{ api_release }}
+        executable: /bin/bash
+      become: true
+      become_user: "{{ api_user }}"
+      changed_when: true
+
+    - name: Write the settings into the release
+      ansible.builtin.include_tasks: settings_files.yml
+      vars:
+        api_settings_dest: "{{ api_release }}"
+      when: api_write_settings | bool
+
+    - name: Install the build dependencies
+      community.general.npm:
+        path: "{{ api_release }}"
+      become: true
+      become_user: "{{ api_user }}"
+
+    - name: Run npm run build
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: "{{ api_release }}"
+      become: true
+      become_user: "{{ api_user }}"
+      register: api_release_build
+      changed_when: true
+
+    - name: Record that the release is built, and its build time
+      ansible.builtin.copy:
+        dest: "{{ api_release }}/.built"
+        content: "{{ api_release_build.stdout | regex_search('built at (.+)$', '\\1', multiline=True) | first }}\n"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"
+
+- name: Read the release's build time
+  ansible.builtin.slurp:
+    path: "{{ api_release }}/.built"
+  register: api_release_stamp
+
+- name: Point api_dir at the release
+  ansible.builtin.file:
+    src: "{{ api_release }}"
+    dest: "{{ api_dir }}"
+    state: link
+    force: true
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    follow: false
+  register: api_switched
+
+- name: Run the release, and switch back if it doesn't answer
+  block:
+    - name: Run the API under pm2
+      ansible.builtin.include_tasks: pm2.yml
+      vars:
+        api_reload: "{{ api_switched is changed }}"
+        api_expect_built: "{{ api_release_stamp.content | b64decode | trim }}"
+  rescue:
+    - name: Point api_dir back at the previous release
+      ansible.builtin.file:
+        src: "{{ api_dir_before.stat.lnk_source }}"
+        dest: "{{ api_dir }}"
+        state: link
+        force: true
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        follow: false
+      when: api_switched is changed and api_dir_before.stat.islnk | default(false)
+
+    - name: Run the previous release
+      ansible.builtin.include_tasks: pm2.yml
+      vars:
+        api_reload: true
+      when: api_switched is changed and api_dir_before.stat.islnk | default(false)
+
+    - name: Report the failed release
+      ansible.builtin.fail:
+        msg: >-
+          {{ api_release }} didn't answer on port {{ api_port }} with its build time.
+          {{ ('The API is back on ' ~ api_dir_before.stat.lnk_source ~ '.')
+             if api_switched is changed and api_dir_before.stat.islnk | default(false) else '' }}
+
+- name: Record the release that ran before this one
+  ansible.builtin.copy:
+    dest: "{{ api_home }}/.previous-release"
+    content: "{{ api_dir_before.stat.lnk_source }}\n"
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0644"
+  when: api_switched is changed and api_dir_before.stat.islnk | default(false)
+
+- name: Deploy the release's Worker
+  ansible.builtin.include_tasks: worker.yml
+  when: api_worker is defined and api_env != ''
+
+- name: Find the release that ran before this one
+  ansible.builtin.slurp:
+    path: "{{ api_home }}/.previous-release"
+  register: api_previous_release
+  failed_when: false
+
+- name: Find the releases
+  ansible.builtin.find:
+    paths: "{{ api_home }}/releases"
+    file_type: directory
+  register: api_releases_found
+
+- name: Find the releases that finished building
+  ansible.builtin.find:
+    paths: "{{ api_home }}/releases"
+    patterns: .built
+    hidden: true
+    recurse: true
+    depth: 2
+  register: api_releases_built
+
+- name: Remove old releases
+  vars:
+    api_releases_in_use: "{{ [api_release, api_previous_release.content | default('') | b64decode | trim] }}"
+    api_releases_complete: "{{ api_releases_built.files | map(attribute='path') | map('dirname') | list }}"
+    api_releases_old: >-
+      {{ api_releases_found.files | sort(attribute='mtime', reverse=true) | map(attribute='path')
+         | reject('in', api_releases_in_use) | list }}
+  block:
+    - name: Remove releases that didn't finish building
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: "{{ api_releases_old | reject('in', api_releases_complete) | list }}"
+
+    - name: Remove all but the newest api_releases_kept of the others
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: "{{ api_releases_old | select('in', api_releases_complete) | list }}"
+      loop_control:
+        index_var: api_release_index
+      when: api_release_index >= api_releases_kept | int

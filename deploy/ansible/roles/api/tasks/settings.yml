@@ -1,0 +1,58 @@
+---
+# Chooses the settings files for api_env and fills in their secrets, and the Worker's token, from 1Password.
+- name: Check api_env
+  ansible.builtin.assert:
+    that: api_env in ['', 'dev', 'live']
+    fail_msg: api_env is {{ api_env }}, but must be dev, live or empty.
+    quiet: true
+
+# api_settings comes last, so the server always uses this host's index. The Worker's settings.json keeps
+# its own, as in production. Unless api_schedules is on, cron false stops the server running the jobs in
+# the commit's server/src/schedule.coffee.
+- name: Choose the settings files
+  vars:
+    api_env_files: "{{ (api_files | combine(api_files_live if api_env == 'live' else {}, recursive=True)) if api_env else {} }}"
+    api_settings_file: "{{ 'server/secrets/server.json' if 'server/secrets/server.json' in api_env_files else 'worker/secrets/settings.json' }}"
+    api_settings_last: "{{ api_settings | combine({} if api_schedules | bool else {'cron': false}) }}"
+  ansible.builtin.set_fact:
+    api_settings_files: >-
+      {{ api_env_files
+         | combine(api_files_overrides, recursive=True)
+         | combine({api_settings_file: api_settings_last}, recursive=True) }}
+
+# The Worker's token is read with the settings, so that if it's missing, the run stops before building.
+- name: Fill in the secrets
+  vars:
+    api_secrets:
+      files: "{{ api_settings_files }}"
+      worker_token: "{{ api_worker_token if api_worker is defined else '' }}"
+  block:
+    # op runs here, so hosts need no access to 1Password. no_log would hide which secret op couldn't read, so the
+    # next task reports it.
+    - name: Read the secrets from 1Password
+      ansible.builtin.command:
+        argv: [op, read, --no-newline, "{{ item }}"]
+      loop: "{{ api_secrets | onepassword_references }}"
+      delegate_to: localhost
+      become: false
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      no_log: true
+      register: api_secrets_read
+
+    - name: Check that 1Password has a value for every secret
+      vars:
+        api_secrets_unread: "{{ api_secrets_read.results | onepassword_unread }}"
+      ansible.builtin.assert:
+        that: api_secrets_unread | length == 0
+        fail_msg: "1Password has no value for {{ api_secrets_unread | join(', ') }}"
+        quiet: true
+
+    - name: Keep the settings files and the Worker's token
+      vars:
+        api_secrets_resolved: "{{ api_secrets | onepassword_fill(api_secrets_read.results) }}"
+      ansible.builtin.set_fact:
+        api_settings_resolved: "{{ api_secrets_resolved.files }}"
+        api_worker_token_resolved: "{{ api_secrets_resolved.worker_token }}"
+      no_log: true

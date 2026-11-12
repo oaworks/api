@@ -1,0 +1,9 @@
+#cloud-config
+users:
+  - name: oaw
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys: ${jsonencode(ssh_public_keys)}
+packages:
+  - python3

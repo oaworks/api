@@ -1,0 +1,13 @@
+---
+nginx_origin_certificate: /etc/ssl/certs/api-origin.pem
+nginx_origin_key: /etc/ssl/private/api-origin.key
+# Where the API reaches the managed OpenSearch cluster, at http://localhost:<port>.
+nginx_opensearch_port: 9200
+# The cluster's certificate is from Let's Encrypt, which the system trusts.
+nginx_opensearch_trusted_certificates: /etc/ssl/certs/ca-certificates.crt
+# Holds the cluster's password, so only root can read it.
+nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
+# The logins for api_hostnames.index: a section of a 1Password item, in which each field's label is a username,
+# and its value the password.
+nginx_index_logins: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nginx.htpasswd"
+nginx_index_htpasswd: /etc/nginx/htpasswd

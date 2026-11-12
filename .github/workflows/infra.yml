@@ -1,0 +1,110 @@
+name: Deployment tests
+
+on:
+  pull_request:
+    paths:
+      - deploy/**
+      - .github/workflows/infra.yml
+      - .github/workflows/infra/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tofu:
+    name: OpenTofu checks
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        working-directory: deploy/tofu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.1
+          tofu_wrapper: false
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+      - name: Install the providers
+        run: tofu init -backend=false -input=false
+      - name: Validate the configuration
+        run: tofu validate
+
+  ansible:
+    name: Ansible tests on the CI runner
+    # Droplets run Ubuntu 22.04, as production does.
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: deploy/ansible
+    env:
+      SCRIPTS: ${{ github.workspace }}/.github/workflows/infra
+      ANSIBLE_INVENTORY: ${{ github.workspace }}/.github/workflows/infra/inventory.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # ansible-core 2.21 needs Python 3.12 or later, and Ubuntu 22.04 has 3.10. Hosts keep their own.
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Install Ansible
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ansible"
+          "$RUNNER_TEMP/ansible/bin/pip" install --quiet -r requirements.txt
+          echo "$RUNNER_TEMP/ansible/bin" >> "$GITHUB_PATH"
+      - name: Install the Ansible collections
+        run: ansible-galaxy collection install -r requirements.yml
+      - name: Lint the playbooks
+        run: ansible-lint
+      - name: Test the 1Password filters
+        run: python3 -m unittest discover -s tests
+
+      # The runner image has its own Node.js in /usr/local/bin, ahead of the
+      # one the node role installs, and no sshd. A new host has neither.
+      - name: Make the runner look like a new host
+        run: |
+          sudo rm -f /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openssh-server
+
+      # The api role clones as oaw, and git refuses to clone a repository on
+      # disk owned by another user, so serve this commit with git daemon.
+      - name: Serve this commit as the API's repository
+        run: |
+          git init --bare -q "$RUNNER_TEMP/repos/api.git"
+          git push -q "$RUNNER_TEMP/repos/api.git" HEAD:refs/heads/under-test
+          git daemon --detach --export-all --listen=127.0.0.1 --base-path="$RUNNER_TEMP/repos"
+
+      - name: Stand in for 1Password
+        run: |
+          echo "$PWD/tests/bin" >> "$GITHUB_PATH"
+          echo "OP_TEST_ITEMS=$PWD/tests/onepassword-items.json" >> "$GITHUB_ENV"
+      - name: Stand in for Cloudflare
+        run: $SCRIPTS/stand-in-for-cloudflare.sh
+
+      # The checks from here on are for what could break the host, lose data or break production's Worker.
+      - name: Deploy the server to the runner
+        run: ansible-playbook site.yml
+      - name: Check that OpenSearch at idx needs a login
+        run: |
+          idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
+          test "$(idx)" = 401
+          test "$(idx -u ci:wrong-password)" = 401
+      # This is to confirm that the test ansible run doesn't actually perform any oa.works tasks
+      - name: Check that the server uses this host's index, and runs no scheduled jobs
+        run: sudo jq -e '.index.url == "http://localhost:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
+      - name: Check that the Worker was deployed with the release
+        run: $SCRIPTS/check-worker-deployed.sh
+
+      - name: Plan a new version with check mode, which changes nothing
+        run: $SCRIPTS/plan-with-check-mode.sh
+      - name: Deploy the server to the runner, keeping the release it replaces
+        run: $SCRIPTS/deploy-keeping-previous-release.sh
+      - name: Keep the running release when a build fails
+        run: $SCRIPTS/keep-release-when-build-fails.sh
+      - name: Refuse fixtures.yml on a host that doesn't allow it
+        run: $SCRIPTS/refuse-fixtures.sh

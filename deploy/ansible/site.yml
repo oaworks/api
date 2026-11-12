@@ -1,0 +1,12 @@
+---
+- name: Configure an API host
+  hosts: all
+  become: true
+  roles:
+    - base
+    - node
+    - role: nginx
+      when: nginx_install | default(false) | bool
+    - api
+    - role: opensearch
+      when: opensearch_install | default(false) | bool

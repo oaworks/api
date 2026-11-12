@@ -1,0 +1,114 @@
+---
+# Runs the API's processes under pm2, as api_user, and brings them back after a reboot.
+# api_reload says whether the code they run has changed.
+- name: Describe the API's processes
+  vars:
+    api_server_settings: "{{ (api_settings_files | default({})).get('server/secrets/server.json') }}"
+    api_process_list: "{{ api_processes[api_env] if api_env and api_server_settings else [{'suffix': ''}] }}"
+    # A release switch reloads the processes, so they mustn't also restart on a change.
+    api_pm2_watch: "{{ api_watch | bool and not api_releases | bool }}"
+  ansible.builtin.set_fact:
+    api_pm2: >-
+      {{ api_process_list | pm2_ecosystem(api_pm2_name, api_port, api_server_settings, api_dir, api_pm2_watch, api_kill_timeout, api_start_timeout * 1000) }}
+
+- name: Read pm2's previous process file
+  ansible.builtin.slurp:
+    path: "{{ api_home }}/ecosystem.json"
+  register: api_pm2_previous
+  failed_when: false
+
+- name: Write pm2's process file
+  ansible.builtin.copy:
+    dest: "{{ api_home }}/ecosystem.json"
+    content: "{{ api_pm2 | to_nice_json(sort_keys=false) }}\n"
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0644"
+  register: api_pm2_file
+
+- name: Start pm2's daemon
+  ansible.builtin.command: pm2 ping
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_pm2_ping
+  changed_when: "'Spawning PM2 daemon' in api_pm2_ping.stdout"
+  check_mode: false
+
+- name: List pm2's processes
+  ansible.builtin.command: pm2 jlist
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_pm2_list
+  changed_when: false
+  check_mode: false
+
+- name: Run the processes
+  become: true
+  become_user: "{{ api_user }}"
+  vars:
+    api_pm2_names: "{{ api_pm2.apps | map(attribute='name') | list }}"
+    api_pm2_known: "{{ api_pm2_list.stdout | from_json | map(attribute='name') | list }}"
+    api_pm2_online: "{{ api_pm2_list.stdout | from_json | selectattr('pm2_env.status', '==', 'online') | map(attribute='name') | list }}"
+    api_pm2_previous_names: >-
+      {{ (api_pm2_previous.content | default('') | b64decode | default('{"apps": []}', true) | from_json).apps | map(attribute='name') | list }}
+  block:
+    - name: Remove processes that are no longer wanted
+      ansible.builtin.command: pm2 delete {{ item }}
+      loop: "{{ api_pm2_previous_names | difference(api_pm2_names) | intersect(api_pm2_known) }}"
+      changed_when: true
+      register: api_pm2_removed
+
+    # pm2 only applies a changed process file to processes it starts afresh. Not a handler,
+    # because the processes must be running before the API is checked below.
+    - name: Start the processes afresh with their new settings  # noqa: no-handler
+      when: api_pm2_file is changed
+      block:
+        - name: Remove the processes' old settings
+          ansible.builtin.command: pm2 delete {{ item }}
+          loop: "{{ api_pm2_names | intersect(api_pm2_known) }}"
+          changed_when: true
+
+        - name: Start the processes
+          ansible.builtin.command: pm2 start {{ api_home }}/ecosystem.json
+          changed_when: true
+          register: api_pm2_started
+
+    # Cluster mode reloads the main process without downtime; the others restart one at a time.
+    - name: Reload the processes with the new code
+      ansible.builtin.command: pm2 startOrReload {{ api_home }}/ecosystem.json --only {{ item }}
+      loop: "{{ api_pm2_names }}"
+      changed_when: true
+      when: api_pm2_file is not changed and api_reload | bool
+      register: api_pm2_reloaded
+
+    - name: Start any process that isn't running
+      ansible.builtin.command: pm2 startOrRestart {{ api_home }}/ecosystem.json --only {{ item }}
+      loop: "{{ api_pm2_names | difference(api_pm2_online) }}"
+      changed_when: true
+      when: api_pm2_file is not changed and not api_reload | bool
+      register: api_pm2_revived
+
+    - name: Save the process list for pm2 to restore after a reboot
+      ansible.builtin.command: pm2 save
+      changed_when: true
+      when: >-
+        api_pm2_removed is changed or api_pm2_started is changed
+        or api_pm2_reloaded is changed or api_pm2_revived is changed
+
+- name: Start pm2 when the host boots
+  ansible.builtin.command:
+    cmd: pm2 startup systemd -u {{ api_user }} --hp {{ api_home }}
+    creates: /etc/systemd/system/pm2-{{ api_user }}.service
+
+# A release passes api_expect_built, its build time, to check that the new code answers. During a
+# reload the old process answers until the new one does, so a refused connection means the new code
+# failed to start: stop waiting, so that the release can switch back at once.
+- name: Wait for the API to answer
+  ansible.builtin.uri:
+    url: "http://localhost:{{ api_port }}/status"
+  register: api_status
+  until: >-
+    (api_status.status == 200 and api_expect_built | default('') in ['', (api_status.json | default({})).built | default('')])
+    or (api_pm2_reloaded is changed and api_status.status == -1)
+  retries: "{{ api_start_timeout + 15 }}"
+  delay: 1

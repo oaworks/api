@@ -1,0 +1,10 @@
+---
+# Reload only a running sshd. The service module would start a socket-activated one.
+- name: Reload ssh
+  ansible.builtin.command: systemctl try-reload-or-restart ssh # noqa: command-instead-of-module
+  changed_when: true
+
+- name: Restart unattended-upgrades
+  ansible.builtin.service:
+    name: unattended-upgrades
+    state: restarted

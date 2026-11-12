@@ -1,0 +1,50 @@
+---
+api_repo: https://github.com/oaworks/api.git
+# A private key on this machine, such as a GitHub deploy key, for cloning a private api_repo over SSH.
+api_repo_key: ""
+api_ref: master
+api_clone: true
+# Move the checkout to the tip of api_ref on every run. Git refuses, failing the run, if it has local changes.
+api_update: true
+api_write_settings: true
+# Written last into server/secrets/server.json, or into worker/secrets/settings.json if there's no server.json.
+api_settings:
+  index:
+    url: "{{ index_url }}"
+# dev or live writes the settings files (api_files.yml) that production runs that API with. Empty writes only api_settings.
+api_env: ""
+# Values to write over api_files', by file. For example:
+#   server/secrets/server.json:
+#     kv: false
+api_files_overrides: {}
+# Where the Worker finds OpenSearch: idx.<domain> with its own login, when OpenTofu sets up a Worker.
+api_worker_index_url: >-
+  {{ ('https://' ~ api_worker_index_user ~ ':' ~ api_worker.index_password ~ '@' ~ api_hostnames.index)
+     if api_worker is defined else index_url }}
+# The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts.
+api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/construct/api_token"
+# Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
+api_worker_environment: {}
+# Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
+# cron: false, which stops it running any. Only the instance that replaces production should run them.
+api_schedules: false
+# Build each version in its own folder beside the running one, and switch to it once it builds.
+api_releases: false
+# How many old releases to keep, besides the running one and the one before it.
+api_releases_kept: 1
+# Where the API keeps data that must outlive a release, such as imports and Europe PMC's full texts.
+api_data_dir: "{{ api_home }}/data"
+# Have pm2 restart the API whenever its bundle is rebuilt, as node --watch would.
+api_watch: false
+# How long a new process may take to answer, in seconds. Until then, pm2 keeps the old one running.
+api_start_timeout: 30
+# How long pm2 gives a process to finish its requests before killing it, in milliseconds.
+api_kill_timeout: 60000
+api_expose_port: false
+api_packages:
+  - curl
+  - pdftk
+  - poppler-utils
+  - antiword
+  - unoconv
+  - unzip

@@ -1,0 +1,70 @@
+---
+# Builds the API in place in api_dir, as on a developer's VM, and runs it under pm2.
+- name: Check out the API
+  ansible.builtin.git:
+    repo: "{{ api_repo }}"
+    dest: "{{ api_dir }}"
+    version: "{{ api_ref }}"
+    update: "{{ api_update }}"
+    key_file: "{{ (api_home ~ '/.ssh/api_repo_key') if api_repo_key | length > 0 else omit }}"
+    accept_newhostkey: true
+  become: true
+  become_user: "{{ api_user }}"
+  when: api_clone | bool
+
+- name: Write the settings into the API
+  ansible.builtin.include_tasks: settings_files.yml
+  vars:
+    api_settings_dest: "{{ api_dir }}"
+  when: api_write_settings | bool
+
+- name: Install the build dependencies
+  community.general.npm:
+    path: "{{ api_dir }}"
+  become: true
+  become_user: "{{ api_user }}"
+
+- name: Find the commit to build
+  ansible.builtin.command: git -C {{ api_dir }} rev-parse HEAD  # noqa: command-instead-of-module (the git module only reads a commit while updating)
+  become: true
+  become_user: "{{ api_user }}"
+  register: api_commit
+  changed_when: false
+  check_mode: false
+
+# The bundle embeds the settings. The marker is only written once a build succeeds, so a failed build is retried.
+- name: Read what the last successful build was of
+  ansible.builtin.slurp:
+    path: "{{ api_dir }}/server/dist/.ansible-build"
+  register: api_last_build
+  failed_when: false
+
+- name: Build the API
+  vars:
+    api_build: >-
+      commit {{ api_commit.stdout }}
+      settings {{ (api_settings_resolved if api_write_settings | bool else {}) | to_json | hash('sha256') }}
+  when: api_last_build.content | default('') | b64decode != api_build ~ '\n'
+  block:
+    - name: Run npm run build
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: "{{ api_dir }}"
+      become: true
+      become_user: "{{ api_user }}"
+      changed_when: true
+      register: api_built
+
+    - name: Record what was built
+      ansible.builtin.copy:
+        dest: "{{ api_dir }}/server/dist/.ansible-build"
+        content: "{{ api_build }}\n"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0600"
+
+# A watching pm2 restarts the processes itself when the bundle changes.
+- name: Run the API under pm2
+  ansible.builtin.include_tasks: pm2.yml
+  vars:
+    api_reload: "{{ api_built is changed and not api_watch | bool }}"

@@ -1,0 +1,165 @@
+---
+# Serves the API through Cloudflare, as production does, with the Origin certificate that OpenTofu creates.
+- name: Check that OpenTofu made a certificate for nginx
+  ansible.builtin.assert:
+    that:
+      - api_origin_certificate is defined
+      - api_origin_key is defined
+    fail_msg: >-
+      nginx needs the Cloudflare Origin certificate that OpenTofu creates with cloudflare_zone_id set.
+      Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
+    quiet: true
+
+- name: Check that OpenTofu passed on the OpenSearch cluster
+  ansible.builtin.assert:
+    that: api_opensearch is defined
+    fail_msg: nginx needs the OpenSearch cluster's details, which tofu apply writes into the inventory.
+    quiet: true
+
+- name: Install the Origin certificate
+  ansible.builtin.copy:
+    dest: "{{ nginx_origin_certificate }}"
+    content: "{{ api_origin_certificate | trim }}\n"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Install the Origin certificate's key
+  ansible.builtin.copy:
+    dest: "{{ nginx_origin_key }}"
+    content: "{{ api_origin_key | trim }}\n"
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
+- name: Configure the proxy to the OpenSearch cluster
+  ansible.builtin.template:
+    src: opensearch-proxy.conf.j2
+    dest: "{{ nginx_opensearch_proxy }}"
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
+# op runs here, so hosts need no access to 1Password. op read reads one field, so this reads the whole item.
+- name: Read the logins for OpenSearch from 1Password
+  vars:
+    nginx_index_logins_path: "{{ nginx_index_logins | regex_replace('^op://', '') | split('/') }}"
+  ansible.builtin.command:
+    argv: [op, item, get, "{{ nginx_index_logins_path[1] }}", --vault, "{{ nginx_index_logins_path[0] }}", --reveal, --format, json]
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  no_log: true
+  register: nginx_index_item
+
+- name: Keep the logins for OpenSearch
+  ansible.builtin.set_fact:
+    nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) }}"
+  no_log: true
+
+- name: Check that 1Password has logins for OpenSearch
+  ansible.builtin.assert:
+    that: nginx_index_passwords | length > 0
+    fail_msg: >-
+      1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
+      with a field for each login: the field's label is the username, and its value the password.
+      {{ nginx_index_item.stderr | default('') }}
+    quiet: true
+
+- name: Check the usernames and passwords for OpenSearch
+  vars:
+    nginx_index_usernames: "{{ nginx_index_passwords | list }}"
+    nginx_index_invalid: "{{ nginx_index_usernames | reject('match', '^[^:\\s]+$') | list }}"
+    nginx_index_empty: "{{ nginx_index_passwords | dict2items | rejectattr('value') | map(attribute='key') | list }}"
+    nginx_index_workers: "{{ nginx_index_usernames | select('equalto', api_worker_index_user) | list }}"
+  ansible.builtin.assert:
+    that:
+      - nginx_index_invalid | length == 0
+      - nginx_index_empty | length == 0
+      - nginx_index_workers | length == 0
+    fail_msg: >-
+      {{ ("Usernames can't contain colons or spaces: " ~ nginx_index_invalid | join(', ') ~ '.') if nginx_index_invalid else '' }}
+      {{ ('These logins have no password: ' ~ nginx_index_empty | join(', ') ~ '.') if nginx_index_empty else '' }}
+      {{ (api_worker_index_user ~ " is the Worker's login, which OpenTofu makes, so use another username.")
+         if nginx_index_workers else '' }}
+      Each field in {{ nginx_index_logins }} is a login to {{ api_hostnames.index }}.
+    quiet: true
+
+# The salt is in the file for anyone who can read it, so it comes from the hostname and username, not the password.
+# It stays the same from run to run, so the file does too.
+- name: Hash the logins for OpenSearch
+  ansible.builtin.command:
+    argv: [openssl, passwd, -6, -salt, "{{ ((api_hostnames.index ~ ':' ~ item.key) | hash('sha256'))[:16] }}", -stdin]
+    stdin: "{{ item.value }}"
+  loop: >-
+    {{ nginx_index_passwords
+       | combine({api_worker_index_user: api_worker.index_password} if api_worker is defined else {})
+       | dict2items | sort(attribute='key') }}
+  changed_when: false
+  check_mode: false
+  no_log: true
+  register: nginx_index_hashes
+
+- name: Install the logins for OpenSearch
+  ansible.builtin.copy:
+    dest: "{{ nginx_index_htpasswd }}"
+    content: "{{ nginx_index_lines | join('\n') }}\n"
+    owner: root
+    group: www-data
+    mode: "0640"
+  vars:
+    nginx_index_lines: >-
+      {{ nginx_index_hashes.results | map(attribute='item.key')
+         | zip(nginx_index_hashes.results | map(attribute='stdout')) | map('join', ':') | list }}
+  no_log: true
+  diff: false
+  notify: Reload nginx
+
+# nginx serves the static files and the API's client scripts from api_user's home.
+- name: Let nginx read api_user's files
+  ansible.builtin.user:
+    name: www-data
+    groups: "{{ api_user }}"
+    append: true
+  notify: Reload nginx
+
+- name: Create the static folder
+  ansible.builtin.file:
+    path: "{{ api_home }}/static"
+    state: directory
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0755"
+
+- name: Configure the API's site
+  ansible.builtin.template:
+    src: api.conf.j2
+    dest: /etc/nginx/sites-available/api
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable the API's site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/api
+    dest: /etc/nginx/sites-enabled/api
+    state: link
+  notify: Reload nginx
+
+- name: Disable nginx's default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Start nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: started
+    enabled: true
+
+# If a later role fails, handlers don't run, and the next run wouldn't notify them again.
+- name: Apply nginx's configuration
+  ansible.builtin.meta: flush_handlers

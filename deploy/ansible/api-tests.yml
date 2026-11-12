@@ -1,0 +1,64 @@
+---
+# Runs the API's /test route with a test*.jsonl file from the fixtures folder,
+# and saves the response in the API's results folder. With api_tests_fetch=true
+# it also copies the response into this repository's results folder.
+- name: Run the API's tests
+  hosts: all
+  become: true
+  vars:
+    api_tests_fetch: false
+    api_tests_timeout: 3600
+  tasks:
+    - name: Find the test files
+      ansible.builtin.find:
+        paths: "{{ api_dir }}/fixtures"
+        patterns: test*.jsonl
+      register: api_tests_files
+
+    - name: Check the test file
+      vars:
+        api_tests_available: "{{ api_tests_files.files | map(attribute='path') | map('basename') | sort }}"
+      ansible.builtin.assert:
+        that:
+          - test_file is defined
+          - test_file in api_tests_available
+        fail_msg: >-
+          Set test_file to one of: {{ api_tests_available | join(', ') or 'none found' }}.
+          Run fixtures.yml --tags get first, or create a test*.jsonl file in {{ api_dir }}/fixtures.
+
+    - name: Run the tests
+      ansible.builtin.uri:
+        url: "http://localhost:{{ api_port }}/test?sheet={{ test_file | urlencode }}"
+        return_content: true
+        timeout: "{{ api_tests_timeout }}"
+      register: api_tests_response
+
+    - name: Create the results directory
+      ansible.builtin.file:
+        path: "{{ api_home }}/results"
+        state: directory
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0755"
+
+    - name: Save the results
+      ansible.builtin.copy:
+        content: "{{ api_tests_response.content }}\n"
+        dest: "{{ api_tests_result }}"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"
+      vars:
+        api_tests_result: "{{ api_home }}/results/{{ test_file | regex_replace('\\.jsonl$', '') }}_{{ now(fmt='%Y%m%d_%H%M%S') }}.json"
+      register: api_tests_saved
+
+    - name: Copy the results to this machine
+      ansible.builtin.fetch:
+        src: "{{ api_tests_saved.dest }}"
+        dest: "{{ playbook_dir }}/../../results/"
+        flat: true
+      when: api_tests_fetch | bool
+
+    - name: Show the results
+      ansible.builtin.debug:
+        msg: "{{ api_tests_response.json | default(api_tests_response.content) }}"

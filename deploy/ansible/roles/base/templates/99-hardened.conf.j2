@@ -1,0 +1,6 @@
+{% if base_ssh_disable_root | bool %}
+PermitRootLogin no
+{% endif %}
+{% if base_ssh_disable_password | bool %}
+PasswordAuthentication no
+{% endif %}

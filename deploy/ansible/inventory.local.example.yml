@@ -1,0 +1,21 @@
+---
+# Copy to inventory.local.yml (ignored by git), keep one host, and run:
+#   ansible-playbook -i inventory.local.yml site.yml
+local:
+  hosts:
+    # A VM reached over SSH. Connect as root the first time; base creates oaw
+    # with root's keys, then removes root's keys, so later runs connect as oaw.
+    dev-vm:
+      ansible_host: 192.168.64.10
+      ansible_user: oaw
+      # Set variables on the host. group_vars/local.yml overrides a group's vars: here.
+      # api_clone: false              # use the checkout already in api_dir
+      # api_update: true              # move the checkout to the tip of api_ref on every run
+      # api_dir: /home/oaw/api
+      # api_write_settings: true      # write index_url into worker/secrets/settings.json
+      # opensearch_data_dir: /mnt/data/opensearch
+
+    # The machine Ansible runs on. base hardens its sshd and enables ufw.
+    # this-machine:
+    #   ansible_connection: local
+    #   ansible_python_interpreter: /usr/bin/python3  # not Ansible's own, which oaw may not be able to run
