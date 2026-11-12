@@ -10,6 +10,10 @@ serve_src() {
   git -C "$src" push -q origin HEAD:under-test
 }
 
+running_release() {
+  sudo readlink /home/oaw/api
+}
+
 worker_uploads() {
   jq -s 'map(select(.method == "PUT" and (.path | endswith("/scripts/ci-api")))) | length' "$STAND_INS/cloudflare.log"
 }

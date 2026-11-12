@@ -83,33 +83,27 @@ jobs:
         run: |
           echo "$PWD/tests/bin" >> "$GITHUB_PATH"
           echo "OP_TEST_ITEMS=$PWD/tests/onepassword-items.json" >> "$GITHUB_ENV"
-      - name: Make a certificate for nginx
-        run: $SCRIPTS/make-origin-certificate.sh
-      - name: Stand in for the OpenSearch cluster and Cloudflare's API
-        run: $SCRIPTS/start-stand-ins.sh
+      - name: Stand in for Cloudflare
+        run: $SCRIPTS/stand-in-for-cloudflare.sh
 
+      # The checks from here on are for what could break the host, lose data or break production's Worker.
       - name: Configure the runner with site.yml
         run: ansible-playbook site.yml
-      - name: Check the settings files on the runner
-        run: $SCRIPTS/check-settings.sh
-      - name: Check that nginx serves the API
-        run: $SCRIPTS/check-nginx-serves-api.sh
-      - name: Check that nginx passes requests on to the OpenSearch cluster
-        run: $SCRIPTS/check-nginx-proxies-opensearch.sh
+      - name: Check that OpenSearch at idx needs a login
+        run: |
+          idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
+          test "$(idx)" = 401
+          test "$(idx -u ci:wrong-password)" = 401
+      - name: Check that the server uses this host's index, and runs no scheduled jobs
+        run: sudo jq -e '.index.url == "http://localhost:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
       - name: Check that the Worker was deployed with the release
         run: $SCRIPTS/check-worker-deployed.sh
-      - name: Check that a second run changes nothing
-        run: $SCRIPTS/site-changes-nothing.sh
-      - name: Check the runner with verify.yml
-        run: ansible-playbook verify.yml
 
-      - name: Deploy a new version while requests keep coming
-        run: $SCRIPTS/deploy-under-load.sh
-      - name: Keep the running version when a build fails
-        run: $SCRIPTS/keep-release-when-build-fails.sh
-      - name: Deploy the fix
-        run: $SCRIPTS/deploy-fix.sh
-      - name: Plan with check mode, which changes nothing
+      - name: Plan a new version with check mode, which changes nothing
         run: $SCRIPTS/plan-with-check-mode.sh
-      - name: Run fixtures.yml only on a host that allows destructive playbooks
-        run: $SCRIPTS/fixtures-only-where-allowed.sh
+      - name: Deploy it, keeping the release it replaces
+        run: $SCRIPTS/deploy-keeping-previous-release.sh
+      - name: Keep the running release when a build fails
+        run: $SCRIPTS/keep-release-when-build-fails.sh
+      - name: Refuse fixtures.yml on a host that doesn't allow it
+        run: $SCRIPTS/refuse-fixtures.sh

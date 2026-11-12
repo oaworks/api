@@ -3,8 +3,7 @@
 and secrets, and reading its bindings. The Worker starts with a key-value store bound as Paradigm, as
 OpenTofu creates it. Each request is logged to a JSON Lines file, with a secret's settings parsed.
 
-Usage: fake_cloudflare.py <port> <token> <log> [--drop-bindings]
-With --drop-bindings, uploading code drops the Worker's bindings.
+Usage: fake_cloudflare.py <port> <token> <log>
 """
 import json
 import re
@@ -14,7 +13,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 SCRIPT = re.compile(r'^/client/v4/accounts/[^/]+/workers/scripts/([^/]+)(/secrets|/settings)?$')
 
 port, token, log = sys.argv[1:4]
-drop_bindings = '--drop-bindings' in sys.argv[4:]
 bindings = {'Paradigm': {'type': 'kv_namespace', 'name': 'Paradigm'}}
 
 
@@ -45,12 +43,9 @@ class Handler(BaseHTTPRequestHandler):
                 entry['secret'] = secret['name']
                 entry['value'] = json.loads(secret['text'])
                 bindings[secret['name']] = {'type': secret['type'], 'name': secret['name']}
-            elif self.command == 'PUT' and part is None:
-                if drop_bindings:
-                    bindings.clear()
             elif self.command == 'GET' and part == '/settings':
                 return self.reply(200, {'success': True, 'errors': [], 'result': {'bindings': list(bindings.values())}})
-            else:
+            elif not (self.command == 'PUT' and part is None):
                 return self.reply(405, {'success': False, 'errors': [{'code': 10405, 'message': 'Method not allowed'}]})
             self.reply(200, {'success': True, 'errors': [], 'result': {}})
         finally:

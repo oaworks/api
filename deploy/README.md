@@ -341,13 +341,19 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 
 ## Continuous integration
 
-The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/`. It creates nothing outside its runner:
+The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/` or the workflow, whose longer steps are scripts in `.github/workflows/infra/`. It creates nothing outside its runner:
 - It checks OpenTofu's formatting and validates the configuration.
-- It lints the playbooks and runs the 1Password filters' tests.
-- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`.
-- It writes the `dev` settings files with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and checks them.
-- It runs `site.yml` a second time and requires `changed=0`.
-- It runs `verify.yml`.
+- It lints the playbooks and runs the filters' unit tests.
+- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`, with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and a stand-in for Cloudflare's API (`ansible/tests/fake_cloudflare.py`).
+
+It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
+- `idx.<domain>` refuses requests without a valid login.
+- The server uses the host's own index, and runs no scheduled jobs.
+- The Worker gets the release's settings and system token, once per release.
+- Check mode changes nothing, on the host or in Cloudflare.
+- A deploy keeps the release it replaced, on the next run too.
+- A failed build leaves the running release serving, and deploys no Worker.
+- `fixtures.yml` refuses to run on a host that doesn't allow it, even with `--tags`.
 
 ## Not covered yet
 
