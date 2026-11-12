@@ -27,6 +27,7 @@ resource "digitalocean_droplet" "api" {
   region   = var.region
   size     = local.droplet_sizes[var.memory_gb]
   image    = var.image
+  backups  = true
   ipv6     = true
   ssh_keys = [for key in data.digitalocean_ssh_key.operators : key.id]
 
