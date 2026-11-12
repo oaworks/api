@@ -1,0 +1,28 @@
+local:
+  hosts:
+    runner:
+      ansible_connection: local
+      ansible_python_interpreter: /usr/bin/python3
+      api_repo: git://127.0.0.1/api.git
+      api_ref: under-test
+      api_write_settings: true
+      api_env: dev
+      api_onepassword_item: CI
+      api_domain: example.org
+      api_releases: true
+      nginx_install: true
+      api_origin_certificate: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.pem') }}"
+      api_origin_key: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.key') }}"
+      api_opensearch:
+        host: opensearch.localhost
+        port: 25060
+        user: doadmin
+        password: test-doadmin-password
+      api_worker:
+        account_id: 0123456789abcdef0123456789abcdef
+        name: ci-api
+        index_password: ci-worker-password
+      api_worker_environment:
+        NODE_EXTRA_CA_CERTS: /usr/local/share/ca-certificates/test-ca.crt
+      # The runner's own OpenSearch has 9200.
+      nginx_opensearch_port: 9201
