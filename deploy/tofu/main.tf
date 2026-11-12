@@ -158,7 +158,9 @@ resource "tls_cert_request" "origin" {
 resource "cloudflare_origin_ca_certificate" "origin" {
   count              = var.cloudflare_zone_id == null ? 0 : 1
   csr                = tls_cert_request.origin[0].cert_request_pem
-  hostnames          = [local.hostnames.api, local.hostnames.backend, local.hostnames.static, local.hostnames.index]
   request_type       = "origin-rsa"
   requested_validity = 5475
+
+  # Cloudflare reads the hostnames back sorted, and any other order would replace the certificate.
+  hostnames = sort(values(local.hostnames))
 }
