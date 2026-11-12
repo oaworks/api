@@ -245,11 +245,11 @@ api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain se
 ```
 
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
-1. Reads the items in each vault that the files name, with `op` on the machine running Ansible. Hosts need no access to 1Password.
+1. Reads each reference that the files name with `op read`, on the machine running Ansible. Hosts need no access to 1Password.
 2. Fails, listing them, if any reference has no value.
 3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
 
-The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). A reference without a section only matches a field outside every section, and one that matches two fields counts as missing. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet IDs, `root_email` and `nolog`.
+The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet IDs, `root_email` and `nolog`.
 
 The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
 

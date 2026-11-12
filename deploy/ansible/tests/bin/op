@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Stands in for the 1Password CLI in tests. Serves $OP_TEST_ITEMS as the items in the "Backend Secrets" vault.
+"""Stands in for the 1Password CLI in tests: `op read` and `op item get --format json`, for the items in
+$OP_TEST_ITEMS in the vault "Backend Secrets".
 
 $OP_TEST_ITEMS is a JSON object of items by title, each an object of sections by label ("" for fields outside
 sections), each an object of fields' values by label.
@@ -16,30 +17,25 @@ def fail(message):
     sys.exit(1)
 
 
-# op shows a field outside sections either with no section or in one with only an ID, so the fake does both.
-def fields(sections):
-    labelled = [(section, label, value) for section, labels in sections.items() for label, value in labels.items()]
-    for n, (section, label, value) in enumerate(labelled):
-        field = {'id': 'f' + str(n), 'type': 'CONCEALED', 'label': label, 'value': value}
-        if section:
-            field['section'] = {'id': 's' + str(list(sections).index(section)), 'label': section}
-        elif n % 2:
-            field['section'] = {'id': 'add more'}
-        yield field
-
-
 args = sys.argv[1:]
 with open(os.environ['OP_TEST_ITEMS']) as file:
     items = json.load(file)
 
-if args[:2] == ['item', 'list'] and '--vault' in args:
-    vault = args[args.index('--vault') + 1]
-    if vault != VAULT:
-        fail('"' + vault + '" isn\'t a vault in this account.')
-    print(json.dumps([{'id': str(n), 'title': title, 'vault': {'name': VAULT}} for n, title in enumerate(items)]))
-elif args[:3] == ['item', 'get', '-'] and '--reveal' in args:
-    for listed in json.load(sys.stdin):
-        item = {'id': listed['id'], 'title': listed['title'], 'category': 'SERVER', 'fields': list(fields(items[listed['title']]))}
-        print(json.dumps(item, indent=2))
+if args[:1] == ['read']:
+    reference = args[-1]
+    vault, title, *section, field = reference.removeprefix('op://').split('/')
+    value = items.get(title, {}).get(section[0] if section else '', {}).get(field) if vault == VAULT else None
+    if value is None:
+        fail("could not read secret '" + reference + "'")
+    print(value, end='' if '--no-newline' in args else '\n')
+elif args[:2] == ['item', 'get'] and '--vault' in args:
+    title = args[2]
+    if args[args.index('--vault') + 1] != VAULT or title not in items:
+        fail('"' + title + '" isn\'t an item in the vault.')
+    fields = [
+        {'id': label, 'label': label, 'value': value, **({'section': {'id': name, 'label': name}} if name else {})}
+        for name, labels in items[title].items() for label, value in labels.items()
+    ]
+    print(json.dumps({'id': title, 'title': title, 'fields': fields}))
 else:
     fail('unexpected arguments: ' + ' '.join(args))

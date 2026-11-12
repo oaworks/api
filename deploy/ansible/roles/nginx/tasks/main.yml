@@ -41,15 +41,23 @@
   diff: false
   notify: Reload nginx
 
+# op runs here, so hosts need no access to 1Password. op read reads one field, so this reads the whole item.
 - name: Read the logins for OpenSearch from 1Password
-  ansible.builtin.include_role:
-    name: onepassword
   vars:
-    onepassword_vault_names: ["{{ nginx_index_logins | regex_replace('^op://([^/]+)/.*$', '\\1') }}"]
+    nginx_index_logins_path: "{{ nginx_index_logins | regex_replace('^op://', '') | split('/') }}"
+  ansible.builtin.command:
+    argv: [op, item, get, "{{ nginx_index_logins_path[1] }}", --vault, "{{ nginx_index_logins_path[0] }}", --reveal, --format, json]
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  no_log: true
+  register: nginx_index_item
 
 - name: Keep the logins for OpenSearch
   ansible.builtin.set_fact:
-    nginx_index_passwords: "{{ onepassword_vaults | onepassword_section(nginx_index_logins) }}"
+    nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) }}"
   no_log: true
 
 - name: Check that 1Password has logins for OpenSearch
@@ -58,6 +66,7 @@
     fail_msg: >-
       1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
       with a field for each login: the field's label is the username, and its value the password.
+      {{ nginx_index_item.stderr | default('') }}
     quiet: true
 
 - name: Check the usernames and passwords for OpenSearch
