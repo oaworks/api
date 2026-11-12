@@ -29,8 +29,11 @@
     mode: "0755"
 
 # With --diff, the git module fetches even in check mode, to show the changes in the code.
+# It decides whether it changed anything from the bare repository's HEAD, which follows the remote's
+# default branch, not api_ref. "Report the release that a run would build" reports a new commit instead.
 - name: Fetch the API's repository
   diff: false
+  changed_when: false
   ansible.builtin.git:
     repo: "{{ api_repo }}"
     dest: "{{ api_home }}/repo.git"
