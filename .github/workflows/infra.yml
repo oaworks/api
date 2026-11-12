@@ -87,13 +87,14 @@ jobs:
         run: $SCRIPTS/stand-in-for-cloudflare.sh
 
       # The checks from here on are for what could break the host, lose data or break production's Worker.
-      - name: Configure the runner with site.yml
+      - name: Deploy the server to the runner
         run: ansible-playbook site.yml
       - name: Check that OpenSearch at idx needs a login
         run: |
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
           test "$(idx)" = 401
           test "$(idx -u ci:wrong-password)" = 401
+      # This is to confirm that the test ansible run doesn't actually perform any oa.works tasks
       - name: Check that the server uses this host's index, and runs no scheduled jobs
         run: sudo jq -e '.index.url == "http://localhost:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
       - name: Check that the Worker was deployed with the release
@@ -101,7 +102,7 @@ jobs:
 
       - name: Plan a new version with check mode, which changes nothing
         run: $SCRIPTS/plan-with-check-mode.sh
-      - name: Deploy it, keeping the release it replaces
+      - name: Deploy the server to the runner, keeping the release it replaces
         run: $SCRIPTS/deploy-keeping-previous-release.sh
       - name: Keep the running release when a build fails
         run: $SCRIPTS/keep-release-when-build-fails.sh
