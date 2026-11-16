@@ -23,22 +23,24 @@ data "digitalocean_ssh_key" "operators" {
 }
 
 resource "digitalocean_droplet" "api" {
-  name     = var.name
-  region   = var.region
-  size     = local.droplet_sizes[var.memory_gb]
-  image    = var.image
-  backups  = true
-  ipv6     = true
-  ssh_keys = [for key in data.digitalocean_ssh_key.operators : key.id]
+  name       = var.name
+  region     = var.region
+  size       = local.droplet_sizes[var.memory_gb]
+  image      = var.image
+  backups    = true
+  ipv6       = true
+  monitoring = true
+  ssh_keys   = [for key in data.digitalocean_ssh_key.operators : key.id]
 
   user_data = templatefile("${path.module}/cloud-init.yaml", {
     ssh_public_keys = [for key in data.digitalocean_ssh_key.operators : key.public_key]
   })
 
-  # Changing either would replace the Droplet and lose what's on its disk.
-  # cloud-init only bootstraps; Ansible manages the host after that.
+  # Changing any of these would replace the Droplet and lose what's on its disk.
+  # cloud-init only bootstraps; Ansible manages the host after that. A Droplet
+  # created before monitoring was set needs its metrics agent installed by hand.
   lifecycle {
-    ignore_changes = [user_data, ssh_keys]
+    ignore_changes = [user_data, ssh_keys, monitoring]
   }
 }
 
