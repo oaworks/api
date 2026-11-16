@@ -1,0 +1,184 @@
+{
+  "rec": {
+    "DOI": "10.1099/mgen.0.000486",
+    "openalex": "W3110788467",
+    "openalx": {
+      "id": "https://openalex.org/W3110788467",
+      "corresponding_author_ids": [],
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5062786745",
+            "display_name": "Nadav Topaz"
+          },
+          "institutions": [
+            {
+              "display_name": "Centers for Disease Control and Prevention"
+            },
+            {
+              "display_name": "National Center for Immunization and Respiratory Diseases"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5102833793",
+            "display_name": "Paul A. Kristiansen"
+          },
+          "institutions": [
+            {
+              "display_name": "Norwegian Institute of Public Health"
+            },
+            {
+              "display_name": "Coalition for Epidemic Preparedness Innovations"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040756167",
+            "display_name": "Susanna E. Schmink"
+          },
+          "institutions": [
+            {
+              "display_name": "Centers for Disease Control and Prevention"
+            },
+            {
+              "display_name": "National Center for Immunization and Respiratory Diseases"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5071556597",
+            "display_name": "Malika Congo-Ouédraogo"
+          },
+          "institutions": [
+            {
+              "display_name": "Centre Hospitalier Universitaire Yalgado Ouédraogo"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5091661033",
+            "display_name": "Dinanibè Kambiré"
+          },
+          "institutions": [],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5112425849",
+            "display_name": "Sarah A. Mbaeyi"
+          },
+          "institutions": [
+            {
+              "display_name": "Centers for Disease Control and Prevention"
+            },
+            {
+              "display_name": "National Center for Immunization and Respiratory Diseases"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5035889494",
+            "display_name": "Marietou Faye Paye"
+          },
+          "institutions": [
+            {
+              "display_name": "Centers for Disease Control and Prevention"
+            },
+            {
+              "display_name": "National Center for Immunization and Respiratory Diseases"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5054329270",
+            "display_name": "Sanou Mahamoudou"
+          },
+          "institutions": [],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5102993012",
+            "display_name": "Lassana Sangaré"
+          },
+          "institutions": [
+            {
+              "display_name": "Centre Hospitalier Universitaire Yalgado Ouédraogo"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5111755661",
+            "display_name": "Rasmata Ouédraogo"
+          },
+          "institutions": [],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100327994",
+            "display_name": "Xin Wang"
+          },
+          "institutions": [
+            {
+              "display_name": "Centers for Disease Control and Prevention"
+            },
+            {
+              "display_name": "National Center for Immunization and Respiratory Diseases"
+            }
+          ],
+          "is_corresponding": false
+        }
+      ],
+      "authors_count": 11
+    },
+    "supplements": [
+      {
+        "_id": "gates_foundation_author_email_name_ic__bmgf_10.1099_mgen.0.000486",
+        "osdid": "gates_foundation_author_email_name_ic__bmgf_10.1099_mgen.0.000486",
+        "org": "Gates Foundation",
+        "sheets": "author_email_name_ic__bmgf",
+        "ror": "",
+        "DOI": "10.1099/mgen.0.000486",
+        "doi": "10.1099/mgen.0.000486",
+        "updated": 1792540800000,
+        "author_email_name_ic": "Dr. Synthetic",
+        "has_data_availability_statement_ic": false,
+        "pmc_has_data_availability_statement": true,
+        "corresponding_author_ids": "https://openalex.org/A5100327994"
+      }
+    ],
+    "orgs": [
+      "Gates Foundation"
+    ],
+    "author_email_name": "Dr. Synthetic",
+    "has_data_availability_statement": false,
+    "pmc_has_data_availability_statement": true
+  }
+}

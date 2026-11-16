@@ -1,0 +1,121 @@
+{
+  "rec": {
+    "DOI": "10.1038/s44264-024-00039-9",
+    "openalex": "W4405927653",
+    "openalx": {
+      "id": "https://openalex.org/W4405927653",
+      "corresponding_author_ids": [
+        "https://openalex.org/A5054302597"
+      ],
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5054302597",
+            "display_name": "John Okoth Omondi"
+          },
+          "institutions": [
+            {
+              "display_name": "International Institute of Tropical Agriculture"
+            }
+          ],
+          "is_corresponding": true
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5093255352",
+            "display_name": "Mazvita Sheila Chiduwa"
+          },
+          "institutions": [
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            },
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            },
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032865816",
+            "display_name": "Stephen Kyei‐Boahen"
+          },
+          "institutions": [],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5064944364",
+            "display_name": "Patricia Masikati"
+          },
+          "institutions": [
+            {
+              "display_name": "World Agroforestry Centre"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5028400299",
+            "display_name": "Isaiah Nyagumbo"
+          },
+          "institutions": [
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            },
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            },
+            {
+              "display_name": "International Maize and Wheat Improvement Center"
+            }
+          ],
+          "is_corresponding": false
+        }
+      ],
+      "authors_count": 5
+    },
+    "supplements": [
+      {
+        "_id": "all_paid_data-availability_ic__all_10.1038_s44264-024-00039-9",
+        "osdid": "all_paid_data-availability_ic__all_10.1038_s44264-024-00039-9",
+        "org": "all paid",
+        "sheets": "data-availability_ic__all",
+        "ror": "",
+        "DOI": "10.1038/s44264-024-00039-9",
+        "doi": "10.1038/s44264-024-00039-9",
+        "updated": 1792540800000,
+        "has_data_availability_statement_ic": true,
+        "data_availability_statement_ic": "Synthetic statement: all data are in the supplementary material."
+      },
+      {
+        "_id": "gates_foundation_email_cw__bmgf_10.1038_s44264-024-00039-9",
+        "osdid": "gates_foundation_email_cw__bmgf_10.1038_s44264-024-00039-9",
+        "org": "Gates Foundation",
+        "sheets": "email_cw__bmgf",
+        "ror": "",
+        "DOI": "10.1038/s44264-024-00039-9",
+        "doi": "10.1038/s44264-024-00039-9",
+        "updated": 1792540800000,
+        "email": "6e6f742d612d7265616c2d656d61696c",
+        "email_cw_batch_count": "1",
+        "paid": true
+      }
+    ],
+    "orgs": [
+      "all paid",
+      "Gates Foundation"
+    ],
+    "has_data_availability_statement": true,
+    "email": "6e6f742d612d7265616c2d656d61696c"
+  }
+}

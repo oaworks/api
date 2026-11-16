@@ -1,0 +1,14 @@
+[
+  {
+    "call": "index._for",
+    "args": [
+      "paradigm_b_report_orgs_supplements",
+      "DOI.keyword:\"10.1038/s44264-024-00039-9\" OR openalex.keyword:\"W4405927653\"",
+      {
+        "sort": {
+          "osdid.keyword": "asc"
+        }
+      }
+    ]
+  }
+]

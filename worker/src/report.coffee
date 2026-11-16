@@ -560,28 +560,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     oadoi = await @report.works.process._unpaywall rec
 
-    rec.supplements = []
-    rec.orgs = []
-    if rec.DOI or rec.openalex or rec.PMCID
-      sqq = ''
-      if rec.DOI
-        sqq += 'DOI.keyword:"' + rec.DOI + '"'
-      if rec.openalex
-        sqq += (if sqq then ' OR ' else '') + 'openalex.keyword:"' + rec.openalex + '"'
-      if rec.PMCID
-        sqq += (if sqq then ' OR ' else '') + 'pmcid.keyword:"' + rec.PMCID + '"'
-      for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', sqq, sort: 'osdid.keyword': 'asc'
-        rec.orgs.push(sup.org) if sup.org not in rec.orgs
-        rec.email = sup.email if not rec.email and sup.email
-        rec.author_email_name = sup.author_email_name_ic if sup.author_email_name_ic
-        rec.has_data_availability_statement = true if sup.has_data_availability_statement_ic
-        rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.has_data_availability_statement_ic is false
-        rec.has_data_availability_statement = true if sup.mturk_has_data_availability_statement
-        rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.mturk_has_data_availability_statement is false
-        rec.pmc_has_data_availability_statement = sup.pmc_has_data_availability_statement if sup.pmc_has_data_availability_statement?
-        rec.supplements.push sup
-
-    rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
+    await @report.works.process._supplements rec
 
     if exists?
       if not refresh?
@@ -886,6 +865,31 @@ P.report.works.process._unpaywall = (rec) ->
     rec.published_year = oadoi.year if oadoi.year
     rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
   return oadoi
+
+P.report.works.process._supplements = (rec) ->
+  rec.supplements = []
+  rec.orgs = []
+  if rec.DOI or rec.openalex or rec.PMCID
+    sqq = ''
+    if rec.DOI
+      sqq += 'DOI.keyword:"' + rec.DOI + '"'
+    if rec.openalex
+      sqq += (if sqq then ' OR ' else '') + 'openalex.keyword:"' + rec.openalex + '"'
+    if rec.PMCID
+      sqq += (if sqq then ' OR ' else '') + 'pmcid.keyword:"' + rec.PMCID + '"'
+    for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', sqq, sort: 'osdid.keyword': 'asc'
+      rec.orgs.push(sup.org) if sup.org not in rec.orgs
+      rec.email = sup.email if not rec.email and sup.email
+      rec.author_email_name = sup.author_email_name_ic if sup.author_email_name_ic
+      rec.has_data_availability_statement = true if sup.has_data_availability_statement_ic
+      rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.has_data_availability_statement_ic is false
+      rec.has_data_availability_statement = true if sup.mturk_has_data_availability_statement
+      rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.mturk_has_data_availability_statement is false
+      rec.pmc_has_data_availability_statement = sup.pmc_has_data_availability_statement if sup.pmc_has_data_availability_statement?
+      rec.supplements.push sup
+
+  rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
+  return
 
 P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
   if rec.DOI or rec.PMCID
