@@ -190,7 +190,7 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate, which is from Let's Encrypt, against the system's CAs, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 
-Ubuntu 22.04's nginx 1.18 only looks the cluster's address up when it starts or reloads. If DigitalOcean changes the address, the API and `idx.<domain>` lose OpenSearch until nginx reloads: `ssh oaw@<droplet> sudo systemctl reload nginx`.
+nginx comes from nginx.org's apt repository, at the release `nginx_version` names, not from Ubuntu's, so it differs from production's. DigitalOcean moves the cluster to new addresses, and Ubuntu 22.04's nginx 1.18, which production runs, only looks the address up when it starts or reloads: on `oix` on 12 November 2026, the API and `idx.<domain>` lost OpenSearch until nginx was reloaded. From 1.27.3, nginx looks it up again whenever the DNS record expires, every 30 seconds for DigitalOcean's. nginx.org's nginx runs as the `nginx` user and reads its sites from `/etc/nginx/conf.d`, where the API's is `api.conf`. On a host that ran Ubuntu's nginx, the next run replaces it, with its configuration files, and nginx doesn't serve the API until the nginx role finishes.
 
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
@@ -302,6 +302,8 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run. |
+| `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the OpenSearch cluster up with: systemd-resolved's, on Ubuntu. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
