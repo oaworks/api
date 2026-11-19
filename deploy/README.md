@@ -196,6 +196,13 @@ OpenTofu creates a Cloudflare Origin certificate for these names, which only Clo
 
 Requests through Cloudflare come from Cloudflare's addresses, with the visitor's in the `CF-Connecting-IP` header, and nginx logs the visitor's. The Droplet accepts requests from anyone, who could set that header too, so nginx only believes it from the addresses Cloudflare publishes, which OpenTofu reads into `api_cloudflare_ip_ranges`. If Cloudflare adds addresses, run `tofu apply` and the nginx role again: until then, requests from the new addresses are logged as Cloudflare's.
 
+nginx logs each request to `/var/log/nginx/access.json.log` as a line of JSON, with [OpenTelemetry's names](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) for its fields, such as `client.address` and `http.response.status_code`, so that logging tools can read it without parsing rules. Requests to OpenSearch at `127.0.0.1:9200` go to `opensearch.json.log` instead. Each line also has:
+- `cloudflare.ray_id`, the ID Cloudflare gives the request, for finding it in Cloudflare's logs.
+- `nginx.request_id`, which nginx also sends to the API in the `X-Request-ID` header.
+- `nginx.upstream.response_time`, how long the API took in seconds, or `null` when nginx served the request itself.
+
+The API reads credentials and email addresses from the query string, so `url.query` has the values of `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token` blanked, and is blank if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
+
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
 
 ```hcl
@@ -350,7 +357,7 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 
 It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
 - `idx.<domain>` refuses requests without a valid login.
-- nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in.
+- nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in, and blanks credentials in the query strings it logs.
 - The server uses the host's own index, and runs no scheduled jobs.
 - The Worker gets the release's settings and system token, once per release.
 - Check mode changes nothing, on the host or in Cloudflare.

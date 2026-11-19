@@ -9,18 +9,18 @@ request() {
 }
 
 # nginx logs a request after answering it.
-logged_address() {
+logged() {
   for _ in {1..50}; do
-    if line=$(sudo grep -F "GET /$1 " /var/log/nginx/access.log); then
-      echo "${line%% *}"; return
+    if line=$(sudo jq -ce --arg path "/$1" 'select(."url.path" == $path)' /var/log/nginx/access.json.log); then
+      echo "$line"; return
     fi
     sleep 0.1
   done
   echo "nginx didn't log /$1" >&2; return 1
 }
 
-request 127.0.0.1 192.0.2.1 from-cloudflare
+request 127.0.0.1 192.0.2.1 'from-cloudflare?q=doi&apikey=secret'
 request 127.0.0.2 192.0.2.2 from-elsewhere
 
-test "$(logged_address from-cloudflare)" = 192.0.2.1
-test "$(logged_address from-elsewhere)" = 127.0.0.2
+logged from-cloudflare | jq -e '."client.address" == "192.0.2.1" and ."url.query" == "q=doi&apikey="'
+logged from-elsewhere | jq -e '."client.address" == "127.0.0.2"'
