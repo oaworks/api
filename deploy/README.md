@@ -67,7 +67,7 @@ domain        = "example.com"   # the domain the API runs under
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_domain`, `api_hostnames`, and the Origin certificate and its key. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
@@ -193,6 +193,8 @@ nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSea
 Ubuntu 22.04's nginx 1.18 only looks the cluster's address up when it starts or reloads. If DigitalOcean changes the address, the API and `idx.<domain>` lose OpenSearch until nginx reloads: `ssh oaw@<droplet> sudo systemctl reload nginx`.
 
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
+
+Requests through Cloudflare come from Cloudflare's addresses, with the visitor's in the `CF-Connecting-IP` header, and nginx logs the visitor's. The Droplet accepts requests from anyone, who could set that header too, so nginx only believes it from the addresses Cloudflare publishes, which OpenTofu reads into `api_cloudflare_ip_ranges`. If Cloudflare adds addresses, run `tofu apply` and the nginx role again: until then, requests from the new addresses are logged as Cloudflare's.
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
 
@@ -348,6 +350,7 @@ The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull req
 
 It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
 - `idx.<domain>` refuses requests without a valid login.
+- nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in.
 - The server uses the host's own index, and runs no scheduled jobs.
 - The Worker gets the release's settings and system token, once per release.
 - Check mode changes nothing, on the host or in Cloudflare.

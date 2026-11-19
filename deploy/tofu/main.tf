@@ -165,3 +165,8 @@ resource "cloudflare_origin_ca_certificate" "origin" {
   # Cloudflare reads the hostnames back sorted, and any other order would replace the certificate.
   hostnames = sort(values(local.hostnames))
 }
+
+# nginx only takes the visitor's address from CF-Connecting-IP on requests from these addresses.
+data "cloudflare_ip_ranges" "cloudflare" {
+  count = var.cloudflare_zone_id == null ? 0 : 1
+}

@@ -14,6 +14,10 @@ resource "local_sensitive_file" "inventory" {
             api_hostnames          = local.hostnames
             api_origin_certificate = one(cloudflare_origin_ca_certificate.origin[*].certificate)
             api_origin_key         = one(tls_private_key.origin[*].private_key_pem)
+            api_cloudflare_ip_ranges = var.cloudflare_zone_id == null ? null : concat(
+              data.cloudflare_ip_ranges.cloudflare[0].ipv4_cidrs,
+              data.cloudflare_ip_ranges.cloudflare[0].ipv6_cidrs,
+            )
             api_worker = local.worker ? {
               account_id     = var.cloudflare_account_id
               name           = local.worker_name

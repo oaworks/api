@@ -10,6 +10,14 @@
       Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
     quiet: true
 
+- name: Check that OpenTofu passed on Cloudflare's addresses
+  ansible.builtin.assert:
+    that: api_cloudflare_ip_ranges | default([]) | length > 0
+    fail_msg: >-
+      nginx needs Cloudflare's addresses to know which requests to take the visitor's address from.
+      tofu apply writes them into the inventory, with cloudflare_zone_id set.
+    quiet: true
+
 - name: Check that OpenTofu passed on the OpenSearch cluster
   ansible.builtin.assert:
     that: api_opensearch is defined

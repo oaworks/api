@@ -13,6 +13,8 @@ local:
       nginx_install: true
       api_origin_certificate: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.pem') }}"
       api_origin_key: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.key') }}"
+      # Requests from 127.0.0.1 stand in for Cloudflare's.
+      api_cloudflare_ip_ranges: [127.0.0.1/32]
       api_opensearch:
         host: opensearch.localhost
         port: 25060
