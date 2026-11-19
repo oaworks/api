@@ -17,6 +17,78 @@ send_timeout 180s;
 
 underscores_in_headers on;
 
+# Requests through Cloudflare come from its addresses, with the visitor's in CF-Connecting-IP. The Droplet takes
+# requests from anywhere, so only Cloudflare is trusted to set it.
+{% for range in api_cloudflare_ip_ranges %}
+set_real_ip_from {{ range }};
+{% endfor %}
+real_ip_header CF-Connecting-IP;
+
+# Logs one JSON object per request, with OpenTelemetry's names for its fields.
+log_format json escape=json '{'
+    '"timestamp":"$log_timestamp",'
+    '"client.address":"$remote_addr",'
+    '"server.address":"$host",'
+    '"url.scheme":"$scheme",'
+    '"http.request.method":"$request_method",'
+    '"url.path":"$log_path",'
+    '"url.query":"$log_query",'
+    '"http.request.size":$request_length,'
+    '"http.request.header.referer":"$http_referer",'
+    '"user_agent.original":"$http_user_agent",'
+    '"http.response.status_code":$status,'
+    '"http.response.body.size":$body_bytes_sent,'
+    '"http.server.request.duration":$request_time,'
+    '"nginx.upstream.response_time":$log_upstream_response_time,'
+    '"nginx.request_id":"$request_id",'
+    '"cloudflare.ray_id":"$http_cf_ray"'
+'}';
+
+map $msec $log_milliseconds {
+    "~\.(?<log_msec_fraction>\d{3})$" $log_msec_fraction;
+}
+
+map $time_iso8601 $log_timestamp {
+    "~^(?<log_seconds>.{19})(?<log_zone>.*)$" "$log_seconds.$log_milliseconds$log_zone";
+}
+
+map $request_uri $log_path {
+    "~^(?<log_request_path>[^?]*)" $log_request_path;
+}
+
+# Retries give a list of times, and requests nginx serves itself none: both are logged as null.
+map $upstream_response_time $log_upstream_response_time {
+    "~^[0-9.]+$" $upstream_response_time;
+    default null;
+}
+
+# The API takes these in the query string, so the log redacts their values.
+{% set redacted = ['apikey', 'auth', 'email', 'notify', 'orgkey', 'password', 'token'] %}
+{% set query = namespace(previous='$args') %}
+{% for name in redacted %}
+map {{ query.previous }} $log_query_{{ name }} {
+    "~^(?<log_query_head>(?:.*&)?{{ name }}=)[^&]+(?<log_query_tail>.*)$" "${log_query_head}REDACTED$log_query_tail";
+    default {{ query.previous }};
+}
+{% set query.previous = '$log_query_' ~ name %}
+{% endfor %}
+
+# Each map above redacts one value, so a parameter given twice still has one: then the whole query is redacted.
+map {{ query.previous }} $log_query {
+    "~(?:^|&)(?:{{ redacted | join('|') }})=(?!REDACTED(?:&|$))[^&]" REDACTED;
+    default {{ query.previous }};
+}
+
+# The API might send its own.
+map $upstream_http_x_request_id $response_request_id {
+    "" $request_id;
+    default "";
+}
+
+# Gives people the ID the log has, to quote. A location with its own add_header lines doesn't inherit this one,
+# so repeats it.
+add_header X-Request-ID $response_request_id always;
+
 # Requests through Cloudflare carry the client's address in CF-Connecting-IP. Ones without it aren't limited.
 limit_req_zone $http_cf_connecting_ip zone=api:200m rate=5r/s;
 limit_conn_status 429;
@@ -39,6 +111,8 @@ upstream opensearch {
 server {
     listen 127.0.0.1:{{ nginx_opensearch_port }};
 
+    access_log /var/log/nginx/opensearch.json.log json;
+
     client_max_body_size 0;
     proxy_request_buffering off;
     proxy_buffering off;
@@ -57,6 +131,8 @@ server {
 
     server_name {{ api_hostnames.api }} {{ api_hostnames.backend }} {{ api_hostnames.static }} {{ api_hostnames.index }};
 
+    access_log /var/log/nginx/access.json.log json;
+
     return 301 https://$host$request_uri;
 }
 
@@ -69,12 +145,15 @@ server {
 
     server_name {{ api_hostnames.static }};
 
+    access_log /var/log/nginx/access.json.log json;
+
     root {{ api_home }}/static;
 
     location / {
         expires 0;
         add_header Cache-Control private;
         add_header Access-Control-Allow-Origin *;
+        add_header X-Request-ID $response_request_id always;
         autoindex on;
     }
 }
@@ -89,9 +168,12 @@ server {
     # The Worker at api_hostnames.api hands on the requests it can't serve, which arrive here.
     server_name {{ api_hostnames.api }} {{ api_hostnames.backend }};
 
+    access_log /var/log/nginx/access.json.log json;
+
     location /docs {
         alias {{ api_dir }}/docs;
         add_header Permissions-Policy interest-cohort=();
+        add_header X-Request-ID $response_request_id always;
         try_files $uri $uri.html $uri/index.html /index.html =404;
     }
 
@@ -99,6 +181,7 @@ server {
         alias {{ api_dir }}/client/;
         add_header Access-Control-Allow-Origin *;
         add_header Permissions-Policy interest-cohort=();
+        add_header X-Request-ID $response_request_id always;
         try_files $uri $uri.html $uri/index.html /index.html =404;
     }
 
@@ -109,6 +192,7 @@ server {
         proxy_set_header Connection "";
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Request-ID $request_id;
     }
 }
 
@@ -121,6 +205,8 @@ server {
     ssl_certificate_key {{ nginx_origin_key }};
 
     server_name {{ api_hostnames.index }};
+
+    access_log /var/log/nginx/access.json.log json;
 
     auth_basic "Restricted";
     auth_basic_user_file {{ nginx_index_htpasswd }};

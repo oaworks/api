@@ -94,6 +94,8 @@ jobs:
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
           test "$(idx)" = 401
           test "$(idx -u ci:wrong-password)" = 401
+      - name: Check that nginx logs the visitor's address only from Cloudflare, redacts credentials, and returns its request ID
+        run: $SCRIPTS/check-access-log.sh
       # This is to confirm that the test ansible run doesn't actually perform any oa.works tasks
       - name: Check that the server uses this host's index, and runs no scheduled jobs
         run: sudo jq -e '.index.url == "http://localhost:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
