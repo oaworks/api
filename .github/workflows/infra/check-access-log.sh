@@ -3,9 +3,10 @@
 # from 127.0.0.2.
 set -euo pipefail
 
+# Prints the response's X-Request-ID.
 request() {
-  curl -sk -o /dev/null --resolve static.example.org:443:127.0.0.1 --interface "$1" \
-    -H "CF-Connecting-IP: $2" "https://static.example.org/$3"
+  curl -sk -o /dev/null -D - --resolve static.example.org:443:127.0.0.1 --interface "$1" \
+    -H "CF-Connecting-IP: $2" "https://static.example.org/$3" | tr -d '\r' | sed -n 's/^x-request-id: //ip'
 }
 
 # nginx logs a request after answering it.
@@ -19,8 +20,9 @@ logged() {
   echo "nginx didn't log /$1" >&2; return 1
 }
 
-request 127.0.0.1 192.0.2.1 'from-cloudflare?q=doi&apikey=secret'
-request 127.0.0.2 192.0.2.2 from-elsewhere
+id=$(request 127.0.0.1 192.0.2.1 'from-cloudflare?q=doi&apikey=secret')
+request 127.0.0.2 192.0.2.2 from-elsewhere > /dev/null
 
-logged from-cloudflare | jq -e '."client.address" == "192.0.2.1" and ."url.query" == "q=doi&apikey="'
+logged from-cloudflare | jq -e --arg id "$id" '
+  ."client.address" == "192.0.2.1" and ."url.query" == "q=doi&apikey=REDACTED" and ."nginx.request_id" == $id'
 logged from-elsewhere | jq -e '."client.address" == "127.0.0.2"'

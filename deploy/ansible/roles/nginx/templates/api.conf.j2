@@ -62,22 +62,32 @@ map $upstream_response_time $log_upstream_response_time {
     default null;
 }
 
-# The API takes these in the query string, so the log blanks their values.
-{% set blanked = ['apikey', 'auth', 'email', 'notify', 'orgkey', 'password', 'token'] %}
+# The API takes these in the query string, so the log redacts their values.
+{% set redacted = ['apikey', 'auth', 'email', 'notify', 'orgkey', 'password', 'token'] %}
 {% set query = namespace(previous='$args') %}
-{% for name in blanked %}
+{% for name in redacted %}
 map {{ query.previous }} $log_query_{{ name }} {
-    "~^(?<log_query_head>(?:.*&)?{{ name }}=)[^&]+(?<log_query_tail>.*)$" "$log_query_head$log_query_tail";
+    "~^(?<log_query_head>(?:.*&)?{{ name }}=)[^&]+(?<log_query_tail>.*)$" "${log_query_head}REDACTED$log_query_tail";
     default {{ query.previous }};
 }
 {% set query.previous = '$log_query_' ~ name %}
 {% endfor %}
 
-# Each map above blanks one value, so a parameter given twice still has one: then the whole query is blanked.
+# Each map above redacts one value, so a parameter given twice still has one: then the whole query is redacted.
 map {{ query.previous }} $log_query {
-    "~(?:^|&)(?:{{ blanked | join('|') }})=[^&]" "";
+    "~(?:^|&)(?:{{ redacted | join('|') }})=(?!REDACTED(?:&|$))[^&]" REDACTED;
     default {{ query.previous }};
 }
+
+# The API might send its own.
+map $upstream_http_x_request_id $response_request_id {
+    "" $request_id;
+    default "";
+}
+
+# Gives people the ID the log has, to quote. A location with its own add_header lines doesn't inherit this one,
+# so repeats it.
+add_header X-Request-ID $response_request_id always;
 
 # Requests through Cloudflare carry the client's address in CF-Connecting-IP. Ones without it aren't limited.
 limit_req_zone $http_cf_connecting_ip zone=api:200m rate=5r/s;
@@ -143,6 +153,7 @@ server {
         expires 0;
         add_header Cache-Control private;
         add_header Access-Control-Allow-Origin *;
+        add_header X-Request-ID $response_request_id always;
         autoindex on;
     }
 }
@@ -162,6 +173,7 @@ server {
     location /docs {
         alias {{ api_dir }}/docs;
         add_header Permissions-Policy interest-cohort=();
+        add_header X-Request-ID $response_request_id always;
         try_files $uri $uri.html $uri/index.html /index.html =404;
     }
 
@@ -169,6 +181,7 @@ server {
         alias {{ api_dir }}/client/;
         add_header Access-Control-Allow-Origin *;
         add_header Permissions-Policy interest-cohort=();
+        add_header X-Request-ID $response_request_id always;
         try_files $uri $uri.html $uri/index.html /index.html =404;
     }
 
