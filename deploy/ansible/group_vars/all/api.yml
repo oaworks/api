@@ -19,3 +19,4 @@ api_hostnames:
   backend: "bg.api.{{ api_domain }}"     # this server, through Cloudflare
   static: "static.{{ api_domain }}"
   index: "idx.{{ api_domain }}"          # OpenSearch, behind logins
+  test: "test.api.{{ api_domain }}"      # this server, without Cloudflare

@@ -137,6 +137,24 @@ server {
     return 301 https://$host$request_uri;
 }
 
+# The test hostname's HTTPS site is in api.test.conf.
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name {{ api_hostnames.test }};
+
+    access_log /var/log/nginx/access.json.log json;
+
+    location /.well-known/acme-challenge/ {
+        root {{ nginx_acme_webroot }};
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
 server {
     listen 443 ssl;
     listen [::]:443 ssl;

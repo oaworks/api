@@ -5,6 +5,11 @@ nginx_version: 1.30.6
 nginx_resolver: 127.0.0.53
 nginx_origin_certificate: /etc/ssl/certs/api-origin.pem
 nginx_origin_key: /etc/ssl/private/api-origin.key
+# api_hostnames.test isn't behind Cloudflare, so it has a certificate from Let's Encrypt, which certbot renews.
+nginx_acme_server: https://acme-v02.api.letsencrypt.org/directory
+# Where certbot puts the files Let's Encrypt fetches over HTTP, to check that this host serves the name.
+nginx_acme_webroot: /var/www/letsencrypt
+nginx_test_certificate_dir: "/etc/letsencrypt/live/{{ api_hostnames.test }}"
 # Where the API reaches the managed OpenSearch cluster, at http://localhost:<port>.
 nginx_opensearch_port: 9200
 # The cluster's certificate is from Let's Encrypt, which the system trusts.

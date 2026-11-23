@@ -84,14 +84,16 @@ variable "domain" {
 variable "hostnames" {
   description = <<-EOT
     The API's hostnames, as production's follow oa.works: api.<domain> for the Worker, bg.api.<domain>
-    for this server, static.<domain>, and idx.<domain> for OpenSearch. Cloudflare's free certificate
-    only covers backend, static and index if they sit directly under its zone, such as bg-api.example.com.
+    for this server, static.<domain>, idx.<domain> for OpenSearch, and test.api.<domain> for this server
+    without Cloudflare. Cloudflare's free certificate only covers backend, static and index if they sit
+    directly under its zone, such as bg-api.example.com. test has a Let's Encrypt certificate instead.
   EOT
   type = object({
     api     = optional(string)
     backend = optional(string)
     static  = optional(string)
     index   = optional(string)
+    test    = optional(string)
   })
   default = {}
 }
