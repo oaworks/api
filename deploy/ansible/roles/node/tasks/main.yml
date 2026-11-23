@@ -8,10 +8,23 @@
     signed_by: https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key
     install_python_debian: true
 
+# apt upgrade would otherwise take the next minor release too. Above 1000, apt goes back to node_version from it.
+- name: Keep Node.js to patch releases of node_version
+  ansible.builtin.copy:
+    dest: /etc/apt/preferences.d/nodejs
+    content: |
+      Package: nodejs
+      Pin: version {{ node_version }}.*
+      Pin-Priority: 1001
+    mode: "0644"
+
+# The pin above makes the latest the newest patch release of node_version.
 - name: Install Node.js
   ansible.builtin.apt:
-    name: "nodejs={{ node_version }}-1nodesource1"
+    name: nodejs
+    state: latest # noqa: package-latest
     update_cache: true
+    allow_downgrade: true
 
 - name: Install pm2
   community.general.npm:

@@ -312,6 +312,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
+| `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
