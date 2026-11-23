@@ -1,4 +1,5 @@
 ---
-node_major: 24
-node_version: 24.22.1
+# Hosts get its newest patch release, and apt upgrade can't take them past it.
+node_version: "24.22"
+node_major: "{{ node_version.split('.') | first }}"
 node_pm2_version: 7.1.1
