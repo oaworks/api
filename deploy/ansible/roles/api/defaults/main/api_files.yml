@@ -9,9 +9,6 @@ api_files:
     name: Paradigm_b
     index:
       url: "{{ api_worker_index_url }}"
-    alias:
-      src_openalex_works: "22022026"
-      logs: "28112025"
     kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/kv"
     bg: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/bg"
     limiter: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/limiter"
