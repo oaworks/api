@@ -18,6 +18,12 @@
       tofu apply writes them into the inventory, with cloudflare_zone_id set.
     quiet: true
 
+- name: Check that OpenTofu named the test hostname
+  ansible.builtin.assert:
+    that: api_hostnames.test is defined
+    fail_msg: nginx serves api_hostnames.test, which tofu apply writes into the inventory. Run tofu apply again.
+    quiet: true
+
 - name: Check that OpenTofu passed on the OpenSearch cluster
   ansible.builtin.assert:
     that: api_opensearch is defined
@@ -186,4 +192,50 @@
 
 # If a later role fails, handlers don't run, and the next run wouldn't notify them again.
 - name: Apply nginx's configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Install certbot
+  ansible.builtin.apt:
+    name: certbot
+
+- name: Create the folder Let's Encrypt checks
+  ansible.builtin.file:
+    path: "{{ nginx_acme_webroot }}"
+    state: directory
+    mode: "0755"
+
+# Let's Encrypt fetches a file from api_hostnames.test over HTTP, which nginx serves from now on. certbot keeps
+# these options for renewing it.
+- name: Get a certificate for the test hostname from Let's Encrypt
+  ansible.builtin.command:
+    argv:
+      - certbot
+      - certonly
+      - --non-interactive
+      - --agree-tos
+      - --register-unsafely-without-email
+      - --server={{ nginx_acme_server }}
+      - --webroot
+      - --webroot-path={{ nginx_acme_webroot }}
+      - --cert-name={{ api_hostnames.test }}
+      - --domain={{ api_hostnames.test }}
+      - --deploy-hook=systemctl reload nginx
+    creates: "{{ nginx_test_certificate_dir }}/fullchain.pem"
+
+- name: Renew certificates when they near expiry
+  ansible.builtin.systemd:
+    name: certbot.timer
+    state: started
+    enabled: true
+
+# A site whose certificate doesn't exist would stop nginx starting, so this comes after certbot. nginx reads
+# conf.d in alphabetical order, and the site uses api.conf's log format and upstream, so its name sorts after.
+- name: Configure the test hostname's site
+  ansible.builtin.template:
+    src: api.test.conf.j2
+    dest: /etc/nginx/conf.d/api.test.conf
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Apply the test hostname's site
   ansible.builtin.meta: flush_handlers

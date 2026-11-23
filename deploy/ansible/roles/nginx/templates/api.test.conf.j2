@@ -1,0 +1,34 @@
+# Written by Ansible (the nginx role), from production's test.api.oa.works site in api_config.
+
+# Requests come straight from visitors, not through Cloudflare, so they're limited by address. Production's
+# test zone is keyed on CF-Connecting-IP, which visitors can leave out or change.
+limit_req_zone $binary_remote_addr zone=test:500m rate=2r/s;
+
+# Without Cloudflare in front, requests can run for an hour.
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+
+    ssl_certificate     {{ nginx_test_certificate_dir }}/fullchain.pem;
+    ssl_certificate_key {{ nginx_test_certificate_dir }}/privkey.pem;
+
+    server_name {{ api_hostnames.test }};
+
+    access_log /var/log/nginx/access.json.log json;
+
+    proxy_send_timeout 3600s;
+    proxy_read_timeout 3600s;
+    send_timeout 360s;
+    keepalive_timeout 3600s;
+
+    location / {
+        limit_req zone=test burst=100 nodelay;
+        proxy_pass http://api;
+        proxy_redirect off;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Request-ID $request_id;
+    }
+}

@@ -195,7 +195,9 @@ nginx comes from nginx.org's apt repository, at the release `nginx_version` name
 
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
-`test` (`test.api.<domain>`) is the Droplet's address in DNS, without Cloudflare in front, as production's `test.api.oa.works` is, so that requests can run for longer than Cloudflare's 100 seconds. The Origin certificate doesn't cover it: production's has a certificate from Let's Encrypt. nginx doesn't serve it yet (see "Not covered yet").
+`test` (`test.api.<domain>`) proxies to the API without Cloudflare in front, as production's `test.api.oa.works` does, so requests can run for an hour rather than Cloudflare's 100 seconds. OpenTofu points its DNS records straight at the Droplet. The Origin certificate doesn't cover it, so certbot gets it a certificate from Let's Encrypt, as production's has, and renews it with its own timer. Let's Encrypt checks the name over HTTP, so the first run needs the DNS records in place; nginx serves `test`'s HTTPS site, `/etc/nginx/conf.d/api.test.conf`, once the certificate exists. certbot registers with Let's Encrypt without an email address, which Let's Encrypt no longer uses for expiry warnings.
+
+`test` allows each visitor 2 requests a second, with a burst of 100 refused at once rather than queued, as production does. Production counts visitors by `CF-Connecting-IP`, which a visitor to `test` can leave out or change, so it may not limit them at all; `test` here counts them by their address instead.
 
 Requests through Cloudflare come from Cloudflare's addresses, with the visitor's in the `CF-Connecting-IP` header, and nginx logs the visitor's. The Droplet accepts requests from anyone, who could set that header too, so nginx only believes it from the addresses Cloudflare publishes, which OpenTofu reads into `api_cloudflare_ip_ranges`. If Cloudflare adds addresses, run `tofu apply` and the nginx role again: until then, requests from the new addresses are logged as Cloudflare's.
 
@@ -318,6 +320,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the OpenSearch cluster up with: systemd-resolved's, on Ubuntu. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
+| `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures
@@ -358,11 +361,12 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/` or the workflow, whose longer steps are scripts in `.github/workflows/infra/`. It creates nothing outside its runner:
 - It checks OpenTofu's formatting and validates the configuration.
 - It lints the playbooks and runs the filters' unit tests.
-- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`, with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), and a stand-in for Cloudflare's API (`ansible/tests/fake_cloudflare.py`).
+- It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`, with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), a stand-in for Cloudflare's API (`ansible/tests/fake_cloudflare.py`), and Let's Encrypt's test server, [Pebble](https://github.com/letsencrypt/pebble), in place of Let's Encrypt.
 
 It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
 - `idx.<domain>` refuses requests without a valid login.
 - nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in, redacts credentials in the query strings it logs, and gives back the request ID it logs.
+- `test.api.<domain>` serves the API with the certificate certbot got, limits a visitor who changes `CF-Connecting-IP` with each request, and serves a renewed certificate once certbot renews it.
 - The server uses the host's own index, and runs no scheduled jobs.
 - The Worker gets the release's settings and system token, once per release.
 - Check mode changes nothing, on the host or in Cloudflare.
@@ -372,7 +376,6 @@ It then checks what could break a host, lose data or break production's Worker, 
 
 ## Not covered yet
 
-- Serving `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds. OpenTofu creates its DNS records, but nginx has no site or certificate for it.
 - Dev and live on one host, as production runs them. Each Droplet runs one `api_env`.
 - Copying production's data into a new instance.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.
