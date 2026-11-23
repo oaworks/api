@@ -1,4 +1,8 @@
 ---
+# nginx.org's release, not Ubuntu's (see "Serving the API" in deploy/README.md). Changing it installs that release.
+nginx_version: 1.30.6
+# Where nginx looks up the OpenSearch cluster's address: systemd-resolved's stub, which Ubuntu uses.
+nginx_resolver: 127.0.0.53
 nginx_origin_certificate: /etc/ssl/certs/api-origin.pem
 nginx_origin_key: /etc/ssl/private/api-origin.key
 # Where the API reaches the managed OpenSearch cluster, at http://localhost:<port>.

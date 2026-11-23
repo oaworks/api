@@ -99,10 +99,11 @@ upstream api {
     keepalive 64;
 }
 
-# nginx looks the cluster's address up only when it starts or reloads. Ubuntu 22.04's nginx 1.18 can't follow
-# it as it changes, as resolve, from 1.27.3, would.
+# DigitalOcean moves the cluster to new addresses, so nginx looks its name up again as the DNS record expires.
 upstream opensearch {
-    server {{ api_opensearch.host }}:{{ api_opensearch.port }};
+    zone opensearch 64k;
+    resolver {{ nginx_resolver }};
+    server {{ api_opensearch.host }}:{{ api_opensearch.port }} resolve;
     keepalive 16;
 }
 
@@ -137,8 +138,9 @@ server {
 }
 
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
 
     ssl_certificate     {{ nginx_origin_certificate }};
     ssl_certificate_key {{ nginx_origin_key }};
@@ -159,8 +161,9 @@ server {
 }
 
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
 
     ssl_certificate     {{ nginx_origin_certificate }};
     ssl_certificate_key {{ nginx_origin_key }};
@@ -198,8 +201,9 @@ server {
 
 # OpenSearch for people and other servers, behind logins, as production's idx.oa.works is.
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
 
     ssl_certificate     {{ nginx_origin_certificate }};
     ssl_certificate_key {{ nginx_origin_key }};

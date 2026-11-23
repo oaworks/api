@@ -24,6 +24,24 @@
     fail_msg: nginx needs the OpenSearch cluster's details, which tofu apply writes into the inventory.
     quiet: true
 
+# Ubuntu 22.04's nginx 1.18 can't follow the OpenSearch cluster's address as it changes. nginx.org's can.
+- name: Add nginx.org's apt repository
+  ansible.builtin.deb822_repository:
+    name: nginx
+    uris: https://nginx.org/packages/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: nginx
+    signed_by: https://nginx.org/keys/nginx_signing.key
+
+# nginx.org's package replaces Ubuntu's. Taking its configuration files, rather than keeping Ubuntu's,
+# leaves a host that ran Ubuntu's nginx configured as a new host is.
+- name: Install nginx
+  ansible.builtin.apt:
+    name: "nginx={{ nginx_version }}-1~{{ ansible_facts['distribution_release'] }}"
+    update_cache: true
+    dpkg_options: force-confnew
+  notify: Reload nginx
+
 - name: Install the Origin certificate
   ansible.builtin.copy:
     dest: "{{ nginx_origin_certificate }}"
@@ -116,7 +134,7 @@
     dest: "{{ nginx_index_htpasswd }}"
     content: "{{ nginx_index_lines | join('\n') }}\n"
     owner: root
-    group: www-data
+    group: nginx
     mode: "0640"
   vars:
     nginx_index_lines: >-
@@ -129,7 +147,7 @@
 # nginx serves the static files and the API's client scripts from api_user's home.
 - name: Let nginx read api_user's files
   ansible.builtin.user:
-    name: www-data
+    name: nginx
     groups: "{{ api_user }}"
     append: true
   notify: Reload nginx
@@ -145,21 +163,19 @@
 - name: Configure the API's site
   ansible.builtin.template:
     src: api.conf.j2
-    dest: /etc/nginx/sites-available/api
+    dest: /etc/nginx/conf.d/api.conf
     mode: "0644"
   notify: Reload nginx
 
-- name: Enable the API's site
+# Hosts that ran Ubuntu's nginx kept the API's site in sites-available, which nginx.org's doesn't read.
+- name: Remove nginx's default site, and the API's old one
   ansible.builtin.file:
-    src: /etc/nginx/sites-available/api
-    dest: /etc/nginx/sites-enabled/api
-    state: link
-  notify: Reload nginx
-
-- name: Disable nginx's default site
-  ansible.builtin.file:
-    path: /etc/nginx/sites-enabled/default
+    path: "{{ item }}"
     state: absent
+  loop:
+    - /etc/nginx/conf.d/default.conf
+    - /etc/nginx/sites-enabled/api
+    - /etc/nginx/sites-available/api
   notify: Reload nginx
 
 - name: Start nginx

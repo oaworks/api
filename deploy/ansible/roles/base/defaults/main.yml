@@ -7,7 +7,6 @@ base_timezone: Europe/London
 base_unattended_upgrades: true
 base_packages:
   - jq
-  - nginx
   - git
   - 1password-cli
   # Lets Ansible become an unprivileged user, as the api role does.
