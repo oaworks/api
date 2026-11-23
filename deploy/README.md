@@ -1,7 +1,7 @@
 # Deploying the API
 
 OpenTofu (`tofu/`) creates the cloud resources:
-- On DigitalOcean: a Droplet with a cloud firewall, and a managed OpenSearch cluster.
+- On DigitalOcean: a Droplet with a cloud firewall and DigitalOcean's metrics agent, and a managed OpenSearch cluster.
 - On Cloudflare: DNS records, if you give it a zone.
 
 Ansible (`ansible/`) configures the software on a host, which is either that Droplet or a local VM. It also runs tasks against a host: loading fixtures and running the API's tests.
@@ -81,6 +81,7 @@ On a Droplet, the API reaches OpenSearch at `http://localhost:9200`, as producti
 - Changing `opensearch_size`, `opensearch_node_count`, `opensearch_storage_gib`, `opensearch_version` or `region` changes the cluster in place.
 - OpenTofu refuses any plan that would delete the cluster, such as one that renames the instance with `name`.
 - Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
+- A Droplet created before OpenTofu set `monitoring` keeps running without DigitalOcean's metrics agent, since adding it would replace the Droplet. Install it once on the Droplet, from DigitalOcean's [package repository](https://docs.digitalocean.com/products/monitoring/how-to/install-metrics-agent-repository/).
 
 To remove everything, tell OpenTofu to forget the cluster, since it refuses to delete it, then destroy the rest:
 
