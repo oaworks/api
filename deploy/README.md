@@ -195,6 +195,8 @@ nginx comes from nginx.org's apt repository, at the release `nginx_version` name
 
 OpenTofu creates a Cloudflare Origin certificate for these names, which only Cloudflare trusts. Set the zone's SSL/TLS encryption mode to "Full (strict)".
 
+`test` (`test.api.<domain>`) is the Droplet's address in DNS, without Cloudflare in front, as production's `test.api.oa.works` is, so that requests can run for longer than Cloudflare's 100 seconds. The Origin certificate doesn't cover it: production's has a certificate from Let's Encrypt. nginx doesn't serve it yet (see "Not covered yet").
+
 Requests through Cloudflare come from Cloudflare's addresses, with the visitor's in the `CF-Connecting-IP` header, and nginx logs the visitor's. The Droplet accepts requests from anyone, who could set that header too, so nginx only believes it from the addresses Cloudflare publishes, which OpenTofu reads into `api_cloudflare_ip_ranges`. If Cloudflare adds addresses, run `tofu apply` and the nginx role again: until then, requests from the new addresses are logged as Cloudflare's.
 
 nginx logs each request to `/var/log/nginx/access.json.log` as a line of JSON, with [OpenTelemetry's names](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) for its fields, such as `client.address` and `http.response.status_code`, so that logging tools can read it without parsing rules. Requests to OpenSearch at `127.0.0.1:9200` go to `opensearch.json.log` instead. Each line also has:
@@ -370,7 +372,7 @@ It then checks what could break a host, lose data or break production's Worker, 
 
 ## Not covered yet
 
-- `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds.
+- Serving `test.api.<domain>`, which production serves without Cloudflare, so that requests can run for longer than Cloudflare's 100 seconds. OpenTofu creates its DNS records, but nginx has no site or certificate for it.
 - Dev and live on one host, as production runs them. Each Droplet runs one `api_env`.
 - Copying production's data into a new instance.
 - macOS hosts. The old scripts could install on macOS; Ansible targets Linux VMs.

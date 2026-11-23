@@ -113,10 +113,14 @@ locals {
     backend = coalesce(var.hostnames.backend, "bg.api.${var.domain}")
     static  = coalesce(var.hostnames.static, "static.${var.domain}")
     index   = coalesce(var.hostnames.index, "idx.${var.domain}")
+    test    = coalesce(var.hostnames.test, "test.api.${var.domain}")
   }
 
+  # test reaches the Droplet directly, so requests can outlast Cloudflare's 100 seconds, as production's does.
+  proxied = ["api", "backend", "static", "index"]
+
   dns_records = var.cloudflare_zone_id == null ? {} : merge([
-    for name in ["api", "backend", "static", "index"] : {
+    for name in concat(local.proxied, ["test"]) : {
       for type, address in { A = digitalocean_droplet.api.ipv4_address, AAAA = digitalocean_droplet.api.ipv6_address } :
       "${name}-${type}" => { name = name, type = type, address = address }
     }
@@ -131,7 +135,7 @@ resource "cloudflare_dns_record" "api" {
   type    = each.value.type
   content = each.value.address
   ttl     = 1
-  proxied = true
+  proxied = contains(local.proxied, each.value.name)
 
   lifecycle {
     precondition {
@@ -151,7 +155,7 @@ resource "tls_private_key" "origin" {
 resource "tls_cert_request" "origin" {
   count           = var.cloudflare_zone_id == null ? 0 : 1
   private_key_pem = tls_private_key.origin[0].private_key_pem
-  dns_names       = [local.hostnames.api, local.hostnames.backend, local.hostnames.static, local.hostnames.index]
+  dns_names       = [for name in local.proxied : local.hostnames[name]]
 
   subject {
     common_name = local.hostnames.backend
@@ -165,7 +169,7 @@ resource "cloudflare_origin_ca_certificate" "origin" {
   requested_validity = 5475
 
   # Cloudflare reads the hostnames back sorted, and any other order would replace the certificate.
-  hostnames = sort(values(local.hostnames))
+  hostnames = sort([for name in local.proxied : local.hostnames[name]])
 }
 
 # nginx only takes the visitor's address from CF-Connecting-IP on requests from these addresses.
