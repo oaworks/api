@@ -28,3 +28,5 @@ local:
         NODE_EXTRA_CA_CERTS: /usr/local/share/ca-certificates/test-ca.crt
       # The runner's own OpenSearch has 9200.
       nginx_opensearch_port: 9201
+      # Pebble, from stand-in-for-lets-encrypt.sh.
+      nginx_acme_server: https://localhost:14000/dir
