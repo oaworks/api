@@ -48,6 +48,7 @@ Make one item in the vault for the instance, of any category, with a field for e
 | `mail` | `url`, `apikey` and `pubkey`: Mailgun's |
 | `zenodo` | `token` and `sandbox` |
 | `doaj`, `google`, `oadoi` and `openalex` | `apikey` |
+| `openai` | `key`, for extracting grant IDs |
 | `server` | `crossref` |
 | `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
 | `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
