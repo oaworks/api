@@ -49,6 +49,8 @@ api_files:
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/oadoi/apikey"
   worker/secrets/openalex.json:
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/openalex/apikey"
+  worker/secrets/openai.json:
+    key: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/openai/key"
   # The server uses these over settings.json's.
   server/secrets/server.json:
     index:
