@@ -223,6 +223,24 @@ When OpenTofu has set up a Worker, each run deploys the running release's Worker
 
 The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://localhost:9200`, as in production.
 
+### Users' API keys
+
+The Worker looks a user's API key up only in its key-value store, at `auth/apikey/<key>`. Only the backend searches the `users` index for it. Production's store has gathered those entries over the years, as users were created and logged in, but a new instance's starts empty. So once users have been copied into a new instance's index, its Worker refuses every API key, with a 401, until the keys are copied into the store too. The users' records don't need copying: the Worker reads each from the index, and stores it, the first time its key is used.
+
+`scripts/seed-kv-apikeys.sh` copies the keys. Once `site.yml` has deployed the release's Worker, run it on the host, as `oaw`:
+
+```bash
+ssh oaw@<host> bash -s < deploy/scripts/seed-kv-apikeys.sh
+```
+
+It reads the index, the store's address (`server.json`'s `kv`) and the system token from the running release, and writes through the Worker's `/kv` route, as the server does. It refuses to run if `kv` is at `oa.works`, which is production's store. It writes only keys that are missing or wrong, so it can be run again at any time. It skips keys that two users share, which production's backend refuses too, and it stops if there are more than 10,000 users, which one search can't return.
+
+The Worker answers before it has stored a key, so a write it reports can still fail. Run the script again a few minutes later: it should write nothing.
+
+On Cloudflare's free Workers plan, the store takes 1,000 writes a day, counted until midnight UTC, and logins need some of them. Pass `--max-writes 800` (`bash -s -- --max-writes 800`), and run it on following days until it writes nothing.
+
+Once a user's entries are in the store, nothing changes them, so a user changed or deleted in the index later keeps whatever the store has.
+
 ## Schedules
 
 The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live`, and as dev otherwise.
