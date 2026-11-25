@@ -26,6 +26,15 @@ If `secrets/construct.json` exists, every build also deploys the Worker to the C
 
 For a development VM with OpenSearch, see "A local VM" in [deploy/README.md](deploy/README.md).
 
+## Tests
+
+```bash
+npm install
+npm test
+```
+
+Tests fake every outside request, so they need neither the network nor OpenSearch.
+
 ## Creating a new instance under a new domain
 
 An instance here is a DigitalOcean Droplet running the API's server under pm2 behind nginx, with a managed OpenSearch cluster, served through Cloudflare at `bg.api.<domain>`. These steps use `example.com`.
@@ -52,6 +61,8 @@ Make one item in the vault for the instance, of any category, with a field for e
 | `server` | `crossref` |
 | `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
 | `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
+
+A dev API deposits to Zenodo's sandbox using `sandbox`, and a live API does too for a deposit sent with `demo`, as the ShareYourPaper embed's demo pages send. A live API still saves such a deposit in the `deposits` index, with `demo` set, and sends the usual emails.
 
 A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`, but not `nolog` or `crossref`.
 
