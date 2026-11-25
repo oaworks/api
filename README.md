@@ -62,7 +62,7 @@ Make one item in the vault for the instance, of any category, with a field for e
 | `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
 | `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
 
-A dev API deposits to Zenodo's sandbox using `sandbox`, and a live API does too for a deposit sent with `demo`, as the ShareYourPaper embed's demo pages send. A live API still saves such a deposit in the `deposits` index, with `demo` set, and sends the usual emails.
+A dev API deposits to Zenodo's sandbox, with `sandbox`. A live API deposits to Zenodo itself, with `token`, unless the request to `/deposit` has `demo=true`, as a query parameter or as a form field alongside the file; then it uses the sandbox too. The ShareYourPaper embed sends `demo=true` when it's created with `shareyourpaper({demo: true, …})`, or when its page's address contains `/demo` on an OA.Works domain. To be sure nothing reaches Zenodo itself, leave `token` empty: a deposit without `demo` then stops with "No Zenodo credentials available". A demo deposit is still saved in the `deposits` index, with `demo` set, and still sends the usual emails.
 
 A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`, but not `nolog` or `crossref`.
 
