@@ -1,10 +1,14 @@
 {
   "scripts": {
     "build": "coffee construct.coffee",
-    "start": "node --watch server/dist/server.min.js"
+    "start": "node --watch server/dist/server.min.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "coffeescript": "^2.7.0",
     "uglify-js": "^3.17.4"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
   }
 }

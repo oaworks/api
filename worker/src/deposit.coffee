@@ -25,6 +25,7 @@ P.deposit = (params, file, dev) ->
   dep[k] = params[k] for k in ['embedded', 'demo', 'pilot', 'live', 'email', 'plugin']
   dep.pilot = Date.now() if dep.pilot is true
   dep.live = Date.now() if dep.live is true
+  sandbox = if dev or dep.demo then true else false # always a boolean, as the zenodo functions fall back to @params.dev when given undefined
   dep.name = file?.filename ? file?.name
   dep.from = params.from if params.from isnt 'anonymous'
   # if confirmed is true the submitter has confirmed this is the right file (and decode saves it as a "true" string, not bool, so doesn't clash in ES). If confirmed is the checksum this is a resubmit by an admin
@@ -79,10 +80,10 @@ P.deposit = (params, file, dev) ->
       journal_pages: params.metadata.page
 
     if params.doi
-      zs = await @src.zenodo.records.search '"' + params.doi + '"', dev
+      zs = await @src.zenodo.records.search '"' + params.doi + '"', sandbox
       if zs?.hits?.total
         in_zenodo = zs.hits.hits[0]
-      if in_zenodo and dep.confirmed isnt dep.archivable.checksum and not dev
+      if in_zenodo and dep.confirmed isnt dep.archivable.checksum and not sandbox
         dep.zenodo = already: in_zenodo.id
       else
         meta['related_identifiers'] = [{relation: (if meta.version is 'postprint' or meta.version is 'AAM' or meta.version is 'preprint' then 'isPreviousVersionOf' else 'isIdenticalTo'), identifier: params.doi}]
@@ -114,21 +115,21 @@ P.deposit = (params, file, dev) ->
         meta.communities.push(if typeof com is 'string' then {identifier: com} else com) for com in uc.communities
       dep.community = meta.communities[0].identifier if meta.communities and meta.communities.length
 
-    if tk = (if dev or dep.demo then @S.src.zenodo?.sandbox else @S.src.zenodo?.token)
+    if tk = (if sandbox then @S.src.zenodo?.sandbox else @S.src.zenodo?.token)
       if not dep.zenodo?.already
-        z = await @src.zenodo.deposition.create meta, zn, tk, dev
+        z = await @src.zenodo.deposition.create meta, zn, tk, sandbox
         try file_checks.uploaded = z.uploaded
         tries = 0
         while z.uploaded?.status is 403 and tries < 4
           tries += 1
           await @sleep 3000 + ((tries + tries) * 2000)
           try
-            z.uploaded = await @src.zenodo.deposition.upload z.id, zn.content, undefined, zn.name, undefined, tk, dev
+            z.uploaded = await @src.zenodo.deposition.upload z.id, zn.content, undefined, zn.name, undefined, tk, sandbox
             file_checks['uploaded_' + tries] = z.uploaded
         if z.id
           dep.zenodo = 
             id: z.id
-            url: 'https://' + (if dev or dep.demo then 'sandbox.' else '') + 'zenodo.org/record/' + z.id
+            url: 'https://' + (if sandbox then 'sandbox.' else '') + 'zenodo.org/record/' + z.id
             doi: z.metadata.prereserve_doi.doi if z.metadata?.prereserve_doi?.doi?
             file: z.uploaded?.links?.download
           dep.doi ?= dep.zenodo.doi
