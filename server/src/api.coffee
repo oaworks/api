@@ -111,7 +111,7 @@ process.on 'SIGINT', -> server.close -> process.exit 0
 
 fetch 'http://localhost:' + S.port + '/status'
 
-console.log S.name + ' v' + S.version + ' ' + pen + ' pmid ' + pmid + ' built ' + S.built + ', available on http://localhost:' + S.port
+logger.info {'event.name': 'oaworks.api.server.started', 'service.version': S.version, 'oaworks.api.server.built': S.built, 'server.port': S.port}, 'server started'
 
 if S.demo
   console.log 'Congrats! You have a demo up and running'
