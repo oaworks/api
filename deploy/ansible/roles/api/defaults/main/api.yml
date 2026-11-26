@@ -34,6 +34,12 @@ api_releases: false
 api_releases_kept: 1
 # Where the API keeps data that must outlive a release, such as imports and Europe PMC's full texts.
 api_data_dir: "{{ api_home }}/data"
+# Data folders nginx serves under the static folder, each through a link of the same name there.
+api_static_data_folders:
+  - epmc
+  - export
+  - gates
+  - report
 # Have pm2 restart the API whenever its bundle is rebuilt, as node --watch would.
 api_watch: false
 # How long a new process may take to answer, in seconds. Until then, pm2 keeps the old one running.
