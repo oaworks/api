@@ -54,6 +54,16 @@
 - name: Serve the API's data folders from the static folder
   when: nginx_install | default(false) | bool
   block:
+    # nginx lists any folder without an index page. An empty one stops that; a real one is kept.
+    - name: Create an empty static index page if there is none
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ api_home }}/static/index.html"
+        force: false
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"
+
     - name: Link the static folder to the data folders
       ansible.builtin.file:
         src: "{{ api_data_dir | relpath(api_home + '/static') }}/{{ item }}"
