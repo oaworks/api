@@ -25,6 +25,11 @@ resource "digitalocean_droplet" "api" {
   }
 }
 
+# The Droplet's VPC, for vpc_inbound_ports.
+data "digitalocean_vpc" "api" {
+  id = digitalocean_droplet.api.vpc_uuid
+}
+
 resource "digitalocean_firewall" "api" {
   name        = var.name
   droplet_ids = [digitalocean_droplet.api.id]
@@ -35,6 +40,15 @@ resource "digitalocean_firewall" "api" {
       protocol         = "tcp"
       port_range       = inbound_rule.value
       source_addresses = ["0.0.0.0/0", "::/0"]
+    }
+  }
+
+  dynamic "inbound_rule" {
+    for_each = var.vpc_inbound_ports
+    content {
+      protocol         = "tcp"
+      port_range       = inbound_rule.value
+      source_addresses = [data.digitalocean_vpc.api.ip_range]
     }
   }
 
