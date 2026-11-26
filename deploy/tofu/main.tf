@@ -1,22 +1,3 @@
-locals {
-  disk_prefix = {
-    "1x" = "m"
-    "3x" = "m3"
-    "6x" = "m6"
-  }[var.disk_multiplier]
-
-  droplet_sizes = {
-    4   = "s-2vcpu-4gb"
-    8   = "s-4vcpu-8gb"
-    16  = "${local.disk_prefix}-2vcpu-16gb"
-    32  = "${local.disk_prefix}-4vcpu-32gb"
-    64  = "${local.disk_prefix}-8vcpu-64gb"
-    128 = "${local.disk_prefix}-16vcpu-128gb"
-    192 = "${local.disk_prefix}-24vcpu-192gb"
-    256 = "${local.disk_prefix}-32vcpu-256gb"
-  }
-}
-
 data "digitalocean_ssh_key" "operators" {
   for_each = toset(var.ssh_key_names)
   name     = each.value
@@ -25,7 +6,7 @@ data "digitalocean_ssh_key" "operators" {
 resource "digitalocean_droplet" "api" {
   name       = var.name
   region     = var.region
-  size       = local.droplet_sizes[var.memory_gb]
+  size       = var.droplet_size
   image      = var.image
   backups    = true
   ipv6       = true

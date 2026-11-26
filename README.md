@@ -76,7 +76,6 @@ cat > terraform.tfvars <<'EOF'
 state_bucket          = "example-tofu-state"
 name                  = "example-api"
 ssh_key_names         = ["my laptop"]
-memory_gb             = 8
 domain                = "example.com"
 cloudflare_zone_id    = "…"
 cloudflare_account_id = "…"
