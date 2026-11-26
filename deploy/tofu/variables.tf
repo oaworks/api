@@ -59,7 +59,7 @@ variable "opensearch_trusted_sources" {
   default     = []
 }
 
-variable "vpc_inbound_ports" {
+variable "droplet_vpc_inbound_ports" {
   description = "TCP ports on the Droplet also open to the rest of its VPC, such as a tunnel other machines in the VPC use. Empty opens none."
   type        = list(string)
   default     = []
