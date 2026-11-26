@@ -843,91 +843,6 @@ P.report.works.process._log = false
 
 
 
-P.report.works._clone = (src, target, opensrc = true, opentarget, removetarget) ->
-  if not removetarget and await @index._send target, undefined, undefined, false, false
-    return error: 'Target index already exists'
-  else
-    res = source: src, target: target, procs: {pre: [], post: []}, counts: {}, closed: {}, opened: {}
-    if @S.name and @S.pm2
-      res.name = @S.name.toLowerCase()
-      procs = await @_child @S.pm2, 'status' # find the queues running for dev or live
-      res.procs.pre.push(res.name + p.split(res.name)[1].split(' ')[0]) for p in procs.split('\n') when p.includes(res.name) and p.includes('online') and p.includes 'queue'
-      console.log res
-      if exists = await @index._send src + '/_search?q=*&size=0&rest_total_hits_as_int=true', undefined, undefined, false, false
-        res.counts.src = exists.hits.total
-        for p in res.procs.pre # stop all (live or dev) queue processes that are running
-          await @_child @S.pm2, ['stop', p]
-        if res.closed.src = await @index._send src + '/_settings', {settings: {index: {blocks: {write: true}}}}, 'PUT', false, false
-          console.log res.closed
-          if res.closed.src.acknowledged
-            if removetarget
-              res.deleted = await @index._send target, undefined, 'DELETE', false, false
-            if res.cloned = await @index._send src + '/_clone/' + target, undefined, 'POST', false, false
-              if res.cloned.acknowledged
-                latest = await @index._send target + '/_search?q=*&size=0&rest_total_hits_as_int=true', undefined, undefined, false, false
-                res.counts.target = latest.hits.total
-        res.success = res.counts.src is res.counts.target
-        if opensrc and res.closed.src?.acknowledged
-          res.opened.src = await @index._send src + '/_settings', {settings: {index: {blocks: {write: false}}}}, 'PUT', false, false
-        if opentarget and res.success
-          res.opened.target = await @index._send target + '/_settings', {settings: {index: {blocks: {write: false}}}}, 'PUT', false, false
-      if res.counts.src?
-        for p in res.procs.pre # start all (live or dev) queue processes that were stopped
-          await @_child @S.pm2, ['start', p]
-        procs = await @_child @S.pm2, 'status' # check which ones are running now, should match
-        res.procs.post.push(res.name + p.split(res.name)[1].split(' ')[0]) for p in procs.split('\n') when p.includes(res.name) and p.includes('online') and p.includes 'queue'
-    return res
-
-P.report.works.backup = (target) ->
-  cur = 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_works'
-  cur += '_' + @S.alias.report_works if @S.alias?.report_works and not cur.includes @S.alias.report_works
-  target ?= cur + '_' + (await @date()).replace /-/g, ''
-  counter = 0
-  console.log cur, target
-  while exists = await @index._send target, undefined, undefined, false, false
-    counter++
-    target = if counter is 1 then target + '_v' + counter else target.replace('_v' + (counter-1), '_v' + counter)
-  console.log 'backing up', cur, target
-  return @report.works._clone cur, target, true, false
-P.report.works.backup._bg = true
-P.report.works.backup._auth = '@oa.works'
-
-P.report.works.recover = (suffix, confirm) ->
-  confirm ?= @params.confirm
-  suffix ?= @params.suffix
-  procs = []
-  console.log 'recovery called', @user?.email, confirm, typeof confirm, suffix, typeof suffix, @params.dev2live, @S.pm2?
-  if not confirm and @user?.email and @user.email.includes '@oa.works'
-    token = @uid 8
-    @kv 'auth/token/RECOVERY', token + '_' + @user.email, 600 # create a unique recovery token that expires in 10 minutes (and only one can exist)
-    @waitUntil @mail
-      from: S.auth?.from ? 'login@oa.works'
-      to: @user.email
-      subject: 'Recovery token for report works from OA.works'
-      text: 'Your recovery token is:\r\n\r\n' + token + '\r\n\r\nThis token will expire in 10 minutes.\r\n\r\nOA.works System'
-    return message: "A confirmation token has been sent to your email. Please re-try this endpoint within 10 minutes, with the token in the 'confirm' param, and the 'suffix' param indicating the index suffix to recover from." + (if @S.dev then  " Recover a dev backup to live by setting param 'dev2live' to true." else '')
-  else if confirm and suffix and @user?.email and @S.pm2 and (confirmed = await @kv 'auth/token/RECOVERY', '') and confirmed is confirm + '_' + @user.email
-    cur = 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_works'
-    prev = cur + '_' + suffix
-    if @S.dev and @params.dev2live is true and cur.includes 'paradigm_b_' # allow recovering if called on dev, from a dev backup, to live index
-      ps = await @_child @S.pm2, 'status' # find the queues running for dev or live
-      for p in ps.split '\n'
-        if p.includes('paradigm') and not p.includes('paradigm_b') and p.includes 'online'
-          procs.push 'paradigm' + p.split('paradigm')[1].split(' ')[0]
-          await @_child @S.pm2, ['stop', p] # dev can turn off all live processes to increase likelihood of recovery
-      cur = cur.replace 'paradigm_b_', 'paradigm_'
-    else
-      cur += '_' + @S.alias.report_works if @S.alias?.report_works and not cur.includes @S.alias.report_works # cannot know alias for live, so only set it if on dev
-    console.log prev, cur, procs
-    cloned = await @report.works._clone prev, cur, false, true, true
-    for p in procs
-      await @_child @S.pm2, ['start', p]
-    cloned.live_procs = procs
-    return cloned
-  return
-P.report.works.recover._bg = true
-P.report.works.recover._auth = '@oa.works'
-
 P.report.works.load = (timestamp, org, idents, year, clear, supplements, everything, info, refresh) ->
   started = await @epoch()
   year ?= @params.load ? (await @date()).split('-')[0] # load could be supplements or everything but in that case year is not used anyway
@@ -1026,9 +941,6 @@ P.report.works.load._auth = '@oa.works'
 
 P.report.works.queries = (orgs) ->
   started = Date.now()
-
-  if @S.works_load_mains_backup_first and @params.backup isnt false
-    await @report.works.backup()
 
   last = @params.since ? 0 # @params.since can be timestamp from which to load changes to report/works (all will get loaded to crossref/openalex anyway)
   last = Date.now() - (5 * 24 * 60 * 60 * 1000) if not @params.clear and not @params.all and not @params.since # 5 days ago
