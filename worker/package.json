@@ -25,6 +25,7 @@
     "webpack-cli": "^5.1.1"
   },
   "dependencies": {
-    "nanoid": "^3.1.16"
+    "nanoid": "^3.1.16",
+    "pino": "^10.4.0"
   }
 }

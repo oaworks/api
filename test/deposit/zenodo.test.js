@@ -19,7 +19,7 @@ const fakeZenodo = ({ alreadyHas = false } = {}) => {
 }
 
 const deposit = async ({ demo, zenodo = tokens, alreadyHas } = {}) => {
-  const { P, S } = loadFragments(['deposit.coffee', 'sources/zenodo.coffee'], { settings: { dev: false }, secrets: { zenodo } })
+  const { P, S } = loadFragments(['worker/src/deposit.coffee', 'worker/src/sources/zenodo.coffee'], { settings: { dev: false }, secrets: { zenodo } })
   const { fetch, requests } = fakeZenodo({ alreadyHas })
   const params = { doi, demo, email: 'author@example.com', metadata: { doi, title: 'A paper', author: [{ family: 'Smith', given: 'Jo' }] } }
   const context = {

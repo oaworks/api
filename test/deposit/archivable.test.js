@@ -4,7 +4,7 @@ import { loadFragments } from '../support/fragments.js'
 const prefixes = ['https://files.example.com/']
 
 const fetchedFor = async (url, url_prefixes) => {
-  const { P, S } = loadFragments(['deposit.coffee'], { settings: { archivable: url_prefixes && { url_prefixes } } })
+  const { P, S } = loadFragments(['worker/src/deposit.coffee'], { settings: { archivable: url_prefixes && { url_prefixes } } })
   const fetched = []
   const context = {
     S,

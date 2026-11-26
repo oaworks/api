@@ -9,6 +9,7 @@
     "uglify-js": "^3.17.4"
   },
   "devDependencies": {
+    "pino": "^10.4.0",
     "vitest": "4.1.12"
   }
 }
