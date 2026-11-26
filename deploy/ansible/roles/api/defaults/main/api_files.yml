@@ -60,9 +60,6 @@ api_files:
       url: "{{ index_url }}"
     kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/kv"
     bg: true
-    # Production runs pm2 from nvm's Node 20.5.1; the node role installs it globally.
-    pm2: /usr/bin/pm2
-    works_load_mains_backup_first: true
     limiter: http://localhost:4003
     async: http://localhost:4001
     async_loop: http://localhost:4002
