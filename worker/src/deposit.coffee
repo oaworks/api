@@ -220,7 +220,7 @@ P.archivable = (file, url, confirmed, meta, permissions, dev) ->
   file ?= @request.files[0] if @request.files
   file = file[0] if Array.isArray file
   pu = @params.url
-  url ?= pu if @fn is 'archivable' and not file? and typeof pu is 'string' and (@S.archivable?.url_prefixes ? ['https://raw.githubusercontent.com/oaworks/', 'https://static.oa.works/test-files/']).some((p) -> pu.startsWith p)
+  url ?= pu if @fn is 'archivable' and not file? and typeof pu is 'string' and (@S.archivable?.url_prefixes ? []).some((p) -> pu.startsWith p)
   
   f = {archivable: undefined, archivable_reason: undefined, version: 'unknown', same_paper: undefined, licence: undefined}
 

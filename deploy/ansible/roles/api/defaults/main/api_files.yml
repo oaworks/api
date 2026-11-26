@@ -26,6 +26,9 @@ api_files:
     static:
       folder: "{{ api_home }}/static"
       url: "https://{{ api_hostnames.static }}"
+    archivable:
+      url_prefixes:
+        - https://pub-38519a899f89480381d1df72c3bd01b7.r2.dev/
   worker/secrets/report.json:
     oapolicy_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/oapolicy_sheet"
     orgs_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/orgs_sheet"
