@@ -70,6 +70,7 @@ try
 
 _unique = {}
 _schedule = {}
+_scheduleLogger = (fnm) -> logger.child 'oaworks.api.schedule.task': fnm, 'oaworks.api.schedule.cron': _schedule[fnm].schedule
 
 P = () ->
   # the context here is the fetch event
@@ -231,24 +232,27 @@ P = () ->
         a[k]._name ?= nd
 
         if a[k]._schedule and not _schedule[nd] and @S.bg is true and @S.cron isnt false and ((@S.dev and a[k]._dev isnt false) or (not @S.dev and a[k]._live isnt false))
-          console.log 'Adding schedule', a[k]._schedule, nd
           _schedule[nd] = schedule: a[k]._schedule, fn: a[k]
+          _scheduleLogger(nd).debug {'event.name': 'oaworks.api.schedule.registered'}, 'scheduled task registered'
           sfn = (fnm) =>
             return () =>
               fno = _schedule[fnm].fn
+              slog = _scheduleLogger fnm
+              skipped = (reason) -> slog.debug {'event.name': 'oaworks.api.schedule.skipped', 'oaworks.api.schedule.skip_reason': reason}, 'scheduled task skipped'
               aru = @S.async_runner?[fno._runner ? fnm]
               if @S.dev isnt true and not @S.async and not @S.async_loop and not @S.async_schedule and process.env.pm_id? and process.env.pm_id not in [1, '1']
-                console.log 'NOT running scheduled task because not on dev and process pid is not 1', fnm, @datetime()
+                skipped 'not_first_process'
               else if typeof aru isnt 'string' and not @S.async_schedule and typeof @S.async is 'string'
-                console.log 'NOT running scheduled task because not on the available async process', fnm, @datetime()
+                skipped 'not_async_process'
               else if typeof aru isnt 'string' and typeof @S.async_schedule is 'string' and (fno._schedule isnt 'loop' or not @S.async_loop)
-                console.log 'NOT running scheduled task because not on the available async scheduled process', fnm, @datetime()
+                skipped 'not_schedule_process'
               else if typeof aru isnt 'string' and typeof @S.async_loop is 'string' and fno._schedule is 'loop'
-                console.log 'NOT running scheduled looped task because not on the available loop process', fnm, @datetime()
+                skipped 'not_loop_process'
               else if typeof aru is 'string' and process.env.name and not process.env.name.endsWith (fno._runner ? fnm).replace(/\./g, '_').replace('__', '_')
-                console.log 'NOT running scheduled task because not on the specified process runner', (fno._runner ? fnm), @datetime()
+                skipped 'not_runner_process'
               else
-                console.log 'scheduled task', fnm, @datetime()
+                slog.info {'event.name': 'oaworks.api.schedule.started'}, 'scheduled task started'
+                started = Date.now()
                 _schedule[fnm].last = await @datetime()
                 delete _schedule[fnm].error
                 try
@@ -256,18 +260,23 @@ P = () ->
                     crd = await @_loadsheet _schedule[fnm].fn, fno._name.replace /\./g, '_'
                   else
                     crd = await _schedule[fnm].fn fno._args # args can optionally be provided for the scheduled call
-                  try _schedule[fnm].result = JSON.stringify(crd).substr 0, 200
+                  try _schedule[fnm].result = result = JSON.stringify(crd).substr 0, 200
                   _schedule[fnm].success = true
-                  console.log 'scheduled task result', crd
+                  slog.info {'event.name': 'oaworks.api.schedule.finished', 'oaworks.api.schedule.duration': (Date.now() - started) / 1000, 'oaworks.api.schedule.result': result}, 'scheduled task finished'
                   if fno._schedule is 'loop'
-                    console.log 'Schedule looping', fnm
+                    slog.debug {'event.name': 'oaworks.api.schedule.looped'}, 'scheduled task looped'
                     lpd = await sfn fnm
                     lpd()
                 catch err
                   _schedule[fnm].success = false
                   try _schedule[fnm].error = JSON.stringify err
+                  slog.error {
+                    err
+                    'event.name': 'oaworks.api.schedule.failed'
+                    'oaworks.api.schedule.args': (JSON.stringify(fno._args).slice 0, 200 if fno._args?)
+                    'oaworks.api.schedule.duration': (Date.now() - started) / 1000
+                  }, 'scheduled task failed'
           if a[k]._schedule in ['loop', 'startup']
-            console.log 'Starting scheduled', a[k]._schedule, nd
             lpd = await sfn nd
             lpd()
           else
