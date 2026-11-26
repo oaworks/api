@@ -5,7 +5,7 @@ import { loadFragments } from '../support/fragments.js'
 afterEach(() => vi.restoreAllMocks())
 
 // Runs the backend's first request, which registers and starts the 'startup' tasks. The browser build logs through console.log, which is simplest to read here.
-const runAtStartup = async (task, args) => {
+const runAtStartup = async (task, args, schedule = 'startup') => {
   const lines = []
   vi.spyOn(console, 'log').mockImplementation((line) => {
     if (typeof line === 'string' && line.startsWith('{')) lines.push(JSON.parse(line))
@@ -14,12 +14,12 @@ const runAtStartup = async (task, args) => {
   P.uid = () => 'request-id'
   P.datetime = () => '2026-11-26 04:00'
   P.task = task
-  P.task._schedule = 'startup'
+  P.task._schedule = schedule
   P.task._args = args
   try { await P.call({ request: { url: '/task', method: 'GET', headers: {} } }) } catch {}
-  const schedule = () => lines.filter((line) => line['event.name']?.startsWith('oaworks.api.schedule.'))
-  await vi.waitFor(() => expect(schedule().map((line) => line['event.name'])).toContainEqual(expect.stringMatching(/finished|failed/)))
-  return schedule()
+  const scheduleLines = () => lines.filter((line) => line['event.name']?.startsWith('oaworks.api.schedule.'))
+  await vi.waitFor(() => expect(scheduleLines().map((line) => line['event.name'])).toContainEqual(expect.stringMatching(schedule === 'loop' ? /failed/ : /finished|failed/)))
+  return scheduleLines()
 }
 
 describe('a scheduled task', () => {
@@ -35,6 +35,13 @@ describe('a scheduled task', () => {
       'oaworks.api.schedule.duration': expect.any(Number),
       'oaworks.api.schedule.result': '{"loaded":2}',
     })
+  })
+
+  it('logs started and finished at debug for a loop task, which re-runs constantly', async () => {
+    let runs = 0
+    const lines = await runAtStartup(async () => { if (++runs > 1) throw new Error('stop looping') }, undefined, 'loop')
+    const levelOf = (event) => lines.find((line) => line['event.name'] === `oaworks.api.schedule.${event}`).level
+    expect([levelOf('started'), levelOf('finished'), levelOf('failed')]).toEqual(['debug', 'debug', 'error'])
   })
 
   it('logs a failed line, with the error and its args, when it throws', async () => {

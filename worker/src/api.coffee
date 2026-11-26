@@ -251,7 +251,8 @@ P = () ->
               else if typeof aru is 'string' and process.env.name and not process.env.name.endsWith (fno._runner ? fnm).replace(/\./g, '_').replace('__', '_')
                 skipped 'not_runner_process'
               else
-                slog.info {'event.name': 'oaworks.api.schedule.started'}, 'scheduled task started'
+                runlevel = if fno._schedule is 'loop' then 'debug' else 'info'
+                slog[runlevel] {'event.name': 'oaworks.api.schedule.started'}, 'scheduled task started'
                 started = Date.now()
                 _schedule[fnm].last = await @datetime()
                 delete _schedule[fnm].error
@@ -262,7 +263,7 @@ P = () ->
                     crd = await _schedule[fnm].fn fno._args # args can optionally be provided for the scheduled call
                   try _schedule[fnm].result = result = JSON.stringify(crd).substr 0, 200
                   _schedule[fnm].success = true
-                  slog.info {'event.name': 'oaworks.api.schedule.finished', 'oaworks.api.schedule.duration': (Date.now() - started) / 1000, 'oaworks.api.schedule.result': result}, 'scheduled task finished'
+                  slog[runlevel] {'event.name': 'oaworks.api.schedule.finished', 'oaworks.api.schedule.duration': (Date.now() - started) / 1000, 'oaworks.api.schedule.result': result}, 'scheduled task finished'
                   if fno._schedule is 'loop'
                     slog.debug {'event.name': 'oaworks.api.schedule.looped'}, 'scheduled task looped'
                     lpd = await sfn fnm

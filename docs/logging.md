@@ -79,9 +79,11 @@ The `log_level` setting sets the lowest level that gets written. It defaults to 
 
 ## Reading logs
 
+The log files also hold plain-text lines from code that still uses `console.log`, so read each line raw and skip any that isn't JSON:
+
 ```sh
-jq -c 'select(."event.name" | startswith("oaworks.api.schedule."))' ~/.pm2/logs/*-out.log
-jq -c 'select(.level == "error")' ~/.pm2/logs/*-out.log
+jq -cR 'fromjson? | select((."event.name" // "") | startswith("oaworks.api.schedule."))' ~/.pm2/logs/*-out.log
+jq -cR 'fromjson? | select(.level == "error")' ~/.pm2/logs/*-out.log
 grep -h '"oaworks.api.schedule.failed"' ~/.pm2/logs/*-out.log | jq .
 ```
 
