@@ -136,6 +136,7 @@ P.report._handle_queue = ->
   console.log 'handle queue checking for queued values to handle', _queue_batch.length, _queue_batch_last
   if _queue_batch.length > 3000 or (_queue_batch.length and Date.now() > (_queue_batch_last + 30000))
     console.log 'handle queue saving batch', _queue_batch.length
+    logger.info {'event.name': 'oaworks.api.report.queue.flushed', 'oaworks.api.report.queue.ident.count': _queue_batch.length}, 'queue batch flushed to the index'
     batch = []
     while d = _queue_batch.shift()
       _queued_batch.shift()
@@ -154,6 +155,7 @@ P.report._handle_processed = ->
   _processed_batch_last = Date.now() if _processed_batch_last is false
   if _processed_batch.length >= 3000 or (_processed_batch.length and Date.now() > (_processed_batch_last + 30000))
     console.log 'handle processed saving batch', _processed_batch.length
+    logger.info {'event.name': 'oaworks.api.report.works.flushed', 'oaworks.api.report.works.count': _processed_batch.length, 'oaworks.api.report.queue.done.count': _done_batch.length}, 'works batch flushed to the index'
     pb = _processed_batch
     _processed_batch = [] # or a risk of deleting unsaved ones here
     db = _done_batch
@@ -223,6 +225,16 @@ P.report._runqueue = (ident, qry, ord, mid) ->
           console.log 'no queued records to process, waiting 5s...'
           await @sleep 5000
         _do_batch.push(qd._source) for qd in (q?.hits?.hits ? []) when qd._source.identifier not in _processing_idents and qd._source.identifier not in _done_batch and qd._source.identifier not in _do_batch
+        oldest = Math.min ...(qd._source.createdAt for qd in (q?.hits?.hits ? []) when typeof qd._source?.createdAt is 'number')
+        logger[if q?.hits?.total then 'info' else 'debug'] {
+          'event.name': 'oaworks.api.report.queue.fetched'
+          'oaworks.api.report.queue.query': qry
+          'oaworks.api.report.queue.order': ord
+          'oaworks.api.report.queue.depth': q?.hits?.total ? 0
+          'oaworks.api.report.queue.batch.count': _do_batch.length
+          'oaworks.api.report.queue.processing.count': _processing_idents.length
+          'oaworks.api.report.queue.oldest_wait': ((Date.now() - oldest) / 1000 if isFinite oldest)
+        }, 'queue fetched'
     else
       qry = ''
     opts = _do_batch.shift()
@@ -368,6 +380,7 @@ P.report.orgs.supplements.load = (orgname, sheetname, clear, immediate) ->
       for s in org.sheets
         if (not orgname or org.name is orgname) and sheetname isnt false and (not sheetname or s.name is sheetname)
           console.log org.name, s.name, s.url
+          sheetStarted = Date.now()
           rc = 0
           osdids = []
           headers = []
@@ -462,6 +475,15 @@ P.report.orgs.supplements.load = (orgname, sheetname, clear, immediate) ->
               await @report.orgs.supplements sups
             await @sleep 1000
           sheets.push org: org.name, sheet: s.name, rows: rc, update: update, supplements: sups.length
+          logger[if update is true then 'info' else 'debug'] {
+            'event.name': (if update is true then 'oaworks.api.report.sheet.loaded' else 'oaworks.api.report.sheet.skipped')
+            'oaworks.api.report.org': org.name
+            'oaworks.api.report.sheet': s.name
+            'oaworks.api.report.sheet.last_updated': (last if typeof last is 'number')
+            'oaworks.api.report.sheet.row.count': rc
+            'oaworks.api.report.sheet.supplement.count': sups.length
+            'oaworks.api.report.sheet.duration': (Date.now() - sheetStarted) / 1000
+          }, (if update is true then 'supplements sheet loaded' else 'supplements sheet skipped')
           sheetnames.push s.name
 
   if clear
@@ -474,6 +496,14 @@ P.report.orgs.supplements.load = (orgname, sheetname, clear, immediate) ->
 
   await @sleep 20000
   console.log 'report orgs supplements load', total, idents.length, await @epoch() - started
+  logger.info {
+    'event.name': 'oaworks.api.report.supplements.loaded'
+    'oaworks.api.report.sheet.count': sheets.length
+    'oaworks.api.report.sheet.loaded.count': (sh for sh in sheets when sh.update is true).length
+    'oaworks.api.report.supplement.count': total
+    'oaworks.api.report.ident.count': idents.length
+    'oaworks.api.report.supplements.duration': (Date.now() - started) / 1000
+  }, 'supplements loaded'
   if idents.length
     console.log 'report orgs supplements load ready to call works load', idents.length
     await @report.works.load undefined, undefined, idents, undefined, undefined, started, undefined, sheets
@@ -816,6 +846,17 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     rec.supplemented_date = await @datetime rec.supplemented
     rec.updated_date = await @datetime rec.updated
     console.log @params.process, rec.DOI
+    logger.info {
+      'event.name': 'oaworks.api.report.works.processed'
+      'oaworks.api.report.ident': queued ? @params.process
+      'oaworks.api.report.doi': rec.DOI
+      'oaworks.api.report.openalex': rec.openalex
+      'oaworks.api.report.works.existed': exists?
+      'oaworks.api.report.works.sources': (sn for sn, found of {crossref: typeof cr is 'object', openalex: rec.openalex?, oadoi: oadoi?, pubmed: pubmed?, epmc: epmc?} when found)
+      'oaworks.api.report.works.org.count': rec.orgs.length
+      'oaworks.api.report.works.supplement.count': rec.supplements.length
+      'oaworks.api.report.works.duration': rec.took / 1000
+    }, 'work processed'
     if @params.process and @params.save isnt false and ((rec.DOI and rec.DOI.toLowerCase() is @params.process.toLowerCase()) or (rec.openalex and rec.openalex.toLowerCase() is @params.process.toLowerCase()) or (rec.PMCID and rec.PMCID.toLowerCase() is @params.process.toLowerCase()))
       await @report.works rec
     else if queued
@@ -829,6 +870,15 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     return rec
   catch err
     console.log 'report works process error', err, (if typeof cr is 'object' then cr.DOI else cr)
+    attempt = (_processing_errors[queued] ? 0) + 1 if queued
+    logger[if queued and attempt < 4 then 'warn' else 'error'] {
+      err
+      'event.name': 'oaworks.api.report.works.failed'
+      'oaworks.api.report.ident': queued ? (if typeof cr is 'object' then cr?.DOI else cr)
+      'oaworks.api.report.works.attempt': attempt
+      'oaworks.api.report.works.requeued': queued? and attempt < 4
+      'oaworks.api.report.works.duration': ((Date.now() - started) / 1000 if started)
+    }, 'work failed'
     if queued
       await @sleep 3000
       _processing_idents.splice _processing_idents.indexOf(queued), 1

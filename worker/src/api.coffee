@@ -785,6 +785,14 @@ P._wrapper = (f, n) -> # the function to wrap and the string name of the functio
           @waitUntil _as rt, f, arguments, @params.notify, n
       else
         res = await _as rt, f, arguments
+        if n.startsWith('src.') and not f._index and not f._kv and not f._bg
+          logger.debug {
+            'event.name': 'oaworks.api.src.finished'
+            'oaworks.api.src.function': n
+            'oaworks.api.src.ident': (sa for sa in arguments when typeof sa is 'string' and sa.length < 200 and /^(10\.|W\d|PMC\d)/i.test sa)[0]
+            'oaworks.api.src.found': res?
+            'oaworks.api.src.duration': (Date.now() - started) / 1000
+          }, 'source call finished'
 
     return res
 
