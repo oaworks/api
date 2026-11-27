@@ -94,9 +94,14 @@ limit_req_zone $http_cf_connecting_ip zone=api:200m rate=5r/s;
 limit_conn_status 429;
 limit_req_status 429;
 
+# localhost is two servers to nginx, 127.0.0.1 and ::1, and the API listens on only one of them. With the default
+# max_fails=1, a single failure on the one that works leaves no live server, and nginx answers 502 to everything for
+# fail_timeout (10s). max_fails=0 never marks either down; nginx still moves on from the one that refuses.
+# Node closes idle connections after 5s, so nginx drops them first rather than reuse one Node is closing.
 upstream api {
-    server localhost:{{ api_port }};
+    server localhost:{{ api_port }} max_fails=0;
     keepalive 64;
+    keepalive_timeout 4s;
 }
 
 # DigitalOcean moves the cluster to new addresses, so nginx looks its name up again as the DNS record expires.
