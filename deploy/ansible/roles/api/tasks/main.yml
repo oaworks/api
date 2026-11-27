@@ -46,6 +46,41 @@
     - "{{ api_data_dir }}"
     - "{{ api_data_dir }}/epmc"
     - "{{ api_data_dir }}/epmc/fulltext"
+    - "{{ api_data_dir }}/export"
+    - "{{ api_data_dir }}/gates"
+    - "{{ api_data_dir }}/report"
+
+# nginx serves these data folders under the static folder, each with the static index page.
+- name: Serve the API's data folders from the static folder
+  when: nginx_install | default(false) | bool
+  block:
+    # nginx lists any folder without an index page. An empty one stops that; a real one is kept.
+    - name: Create an empty static index page if there is none
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ api_home }}/static/index.html"
+        force: false
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"
+
+    - name: Link the static folder to the data folders
+      ansible.builtin.file:
+        src: "{{ api_data_dir | relpath(api_home + '/static') }}/{{ item }}"
+        dest: "{{ api_home }}/static/{{ item }}"
+        state: link
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+      loop: "{{ api_static_data_folders }}"
+
+    - name: Link each data folder to the static index page
+      ansible.builtin.file:
+        src: "{{ (api_home + '/static/index.html') | relpath(api_data_dir + '/' + item) }}"
+        dest: "{{ api_data_dir }}/{{ item }}/index.html"
+        state: link
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+      loop: "{{ api_static_data_folders + ['epmc/fulltext'] }}"
 
 - name: Build and run the API in api_dir
   ansible.builtin.include_tasks: checkout.yml
