@@ -65,6 +65,37 @@ P.rates = ->
     return _rates
 P.rates._log = false
 
+# Calls to our own services (the index, bg, async, kv and the rate limiter) are not third-party calls, so they get no fetch line.
+_fetchHost = (u) ->
+  try return new URL(u).hostname.replace(/^\[|\]$/g, '').toLowerCase()
+  return
+
+_fetchExternal = (url) ->
+  return false if typeof url isnt 'string' or not url.startsWith 'http'
+  host = _fetchHost url
+  return false if not host or host in ['127.0.0.1', 'localhost', '::1']
+  for svc in [S.index?.url ? S.index, S.bg, S.async, S.kv, S.limiter]
+    return false if typeof svc is 'string' and svc.startsWith('http') and _fetchHost(svc) is host
+  return true
+
+# One debug line per third-party call: who was called, the HTTP status, how long the rate limiter held it and how long the call took.
+# The query string is left out, as it can carry API keys and contact emails.
+_fetchLog = (url, params, group, wait, called, status, size, err) ->
+  try
+    pu = new URL url
+    attrs =
+      'event.name': if err? then 'oaworks.api.fetch.failed' else 'oaworks.api.fetch.finished'
+      'server.address': pu.hostname
+      'url.path': pu.pathname.slice 0, 200
+      'http.request.method': (params?.method ? 'GET').toUpperCase()
+      'http.response.status_code': status
+      'http.response.body.size': (size if Number.isFinite size)
+      'oaworks.api.fetch.rate.group': group
+      'oaworks.api.fetch.rate.wait': wait / 1000
+      'oaworks.api.fetch.duration': (Date.now() - called) / 1000
+    attrs['error.type'] = (err.code ? err.name ? 'Error') if err?
+    logger.debug attrs, (if attrs['event.name'] is 'oaworks.api.fetch.failed' then 'third-party call failed' else 'third-party call finished')
+
 
 P.fetch = (url, params) ->
   if not url? and not params?
@@ -175,6 +206,8 @@ P.fetch = (url, params) ->
       params.headers['x-' + S.name.toLowerCase() + '-system'] ?= S.system
       params.headers['x-apikey'] = @user.apikey if not params.headers.Authorization and not params.headers.authorization and not params.headers['x-apikey'] and @user
 
+    _status = undefined
+    _size = undefined
     _f = () =>
       if params.stream
         delete params.stream
@@ -185,6 +218,8 @@ P.fetch = (url, params) ->
           buff = true
           delete params.buffer
         response = await fetch url, params
+        _status = response.status
+        try _size = parseInt(response.headers.get('content-length')) if response.headers?.get?('content-length')
         try
           console.log(response.status + ' ' + url) if ((not url.includes('127.0.0.1') and not url.includes('localhost')) or response.status not in [200, 404]) and S.dev and S.bg is true
           if params.verbose
@@ -209,6 +244,10 @@ P.fetch = (url, params) ->
         else
           return r
 
+    _logged = _fetchExternal url
+    _group = undefined
+    _wait = 0
+    _called = Date.now()
     try
       _rate = false
       if params.rate?
@@ -216,10 +255,14 @@ P.fetch = (url, params) ->
         params.rate = [undefined, params.rate] if typeof params.rate is 'number'
         params.rate.unshift(undefined) if typeof params.rate[0] isnt 'string'
         params.rate[0] ?= url.split('/')[2] # use the domain as the default group name
+        _group = params.rate[0]
         if waitto = await @rate params.rate
+          _wait = Math.max 0, waitto - Date.now()
           await @sleep waitto - Date.now()
         delete params.rate
+      _called = Date.now()
       res = await _f()
+      _fetchLog(url, params, _group, _wait, _called, _status, _size) if _logged
       try
         res = res.trim()
         res = JSON.parse(res) if res.startsWith('[') or res.startsWith('{')
@@ -228,6 +271,7 @@ P.fetch = (url, params) ->
           @rate params.rate, true
       return res
     catch err
+      _fetchLog(url, params, _group, _wait, _called, _status, _size, err) if _logged
       console.log('ERROR TRYING TO CALL FETCH', url, err, JSON.stringify(err)) if S.dev and S.bg is true
       try @log err
       return
