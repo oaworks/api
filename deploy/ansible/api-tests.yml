@@ -28,7 +28,7 @@
 
     - name: Run the tests
       ansible.builtin.uri:
-        url: "http://localhost:{{ api_port }}/test?sheet={{ test_file | urlencode }}"
+        url: "http://127.0.0.1:{{ api_port }}/test?sheet={{ test_file | urlencode }}"
         return_content: true
         timeout: "{{ api_tests_timeout }}"
       register: api_tests_response

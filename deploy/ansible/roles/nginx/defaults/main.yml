@@ -10,7 +10,7 @@ nginx_acme_server: https://acme-v02.api.letsencrypt.org/directory
 # Where certbot puts the files Let's Encrypt fetches over HTTP, to check that this host serves the name.
 nginx_acme_webroot: /var/www/letsencrypt
 nginx_test_certificate_dir: "/etc/letsencrypt/live/{{ api_hostnames.test }}"
-# Where the API reaches the managed OpenSearch cluster, at http://localhost:<port>.
+# Where the API reaches the managed OpenSearch cluster, at http://127.0.0.1:<port>.
 nginx_opensearch_port: 9200
 # The cluster's certificate is from Let's Encrypt, which the system trusts.
 nginx_opensearch_trusted_certificates: /etc/ssl/certs/ca-certificates.crt

@@ -12,7 +12,7 @@
       tags: [always]
   vars:
     fixtures_url: https://static.oa.works
-    fixtures_trigger_url: "http://localhost:{{ api_port }}/fixtures/load?trigger"
+    fixtures_trigger_url: "http://127.0.0.1:{{ api_port }}/fixtures/load?trigger"
     fixtures_clear: false
     fixtures_timeout: 3600
     fixtures_dir: "{{ api_dir }}/fixtures"

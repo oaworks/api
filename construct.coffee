@@ -372,7 +372,7 @@ _w = () ->
     console.log 'Note that an OpenSearch or Elasticsearch index is required for most functionality.'
     console.log 'See the OA.Works API git repo install scripts folder for more help installing one.'
     console.log 'Or if you already have one running locally, configure your server/secrets/server.json.'
-    console.log 'It requires at least {"index": {"url": "http://localhost:9200"}}'
+    console.log 'It requires at least {"index": {"url": "http://127.0.0.1:9200"}}'
     console.log 'Or you can use a remote index service provider and they will give you a URL to configure.'
     console.log 'Note also if you configure a cloudflare worker, it will not have direct access to a localhost index;'
     console.log 'In that case you should configure DNS and NGINX for a domain name and htpasswd security for the worker to connect on;'

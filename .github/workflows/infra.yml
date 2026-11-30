@@ -102,7 +102,7 @@ jobs:
         run: $SCRIPTS/check-test-hostname.sh
       # This is to confirm that the test ansible run doesn't actually perform any oa.works tasks
       - name: Check that the server uses this host's index, and runs no scheduled jobs
-        run: sudo jq -e '.index.url == "http://localhost:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
+        run: sudo jq -e '.index.url == "http://127.0.0.1:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
       - name: Check that the Worker was deployed with the release
         run: $SCRIPTS/check-worker-deployed.sh
 

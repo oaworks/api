@@ -27,4 +27,4 @@
 
     - name: Check that the API answers
       ansible.builtin.uri:
-        url: "http://localhost:{{ api_port }}/status"
+        url: "http://127.0.0.1:{{ api_port }}/status"

@@ -11,7 +11,7 @@
 
 - name: Check for another OpenSearch on port 9200
   ansible.builtin.uri:
-    url: http://localhost:9200
+    url: http://127.0.0.1:9200
     status_code: "{{ range(100, 600) | list }}"
   register: opensearch_other
   failed_when: false
@@ -35,7 +35,7 @@
       OpenSearch was not installed, because
       {{ ('opensearch.service runs ' ~ opensearch_service_program)
          if opensearch_service_program not in ['', opensearch_dir ~ '/bin/opensearch']
-         else 'something answers on localhost:9200' }}.
+         else 'something answers on 127.0.0.1:9200' }}.
   when: opensearch_elsewhere
 
 - name: Install OpenSearch
@@ -177,7 +177,7 @@
 
     - name: Wait for OpenSearch to answer
       ansible.builtin.uri:
-        url: http://localhost:9200
+        url: http://127.0.0.1:9200
       register: opensearch_answer
       until: opensearch_answer.status == 200
       retries: 30

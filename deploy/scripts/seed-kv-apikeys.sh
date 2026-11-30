@@ -34,7 +34,7 @@ done
 merged=$(jq -s '.[0] + .[1]' "$settings" "$server")
 name=$(jq -r '.name // "OA.Works"' <<< "$merged")
 users_index=$(jq -r --arg name "$name" '(.index.name // $name) | ascii_downcase | gsub("\\s"; "")' <<< "$merged")_users
-index_url=$(jq -r '.index.url // "http://localhost:9200"' <<< "$merged")
+index_url=$(jq -r '.index.url // "http://127.0.0.1:9200"' <<< "$merged")
 index_url=${index_url%/}
 kv_url=$(jq -r '.kv | strings' <<< "$merged")
 kv_url=${kv_url%/}
