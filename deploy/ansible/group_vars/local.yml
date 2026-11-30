@@ -1,6 +1,6 @@
 ---
 opensearch_install: true
-index_url: http://localhost:9200
+index_url: http://127.0.0.1:9200
 # Leave connecting a local API to an index to the developer, so it is always deliberate.
 api_write_settings: false
 # Leave a developer's existing checkout on whatever they have checked out.

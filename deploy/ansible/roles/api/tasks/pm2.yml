@@ -105,7 +105,7 @@
 # failed to start: stop waiting, so that the release can switch back at once.
 - name: Wait for the API to answer
   ansible.builtin.uri:
-    url: "http://localhost:{{ api_port }}/status"
+    url: "http://127.0.0.1:{{ api_port }}/status"
   register: api_status
   until: >-
     (api_status.status == 200 and api_expect_built | default('') in ['', (api_status.json | default({})).built | default('')])

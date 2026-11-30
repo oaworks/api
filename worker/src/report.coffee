@@ -6,14 +6,14 @@ P.report = () -> return 'OA.Works report'
 P.report.works = _index: true
 
 # increasing field limit
-# curl -X PUT http://localhost:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.mapping.total_fields.limit": 2000}'
+# curl -X PUT http://127.0.0.1:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.mapping.total_fields.limit": 2000}'
 # put in opensearch.yml: indices.query.bool.max_clause_count: 20000
 
 # making a clone
-# curl -X PUT http://localhost:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": true}'
-# curl -X POST http://localhost:9200/paradigm_b_report_works/_clone/paradigm_b_report_works_backup
-# curl -X PUT http://localhost:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": false}'
-# curl -X PUT http://localhost:9200/paradigm_b_report_works_backup/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": false}'
+# curl -X PUT http://127.0.0.1:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": true}'
+# curl -X POST http://127.0.0.1:9200/paradigm_b_report_works/_clone/paradigm_b_report_works_backup
+# curl -X PUT http://127.0.0.1:9200/paradigm_b_report_works/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": false}'
+# curl -X PUT http://127.0.0.1:9200/paradigm_b_report_works_backup/_settings -H 'Content-Type: application/json' -d '{"index.blocks.write": false}'
 
 P.report.suggestables = _index: true
 P.report.suggestions = ->

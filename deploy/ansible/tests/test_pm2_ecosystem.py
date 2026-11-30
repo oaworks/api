@@ -12,8 +12,8 @@ PROCESSES = [
     {'suffix': '_report_doqueue', 'heap': 8192, 'serves': ['async_runner', 'report._doqueue']},
 ]
 SERVER = {
-    'async': 'http://localhost:3001',
-    'async_runner': {'report._doqueue': 'http://localhost:3143'},
+    'async': 'http://127.0.0.1:3001',
+    'async_runner': {'report._doqueue': 'http://127.0.0.1:3143'},
 }
 
 
@@ -51,7 +51,7 @@ class Pm2EcosystemTest(unittest.TestCase):
 
     def test_fails_when_server_json_lacks_a_process_setting(self):
         with self.assertRaises(ValueError) as raised:
-            pm2_ecosystem(PROCESSES, 'paradigm', 3000, {'async': 'http://localhost:3001'})
+            pm2_ecosystem(PROCESSES, 'paradigm', 3000, {'async': 'http://127.0.0.1:3001'})
         self.assertIn('async_runner.report._doqueue', str(raised.exception))
         self.assertIn('paradigm_report_doqueue', str(raised.exception))
 

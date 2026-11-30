@@ -104,12 +104,12 @@ else if pen = process.env.name
   if S.port in [3000, 4000] and pmid? and pmid isnt 0 and pen not in ['paradigm', 'paradigm_b']
     S.port += 110 + pmid
 S.port ?= if S.dev then 4000 else 3000
-server.listen S.port, 'localhost'
+server.listen S.port, '127.0.0.1'
 
 # pm2 sends SIGINT to stop or reload a process: finish the requests in progress first.
 process.on 'SIGINT', -> server.close -> process.exit 0
 
-fetch 'http://localhost:' + S.port + '/status'
+fetch 'http://127.0.0.1:' + S.port + '/status'
 
 logger.info {'event.name': 'oaworks.api.server.started', 'service.version': S.version, 'oaworks.api.server.built': S.built, 'server.port': S.port}, 'server started'
 

@@ -6,4 +6,4 @@ api_releases: true
 # Serve the API through Cloudflare, with the certificate OpenTofu creates.
 nginx_install: true
 # nginx passes this on to the managed OpenSearch cluster, so the API's settings match production's.
-index_url: http://localhost:9200
+index_url: http://127.0.0.1:9200

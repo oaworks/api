@@ -19,5 +19,5 @@ if ! failed_at_build failed-build.log; then
 fi
 
 test "$(running_release)" = "$running"
-curl -fsS http://localhost:4000/status > /dev/null
+curl -fsS http://127.0.0.1:4000/status > /dev/null
 test "$(worker_uploads)" = 2

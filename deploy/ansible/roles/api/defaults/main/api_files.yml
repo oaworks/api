@@ -60,14 +60,14 @@ api_files:
       url: "{{ index_url }}"
     kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/kv"
     bg: true
-    limiter: http://localhost:4003
-    async: http://localhost:4001
-    async_loop: http://localhost:4002
-    async_schedule: http://localhost:4003
+    limiter: http://127.0.0.1:4003
+    async: http://127.0.0.1:4001
+    async_loop: http://127.0.0.1:4002
+    async_schedule: http://127.0.0.1:4003
     async_runner:
-      report._doqueue: http://localhost:4004
-      report._doreversequeue: http://localhost:4146
-      _makecsv: http://localhost:4011
+      report._doqueue: http://127.0.0.1:4004
+      report._doreversequeue: http://127.0.0.1:4146
+      _makecsv: http://127.0.0.1:4011
     directory: "{{ api_data_dir }}"
 
 # With api_domain oa.works, live talks to production's key-value store (kv) and backend (bg), and both send log emails to OA.Works.
@@ -82,11 +82,11 @@ api_files_live:
   server/secrets/server.json:
     kv: "https://{{ api_hostnames.api }}/kv"
     port: 3000
-    async: http://localhost:3001
-    async_loop: http://localhost:3002
-    async_schedule: http://localhost:3003
+    async: http://127.0.0.1:3001
+    async_loop: http://127.0.0.1:3002
+    async_schedule: http://127.0.0.1:3003
     async_runner:
-      report._doqueue: http://localhost:3143
-      report._doreversequeue: http://localhost:3147
-      _makecsv: http://localhost:3144
+      report._doqueue: http://127.0.0.1:3143
+      report._doreversequeue: http://127.0.0.1:3147
+      _makecsv: http://127.0.0.1:3144
     crossref: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/crossref"

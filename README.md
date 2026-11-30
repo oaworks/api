@@ -17,7 +17,7 @@ You need Node.js 24.
 ```bash
 npm install
 npm run build   # builds worker/dist and server/dist
-npm start       # runs the server on http://localhost:4000, and restarts it after each build
+npm start       # runs the server on http://127.0.0.1:4000, and restarts it after each build
 ```
 
 The build reads its settings from JSON files in `worker/secrets` and `server/secrets`, which git ignores. Each file becomes a global: `worker/secrets/settings.json` becomes `SECRETS_SETTINGS`, the API's settings (`S`). On the server, `server/secrets/server.json` overrides them. Without any settings, the build makes a demo version.

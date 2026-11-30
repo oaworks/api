@@ -125,8 +125,8 @@ P.test.export = ->
           delete test[k]
         else if test[k].startsWith('http') and test[k].includes('oa.works')
           for d in ['https://bg.beta.oa.works', 'https://bg.api.oa.works', 'https://test.beta.oa.works', 'https://test.api.oa.works', 'https://beta.oa.works', 'https://api.oa.works']
-            test[k] = test[k].replace('http://', 'https://') # there were at least two instances of http:// to our domains where https:// would be expected anyway, then we want to convert to localhost, so just remove them first
-            test[k] = test[k].replace(d, 'http://localhost:4000')
+            test[k] = test[k].replace('http://', 'https://') # there were at least two instances of http:// to our domains where https:// would be expected anyway, then we want to convert to the local API, so just remove them first
+            test[k] = test[k].replace(d, 'http://127.0.0.1:4000')
       f.write('\n') if counter isnt 0
       f.write JSON.stringify test
       counter++

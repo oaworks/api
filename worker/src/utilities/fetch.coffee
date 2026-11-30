@@ -153,7 +153,7 @@ P.fetch = (url, params) ->
   if typeof url isnt 'string'
     return
   else
-    if not url.startsWith('http:') and url.includes 'localhost' # allow local https connections on backend server without check cert
+    if not url.startsWith('http:') and (url.includes('127.0.0.1') or url.includes('localhost')) # allow local https connections on backend server without check cert
       try params.agent ?= new https.Agent rejectUnauthorized: false
     if url.includes '?'
       pts = url.split '?'
@@ -186,7 +186,7 @@ P.fetch = (url, params) ->
           delete params.buffer
         response = await fetch url, params
         try
-          console.log(response.status + ' ' + url) if (not url.includes('localhost') or response.status not in [200, 404]) and S.dev and S.bg is true
+          console.log(response.status + ' ' + url) if ((not url.includes('127.0.0.1') and not url.includes('localhost')) or response.status not in [200, 404]) and S.dev and S.bg is true
           if params.verbose
             console.log(response.body) if response.status > 300
             console.log response.status + ' ' + url

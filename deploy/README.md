@@ -74,7 +74,7 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml verify.yml
 ```
 
-On a Droplet, the API reaches OpenSearch at `http://localhost:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
+On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
 
 `tofu apply` can be run again. With the same settings it changes nothing.
 - Changing `opensearch_size`, `opensearch_node_count`, `opensearch_storage_gib`, `opensearch_version` or `region` changes the cluster in place.
@@ -119,7 +119,7 @@ Hosts in the `local` group also get OpenSearch, installed as a systemd service f
 
 The role leaves alone an OpenSearch installed some other way, running or not. That means an `opensearch.service` that runs a different program, or something already answering on port 9200. On later runs it keeps the install's cluster name and data directory.
 
-Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://localhost:9200`).
+Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://127.0.0.1:9200`).
 
 The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever its bundle is rebuilt (`api_watch`). After changing the code, run `npm run build` in `api_dir`. Use `sudo -u oaw pm2 status` and `sudo -u oaw pm2 logs` to see it.
 
@@ -220,7 +220,7 @@ When OpenTofu has set up a Worker, each run deploys the running release's Worker
 
 `construct.coffee` reports Cloudflare's refusals but exits successfully, so the run checks what it printed. Then it checks that Cloudflare lists the key-value store and every secret among the Worker's bindings. If either check fails, so does the run, and the next run tries again. `~oaw/.worker-release` records the release the Worker runs: a run with nothing new doesn't deploy it, and switching back to an earlier release deploys that release's Worker.
 
-The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://localhost:9200`, as in production.
+The Worker's `settings.json` reaches OpenSearch at `idx.<domain>`, with the login OpenTofu made for it. The server's `server.json` keeps `http://127.0.0.1:9200`, as in production.
 
 ### Users' API keys
 
@@ -370,7 +370,7 @@ To generate fixtures from your own instance, add `static.folder` to its settings
 ansible-playbook -i inventory.local.yml api-tests.yml -e test_file=test.jsonl
 ```
 
-This calls `http://localhost:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~oaw/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
+This calls `http://127.0.0.1:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~oaw/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.
 
 Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per line, as in `fixtures/test.jsonl`. The team keeps many more tests in a Google Sheet, so ask before writing new ones.
 

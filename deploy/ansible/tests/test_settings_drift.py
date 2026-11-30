@@ -25,7 +25,7 @@ def drift(expected, files):
 
 class SettingsDriftTest(unittest.TestCase):
     def test_reports_nothing_when_the_files_match(self):
-        settings = {GOOGLE: {'apikey': 'key'}, 'server/secrets/server.json': {'index': {'url': 'http://localhost:9200'}, 'port': 3000, 'root': ['a']}}
+        settings = {GOOGLE: {'apikey': 'key'}, 'server/secrets/server.json': {'index': {'url': 'http://127.0.0.1:9200'}, 'port': 3000, 'root': ['a']}}
         self.assertEqual(drift(settings, settings), [])
 
     def test_reports_a_value_that_would_be_emptied(self):
