@@ -17,6 +17,21 @@
 # can ensure a DOI is available using HAS_DOI
 # can search publication date via FIRST_PDATE:1995-02-01 or FIRST_PDATE:[2000-10-14 TO 2010-11-15] to get range
 
+# A source named in the src_cache_only setting (e.g. ["epmc"]) answers only from what we already hold. Each remote call it
+# would have made is skipped, and logged at info, so a skipped call reads as "used the cache", never as "not found" or failed.
+_srcIsCacheOnly = (source) -> source in [].concat(S.src_cache_only ? [])
+
+_srcCacheOnly = (source, call, ident) ->
+  return false if not _srcIsCacheOnly source
+  logger.info {
+    'event.name': 'oaworks.api.src.skipped'
+    'oaworks.api.src.source': source
+    'oaworks.api.src.call': call
+    'oaworks.api.src.ident': (ident if typeof ident is 'string' and ident.length < 200)
+    'oaworks.api.src.skip_reason': 'cache_only'
+  }, 'source call skipped, cache only'
+  return true
+
 P.src.epmc = _index: true, _prefix: false, _key: 'id' # id will be the pubmed ID from the looks of it
 P.src.epmc.notinepmc = _index: true, _prefix: false, _key: 'id', _hide: true # keep track of ones we already looked up
 
@@ -30,6 +45,7 @@ P.src.epmc.search = (qrystr, from, size) ->
   url += '&pageSize=' + size if size? #can handle 1000, have not tried more, docs do not say
   url += '&cursorMark=' + from if from?
   ret = {}
+  return ret if _srcCacheOnly 'epmc', 'search', qrystr
   try
     res = await @fetch url, rate: ['ebi', 8]
     ret.total = res.hitCount
@@ -46,6 +62,7 @@ P.src.epmc.doi = (ident, refresh, year) ->
     exists = await @src.epmc 'doi:"' + ident + '"'
     ly = parseInt((await @date()).split('-')[0]) - 3 # don't check again if already more than 3 years old, it is unlikely to change or turn up
     if exists?.hits?.total and (rt = exists.hits.hits[0]._source)
+      return rt if _srcIsCacheOnly('epmc') # cache only: what we hold is the answer, whatever its age
       yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
       if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
         return rt
@@ -72,6 +89,7 @@ P.src.epmc.pmc = (ident, refresh, year) ->
       exists = await @src.epmc 'pmcid:"' + ident + '"'
       ly = parseInt((await @date()).split('-')[0]) - 3 # don't check again if already more than 3 years old, it is unlikely to change or turn up
       if exists?.hits?.total and (rt = exists.hits.hits[0]._source)
+        return rt if _srcIsCacheOnly('epmc') # cache only: what we hold is the answer, whatever its age
         yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
         if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
           return rt
@@ -104,6 +122,8 @@ P.src.epmc.licence = (pmcid, rec, fulltext, refresh) ->
           fulltext = await @src.epmc.xml pmcid, rec, refresh
         if not lics?.licence? and typeof fulltext is 'string' and fulltext.includes '<permissions>'
           lics = licence: 'non-standard-licence', source: 'epmc_xml_permissions'
+        # cache only, and no full text held: we didn't look, so don't record the licence as not found
+        return if not lics?.licence? and typeof fulltext isnt 'string' and _srcIsCacheOnly('epmc')
   
     if lics?.licence?
       rec.calculated_licence = lics
@@ -122,11 +142,12 @@ P.src.epmc.xml = (pmcid, rec, refresh) ->
   pmcid = 'PMC' + pmcid.toLowerCase().replace('pmc','') if pmcid
   refresh ?= @refresh
   if pmcid
-    if not refresh
+    if not refresh or _srcIsCacheOnly('epmc') # cache only reads the saved file even on a refresh
       try
         ft = await fs.readFile @S.directory + '/epmc/fulltext/' + pmcid + '.xml'
         return ft.toString()
 
+    return if _srcCacheOnly 'epmc', 'xml', pmcid # the NCBI fallback below is part of this path, so it is skipped too
     if rec?
       ft = await @fetch 'https://www.ebi.ac.uk/europepmc/webservices/rest/' + pmcid + '/fullTextXML', rate: ['ebi', 8]
     if typeof ft isnt 'string' or not ft.length
