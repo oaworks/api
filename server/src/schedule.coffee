@@ -33,8 +33,9 @@ P.permissions.publishers._dev = false
 P.permissions.affiliations._schedule = '15 8 * * *'
 P.permissions.affiliations._dev = false
 
-P.report.works.queries._schedule = '0 0 * * *'
-P.report.works.queries._dev = false
+# Disbaled for OIX, as we know it doesn't work as needed
+# P.report.works.queries._schedule = '0 0 * * *'
+# P.report.works.queries._dev = false
 
 
 # running these on dev and live
