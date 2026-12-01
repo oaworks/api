@@ -49,6 +49,18 @@ class Pm2EcosystemTest(unittest.TestCase):
         app = pm2_ecosystem([{'suffix': ''}], 'paradigm_b', 4000)['apps'][0]
         self.assertNotIn('node_args', app)
 
+    def test_preloads_the_json_logs_and_names_the_environment_in_every_process(self):
+        apps = pm2_ecosystem(PROCESSES + [{'suffix': '_light'}], 'paradigm', 3000, SERVER,
+                             preload='/home/oaw/json-logs.cjs', environment='live')['apps']
+        preload = ['--require=/home/oaw/json-logs.cjs', '--no-warnings']
+        self.assertEqual(apps[1]['node_args'], ['--max_old_space_size=3072'] + preload)
+        self.assertEqual(apps[3]['node_args'], preload)
+        self.assertEqual({app['env']['OTEL_RESOURCE_ATTRIBUTES'] for app in apps}, {'deployment.environment.name=live'})
+
+    def test_names_no_environment_when_none_is_given(self):
+        app = pm2_ecosystem([{'suffix': ''}], 'paradigm_b', 4000, preload='/home/oaw/json-logs.cjs')['apps'][0]
+        self.assertEqual(app['env'], {'port': '4000'})
+
     def test_fails_when_server_json_lacks_a_process_setting(self):
         with self.assertRaises(ValueError) as raised:
             pm2_ecosystem(PROCESSES, 'paradigm', 3000, {'async': 'http://127.0.0.1:3001'})

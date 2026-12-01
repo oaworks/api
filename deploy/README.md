@@ -148,7 +148,7 @@ A run also moves an existing checkout to a changed `api_repo`. Git refuses to mo
 
 ## Running the API, and deploying a new version
 
-Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` set, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Without it, only the main process runs.
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` set, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Without it, only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
 
 On a Droplet (`api_releases`), each run of `site.yml`:
 1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.

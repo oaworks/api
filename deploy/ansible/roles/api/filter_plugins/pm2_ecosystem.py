@@ -3,13 +3,18 @@
 from urllib.parse import urlsplit
 
 
-def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill_timeout=60000, listen_timeout=30000):
+def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill_timeout=60000, listen_timeout=30000,
+                  preload=None, environment=''):
     """Write pm2's process list for the API.
 
     Each process is named <name><suffix>, which decides its role. A process that serves a
     server.json setting listens on that setting's port, set through the port variable:
     left to the server, its port can depend on its pm_id. The main process runs in cluster
     mode, so that pm2 reload replaces it without downtime.
+
+    preload is the path of the script that makes the processes' output JSON log lines
+    (json-logs.cjs), which Node loads before the API, with its own warnings turned off.
+    environment, dev or live, is the deployment.environment.name that those lines carry.
     """
     apps = []
     for process in processes:
@@ -33,8 +38,15 @@ def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill
             'listen_timeout': listen_timeout,
             'env': {'port': str(process_port)},
         }
+        node_args = []
         if process.get('heap'):
-            app['node_args'] = ['--max_old_space_size=' + str(process['heap'])]
+            node_args.append('--max_old_space_size=' + str(process['heap']))
+        if preload:
+            node_args += ['--require=' + preload, '--no-warnings']
+        if node_args:
+            app['node_args'] = node_args
+        if environment:
+            app['env']['OTEL_RESOURCE_ATTRIBUTES'] = 'deployment.environment.name=' + environment
         if watch:
             app['watch'] = ['server/dist/server.min.js']
             app['watch_delay'] = 2000

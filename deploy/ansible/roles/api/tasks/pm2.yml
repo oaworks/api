@@ -1,6 +1,16 @@
 ---
 # Runs the API's processes under pm2, as api_user, and brings them back after a reboot.
 # api_reload says whether the code they run has changed.
+# The script is outside api_dir, so that it applies to every release, including ones from before it existed.
+- name: Copy the script that makes the processes' output JSON log lines
+  ansible.builtin.copy:
+    src: json-logs.cjs
+    dest: "{{ api_home }}/json-logs.cjs"
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0644"
+  register: api_json_logs
+
 - name: Describe the API's processes
   vars:
     api_server_settings: "{{ (api_settings_files | default({})).get('server/secrets/server.json') }}"
@@ -9,7 +19,8 @@
     api_pm2_watch: "{{ api_watch | bool and not api_releases | bool }}"
   ansible.builtin.set_fact:
     api_pm2: >-
-      {{ api_process_list | pm2_ecosystem(api_pm2_name, api_port, api_server_settings, api_dir, api_pm2_watch, api_kill_timeout, api_start_timeout * 1000) }}
+      {{ api_process_list | pm2_ecosystem(api_pm2_name, api_port, api_server_settings, api_dir, api_pm2_watch,
+         api_kill_timeout, api_start_timeout * 1000, api_home ~ '/json-logs.cjs', api_env) }}
 
 - name: Read pm2's previous process file
   ansible.builtin.slurp:
@@ -74,18 +85,18 @@
           register: api_pm2_started
 
     # Cluster mode reloads the main process without downtime; the others restart one at a time.
-    - name: Reload the processes with the new code
+    - name: Reload the processes with the new code or logging script
       ansible.builtin.command: pm2 startOrReload {{ api_home }}/ecosystem.json --only {{ item }}
       loop: "{{ api_pm2_names }}"
       changed_when: true
-      when: api_pm2_file is not changed and api_reload | bool
+      when: api_pm2_file is not changed and (api_reload | bool or api_json_logs is changed)
       register: api_pm2_reloaded
 
     - name: Start any process that isn't running
       ansible.builtin.command: pm2 startOrRestart {{ api_home }}/ecosystem.json --only {{ item }}
       loop: "{{ api_pm2_names | difference(api_pm2_online) }}"
       changed_when: true
-      when: api_pm2_file is not changed and not api_reload | bool
+      when: api_pm2_file is not changed and not (api_reload | bool or api_json_logs is changed)
       register: api_pm2_revived
 
     - name: Save the process list for pm2 to restore after a reboot
