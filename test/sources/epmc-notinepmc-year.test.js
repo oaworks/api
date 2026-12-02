@@ -55,7 +55,7 @@ describe('report works processing passes the year to Europe PMC', () => {
   it('calls epmc.doi and epmc.pmc with rec.published_year', async () => {
     const fs = await import('node:fs')
     const src = fs.readFileSync(new URL('../../worker/src/report.coffee', import.meta.url), 'utf8')
-    expect(src).toContain('await @src.epmc.pmc(rec.PMCID, refresh, rec.published_year)')
-    expect(src).toContain('await @src.epmc.doi rec.DOI, refresh, rec.published_year')
+    expect(src).toMatch(/await @src\.epmc\.pmc\(rec\.PMCID, [^,]+, rec\.published_year\)/)
+    expect(src).toMatch(/await @src\.epmc\.doi rec\.DOI, [^,]+, rec\.published_year/)
   })
 })

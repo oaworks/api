@@ -545,6 +545,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     refresh = true if refresh is 0
     refresh ?= @refresh
     everything ?= @params.everything
+    everything_asked = everything # what was asked for, before supplements set everything below; only this makes Europe PMC skip damping
     refresh = 129600000 if refresh is true and not everything
 
     rec = {}
@@ -800,8 +801,9 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     everything = true if rec.supplements.length
     
     if rec.DOI or rec.PMCID
-      # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies
-      if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, refresh, rec.published_year) else await @src.epmc.doi rec.DOI, refresh, rec.published_year)
+      # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
+      # Not the rebuild's refresh, which is true for almost every rebuild: Europe PMC is asked when the work is due (IE-102), or when everything was asked for
+      if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, (true if everything_asked), rec.published_year) else await @src.epmc.doi rec.DOI, (true if everything_asked), rec.published_year)
         rec.PMCID = epmc.pmcid if not rec.PMCID and epmc.pmcid
         for pt in (epmc.pubTypeList?.pubType ? [])
           rec.pubtype ?= []

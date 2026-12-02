@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import nodeCrypto, { createHash } from 'node:crypto'
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadFragments } from '../support/fragments.js'
@@ -44,7 +44,7 @@ const load = ({ now, damp = { light: 7, heavy: 28 }, cached, notin, file, found 
     writeFile: vi.fn(async () => {}),
   }
   const settings = { log_level: 'info', ...(damp ? { epmc_damp: damp } : {}) }
-  const { P } = loadFragments(['worker/src/sources/epmc.coffee', 'worker/src/utilities/logger.coffee'], { settings, globals: { pino: browserPino, fs } })
+  const { P } = loadFragments(['worker/src/sources/epmc.coffee', 'worker/src/utilities/logger.coffee'], { settings, globals: { pino: browserPino, fs, crypto: nodeCrypto } })
   const fetch = vi.fn(async (url) => {
     if (url.includes('/search?')) return found ? { hitCount: 1, resultList: { result: [found] } } : { hitCount: 0, resultList: { result: [] } }
     return '<article><permissions>x</permissions></article>'
