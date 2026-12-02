@@ -85,6 +85,8 @@ api_files_live:
     async: http://127.0.0.1:3001
     async_loop: http://127.0.0.1:3002
     async_schedule: http://127.0.0.1:3003
+    # Production's live shares its dev API's limiter (4003); a host here runs only one, so live uses its own.
+    limiter: http://127.0.0.1:3003
     async_runner:
       report._doqueue: http://127.0.0.1:3143
       report._doreversequeue: http://127.0.0.1:3147
