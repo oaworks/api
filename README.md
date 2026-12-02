@@ -51,20 +51,19 @@ Make one item in the vault for the instance, of any category, with a field for e
 
 | Section | Fields |
 | --- | --- |
-| none | `root_email`, the root user's email address, and `nolog` |
+| none | `root_email`, the root user's email address |
 | `encrypt` | `salt` and `iv`, which encrypt the email addresses the API stores. To read data copied from production, they must be production's. |
-| `report` | `oapolicy_sheet`, `orgs_sheet` and `emails_sheet`: Google Sheets' IDs |
-| `mail` | `url`, `apikey` and `pubkey`: Mailgun's |
+| `report` | `orgs_sheet`: a Google Sheet's ID |
+| `mail` | `apikey`: Mailgun's |
 | `zenodo` | `token` and `sandbox` |
 | `doaj`, `google`, `oadoi` and `openalex` | `apikey` |
 | `openai` | `key`, for extracting grant IDs |
-| `server` | `crossref` |
 | `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
 | `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
 
 A dev API deposits to Zenodo's sandbox, with `sandbox`. A live API deposits to Zenodo itself, with `token`, unless the request to `/deposit` has `demo=true`, as a query parameter or as a form field alongside the file; then it uses the sandbox too. The ShareYourPaper embed sends `demo=true` when it's created with `shareyourpaper({demo: true, …})`, or when its page's address contains `/demo` on an OA.Works domain. To be sure nothing reaches Zenodo itself, leave `token` empty: a deposit without `demo` then stops with "No Zenodo credentials available". A demo deposit is still saved in the `deposits` index, with `demo` set, and still sends the usual emails.
 
-A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`, but not `nolog` or `crossref`.
+A dev API also reads `kv`, `bg` and `limiter` outside any section, and `kv` in `server`.
 
 Ansible hashes the logins' passwords into nginx's htpasswd file. Production's logins are kept only as hashes, so the instance that replaces it needs a new password for each.
 

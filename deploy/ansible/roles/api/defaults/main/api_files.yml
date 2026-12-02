@@ -27,15 +27,11 @@ api_files_shared:
       url_prefixes:
         - https://pub-38519a899f89480381d1df72c3bd01b7.r2.dev/
   worker/secrets/report.json:
-    oapolicy_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/oapolicy_sheet"
     orgs_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/orgs_sheet"
-    emails_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/emails_sheet"
   worker/secrets/mail.json:
-    url: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/url"
     # Mailgun's sending domain, which mail.apikey belongs to.
     domain: mg.openaccessbutton.org
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/apikey"
-    pubkey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/pubkey"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
     to: "sysadmin@{{ api_domain }}"
   worker/secrets/zenodo.json:
@@ -84,7 +80,6 @@ api_files_env:
       kv: Paradigm
       bg: "https://{{ api_hostnames.backend }}"
       limiter: "https://{{ api_hostnames.backend }}"
-      nolog: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nolog"
     server/secrets/server.json:
       kv: "https://{{ api_hostnames.api }}/kv"
       port: 3000
@@ -97,4 +92,3 @@ api_files_env:
         report._doqueue: http://127.0.0.1:3143
         report._doreversequeue: http://127.0.0.1:3147
         _makecsv: http://127.0.0.1:3144
-      crossref: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/crossref"
