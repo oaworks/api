@@ -12,7 +12,7 @@ api_files_shared:
     root:
       - "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/root_email"
     log:
-      level: debug
+      level: "{{ api_log_level }}"
       from: "system@{{ api_domain }}"
       logs: "routing+backend-logs@{{ api_domain }}"
       alert: "routing+uptime.alerts@{{ api_domain }}"

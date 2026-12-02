@@ -327,6 +327,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
+| `api_log_level` | `info` | The API's log level (`log.level` in `worker/secrets/settings.json`). Production runs `debug`. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |

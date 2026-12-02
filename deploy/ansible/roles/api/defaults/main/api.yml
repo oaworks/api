@@ -14,6 +14,8 @@ api_settings:
 # Which of production's APIs this host runs, dev or live: it writes the settings files (api_files.yml) that production runs
 # that API with. Empty writes only api_settings.
 api_env: dev
+# The API's log level, as worker/secrets/settings.json's log.level. Production runs debug.
+api_log_level: info
 # Values to write over the settings files', by file. For example:
 #   server/secrets/server.json:
 #     kv: false
