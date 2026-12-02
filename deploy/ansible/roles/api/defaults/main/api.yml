@@ -27,8 +27,9 @@ api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/c
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
 # Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
-# cron: false, which stops it running any. Only the instance that replaces production should run them.
-api_schedules: false
+# cron: false, which stops it running any. Someone who runs a live instance wants it to behave like live,
+# so they turn the jobs off deliberately. They need releases, which hosts without them can't have.
+api_schedules: "{{ api_env == 'live' and api_releases | bool }}"
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.

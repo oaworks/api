@@ -244,7 +244,7 @@ Once a user's entries are in the store, nothing changes them, so a user changed 
 
 The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live`, and as dev otherwise.
 
-With `api_schedules: true`, the server runs them. It's off by default, so that only the instance that replaces production runs them. Then `site.yml` writes `cron: false` into the server's settings, which stops it running any. It needs releases, so it only runs on Droplets.
+With `api_schedules` on, the server runs them. It's on by default for `api_env: live` with releases, because a live instance should behave like live, and off otherwise. Set `api_schedules: false` to turn them off on a live instance, or `true` to run them on a dev one. Off, `site.yml` writes `cron: false` into the server's settings, which stops it running any. They need releases, so they only run on Droplets.
 
 A scheduled job that the code doesn't define stops the server starting, even with `cron: false`. So before building, each run checks that the commit defines every job in its schedule, and names any that it doesn't.
 
@@ -322,7 +322,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
 | `api_env` | `dev` (empty locally) | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. Empty writes only `api_settings`. |
-| `api_schedules` | `false` | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. Only on the instance that replaces production. |
+| `api_schedules` | on for `live` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
 | `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
