@@ -2,8 +2,8 @@
 # Chooses the settings files for api_env and fills in their secrets, and the Worker's token, from 1Password.
 - name: Check api_env
   ansible.builtin.assert:
-    that: api_env in ['', 'dev', 'live']
-    fail_msg: api_env is {{ api_env }}, but must be dev, live, or empty to write only api_settings.
+    that: api_env in ['local', 'dev', 'live']
+    fail_msg: api_env is {{ api_env }}, but must be dev, live, or local to write only api_settings.
     quiet: true
 
 # api_settings comes last, so the server always uses this host's index. The Worker's settings.json keeps
@@ -11,7 +11,7 @@
 # the commit's server/src/schedule.coffee.
 - name: Choose the settings files
   vars:
-    api_env_files: "{{ (api_files_shared | combine(api_files_env[api_env], recursive=True)) if api_env else {} }}"
+    api_env_files: "{{ (api_files_shared | combine(api_files_env[api_env], recursive=True)) if api_env in api_files_env else {} }}"
     api_settings_file: "{{ 'server/secrets/server.json' if 'server/secrets/server.json' in api_env_files else 'worker/secrets/settings.json' }}"
     api_settings_last: "{{ api_settings | combine({} if api_schedules | bool else {'cron': false}) }}"
   ansible.builtin.set_fact:

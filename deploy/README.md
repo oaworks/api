@@ -148,7 +148,7 @@ A run also moves an existing checkout to a changed `api_repo`. Git refuses to mo
 
 ## Running the API, and deploying a new version
 
-Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev` or `live`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts leave `api_env` empty, and then only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev` or `live`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
 
 On a Droplet (`api_releases`), each run of `site.yml`:
 1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
@@ -297,7 +297,7 @@ api_files_overrides:
     kv: false   # no key-value store
 ```
 
-The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`, and then only `api_settings`, because `group_vars/local.yml` leaves `api_env` empty. Set `api_env` on the host in the inventory to write a local host's files too.
+The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`, and then only `api_settings`, because `group_vars/local.yml` sets `api_env: local`. Set `api_env` on the host in the inventory to write a local host's files too.
 
 ## Re-running and variables
 
@@ -321,7 +321,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
-| `api_env` | `dev` (empty locally) | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. Empty writes only `api_settings`. |
+| `api_env` | `dev` (`local` locally) | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. `local` writes only `api_settings`. |
 | `api_schedules` | on for `live` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
 | `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |

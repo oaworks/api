@@ -3,8 +3,8 @@ opensearch_install: true
 index_url: http://127.0.0.1:9200
 # Leave connecting a local API to an index to the developer, so it is always deliberate.
 api_write_settings: false
-# With api_write_settings, write only index.url: dev or live would need 1Password.
-api_env: ""
+# A developer's own API: with api_write_settings, write only index.url, which needs no 1Password.
+api_env: local
 # Leave a developer's existing checkout on whatever they have checked out.
 api_update: false
 # Restart the API when a developer rebuilds it.
