@@ -39,6 +39,7 @@ P.src.epmc.notinepmc = _index: true, _prefix: false, _key: 'id', _hide: true # k
 # never checked, or checked more than N days ago (backstop), or today is its slot day (epochDay mod N is hash(ident) mod N) and it
 # was not already checked today. Light (N = light) is "not in Europe PMC" or "no full text" under 3 years old or of unknown year;
 # heavy is everything else. An explicit refresh of true ("fetch everything") always asks. No epmc_damp setting: today's rules.
+# Settings: light, heavy (days), and since (a date, e.g. "2026-12-03": the day damping went on; see _epmcSinceChecked).
 # Each decision is logged at info as oaworks.api.src.epmc.damp, saying which record and why.
 _EPMC_DAY = 86400000
 _epmcDamp = -> S.epmc_damp if S.epmc_damp?.light and S.epmc_damp?.heavy
@@ -50,13 +51,22 @@ _epmcAge = (year, ly) ->
   return 'unknown' if isNaN(yr) or (yr + '').length isnt 4
   return if yr < ly then '3plus' else 'under3'
 
+_epmcSlot = (ident, n) -> parseInt(crypto.createHash('sha1').update((ident + '').toLowerCase()).digest('hex').slice(0, 8), 16) % n
+
+# A record we hold with no checkedAt (saved before damping) is treated as checked on its last slot day before epmc_damp.since
+# (the day damping went on). Counted from a fixed day, so its backstop still falls due, and the first checks spread over N days.
+_epmcSinceChecked = (ident, n) ->
+  return if not S.epmc_damp?.since or isNaN(since = Date.parse S.epmc_damp.since)
+  sinceDay = Math.floor since / _EPMC_DAY
+  back = (sinceDay - _epmcSlot(ident, n)) %% n
+  return (sinceDay - (if back is 0 then n else back)) * _EPMC_DAY
+
 _epmcDue = (ident, n, checkedAt, everything) ->
   return [true, 'everything'] if everything
   return [true, 'never_checked'] if not checkedAt?
   return [true, 'backstop'] if Date.now() - checkedAt > n * _EPMC_DAY
   return [false, 'checked_today'] if _epmcCheckedToday checkedAt
-  slot = parseInt(crypto.createHash('sha1').update((ident + '').toLowerCase()).digest('hex').slice(0, 8), 16) % n
-  return if Math.floor(Date.now() / _EPMC_DAY) % n is slot then [true, 'slot_day'] else [false, 'not_slot_day']
+  return if Math.floor(Date.now() / _EPMC_DAY) % n is _epmcSlot(ident, n) then [true, 'slot_day'] else [false, 'not_slot_day']
 
 _epmcDampLog = (call, ident, fields) ->
   attrs = 'event.name': 'oaworks.api.src.epmc.damp', 'oaworks.api.src.source': 'epmc', 'oaworks.api.src.call': call, 'oaworks.api.src.ident': (ident if typeof ident is 'string' and ident.length < 200)
@@ -71,8 +81,9 @@ _epmcDecide = (call, ident, held, ne, year, ly, everything) ->
   age = _epmcAge year, ly
   cls = if state is 'fulltext' or age is '3plus' then 'heavy' else 'light'
   checkedAt = (held ? ne)?.checkedAt
+  checkedFrom = if checkedAt? then 'record' else if (held or ne) and (checkedAt = _epmcSinceChecked ident, damp[cls])? then 'since' else 'none'
   [due, reason] = _epmcDue ident, damp[cls], checkedAt, everything
-  _epmcDampLog call, ident, state: state, age: age, damp: cls, damp_days: damp[cls], outcome: (if due then 'retrieved' else 'dampened'), reason: reason, checked_days_ago: _epmcDaysAgo checkedAt
+  _epmcDampLog call, ident, state: state, age: age, damp: cls, damp_days: damp[cls], outcome: (if due then 'retrieved' else 'dampened'), reason: reason, checked_days_ago: _epmcDaysAgo(checkedAt), checked_from: checkedFrom
   return due
 
 P.src.epmc.search = (qrystr, from, size) ->
