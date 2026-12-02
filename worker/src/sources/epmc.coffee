@@ -35,6 +35,61 @@ _srcCacheOnly = (source, call, ident) ->
 P.src.epmc = _index: true, _prefix: false, _key: 'id' # id will be the pubmed ID from the looks of it
 P.src.epmc.notinepmc = _index: true, _prefix: false, _key: 'id', _hide: true # keep track of ones we already looked up
 
+# Damping (IE-102): with the epmc_damp setting (e.g. {light: 7, heavy: 28}), a lookup asks Europe PMC only when the work is due:
+# never checked, or checked more than N days ago (backstop), or today is its slot day (epochDay mod N is hash(ident) mod N) and it
+# was not already checked today. Light (N = light) is "not in Europe PMC" or "no full text" under 3 years old or of unknown year;
+# heavy is everything else. An explicit refresh of true ("fetch everything") always asks. No epmc_damp setting: today's rules.
+# Each decision is logged at info as oaworks.api.src.epmc.damp, saying which record and why.
+_EPMC_DAY = 86400000
+_epmcDamp = -> S.epmc_damp if S.epmc_damp?.light and S.epmc_damp?.heavy
+_epmcCheckedToday = (checkedAt) -> checkedAt? and Math.floor(checkedAt / _EPMC_DAY) is Math.floor(Date.now() / _EPMC_DAY)
+_epmcDaysAgo = (checkedAt) -> if checkedAt? then Math.floor((Date.now() - checkedAt) / _EPMC_DAY) else null
+
+_epmcAge = (year, ly) ->
+  yr = parseInt(((year ? '') + '').split('-')[0])
+  return 'unknown' if isNaN(yr) or (yr + '').length isnt 4
+  return if yr < ly then '3plus' else 'under3'
+
+_epmcSlot = (ident, n) -> parseInt(crypto.createHash('sha1').update((ident + '').toLowerCase()).digest('hex').slice(0, 8), 16) % n
+
+# A record we hold with no checkedAt (saved before damping): on its slot day it is asked; otherwise it is given its last slot
+# day as checkedAt (with checkedStamped: true, cleared by the first real check), and saved, so from then on it is an ordinary dated record whose backstop falls due. Each record's clock
+# starts when we first meet it, so the first checks spread over N days, with no day when they all fall due together.
+_epmcLastSlotDay = (ident, n) ->
+  today = Math.floor Date.now() / _EPMC_DAY
+  return (today - (today - _epmcSlot(ident, n)) %% n) * _EPMC_DAY
+
+_epmcDue = (ident, n, checkedAt, everything) ->
+  return [true, 'everything'] if everything
+  return [true, 'never_checked'] if not checkedAt?
+  return [true, 'backstop'] if Date.now() - checkedAt > n * _EPMC_DAY
+  return [false, 'checked_today'] if _epmcCheckedToday checkedAt
+  return if Math.floor(Date.now() / _EPMC_DAY) % n is _epmcSlot(ident, n) then [true, 'slot_day'] else [false, 'not_slot_day']
+
+_epmcDampLog = (call, ident, fields) ->
+  attrs = 'event.name': 'oaworks.api.src.epmc.damp', 'oaworks.api.src.source': 'epmc', 'oaworks.api.src.call': call, 'oaworks.api.src.ident': (ident if typeof ident is 'string' and ident.length < 200)
+  attrs['oaworks.api.src.epmc.' + k] = v for k, v of fields
+  logger.info attrs, 'europe pmc lookup ' + fields.outcome
+
+# Decide a doi or pmc lookup under damping. held: the src_epmc record we hold; ne: the notinepmc record.
+# Returns [ask, stamp]: ask is true to ask Europe PMC; stamp is a checkedAt to save on an undated held or notinepmc record.
+_epmcDecide = (call, ident, held, ne, year, ly, everything) ->
+  damp = _epmcDamp()
+  state = if held then (if held.inEPMC is 'Y' then 'fulltext' else 'no_fulltext') else if ne then 'not_in_epmc' else 'never_seen'
+  year ?= (if held then held.pubYear ? held.journalInfo?.yearOfPublication ? held.firstPublicationDate else ne?.year)
+  age = _epmcAge year, ly
+  cls = if state is 'fulltext' or age is '3plus' then 'heavy' else 'light'
+  checkedAt = (held ? ne)?.checkedAt
+  checkedFrom = if not checkedAt? then 'none' else if (held ? ne).checkedStamped then 'stamped' else 'record'
+  if not checkedAt? and (held or ne) and not everything
+    last = _epmcLastSlotDay ident, damp[cls]
+    if last < Math.floor(Date.now() / _EPMC_DAY) * _EPMC_DAY # today is not its slot day: date it, don't ask
+      checkedAt = stamp = last
+      checkedFrom = 'stamped_now'
+  [due, reason] = if checkedFrom is 'none' and (held or ne) and not everything then [true, 'slot_day'] else _epmcDue ident, damp[cls], checkedAt, everything
+  _epmcDampLog call, ident, state: state, age: age, damp: cls, damp_days: damp[cls], outcome: (if due then 'retrieved' else 'dampened'), reason: reason, checked_days_ago: _epmcDaysAgo(checkedAt), checked_from: checkedFrom
+  return [due, stamp]
+
 P.src.epmc.search = (qrystr, from, size) ->
   qrystr ?= @params.search ? @params.epmc ? @params.doi ? ''
   qrystr = 'DOI:' + qrystr if qrystr.startsWith('10.') and not qrystr.includes(' ') and qrystr.split('/').length >= 2
@@ -52,6 +107,10 @@ P.src.epmc.search = (qrystr, from, size) ->
     ret.data = res.resultList?.result ? []
     ret.cursor = res.nextCursorMark
   if ret.data?.length
+    now = Date.now()
+    for r in ret.data # when we last asked Europe PMC about it, for damping; a real check, so not a stamped date
+      r.checkedAt = now
+      r.checkedStamped = false if _epmcDamp()
     @waitUntil @src.epmc ret.data
   return ret
 
@@ -63,10 +122,17 @@ P.src.epmc.doi = (ident, refresh, year) ->
     ly = parseInt((await @date()).split('-')[0]) - 3 # don't check again if already more than 3 years old, it is unlikely to change or turn up
     if exists?.hits?.total and (rt = exists.hits.hits[0]._source)
       return rt if _srcIsCacheOnly('epmc') # cache only: what we hold is the answer, whatever its age
-      yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
-      if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
-        return rt
-    if not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000
+      if not _epmcDamp()
+        yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
+        if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
+          return rt
+    if _epmcDamp()
+      ne = await @src.epmc.notinepmc(ident) if not rt
+      [ask, stamp] = _epmcDecide 'doi', ident, rt, ne, year, ly, refresh is true
+      if stamp?
+        if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp, checkedStamped: true)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp, checkedStamped: true))
+      return (rt ? undefined) if not ask
+    if not _epmcDamp() and not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000
       return
     else
       res = await @src.epmc.search 'DOI:' + ident
@@ -76,7 +142,8 @@ P.src.epmc.doi = (ident, refresh, year) ->
           @waitUntil @src.epmc res.data[0]
         return res.data[0]
       else if res.total? # because on 21/08/2025 the whole API disappeared - we don't want to record that as not being in
-        await @src.epmc.notinepmc id: ident.replace(/\//g, '_'), doi: ident, year: year, checkedAt: Date.now()
+        await @src.epmc.notinepmc id: ident.replace(/\//g, '_'), doi: ident, year: year, checkedAt: Date.now(), checkedStamped: (false if _epmcDamp())
+        @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now(), checkedStamped: false)) if rt and _epmcDamp() # we held it, so date the check there too
   return
 
 P.src.epmc.pmc = (ident, refresh, year) ->
@@ -90,17 +157,25 @@ P.src.epmc.pmc = (ident, refresh, year) ->
       ly = parseInt((await @date()).split('-')[0]) - 3 # don't check again if already more than 3 years old, it is unlikely to change or turn up
       if exists?.hits?.total and (rt = exists.hits.hits[0]._source)
         return rt if _srcIsCacheOnly('epmc') # cache only: what we hold is the answer, whatever its age
-        yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
-        if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
-          return rt
-      if not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000 # don't check again within 28 days
+        if not _epmcDamp()
+          yr = ((rt.pubYear ? rt.journalInfo.yearOfPublication ? rt.firstPublicationDate ? '') + '').split('-')[0]
+          if typeof yr is 'string' and yr.length is 4 and parseInt(yr) <= ly
+            return rt
+      if _epmcDamp()
+        ne = await @src.epmc.notinepmc(ident) if not rt
+        [ask, stamp] = _epmcDecide 'pmc', ident, rt, ne, year, ly, refresh is true
+        if stamp?
+          if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp, checkedStamped: true)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp, checkedStamped: true))
+        return (rt ? undefined) if not ask
+      if not _epmcDamp() and not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000 # don't check again within 28 days
         return
       else
         res = await @src.epmc.search 'PMCID:' + ident
         if res.total
           return res.data[0]
         else if res.total? # because on 21/08/2025 the whole API disappeared - we don't want to record that as not being in
-          await @src.epmc.notinepmc id: ident, pmcid: ident, year: year, checkedAt: Date.now()
+          await @src.epmc.notinepmc id: ident, pmcid: ident, year: year, checkedAt: Date.now(), checkedStamped: (false if _epmcDamp())
+          @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now(), checkedStamped: false)) if rt and _epmcDamp() # we held it, so date the check there too
   return
 
 P.src.epmc.licence = (pmcid, rec, fulltext, refresh) ->
@@ -109,6 +184,7 @@ P.src.epmc.licence = (pmcid, rec, fulltext, refresh) ->
   pmcid = 'PMC' + pmcid.toLowerCase().replace('pmc','') if pmcid
   if pmcid and not rec?
     rec = await @src.epmc.pmc pmcid, refresh
+  refresh = _epmcCheckedToday(rec?.checkedAt) if _epmcDamp() # damping: work the licence out again only when the record was asked about today
   if rec or fulltext
     if rec?.calculated_licence? and not refresh
       return if rec.calculated_licence.licence is 'not found' then undefined else rec.calculated_licence
@@ -141,6 +217,17 @@ P.src.epmc.xml = (pmcid, rec, refresh) ->
   pmcid ?= @params.xml ? @params.pmcid ? @params.epmc
   pmcid = 'PMC' + pmcid.toLowerCase().replace('pmc','') if pmcid
   refresh ?= @refresh
+  if pmcid and _epmcDamp() and not _srcIsCacheOnly('epmc')
+    # damping: the saved file first; fetch only when there is none and the record was asked about today (its lookup was due)
+    try
+      ft = (await fs.readFile @S.directory + '/epmc/fulltext/' + pmcid + '.xml').toString()
+      _epmcDampLog 'xml', pmcid, state: 'fulltext', outcome: 'file', reason: 'file_held', checked_days_ago: _epmcDaysAgo rec?.checkedAt
+      return ft
+    if not _epmcCheckedToday rec?.checkedAt
+      _epmcDampLog 'xml', pmcid, state: 'fulltext', outcome: 'dampened', reason: 'not_checked_today', checked_days_ago: _epmcDaysAgo rec?.checkedAt
+      return
+    _epmcDampLog 'xml', pmcid, state: 'fulltext', outcome: 'retrieved', reason: 'checked_today', checked_days_ago: 0
+    refresh = true # no file held: fetch below
   if pmcid
     if not refresh or _srcIsCacheOnly('epmc') # cache only reads the saved file even on a refresh
       try
