@@ -7,12 +7,11 @@
 # default is to run on both, so specify which one NOT to run on by setting _dev or _live to false
 
 
-# running these only on dev
 P.src.crossref.changes._schedule = '0 4 * * *'
-P.src.crossref.changes._live = false
+P.src.crossref.changes._dev = false
 
 P.src.rs.changes._schedule = '0 4 * * *'
-P.src.rs.changes._live = false
+P.src.rs.changes._dev = false
 
 # these are disabled as openalex load / change mechanism is changed and we have not updated
 #P.src.openalex.changes._schedule = '0 2 * * *'
