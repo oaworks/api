@@ -11,7 +11,7 @@ import { loadFragments } from '../support/fragments.js'
 //   states   never_seen | not_in_epmc | no_fulltext | fulltext;  age under3 | 3plus | unknown (unknown damps light)
 //   light    not_in_epmc or no_fulltext, under 3 years or unknown;  heavy  everything else
 //   log      one info line per decision, event oaworks.api.src.epmc.damp (fields below)
-//   since    epmc_damp.since: a held record with no checkedAt counts as checked on its last slot day before that date
+//   undated  a held record with no checkedAt: asked on its slot day, otherwise saved with checkedAt = its last slot day
 
 afterEach(() => {
   vi.useRealTimers()
@@ -180,42 +180,42 @@ describe('Europe PMC damping: what a lookup does in each state', () => {
     })])
   })
 
-  it('F. held record with no checkedAt (cached before this change): retrieved once, never_checked', async () => {
-    const now = slotDay('10.1234/f', 28, false)
-    const held = { id: '7', doi: '10.1234/f', inEPMC: 'Y', pubYear: String(OLD) }
-    const { ctx, searches, decisions } = load({ now, cached: held, found: held })
-    await ctx.src.epmc.doi('10.1234/f', undefined, OLD)
-    expect(searches()).toBe(1)
-    expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.reason': 'never_checked' })])
-  })
-
-  describe('a held record with no checkedAt and epmc_damp.since set: treated as checked on its last slot day before since', () => {
+  describe('an undated record (held from before damping, no checkedAt): asked on its slot day, otherwise given its last slot day and saved', () => {
     const ident = '10.1234/g'
     const held = () => ({ id: '9', doi: ident, inEPMC: 'Y', pubYear: String(OLD) }) // a fresh copy each time: a search stamps checkedAt on what it returns
-    const sinceFor = (now) => new Date(now).toISOString().slice(0, 10) // damping went on today
-    it('off its slot day: dampened, checked_from since', async () => {
+    const lastSlot = (now, n) => { let d = Math.floor(now / DAY); while (d % n !== hash(ident) % n) d--; return d * DAY }
+    it('off its slot day: dampened, and saved with checkedAt = its last slot day', async () => {
       const now = slotDay(ident, 28, false)
-      const { ctx, searches, decisions } = load({ now, damp: { light: 7, heavy: 28, since: sinceFor(now) }, cached: held(), found: held() })
+      const { ctx, searches, saved, decisions } = load({ now, cached: held(), found: held() })
       await ctx.src.epmc.doi(ident, undefined, OLD)
       expect(searches()).toBe(0)
-      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'dampened', 'oaworks.api.src.epmc.reason': 'not_slot_day', 'oaworks.api.src.epmc.checked_from': 'since' })])
+      expect(saved).toEqual([expect.objectContaining({ id: '9', checkedAt: lastSlot(now, 28) })])
+      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'dampened', 'oaworks.api.src.epmc.checked_from': 'stamped' })])
     })
     it('on its slot day: retrieved', async () => {
       const now = slotDay(ident, 28)
-      const { ctx, searches } = load({ now, damp: { light: 7, heavy: 28, since: sinceFor(now) }, cached: held(), found: held() })
+      const { ctx, searches, decisions } = load({ now, cached: held(), found: held() })
       await ctx.src.epmc.doi(ident, undefined, OLD)
       expect(searches()).toBe(1)
+      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'retrieved', 'oaworks.api.src.epmc.reason': 'slot_day', 'oaworks.api.src.epmc.checked_from': 'none' })])
     })
-    it('more than N days after since, off its slot day: retrieved by the backstop', async () => {
-      const now = slotDay(ident, 28, false)
-      const { ctx, searches, decisions } = load({ now, damp: { light: 7, heavy: 28, since: sinceFor(daysAgo(now, 29)) }, cached: held(), found: held() })
-      await ctx.src.epmc.doi(ident, undefined, OLD)
-      expect(searches()).toBe(1)
-      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.reason': 'backstop', 'oaworks.api.src.epmc.checked_from': 'since' })])
+    it('the stamped date is spread: no day after first meeting when every record falls due together', async () => {
+      // 280 idents met on the same day; their backstops fall due over the next 28 days, not all on one
+      const now = Date.UTC(YEAR, 5, 1, 12)
+      const due = new Set()
+      for (let i = 0; i < 280; i++) { const id = `10.9/${i}`; let d = Math.floor(now / DAY); while (d % 28 !== hash(id) % 28) d--; due.add(d + 28) }
+      expect(due.size).toBeGreaterThan(20)
+    })
+    it('an undated notinepmc record off its slot day: dampened, and saved with its last slot day', async () => {
+      const now = slotDay('10.1234/h', 7, false)
+      const { ctx, searches, notinWrites } = load({ now, notin: { id: '10.1234_h', doi: '10.1234/h', year: YEAR } })
+      await ctx.src.epmc.doi('10.1234/h', undefined, YEAR)
+      expect(searches()).toBe(0)
+      expect(notinWrites).toEqual([expect.objectContaining({ id: '10.1234_h', checkedAt: expect.any(Number) })])
     })
     it('a work never seen is still asked straight away', async () => {
       const now = slotDay('10.1234/new', 7, false)
-      const { ctx, searches, decisions } = load({ now, damp: { light: 7, heavy: 28, since: sinceFor(now) } })
+      const { ctx, searches, decisions } = load({ now })
       await ctx.src.epmc.doi('10.1234/new', undefined, YEAR)
       expect(searches()).toBe(1)
       expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.reason': 'never_checked', 'oaworks.api.src.epmc.checked_from': 'none' })])
