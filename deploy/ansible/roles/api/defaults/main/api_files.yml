@@ -11,8 +11,8 @@ api_files_shared:
       url: "{{ api_worker_index_url }}"
     root:
       - "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/root_email"
+    log_level: "{{ api_log_level }}"
     log:
-      level: "{{ api_log_level }}"
       from: "system@{{ api_domain }}"
       logs: "routing+backend-logs@{{ api_domain }}"
       alert: "routing+uptime.alerts@{{ api_domain }}"
