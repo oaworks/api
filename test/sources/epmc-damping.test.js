@@ -189,8 +189,8 @@ describe('Europe PMC damping: what a lookup does in each state', () => {
       const { ctx, searches, saved, decisions } = load({ now, cached: held(), found: held() })
       await ctx.src.epmc.doi(ident, undefined, OLD)
       expect(searches()).toBe(0)
-      expect(saved).toEqual([expect.objectContaining({ id: '9', checkedAt: lastSlot(now, 28) })])
-      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'dampened', 'oaworks.api.src.epmc.checked_from': 'stamped' })])
+      expect(saved).toEqual([expect.objectContaining({ id: '9', checkedAt: lastSlot(now, 28), checkedStamped: true })])
+      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'dampened', 'oaworks.api.src.epmc.checked_from': 'stamped_now' })])
     })
     it('on its slot day: retrieved', async () => {
       const now = slotDay(ident, 28)
@@ -198,6 +198,26 @@ describe('Europe PMC damping: what a lookup does in each state', () => {
       await ctx.src.epmc.doi(ident, undefined, OLD)
       expect(searches()).toBe(1)
       expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.outcome': 'retrieved', 'oaworks.api.src.epmc.reason': 'slot_day', 'oaworks.api.src.epmc.checked_from': 'none' })])
+    })
+    it('seen again later: logged checked_from stamped, not record', async () => {
+      const now = slotDay(ident, 28, false)
+      const { ctx, searches, decisions } = load({ now, cached: { ...held(), checkedAt: daysAgo(now, 5), checkedStamped: true } })
+      await ctx.src.epmc.doi(ident, undefined, OLD)
+      expect(searches()).toBe(0)
+      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.checked_from': 'stamped', 'oaworks.api.src.epmc.checked_days_ago': 5 })])
+    })
+    it('a real date reads as record', async () => {
+      const now = slotDay(ident, 28, false)
+      const { ctx, decisions } = load({ now, cached: { ...held(), checkedAt: daysAgo(now, 5), checkedStamped: false } })
+      await ctx.src.epmc.doi(ident, undefined, OLD)
+      expect(decisions()).toEqual([expect.objectContaining({ 'oaworks.api.src.epmc.checked_from': 'record' })])
+    })
+    it('the first real check clears the marker', async () => {
+      const now = slotDay(ident, 28)
+      const { ctx, searches, saved } = load({ now, cached: { ...held(), checkedAt: daysAgo(now, 5), checkedStamped: true }, found: held() })
+      await ctx.src.epmc.doi(ident, undefined, OLD)
+      expect(searches()).toBe(1)
+      expect(saved).toEqual([expect.objectContaining({ id: '9', checkedAt: now, checkedStamped: false })])
     })
     it('the stamped date is spread: no day after first meeting when every record falls due together', async () => {
       // 280 idents met on the same day; their backstops fall due over the next 28 days, not all on one
@@ -211,7 +231,7 @@ describe('Europe PMC damping: what a lookup does in each state', () => {
       const { ctx, searches, notinWrites } = load({ now, notin: { id: '10.1234_h', doi: '10.1234/h', year: YEAR } })
       await ctx.src.epmc.doi('10.1234/h', undefined, YEAR)
       expect(searches()).toBe(0)
-      expect(notinWrites).toEqual([expect.objectContaining({ id: '10.1234_h', checkedAt: expect.any(Number) })])
+      expect(notinWrites).toEqual([expect.objectContaining({ id: '10.1234_h', checkedAt: expect.any(Number), checkedStamped: true })])
     })
     it('a work never seen is still asked straight away', async () => {
       const now = slotDay('10.1234/new', 7, false)

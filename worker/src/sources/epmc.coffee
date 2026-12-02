@@ -53,7 +53,7 @@ _epmcAge = (year, ly) ->
 _epmcSlot = (ident, n) -> parseInt(crypto.createHash('sha1').update((ident + '').toLowerCase()).digest('hex').slice(0, 8), 16) % n
 
 # A record we hold with no checkedAt (saved before damping): on its slot day it is asked; otherwise it is given its last slot
-# day as checkedAt, and saved, so from then on it is an ordinary dated record whose backstop falls due. Each record's clock
+# day as checkedAt (with checkedStamped: true, cleared by the first real check), and saved, so from then on it is an ordinary dated record whose backstop falls due. Each record's clock
 # starts when we first meet it, so the first checks spread over N days, with no day when they all fall due together.
 _epmcLastSlotDay = (ident, n) ->
   today = Math.floor Date.now() / _EPMC_DAY
@@ -80,12 +80,12 @@ _epmcDecide = (call, ident, held, ne, year, ly, everything) ->
   age = _epmcAge year, ly
   cls = if state is 'fulltext' or age is '3plus' then 'heavy' else 'light'
   checkedAt = (held ? ne)?.checkedAt
-  checkedFrom = if checkedAt? then 'record' else 'none'
+  checkedFrom = if not checkedAt? then 'none' else if (held ? ne).checkedStamped then 'stamped' else 'record'
   if not checkedAt? and (held or ne) and not everything
     last = _epmcLastSlotDay ident, damp[cls]
     if last < Math.floor(Date.now() / _EPMC_DAY) * _EPMC_DAY # today is not its slot day: date it, don't ask
       checkedAt = stamp = last
-      checkedFrom = 'stamped'
+      checkedFrom = 'stamped_now'
   [due, reason] = if checkedFrom is 'none' and (held or ne) and not everything then [true, 'slot_day'] else _epmcDue ident, damp[cls], checkedAt, everything
   _epmcDampLog call, ident, state: state, age: age, damp: cls, damp_days: damp[cls], outcome: (if due then 'retrieved' else 'dampened'), reason: reason, checked_days_ago: _epmcDaysAgo(checkedAt), checked_from: checkedFrom
   return [due, stamp]
@@ -108,7 +108,9 @@ P.src.epmc.search = (qrystr, from, size) ->
     ret.cursor = res.nextCursorMark
   if ret.data?.length
     now = Date.now()
-    r.checkedAt = now for r in ret.data # when we last asked Europe PMC about it, for damping
+    for r in ret.data # when we last asked Europe PMC about it, for damping; a real check, so not a stamped date
+      r.checkedAt = now
+      r.checkedStamped = false if _epmcDamp()
     @waitUntil @src.epmc ret.data
   return ret
 
@@ -128,7 +130,7 @@ P.src.epmc.doi = (ident, refresh, year) ->
       ne = await @src.epmc.notinepmc(ident) if not rt
       [ask, stamp] = _epmcDecide 'doi', ident, rt, ne, year, ly, refresh is true
       if stamp?
-        if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp))
+        if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp, checkedStamped: true)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp, checkedStamped: true))
       return (rt ? undefined) if not ask
     if not _epmcDamp() and not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000
       return
@@ -140,8 +142,8 @@ P.src.epmc.doi = (ident, refresh, year) ->
           @waitUntil @src.epmc res.data[0]
         return res.data[0]
       else if res.total? # because on 21/08/2025 the whole API disappeared - we don't want to record that as not being in
-        await @src.epmc.notinepmc id: ident.replace(/\//g, '_'), doi: ident, year: year, checkedAt: Date.now()
-        @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now())) if rt and _epmcDamp() # we held it, so date the check there too
+        await @src.epmc.notinepmc id: ident.replace(/\//g, '_'), doi: ident, year: year, checkedAt: Date.now(), checkedStamped: (false if _epmcDamp())
+        @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now(), checkedStamped: false)) if rt and _epmcDamp() # we held it, so date the check there too
   return
 
 P.src.epmc.pmc = (ident, refresh, year) ->
@@ -163,7 +165,7 @@ P.src.epmc.pmc = (ident, refresh, year) ->
         ne = await @src.epmc.notinepmc(ident) if not rt
         [ask, stamp] = _epmcDecide 'pmc', ident, rt, ne, year, ly, refresh is true
         if stamp?
-          if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp))
+          if rt then @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: stamp, checkedStamped: true)) else @waitUntil(@src.epmc.notinepmc Object.assign(ne, checkedAt: stamp, checkedStamped: true))
         return (rt ? undefined) if not ask
       if not _epmcDamp() and not refresh and (ne = await @src.epmc.notinepmc ident) and (ne.year ? ly) < ly and Date.now() - (ne.checkedAt ? 0) < 2419200000 # don't check again within 28 days
         return
@@ -172,8 +174,8 @@ P.src.epmc.pmc = (ident, refresh, year) ->
         if res.total
           return res.data[0]
         else if res.total? # because on 21/08/2025 the whole API disappeared - we don't want to record that as not being in
-          await @src.epmc.notinepmc id: ident, pmcid: ident, year: year, checkedAt: Date.now()
-          @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now())) if rt and _epmcDamp() # we held it, so date the check there too
+          await @src.epmc.notinepmc id: ident, pmcid: ident, year: year, checkedAt: Date.now(), checkedStamped: (false if _epmcDamp())
+          @waitUntil(@src.epmc rt.id, Object.assign(rt, checkedAt: Date.now(), checkedStamped: false)) if rt and _epmcDamp() # we held it, so date the check there too
   return
 
 P.src.epmc.licence = (pmcid, rec, fulltext, refresh) ->
