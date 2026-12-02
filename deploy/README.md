@@ -148,7 +148,7 @@ A run also moves an existing checkout to a changed `api_repo`. Git refuses to mo
 
 ## Running the API, and deploying a new version
 
-Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` set, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Without it, only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev` or `live`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
 
 On a Droplet (`api_releases`), each run of `site.yml`:
 1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
@@ -244,7 +244,7 @@ Once a user's entries are in the store, nothing changes them, so a user changed 
 
 The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live`, and as dev otherwise.
 
-With `api_schedules: true`, the server runs them. It's off by default, so that only the instance that replaces production runs them. Then `site.yml` writes `cron: false` into the server's settings, which stops it running any. It needs releases, so it only runs on Droplets.
+With `api_schedules` on, the server runs them. It's on by default for `api_env: live` with releases, because a live instance should behave like live, and off otherwise. Set `api_schedules: false` to turn them off on a live instance, or `true` to run them on a dev one. Off, `site.yml` writes `cron: false` into the server's settings, which stops it running any. They need releases, so they only run on Droplets.
 
 A scheduled job that the code doesn't define stops the server starting, even with `cron: false`. So before building, each run checks that the commit defines every job in its schedule, and names any that it doesn't.
 
@@ -265,7 +265,7 @@ A new destructive playbook imports the `protection` role before its other tasks,
 
 ## The API's settings and secrets
 
-With `api_env` set to `dev` or `live`, `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
+`api_env` is `dev` unless you set `live`. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
 
 ```yaml
 # group_vars/all/overrides.yml
@@ -280,7 +280,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 2. Fails, listing them, if any reference has no value.
 3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
 
-The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet IDs, `root_email` and `nolog`.
+The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
 
 The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
 
@@ -297,7 +297,7 @@ api_files_overrides:
     kv: false   # no key-value store
 ```
 
-The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`.
+The files don't include `secrets/construct.json`, since every build would then deploy the Worker before the release had been checked. Ansible writes it only while it deploys the Worker (see "The Worker"). Local hosts write settings only with `api_write_settings: true`, and then only `api_settings`, because `group_vars/local.yml` sets `api_env: local`. Set `api_env` on the host in the inventory to write a local host's files too.
 
 ## Re-running and variables
 
@@ -321,12 +321,13 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
-| `api_env` | none | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. |
-| `api_schedules` | `false` | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. Only on the instance that replaces production. |
+| `api_env` | `dev` (`local` locally) | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. `local` writes only `api_settings`. |
+| `api_schedules` | on for `live` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
 | `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
+| `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |

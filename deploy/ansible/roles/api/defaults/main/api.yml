@@ -11,9 +11,12 @@ api_write_settings: true
 api_settings:
   index:
     url: "{{ index_url }}"
-# dev or live writes the settings files (api_files.yml) that production runs that API with. Empty writes only api_settings.
-api_env: ""
-# Values to write over api_files', by file. For example:
+# Which of production's APIs this host runs, dev or live: it writes the settings files (api_files.yml) that production runs
+# that API with. local writes only api_settings.
+api_env: dev
+# The lowest level the API logs, as worker/secrets/settings.json's log_level, which the Worker and server both read.
+api_log_level: info
+# Values to write over the settings files', by file. For example:
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
@@ -26,8 +29,9 @@ api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/c
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
 # Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
-# cron: false, which stops it running any. Only the instance that replaces production should run them.
-api_schedules: false
+# cron: false, which stops it running any. Someone who runs a live instance wants it to behave like live,
+# so they turn the jobs off deliberately. They need releases, which hosts without them can't have.
+api_schedules: "{{ api_env == 'live' and api_releases | bool }}"
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.

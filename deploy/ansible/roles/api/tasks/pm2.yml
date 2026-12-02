@@ -14,13 +14,13 @@
 - name: Describe the API's processes
   vars:
     api_server_settings: "{{ (api_settings_files | default({})).get('server/secrets/server.json') }}"
-    api_process_list: "{{ api_processes[api_env] if api_env and api_server_settings else [{'suffix': ''}] }}"
+    api_process_list: "{{ api_processes[api_env] if api_env in api_processes and api_server_settings else [{'suffix': ''}] }}"
     # A release switch reloads the processes, so they mustn't also restart on a change.
     api_pm2_watch: "{{ api_watch | bool and not api_releases | bool }}"
   ansible.builtin.set_fact:
     api_pm2: >-
       {{ api_process_list | pm2_ecosystem(api_pm2_name, api_port, api_server_settings, api_dir, api_pm2_watch,
-         api_kill_timeout, api_start_timeout * 1000, api_home ~ '/json-logs.cjs', api_env) }}
+         api_kill_timeout, api_start_timeout * 1000, api_home ~ '/json-logs.cjs', api_env if api_env in api_processes else '') }}
 
 - name: Read pm2's previous process file
   ansible.builtin.slurp:

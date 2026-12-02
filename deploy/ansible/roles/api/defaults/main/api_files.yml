@@ -1,21 +1,18 @@
 ---
-# The settings files of production's dev API, by path in the API; api_files_live changes them for live.
+# The settings files of production's APIs, by path in the API. api_files_shared has what dev and live have in
+# common, and api_files_env what each has of its own. A host's files are its api_env's, combined recursively over the shared ones.
 # Each value of the form op://<vault>/<item>/[<section>/]<field> is read from 1Password. That covers
 # the secrets, and the values that would give access or name a person if published here. They all come
 # from the environment's own item. Its fields outside any section fill settings.json, and each of its
 # sections fills the file of the same name, or settings.json's encrypt.
-api_files:
+api_files_shared:
   worker/secrets/settings.json:
-    name: Paradigm_b
     index:
       url: "{{ api_worker_index_url }}"
-    kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/kv"
-    bg: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/bg"
-    limiter: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/limiter"
     root:
       - "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/root_email"
+    log_level: "{{ api_log_level }}"
     log:
-      level: debug
       from: "system@{{ api_domain }}"
       logs: "routing+backend-logs@{{ api_domain }}"
       alert: "routing+uptime.alerts@{{ api_domain }}"
@@ -30,15 +27,11 @@ api_files:
       url_prefixes:
         - https://pub-38519a899f89480381d1df72c3bd01b7.r2.dev/
   worker/secrets/report.json:
-    oapolicy_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/oapolicy_sheet"
     orgs_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/orgs_sheet"
-    emails_sheet: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/report/emails_sheet"
   worker/secrets/mail.json:
-    url: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/url"
     # Mailgun's sending domain, which mail.apikey belongs to.
     domain: mg.openaccessbutton.org
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/apikey"
-    pubkey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/pubkey"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
     to: "sysadmin@{{ api_domain }}"
   worker/secrets/zenodo.json:
@@ -58,35 +51,44 @@ api_files:
   server/secrets/server.json:
     index:
       url: "{{ index_url }}"
-    kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/kv"
     bg: true
-    limiter: http://127.0.0.1:4003
-    async: http://127.0.0.1:4001
-    async_loop: http://127.0.0.1:4002
-    async_schedule: http://127.0.0.1:4003
-    async_runner:
-      report._doqueue: http://127.0.0.1:4004
-      report._doreversequeue: http://127.0.0.1:4146
-      _makecsv: http://127.0.0.1:4011
     directory: "{{ api_data_dir }}"
 
-# With api_domain oa.works, live talks to production's key-value store (kv) and backend (bg), and both send log emails to OA.Works.
-api_files_live:
-  worker/secrets/settings.json:
-    dev: false
-    name: Paradigm
-    kv: Paradigm
-    bg: "https://{{ api_hostnames.backend }}"
-    limiter: "https://{{ api_hostnames.backend }}"
-    nolog: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nolog"
-  server/secrets/server.json:
-    kv: "https://{{ api_hostnames.api }}/kv"
-    port: 3000
-    async: http://127.0.0.1:3001
-    async_loop: http://127.0.0.1:3002
-    async_schedule: http://127.0.0.1:3003
-    async_runner:
-      report._doqueue: http://127.0.0.1:3143
-      report._doreversequeue: http://127.0.0.1:3147
-      _makecsv: http://127.0.0.1:3144
-    crossref: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/crossref"
+api_files_env:
+  dev:
+    worker/secrets/settings.json:
+      name: Paradigm_b
+      kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/kv"
+      bg: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/bg"
+      limiter: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/limiter"
+    server/secrets/server.json:
+      kv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/server/kv"
+      limiter: http://127.0.0.1:4003
+      async: http://127.0.0.1:4001
+      async_loop: http://127.0.0.1:4002
+      async_schedule: http://127.0.0.1:4003
+      async_runner:
+        report._doqueue: http://127.0.0.1:4004
+        report._doreversequeue: http://127.0.0.1:4146
+        _makecsv: http://127.0.0.1:4011
+
+  # With api_domain oa.works, live talks to production's key-value store (kv) and backend (bg), and both send log emails to OA.Works.
+  live:
+    worker/secrets/settings.json:
+      dev: false
+      name: Paradigm
+      kv: Paradigm
+      bg: "https://{{ api_hostnames.backend }}"
+      limiter: "https://{{ api_hostnames.backend }}"
+    server/secrets/server.json:
+      kv: "https://{{ api_hostnames.api }}/kv"
+      port: 3000
+      async: http://127.0.0.1:3001
+      async_loop: http://127.0.0.1:3002
+      async_schedule: http://127.0.0.1:3003
+      # Production's live shares its dev API's limiter (4003); a host here runs only one, so live uses its own.
+      limiter: http://127.0.0.1:3003
+      async_runner:
+        report._doqueue: http://127.0.0.1:3143
+        report._doreversequeue: http://127.0.0.1:3147
+        _makecsv: http://127.0.0.1:3144

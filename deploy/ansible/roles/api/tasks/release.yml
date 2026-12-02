@@ -85,7 +85,7 @@
   ansible.builtin.debug:
     msg: >-
       Would build {{ api_release | basename }} from commit {{ api_commit[:12] }}, switch to it,
-      {{ 'deploy its Worker, ' if api_worker is defined and api_env != '' else '' }}and remove old releases.
+      {{ 'deploy its Worker, ' if api_worker is defined and api_env != 'local' else '' }}and remove old releases.
       Check mode doesn't show what that would change in pm2 or Cloudflare.
   changed_when: true
 
@@ -248,7 +248,7 @@
 
 - name: Deploy the release's Worker
   ansible.builtin.include_tasks: worker.yml
-  when: api_worker is defined and api_env != ''
+  when: api_worker is defined and api_env != 'local'
 
 - name: Find the release that ran before this one
   ansible.builtin.slurp:
