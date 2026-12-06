@@ -584,7 +584,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
     cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
     cr = cr.toLowerCase() if typeof cr is 'string'
-    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh
+    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
     cr = undefined if typeof cr is 'object' and not cr.DOI
 
     exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
