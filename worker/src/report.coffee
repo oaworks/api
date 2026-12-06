@@ -873,18 +873,23 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     return rec
   catch err
     console.log 'report works process error', err, (if typeof cr is 'object' then cr.DOI else cr)
+    dropped = queued? and err?.unanswered is 'crossref' # Crossref gave no answer: don't retry, drop the work from the queue; the record we hold stays as it was
     attempt = (_processing_errors[queued] ? 0) + 1 if queued
-    logger[if queued and attempt < 4 then 'warn' else 'error'] {
+    logger[if queued and attempt < 4 and not dropped then 'warn' else 'error'] {
       err
       'event.name': 'oaworks.api.report.works.failed'
       'oaworks.api.report.ident': queued ? (if typeof cr is 'object' then cr?.DOI else cr)
       'oaworks.api.report.works.attempt': attempt
-      'oaworks.api.report.works.requeued': queued? and attempt < 4
+      'oaworks.api.report.works.requeued': queued? and attempt < 4 and not dropped
+      'oaworks.api.report.works.dropped': dropped
       'oaworks.api.report.works.duration': ((Date.now() - started) / 1000 if started)
     }, 'work failed'
     if queued
       await @sleep 3000
       _processing_idents.splice _processing_idents.indexOf(queued), 1
+      if dropped # delete its queue entry now, not via _done_batch, which is only flushed after a work succeeds
+        try await @report.queued queued.toLowerCase(), ''
+        return
       _processing_errors[queued] ?= 0
       _processing_errors[queued] += 1
       if _processing_errors[queued] isnt 4

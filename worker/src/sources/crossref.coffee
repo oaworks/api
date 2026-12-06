@@ -33,7 +33,7 @@ P.src.crossref.works.doi = (doi, refresh, save, strict) ->
           'oaworks.api.src.ident': doi
           'http.response.status_code': res.status
         }, 'crossref did not answer'
-        throw new Error('crossref did not answer for ' + doi + ': HTTP ' + res.status) if strict
+        throw Object.assign(new Error('crossref did not answer for ' + doi + ': HTTP ' + res.status), unanswered: 'crossref') if strict
   return found
 
 P.src.crossref.works._format = (rec) ->

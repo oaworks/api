@@ -68,7 +68,7 @@ const crossref = (doi) => ({ status: 'ok', message: { DOI: doi, title: ['From Cr
 const rebuild = (ctx, doi) => ctx.report.works.process(doi, undefined, 0, undefined, 'default', undefined, doi)
 
 describe('rebuilding a work when Crossref does not answer', () => {
-  it.each([429, 500, 503])('on a %i, writes nothing, so the record we hold is unchanged, and fails the work to be retried', async (status) => {
+  it.each([429, 500, 503])('on a %i, writes nothing, so the record we hold is unchanged, and drops the work from the queue without a retry', async (status) => {
     vi.useFakeTimers({ now: new Date('2026-12-06T12:00:00Z'), toFake: ['setTimeout', 'Date'] })
     const { ctx, events, writes, flush } = load({ '10.1234/a': { status, body: '' } })
     expect(await rebuild(ctx, '10.1234/a')).toBeUndefined()
@@ -82,14 +82,15 @@ describe('rebuilding a work when Crossref does not answer', () => {
       'http.response.status_code': status,
     })])
     expect(events('oaworks.api.report.works.failed')).toEqual([expect.objectContaining({
-      level: 'warn',
+      level: 'error',
       'oaworks.api.report.ident': '10.1234/a',
-      'oaworks.api.report.works.requeued': true,
+      'oaworks.api.report.works.requeued': false,
+      'oaworks.api.report.works.dropped': true,
       'exception.message': `crossref did not answer for 10.1234/a: HTTP ${status}`,
     })])
-    expect(ctx.report.queue).toHaveBeenCalledOnce()
-    // Its entry in the queue index is not removed, as only done works are.
-    expect(ctx.report.queued).not.toHaveBeenCalled()
+    // Not put back on the queue; its entry in the queue index is deleted straight away.
+    expect(ctx.report.queue).not.toHaveBeenCalled()
+    expect(ctx.report.queued.mock.calls).toEqual([['10.1234/a', '']])
   })
 
   it('on a 404, carries on as before: writes the work without Crossref', async () => {
@@ -133,10 +134,41 @@ describe('rebuilding a work when Crossref does not answer', () => {
     expect(events('oaworks.api.report.works.processed').map((line) => line['oaworks.api.report.ident'])).toEqual(['10.1234/b'])
     await flush()
     expect(writes()).toEqual([[[expect.objectContaining({ DOI: '10.1234/b' })]]])
-    // b is done, so its queue entry goes; a is put back on the queue for a later try.
+    // b is done and a is dropped, so both queue entries go, and nothing is put back on the queue.
     expect(ctx.report.queued).toHaveBeenCalledWith('10.1234/b', '')
-    expect(ctx.report.queued).not.toHaveBeenCalledWith('10.1234/a', '')
-    expect(ctx.report.queue.mock.calls.map(([ident]) => ident)).toEqual(['10.1234/a'])
+    expect(ctx.report.queued).toHaveBeenCalledWith('10.1234/a', '')
+    expect(ctx.report.queue).not.toHaveBeenCalled()
+  })
+
+  it('drains a queue holding only works Crossref will not answer for, and does not retry them', async () => {
+    // The risk: with only failing works left, nothing succeeds, so _done_batch is never flushed. Had the
+    // dropped works gone through _done_batch, their entries would stay in the queue index for good.
+    vi.useFakeTimers({ now: new Date('2026-12-06T12:00:00Z'), toFake: ['setTimeout', 'Date'] })
+    const dois = ['10.1234/a', '10.1234/c', '10.1234/d']
+    const { P, ctx, events, writes, flush } = load(Object.fromEntries(dois.map((doi) => [doi, { status: 429, body: '' }])))
+    // report_queued as a store: a query lists what it holds, (_id, '') deletes one.
+    const store = new Map(dois.map((doi) => [doi, { identifier: doi, refresh: 0, action: 'default', createdAt: Date.now() }]))
+    ctx.report.queued = vi.fn(async (q, v) => {
+      if (v === '') return store.delete(q)
+      if (typeof q === 'string' && /^(NOT )?action/.test(q)) return { hits: { total: store.size, hits: [...store.values()].map((_source) => ({ _source })) } }
+    })
+    const runs = []
+    const processWork = ctx.report.works.process
+    ctx.report.works.process = (...args) => { const run = processWork(...args); runs.push(run); return run }
+    // Three loops take the three works; then more loops, as the queue process keeps going.
+    for (let i = 0; i < 3; i++) await P.report._runqueue.call(ctx)
+    await Promise.all(runs)
+    expect(store.size).toBe(0)
+    for (let i = 0; i < 3; i++) await P.report._runqueue.call(ctx)
+    await Promise.all(runs)
+    // Each work tried once: one Crossref call each, no retries, nothing requeued, nothing written.
+    expect(runs).toHaveLength(3)
+    expect(ctx.fetch).toHaveBeenCalledTimes(3)
+    expect(ctx.report.queue).not.toHaveBeenCalled()
+    expect(events('oaworks.api.report.works.failed').map((line) => line['oaworks.api.report.ident']).sort()).toEqual(dois)
+    expect(events('oaworks.api.report.queue.fetched').at(-1)['oaworks.api.report.queue.depth']).toBe(0)
+    await flush()
+    expect(writes()).toEqual([])
   })
 })
 
