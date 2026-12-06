@@ -584,7 +584,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
     cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
     cr = cr.toLowerCase() if typeof cr is 'string'
-    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh
+    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
     cr = undefined if typeof cr is 'object' and not cr.DOI
 
     exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
@@ -874,12 +874,14 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
   catch err
     console.log 'report works process error', err, (if typeof cr is 'object' then cr.DOI else cr)
     attempt = (_processing_errors[queued] ? 0) + 1 if queued
+    dropped = queued? and attempt >= 4 and err?.unanswered is 'crossref' # Crossref gave no answer on the last try: drop the work from the queue; the record we hold stays as it was
     logger[if queued and attempt < 4 then 'warn' else 'error'] {
       err
       'event.name': 'oaworks.api.report.works.failed'
       'oaworks.api.report.ident': queued ? (if typeof cr is 'object' then cr?.DOI else cr)
       'oaworks.api.report.works.attempt': attempt
       'oaworks.api.report.works.requeued': queued? and attempt < 4
+      'oaworks.api.report.works.dropped': dropped
       'oaworks.api.report.works.duration': ((Date.now() - started) / 1000 if started)
     }, 'work failed'
     if queued
@@ -891,6 +893,8 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
         @report.queue queued, undefined, refresh, everything, action
       else
         delete _processing_errors[queued]
+        if dropped # delete its queue entry now, not via _done_batch, which is only flushed after a work succeeds
+          try await @report.queued queued.toLowerCase(), ''
     return
 P.report.works.process._log = false
 

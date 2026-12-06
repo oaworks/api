@@ -13,7 +13,8 @@ P.src.crossref.works = _index: settings: number_of_shards: 15
 P.src.crossref.works._key = 'DOI'
 P.src.crossref.works._prefix = false
 
-P.src.crossref.works.doi = (doi, refresh, save) ->
+# strict: throw if Crossref gives no answer (429 or 5xx), rather than return nothing as for a DOI it doesn't have, so a rebuild fails instead of writing the work without Crossref
+P.src.crossref.works.doi = (doi, refresh, save, strict) ->
   doi ?= @params.doi
   refresh = @refresh if not refresh? and @fn is 'src.crossref.works.doi'
   save ?= @params.save ? true
@@ -25,6 +26,14 @@ P.src.crossref.works.doi = (doi, refresh, save) ->
       if res?.message?.DOI?
         found = await @src.crossref.works._format res.message
         await @src.crossref.works(found) if save
+      else if typeof res?.status is 'number' and (res.status is 429 or res.status >= 500) # @fetch gives a 404 as nothing, other errors as status and body
+        logger.warn {
+          'event.name': 'oaworks.api.src.unanswered'
+          'oaworks.api.src.source': 'crossref'
+          'oaworks.api.src.ident': doi
+          'http.response.status_code': res.status
+        }, 'crossref did not answer'
+        throw Object.assign(new Error('crossref did not answer for ' + doi + ': HTTP ' + res.status), unanswered: 'crossref') if strict
   return found
 
 P.src.crossref.works._format = (rec) ->
