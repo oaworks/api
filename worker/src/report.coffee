@@ -516,13 +516,18 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
     refresh ?= @refresh
     everything ?= @params.everything
     refresh = 129600000 if refresh is true and not everything
+    # max age (ms) of the local OpenAlex copy for rebuilds that are not already a refresh, such as those queued by
+    # supplements loads, which pass no refresh. Older copies are re-fetched from OpenAlex (singleton lookups are free).
+    # Only the OpenAlex lookups use it: Crossref, Unpaywall and EPMC are unaffected. Set S.report.openalex_max_age to
+    # change it, or to false to turn it off. See https://github.com/oaworks/discussion/issues/4016
+    oxage = (@S.report?.openalex_max_age ? 604800000) or undefined # 7 days
 
     rec = {}
 
     if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
       givenpmcid = cr.toLowerCase().replace('pmc', 'PMC')
       cr = undefined
-      openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, refresh
+      openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, (refresh ? oxage)
       if not openalex? and epmc = await @src.epmc.pmc givenpmcid, refresh
         cr = epmc.doi
 
@@ -539,7 +544,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
         cr ?= openalex
       if openalex.startsWith('W') or openalex.startsWith '10.'
         try
-          ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, refresh
+          ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, (refresh ? oxage)
           openalex = ox if ox?.id
     if (typeof openalex is 'object' and openalex.ids?.doi) or (typeof openalex is 'string' and openalex.startsWith '10.')
       soad = (if typeof openalex is 'string' and openalex.length then openalex else openalex.ids.doi.split('.org/')[1]).toLowerCase()
@@ -568,7 +573,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
         rec.has_data_availability_statement = true if exists.data_availability_statement
       refresh = true if not exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
 
-    openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
+    openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, (refresh ? oxage)) if cr? and not openalex?
     openalex = undefined if typeof openalex is 'string' or not openalex?.id
 
     if typeof cr is 'object' and cr.DOI
