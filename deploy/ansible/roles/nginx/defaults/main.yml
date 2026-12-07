@@ -16,7 +16,7 @@ nginx_opensearch_port: 9200
 nginx_opensearch_trusted_certificates: /etc/ssl/certs/ca-certificates.crt
 # Holds the cluster's password, so only root can read it.
 nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
-# The logins for api_hostnames.index: a section of a 1Password item, in which each field's label is a username,
-# and its value the password.
+# The logins for api_hostnames.index: a section of a 1Password item, in which each field's label is a username.
+# A password field's value is hashed for you, and a text field's value is an htpasswd hash that's used as it is.
 nginx_index_logins: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nginx.htpasswd"
 nginx_index_htpasswd: /etc/nginx/htpasswd

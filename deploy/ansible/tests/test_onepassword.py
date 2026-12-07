@@ -84,6 +84,26 @@ class OnepasswordSectionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'more than one field labelled ci$'):
             onepassword_section(self.ITEM, 'op://V/instance/twice')
 
+    def test_reads_only_the_fields_of_a_type(self):
+        item = json.dumps({'fields': [
+            {'label': 'ci', 'section': {'label': 's'}, 'type': 'CONCEALED', 'value': 'secret'},
+            {'label': 'ci2', 'section': {'label': 's'}, 'type': 'STRING', 'value': '$6$hash'},
+            {'label': 'site', 'section': {'label': 's'}, 'type': 'URL', 'value': 'https://example.org'},
+            {'label': 'untyped', 'section': {'label': 's'}, 'value': 'x'},
+        ]})
+        self.assertEqual(onepassword_section(item, 'op://V/i/s', type='CONCEALED'), {'ci': 'secret'})
+        self.assertEqual(onepassword_section(item, 'op://V/i/s', type='string'), {'ci2': '$6$hash'})
+        self.assertEqual(onepassword_section(item, 'op://V/i/s', type='EMAIL'), {})
+        self.assertEqual(len(onepassword_section(item, 'op://V/i/s')), 4)
+
+    def test_refuses_a_label_used_by_fields_of_different_types(self):
+        item = json.dumps({'fields': [
+            {'label': 'ci', 'section': {'label': 's'}, 'type': 'CONCEALED', 'value': 'a'},
+            {'label': 'ci', 'section': {'label': 's'}, 'type': 'STRING', 'value': 'b'},
+        ]})
+        with self.assertRaisesRegex(ValueError, 'more than one field labelled ci$'):
+            onepassword_section(item, 'op://V/i/s', type='STRING')
+
     def test_refuses_a_reference_that_isnt_to_a_section(self):
         for reference in ['op://V/instance', 'op://V/instance/nginx.htpasswd/ci']:
             with self.assertRaises(ValueError, msg=reference):

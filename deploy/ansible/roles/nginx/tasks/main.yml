@@ -89,35 +89,58 @@
 
 - name: Keep the logins for OpenSearch
   ansible.builtin.set_fact:
-    nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) }}"
+    nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='CONCEALED') }}"
+    nginx_index_prehashed: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='STRING') }}"
+  no_log: true
+
+- name: Keep the labels of the fields that aren't logins for OpenSearch
+  ansible.builtin.set_fact:
+    nginx_index_other_fields: >-
+      {{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) | list
+         | difference(nginx_index_passwords | list) | difference(nginx_index_prehashed | list) | sort }}
   no_log: true
 
 - name: Check that 1Password has logins for OpenSearch
   ansible.builtin.assert:
-    that: nginx_index_passwords | length > 0
+    that: (nginx_index_passwords | length) + (nginx_index_prehashed | length) > 0
     fail_msg: >-
       1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
-      with a field for each login: the field's label is the username, and its value the password.
+      with a field for each login: the field's label is the username. A password field's value is the password,
+      and a text field's value is the password already hashed for htpasswd.
       {{ nginx_index_item.stderr | default('') }}
     quiet: true
 
+# \Z, not $, which would let a newline at the end through.
 - name: Check the usernames and passwords for OpenSearch
   vars:
-    nginx_index_usernames: "{{ nginx_index_passwords | list }}"
-    nginx_index_invalid: "{{ nginx_index_usernames | reject('match', '^[^:\\s]+$') | list }}"
-    nginx_index_empty: "{{ nginx_index_passwords | dict2items | rejectattr('value') | map(attribute='key') | list }}"
+    nginx_index_word: "^[^:\\s]+\\Z"
+    nginx_index_logins_by_username: "{{ nginx_index_passwords | combine(nginx_index_prehashed) }}"
+    nginx_index_usernames: "{{ nginx_index_logins_by_username | list }}"
+    nginx_index_invalid: "{{ nginx_index_usernames | reject('match', nginx_index_word) | list }}"
+    nginx_index_empty: "{{ nginx_index_logins_by_username | dict2items | rejectattr('value') | map(attribute='key') | list }}"
+    nginx_index_malformed_hashes: >-
+      {{ nginx_index_prehashed | dict2items | selectattr('value') | rejectattr('value', 'match', nginx_index_word)
+         | map(attribute='key') | list }}
     nginx_index_workers: "{{ nginx_index_usernames | select('equalto', api_worker_index_user) | list }}"
   ansible.builtin.assert:
     that:
       - nginx_index_invalid | length == 0
       - nginx_index_empty | length == 0
+      - nginx_index_malformed_hashes | length == 0
       - nginx_index_workers | length == 0
+      - nginx_index_other_fields | length == 0
     fail_msg: >-
       {{ ("Usernames can't contain colons or spaces: " ~ nginx_index_invalid | join(', ') ~ '.') if nginx_index_invalid else '' }}
       {{ ('These logins have no password: ' ~ nginx_index_empty | join(', ') ~ '.') if nginx_index_empty else '' }}
+      {{ ("The hashes in text fields can't contain colons, spaces or newlines, which would add to or break the htpasswd file: "
+          ~ nginx_index_malformed_hashes | join(', ') ~ '.') if nginx_index_malformed_hashes else '' }}
       {{ (api_worker_index_user ~ " is the Worker's login, which OpenTofu makes, so use another username.")
          if nginx_index_workers else '' }}
-      Each field in {{ nginx_index_logins }} is a login to {{ api_hostnames.index }}.
+      {{ ('These fields are neither password nor text fields: ' ~ nginx_index_other_fields | join(', ') ~ '.')
+         if nginx_index_other_fields else '' }}
+      Each field in {{ nginx_index_logins }} is a login to {{ api_hostnames.index }}, named by the field's label.
+      The value of a password field is the password, which Ansible hashes. The value of a text field is a password
+      that's already hashed for htpasswd, which is used as it is.
     quiet: true
 
 # The salt is in the file for anyone who can read it, so it comes from the hostname and username, not the password.
@@ -143,9 +166,12 @@
     group: nginx
     mode: "0640"
   vars:
+    nginx_index_hashed: >-
+      {{ dict(nginx_index_hashes.results | map(attribute='item.key')
+              | zip(nginx_index_hashes.results | map(attribute='stdout'))) }}
+    nginx_index_entries: "{{ nginx_index_hashed | combine(nginx_index_prehashed) | dict2items | sort(attribute='key') }}"
     nginx_index_lines: >-
-      {{ nginx_index_hashes.results | map(attribute='item.key')
-         | zip(nginx_index_hashes.results | map(attribute='stdout')) | map('join', ':') | list }}
+      {{ nginx_index_entries | map(attribute='key') | zip(nginx_index_entries | map(attribute='value')) | map('join', ':') | list }}
   no_log: true
   diff: false
   notify: Reload nginx

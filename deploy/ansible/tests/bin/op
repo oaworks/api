@@ -3,7 +3,8 @@
 $OP_TEST_ITEMS in the vault "Backend Secrets".
 
 $OP_TEST_ITEMS is a JSON object of items by title, each an object of sections by label ("" for fields outside
-sections), each an object of fields' values by label.
+sections), each an object of fields by label. A field is its value, which is of type CONCEALED, or
+{"type": "<type>", "value": "<value>"}.
 """
 import json
 import os
@@ -27,14 +28,17 @@ if args[:1] == ['read']:
     value = items.get(title, {}).get(section[0] if section else '', {}).get(field) if vault == VAULT else None
     if value is None:
         fail("could not read secret '" + reference + "'")
+    if not isinstance(value, str):
+        value = value['value']
     print(value, end='' if '--no-newline' in args else '\n')
 elif args[:2] == ['item', 'get'] and '--vault' in args:
     title = args[2]
     if args[args.index('--vault') + 1] != VAULT or title not in items:
         fail('"' + title + '" isn\'t an item in the vault.')
     fields = [
-        {'id': label, 'label': label, 'value': value, **({'section': {'id': name, 'label': name}} if name else {})}
-        for name, labels in items[title].items() for label, value in labels.items()
+        {'id': label, 'label': label, **(field if isinstance(field, dict) else {'type': 'CONCEALED', 'value': field}),
+         **({'section': {'id': name, 'label': name}} if name else {})}
+        for name, labels in items[title].items() for label, field in labels.items()
     ]
     print(json.dumps({'id': title, 'title': title, 'fields': fields}))
 else:
