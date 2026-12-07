@@ -91,11 +91,13 @@ jobs:
       # The checks from here on are for what could break the host, lose data or break production's Worker.
       - name: Deploy the server to the runner
         run: ansible-playbook site.yml
-      - name: Check that OpenSearch at idx needs a login
+      - name: Check that OpenSearch at idx needs a login, and accepts a pre-hashed one
         run: |
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
           test "$(idx)" = 401
           test "$(idx -u ci:wrong-password)" = 401
+          test "$(idx -u ci3:wrong-password)" = 401
+          test "$(idx -u ci3:test-index-password-3)" != 401
       - name: Check that nginx logs the visitor's address only from Cloudflare, redacts credentials, and returns its request ID
         run: $SCRIPTS/check-access-log.sh
       - name: Check that the test hostname serves the API with its certificate, limits each visitor, and renews

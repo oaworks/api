@@ -50,11 +50,14 @@ def onepassword_fill(data, reads):
     return fill(data)
 
 
-def onepassword_section(item, reference):
+def onepassword_section(item, reference, type=None):
     """Read the fields of a section, op://<vault>/<item>/<section>, as {label: value}.
 
     item is what `op item get --format json` printed for the reference's item. It's empty if op printed nothing,
     or the item has no such section.
+
+    With a type, such as CONCEALED (a password field) or STRING (a text field), only the fields of that type are
+    read, whatever its case. Two fields in the section can't have one label, even when only one is of that type.
     """
     match = SECTION.fullmatch(reference)
     if not match:
@@ -68,7 +71,10 @@ def onepassword_section(item, reference):
     twice = sorted({label for label in labels if labels.count(label) > 1})
     if twice:
         raise ValueError(reference + ' has more than one field labelled ' + ', '.join(twice))
-    return {field.get('label', ''): field.get('value') for field in fields}
+    return {
+        field.get('label', ''): field.get('value') for field in fields
+        if type is None or str(field.get('type', '')).lower() == type.lower()
+    }
 
 
 class FilterModule:
