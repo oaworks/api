@@ -98,7 +98,7 @@ OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy
 - **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
 - **The instance's `terraform.tfvars`, and `deploy/ansible/group_vars/all/overrides.yml`,** which git ignores. Keep them in 1Password too.
 - **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
-- **An SSH key the Droplet accepts,** and the repository's deploy key, if it's private.
+- **An SSH key the Droplet accepts.**
 
 `tofu init`, then `tofu apply`, write `deploy/ansible/inventory.yml` there, changing nothing else. Then run `site.yml` as usual.
 
@@ -127,24 +127,14 @@ The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever i
 
 ## Which repository hosts clone
 
-Hosts clone `https://github.com/oaworks/api.git` at `master` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
+Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
 
 ```yaml
-api_repo: git@github.com:inflection-engineering/oaworks-api.git
-api_repo_key: ~/.ssh/oaworks-api-deploy   # only for a private repository
-api_ref: develop
+api_repo: https://github.com/<you>/api.git
+api_ref: my-branch
 ```
 
-- **A public repository** needs only `api_repo`, as an HTTPS URL.
-- **A private repository** needs an SSH URL and `api_repo_key`: a private key on the machine running Ansible that can read the repository. On GitHub, a read-only deploy key is the simplest. Create one, then add the `.pub` file under the repository's Settings → Deploy keys:
-
-  ```bash
-  ssh-keygen -t ed25519 -N '' -f ~/.ssh/oaworks-api-deploy -C "oaworks-api deploy key"
-  ```
-
-  GitHub only lets a deploy key read one repository. The api role copies the key to `~oaw/.ssh/api_repo_key`, and accepts GitHub's host key the first time it connects.
-
-A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
+The repository must be public, and its URL HTTPS. A run also moves an existing checkout to a changed `api_repo`. Git refuses to move a checkout with local changes, and the run fails rather than lose them. Local hosts leave an existing checkout where it is, so a run doesn't switch a developer's branch. Run with `-e api_update=true` to move one.
 
 ## Running the API, and deploying a new version
 
@@ -306,8 +296,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `api_repo` | `https://github.com/oaworks/api.git` | Repository to clone. |
-| `api_repo_key` | none | Private key on this machine for cloning a private `api_repo` over SSH. |
-| `api_ref` | `master` | Branch, tag or commit to check out. |
+| `api_ref` | `main` | Branch, tag or commit to check out. |
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |

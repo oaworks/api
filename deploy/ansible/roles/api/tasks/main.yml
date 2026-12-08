@@ -11,26 +11,6 @@
     fail_msg: api_schedules needs api_env dev or live, and releases (api_releases), as on a Droplet.
     quiet: true
 
-- name: Install the key for a private repository
-  when: api_clone | bool and api_repo_key | length > 0
-  block:
-    - name: Create the SSH directory
-      ansible.builtin.file:
-        path: "{{ api_home }}/.ssh"
-        state: directory
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0700"
-
-    - name: Copy the repository key
-      ansible.builtin.copy:
-        src: "{{ api_repo_key }}"
-        dest: "{{ api_home }}/.ssh/api_repo_key"
-        owner: "{{ api_user }}"
-        group: "{{ api_user }}"
-        mode: "0600"
-      diff: false
-
 - name: Choose the settings and fill in their secrets
   ansible.builtin.include_tasks: settings.yml
   when: api_write_settings | bool
