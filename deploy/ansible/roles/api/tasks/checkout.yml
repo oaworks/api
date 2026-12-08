@@ -6,8 +6,6 @@
     dest: "{{ api_dir }}"
     version: "{{ api_ref }}"
     update: "{{ api_update }}"
-    key_file: "{{ (api_home ~ '/.ssh/api_repo_key') if api_repo_key | length > 0 else omit }}"
-    accept_newhostkey: true
   become: true
   become_user: "{{ api_user }}"
   when: api_clone | bool

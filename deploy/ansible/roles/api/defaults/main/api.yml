@@ -1,8 +1,6 @@
 ---
 api_repo: https://github.com/oaworks/api.git
-# A private key on this machine, such as a GitHub deploy key, for cloning a private api_repo over SSH.
-api_repo_key: ""
-api_ref: master
+api_ref: main
 api_clone: true
 # Move the checkout to the tip of api_ref on every run. Git refuses, failing the run, if it has local changes.
 api_update: true

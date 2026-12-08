@@ -108,7 +108,7 @@ api_onepassword_item: Example API        # the item from step 1, by title or ID
 
 The scheduled jobs in `server/src/schedule.coffee`, such as reloading journals and fetching sources' changes, run by default with `api_env: live`. Set `api_schedules` to change that. See "Schedules" in [deploy/README.md](deploy/README.md).
 
-To deploy from a fork or a private repository, set `api_repo`, `api_ref` and `api_repo_key` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
+To deploy from a fork, set `api_repo` and `api_ref` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
 
 ### 4. Configure the Droplet and start the API
 
