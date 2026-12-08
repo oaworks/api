@@ -369,10 +369,11 @@ P.archivable = (file, url, confirmed, meta, permissions, dev) ->
     f.metadata = meta
 
   _check()
-  setTimeout (() => f.timeout = true), @params.timeout ? 60000
+  timer = setTimeout (() => f.timeout = true if not f.archivable?), @params.timeout ? 120000
   
   while not f.archivable? and not f.timeout
     await @sleep 500
+  clearTimeout timer
 
   return f
 
