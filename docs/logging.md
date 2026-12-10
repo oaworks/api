@@ -89,6 +89,8 @@ pm2 writes each process's stdout to `~/.pm2/logs/<process>-out.log` and its stde
 | `oaworks.api.process.rejection_unhandled` | `error` | a promise rejection nothing handled, with `exception.*`; under pm2 the process keeps running, as it always has |
 | `oaworks.api.process.crashed` | `error` | an uncaught exception, including while the bundle loads, or an unhandled rejection outside pm2, with `exception.*` and `oaworks.api.process.crash_origin`; the process then exits and pm2 restarts it |
 
+logrotate rotates the files daily, to `<file>.1` and then `<file>.2.gz` and so on.
+
 Some plain text remains: Node's report when it runs out of heap, pm2's own "You have triggered an unhandledRejection" text beside the main process's `rejection_unhandled` lines, and lines in files from before. So read each line raw and skip any that isn't JSON:
 
 ```sh

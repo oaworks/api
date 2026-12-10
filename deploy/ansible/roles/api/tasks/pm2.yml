@@ -11,6 +11,27 @@
     mode: "0644"
   register: api_json_logs
 
+# pm2 never rotates its logs. pm2-logrotate copies and then truncates them, losing what's written in between;
+# reloadLogs reopens them instead, in cluster and fork mode alike. The pid file stops it starting a daemon.
+- name: Rotate pm2's logs daily
+  ansible.builtin.copy:
+    dest: /etc/logrotate.d/pm2-{{ api_user }}
+    content: |
+      {{ api_home }}/.pm2/logs/*.log {
+          daily
+          rotate {{ api_logs_kept }}
+          missingok
+          notifempty
+          compress
+          delaycompress
+          create 0644 {{ api_user }} {{ api_user }}
+          sharedscripts
+          postrotate
+              if [ -e {{ api_home }}/.pm2/pm2.pid ]; then runuser -u {{ api_user }} -- env HOME={{ api_home }} pm2 reloadLogs > /dev/null || true; fi
+          endscript
+      }
+    mode: "0644"
+
 - name: Describe the API's processes
   vars:
     api_server_settings: "{{ (api_settings_files | default({})).get('server/secrets/server.json') }}"
