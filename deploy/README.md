@@ -214,14 +214,7 @@ It sends:
 - **Traces:** nginx traces each request and passes its trace on to the API, whose processes trace the requests they serve and make, with `fetch` or `node-fetch`. Log lines written during a traced request carry its `trace_id` and `span_id`, so SigNoz links them to the trace.
 - **Metrics:** the host's CPU, memory, disks, filesystems, network, load and processes; nginx's connections; and each API process's event loop, heap and garbage collection.
 
-Put the account's ingestion key, from SigNoz's Settings, Ingestion, in the 1Password item as the field `ingestion_key` in a section `signoz` (`otelcol_signoz_key`), and name the account's region, which is in the address of its ingestion endpoint, `ingest.<region>.signoz.cloud`:
-
-```yaml
-# group_vars/all/overrides.yml
-otelcol_signoz_region: eu   # us, eu or in
-```
-
-Without the region or the key, the run stops before it installs the Collector.
+Put the account's ingestion key, from SigNoz's Settings, Ingestion, in the 1Password item as the field `ingestion_key` in a section `signoz` (`otelcol_signoz_key`). Without it, the run stops before it installs the Collector.
 
 The Collector listens only on `127.0.0.1`. It keeps what it hasn't sent on disk, in `/var/lib/otelcol-contrib`, and keeps trying until SigNoz takes it, so an outage or restart loses nothing. systemd stops it using more than `otelcol_memory_max_mib`, and it refuses data before then: the host has run out of memory before. To see what it's doing: `sudo journalctl -u otelcol-contrib`, and `curl 127.0.0.1:13133` for its health.
 
@@ -363,7 +356,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `otelcol_install` | `true` | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
 | `otelcol_destination` | `signoz_cloud` (`desktop_viewer` locally) | Where the Collector sends: SigNoz Cloud, or otel-desktop-viewer (see "A local VM"). |
 | `otelcol_desktop_viewer_endpoint` | `host.lima.internal:4317` | otel-desktop-viewer's OTLP gRPC address, as the VM reaches it: the Mac's `localhost`, from a Lima VM. |
-| `otelcol_signoz_region` | none | The SigNoz Cloud account's region, such as `us` or `eu`. Droplets need it. |
+| `otelcol_signoz_region` | `us` | The SigNoz Cloud account's region, as in its `ingest.<region>.signoz.cloud`. |
 | `otelcol_signoz_key` | `op://<vault>/<item>/signoz/ingestion_key` | The 1Password reference to SigNoz's ingestion key. |
 | `otelcol_drop_opensearch` | `false` | Drop the API's requests to OpenSearch from traces and logs, rather than tag them. |
 | `otelcol_memory_max_mib` | `512` | The most memory, in MiB, that the Collector may use. |

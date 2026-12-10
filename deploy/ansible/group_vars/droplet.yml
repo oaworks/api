@@ -7,5 +7,5 @@ api_releases: true
 nginx_install: true
 # nginx passes this on to the managed OpenSearch cluster, so the API's settings match production's.
 index_url: http://127.0.0.1:9200
-# Send logs, traces and metrics to SigNoz Cloud, which needs otelcol_signoz_region and the key in 1Password.
+# Send logs, traces and metrics to SigNoz Cloud, which needs the ingestion key in 1Password.
 otelcol_install: true

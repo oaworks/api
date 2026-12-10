@@ -34,6 +34,5 @@ local:
       nginx_acme_server: https://localhost:14000/dir
       # The runner is a local host, but CI tests production's destination.
       otelcol_destination: signoz_cloud
-      otelcol_signoz_region: us
       # A Collector stands in for SigNoz Cloud, from stand-in-for-signoz.sh.
       otelcol_signoz_endpoint: localhost:14317

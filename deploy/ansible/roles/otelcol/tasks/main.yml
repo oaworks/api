@@ -7,15 +7,6 @@
     fail_msg: otelcol_destination is {{ otelcol_destination }}, but must be signoz_cloud or desktop_viewer.
     quiet: true
 
-- name: Check that the SigNoz Cloud region is set
-  when: otelcol_destination == 'signoz_cloud'
-  ansible.builtin.assert:
-    that: otelcol_signoz_region is defined and otelcol_signoz_region is match('^[a-z0-9-]+$')
-    fail_msg: >-
-      The Collector sends to SigNoz Cloud at ingest.<region>.signoz.cloud. Set otelcol_signoz_region to the
-      account's region, such as us, eu or in, as SigNoz shows it under Settings, Ingestion.
-    quiet: true
-
 # op runs here, so hosts need no access to 1Password.
 - name: Read the SigNoz ingestion key from 1Password
   when: otelcol_destination == 'signoz_cloud'
