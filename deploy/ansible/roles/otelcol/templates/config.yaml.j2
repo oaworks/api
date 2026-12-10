@@ -163,9 +163,16 @@ processors:
 
 exporters:
   otlp_grpc/destination:
+{% if otelcol_destination == 'signoz_cloud' %}
     endpoint: {{ otelcol_signoz_endpoint }}
     headers:
       signoz-ingestion-key: ${env:SIGNOZ_INGESTION_KEY}
+{% else %}
+    # otel-desktop-viewer, on the developer's machine. It takes plain OTLP.
+    endpoint: {{ otelcol_desktop_viewer_endpoint }}
+    tls:
+      insecure: true
+{% endif %}
     # Keeps trying until the destination takes the data, from a queue on disk, so a restart or outage loses nothing.
     retry_on_failure:
       enabled: true

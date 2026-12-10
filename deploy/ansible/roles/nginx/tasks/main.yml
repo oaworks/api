@@ -1,34 +1,38 @@
 ---
-# Serves the API through Cloudflare, as production does, with the Origin certificate that OpenTofu creates.
-- name: Check that OpenTofu made a certificate for nginx
-  ansible.builtin.assert:
-    that:
-      - api_origin_certificate is defined
-      - api_origin_key is defined
-    fail_msg: >-
-      nginx needs the Cloudflare Origin certificate that OpenTofu creates with cloudflare_zone_id set.
-      Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
-    quiet: true
+# Serves the API through Cloudflare, as production does, with the Origin certificate that OpenTofu creates. A local
+# host (nginx_local) serves it to puma-dev on the developer's Mac instead, and needs none of what OpenTofu passes on.
+- name: Check what OpenTofu passed on
+  when: not nginx_local | bool
+  block:
+    - name: Check that OpenTofu made a certificate for nginx
+      ansible.builtin.assert:
+        that:
+          - api_origin_certificate is defined
+          - api_origin_key is defined
+        fail_msg: >-
+          nginx needs the Cloudflare Origin certificate that OpenTofu creates with cloudflare_zone_id set.
+          Set it in terraform.tfvars and run tofu apply, or set nginx_install to false.
+        quiet: true
 
-- name: Check that OpenTofu passed on Cloudflare's addresses
-  ansible.builtin.assert:
-    that: api_cloudflare_ip_ranges | default([]) | length > 0
-    fail_msg: >-
-      nginx needs Cloudflare's addresses to know which requests to take the visitor's address from.
-      tofu apply writes them into the inventory, with cloudflare_zone_id set.
-    quiet: true
+    - name: Check that OpenTofu passed on Cloudflare's addresses
+      ansible.builtin.assert:
+        that: api_cloudflare_ip_ranges | default([]) | length > 0
+        fail_msg: >-
+          nginx needs Cloudflare's addresses to know which requests to take the visitor's address from.
+          tofu apply writes them into the inventory, with cloudflare_zone_id set.
+        quiet: true
 
-- name: Check that OpenTofu named the test hostname
-  ansible.builtin.assert:
-    that: api_hostnames.test is defined
-    fail_msg: nginx serves api_hostnames.test, which tofu apply writes into the inventory. Run tofu apply again.
-    quiet: true
+    - name: Check that OpenTofu named the test hostname
+      ansible.builtin.assert:
+        that: api_hostnames.test is defined
+        fail_msg: nginx serves api_hostnames.test, which tofu apply writes into the inventory. Run tofu apply again.
+        quiet: true
 
-- name: Check that OpenTofu passed on the OpenSearch cluster
-  ansible.builtin.assert:
-    that: api_opensearch is defined
-    fail_msg: nginx needs the OpenSearch cluster's details, which tofu apply writes into the inventory.
-    quiet: true
+    - name: Check that OpenTofu passed on the OpenSearch cluster
+      ansible.builtin.assert:
+        that: api_opensearch is defined
+        fail_msg: nginx needs the OpenSearch cluster's details, which tofu apply writes into the inventory.
+        quiet: true
 
 # Ubuntu 22.04's nginx 1.18 can't follow the OpenSearch cluster's address as it changes. nginx.org's can.
 - name: Add nginx.org's apt repository
@@ -64,21 +68,24 @@
     state: "{{ 'present' if nginx_otel | bool else 'absent' }}"
   notify: Reload nginx
 
-- name: Install the Origin certificate
-  ansible.builtin.copy:
-    dest: "{{ nginx_origin_certificate }}"
-    content: "{{ api_origin_certificate | trim }}\n"
-    mode: "0644"
-  notify: Reload nginx
+- name: Install the Origin certificate and its key
+  when: not nginx_local | bool
+  block:
+    - name: Install the Origin certificate
+      ansible.builtin.copy:
+        dest: "{{ nginx_origin_certificate }}"
+        content: "{{ api_origin_certificate | trim }}\n"
+        mode: "0644"
+      notify: Reload nginx
 
-- name: Install the Origin certificate's key
-  ansible.builtin.copy:
-    dest: "{{ nginx_origin_key }}"
-    content: "{{ api_origin_key | trim }}\n"
-    mode: "0600"
-  no_log: true
-  diff: false
-  notify: Reload nginx
+    - name: Install the Origin certificate's key
+      ansible.builtin.copy:
+        dest: "{{ nginx_origin_key }}"
+        content: "{{ api_origin_key | trim }}\n"
+        mode: "0600"
+      no_log: true
+      diff: false
+      notify: Reload nginx
 
 - name: Configure the proxy to the OpenSearch cluster
   ansible.builtin.template:
@@ -89,42 +96,53 @@
   diff: false
   notify: Reload nginx
 
-# op runs here, so hosts need no access to 1Password. op read reads one field, so this reads the whole item.
-- name: Read the logins for OpenSearch from 1Password
-  vars:
-    nginx_index_logins_path: "{{ nginx_index_logins | regex_replace('^op://', '') | split('/') }}"
-  ansible.builtin.command:
-    argv: [op, item, get, "{{ nginx_index_logins_path[1] }}", --vault, "{{ nginx_index_logins_path[0] }}", --reveal, --format, json]
-  delegate_to: localhost
-  become: false
-  check_mode: false
-  changed_when: false
-  failed_when: false
-  no_log: true
-  register: nginx_index_item
-
-- name: Keep the logins for OpenSearch
+- name: Use the local logins for OpenSearch
   ansible.builtin.set_fact:
-    nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='CONCEALED') }}"
-    nginx_index_prehashed: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='STRING') }}"
+    nginx_index_passwords: "{{ nginx_index_local_logins }}"
+    nginx_index_prehashed: {}
+    nginx_index_other_fields: []
+  when: nginx_local | bool
   no_log: true
 
-- name: Keep the labels of the fields that aren't logins for OpenSearch
-  ansible.builtin.set_fact:
-    nginx_index_other_fields: >-
-      {{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) | list
-         | difference(nginx_index_passwords | list) | difference(nginx_index_prehashed | list) | sort }}
-  no_log: true
+- name: Take the logins for OpenSearch from 1Password
+  when: not nginx_local | bool
+  block:
+    # op runs here, so hosts need no access to 1Password. op read reads one field, so this reads the whole item.
+    - name: Read the logins for OpenSearch from 1Password
+      vars:
+        nginx_index_logins_path: "{{ nginx_index_logins | regex_replace('^op://', '') | split('/') }}"
+      ansible.builtin.command:
+        argv: [op, item, get, "{{ nginx_index_logins_path[1] }}", --vault, "{{ nginx_index_logins_path[0] }}", --reveal, --format, json]
+      delegate_to: localhost
+      become: false
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      no_log: true
+      register: nginx_index_item
 
-- name: Check that 1Password has logins for OpenSearch
-  ansible.builtin.assert:
-    that: (nginx_index_passwords | length) + (nginx_index_prehashed | length) > 0
-    fail_msg: >-
-      1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
-      with a field for each login: the field's label is the username. A password field's value is the password,
-      and a text field's value is the password already hashed for htpasswd.
-      {{ nginx_index_item.stderr | default('') }}
-    quiet: true
+    - name: Keep the logins for OpenSearch
+      ansible.builtin.set_fact:
+        nginx_index_passwords: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='CONCEALED') }}"
+        nginx_index_prehashed: "{{ nginx_index_item.stdout | onepassword_section(nginx_index_logins, type='STRING') }}"
+      no_log: true
+
+    - name: Keep the labels of the fields that aren't logins for OpenSearch
+      ansible.builtin.set_fact:
+        nginx_index_other_fields: >-
+          {{ nginx_index_item.stdout | onepassword_section(nginx_index_logins) | list
+             | difference(nginx_index_passwords | list) | difference(nginx_index_prehashed | list) | sort }}
+      no_log: true
+
+    - name: Check that 1Password has logins for OpenSearch
+      ansible.builtin.assert:
+        that: (nginx_index_passwords | length) + (nginx_index_prehashed | length) > 0
+        fail_msg: >-
+          1Password has no logins for {{ api_hostnames.index }} at {{ nginx_index_logins }}. Add that section to the item,
+          with a field for each login: the field's label is the username. A password field's value is the password,
+          and a text field's value is the password already hashed for htpasswd.
+          {{ nginx_index_item.stderr | default('') }}
+        quiet: true
 
 # \Z, not $, which would let a newline at the end through.
 - name: Check the usernames and passwords for OpenSearch
@@ -154,7 +172,8 @@
          if nginx_index_workers else '' }}
       {{ ('These fields are neither password nor text fields: ' ~ nginx_index_other_fields | join(', ') ~ '.')
          if nginx_index_other_fields else '' }}
-      Each field in {{ nginx_index_logins }} is a login to {{ api_hostnames.index }}, named by the field's label.
+      Each field in {{ 'nginx_index_local_logins' if nginx_local | bool else nginx_index_logins }} is a login to
+      {{ api_hostnames.index }}, named by the field's label.
       The value of a password field is the password, which Ansible hashes. The value of a text field is a password
       that's already hashed for htpasswd, which is used as it is.
     quiet: true
@@ -236,39 +255,42 @@
 - name: Apply nginx's configuration
   ansible.builtin.meta: flush_handlers
 
-- name: Install certbot
-  ansible.builtin.apt:
-    name: certbot
+- name: Get a certificate for the test hostname
+  when: not nginx_local | bool
+  block:
+    - name: Install certbot
+      ansible.builtin.apt:
+        name: certbot
 
-- name: Create the folder Let's Encrypt checks
-  ansible.builtin.file:
-    path: "{{ nginx_acme_webroot }}"
-    state: directory
-    mode: "0755"
+    - name: Create the folder Let's Encrypt checks
+      ansible.builtin.file:
+        path: "{{ nginx_acme_webroot }}"
+        state: directory
+        mode: "0755"
 
-# Let's Encrypt fetches a file from api_hostnames.test over HTTP, which nginx serves from now on. certbot keeps
-# these options for renewing it.
-- name: Get a certificate for the test hostname from Let's Encrypt
-  ansible.builtin.command:
-    argv:
-      - certbot
-      - certonly
-      - --non-interactive
-      - --agree-tos
-      - --register-unsafely-without-email
-      - --server={{ nginx_acme_server }}
-      - --webroot
-      - --webroot-path={{ nginx_acme_webroot }}
-      - --cert-name={{ api_hostnames.test }}
-      - --domain={{ api_hostnames.test }}
-      - --deploy-hook=systemctl reload nginx
-    creates: "{{ nginx_test_certificate_dir }}/fullchain.pem"
+    # Let's Encrypt fetches a file from api_hostnames.test over HTTP, which nginx serves from now on. certbot keeps
+    # these options for renewing it.
+    - name: Get a certificate for the test hostname from Let's Encrypt
+      ansible.builtin.command:
+        argv:
+          - certbot
+          - certonly
+          - --non-interactive
+          - --agree-tos
+          - --register-unsafely-without-email
+          - --server={{ nginx_acme_server }}
+          - --webroot
+          - --webroot-path={{ nginx_acme_webroot }}
+          - --cert-name={{ api_hostnames.test }}
+          - --domain={{ api_hostnames.test }}
+          - --deploy-hook=systemctl reload nginx
+        creates: "{{ nginx_test_certificate_dir }}/fullchain.pem"
 
-- name: Renew certificates when they near expiry
-  ansible.builtin.systemd:
-    name: certbot.timer
-    state: started
-    enabled: true
+    - name: Renew certificates when they near expiry
+      ansible.builtin.systemd:
+        name: certbot.timer
+        state: started
+        enabled: true
 
 # A site whose certificate doesn't exist would stop nginx starting, so this comes after certbot. nginx reads
 # conf.d in alphabetical order, and the site uses api.conf's log format and upstream, so its name sorts after.

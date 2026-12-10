@@ -1,4 +1,5 @@
 ---
+# For a host Lima doesn't run (for Lima, see inventory.lima.yml).
 # Copy to inventory.local.yml (ignored by git), keep one host, and run:
 #   ansible-playbook -i inventory.local.yml site.yml
 local:
@@ -14,6 +15,7 @@ local:
       # api_dir: /home/oaw/api
       # api_write_settings: true      # write index_url into worker/secrets/settings.json
       # opensearch_data_dir: /mnt/data/opensearch
+      # otelcol_desktop_viewer_endpoint: 192.168.64.1:4317  # otel-desktop-viewer, as the VM reaches it
 
     # The machine Ansible runs on. base hardens its sshd and enables ufw.
     # this-machine:
