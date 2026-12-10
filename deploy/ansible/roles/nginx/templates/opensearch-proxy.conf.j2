@@ -1,3 +1,8 @@
+{% if nginx_local | bool %}
+# Written by Ansible (the nginx role). Passes requests on to the OpenSearch on this host.
+proxy_pass http://opensearch;
+proxy_set_header Connection "";
+{% else %}
 # Written by Ansible (the nginx role). Passes requests on to the managed OpenSearch cluster, with its login.
 proxy_pass https://opensearch;
 proxy_set_header Host {{ api_opensearch.host }};
@@ -9,3 +14,4 @@ proxy_ssl_verify on;
 # Let's Encrypt's chain has two intermediates below ISRG Root X1.
 proxy_ssl_verify_depth 2;
 proxy_ssl_trusted_certificate {{ nginx_opensearch_trusted_certificates }};
+{% endif %}

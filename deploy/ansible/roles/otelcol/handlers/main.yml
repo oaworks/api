@@ -1,0 +1,12 @@
+---
+- name: Check the Collector's configuration
+  ansible.builtin.command: otelcol-contrib validate --config={{ otelcol_config }}
+  changed_when: false
+  listen: Restart otelcol
+
+- name: Restart the Collector
+  ansible.builtin.systemd:
+    name: otelcol-contrib
+    state: restarted
+    daemon_reload: true
+  listen: Restart otelcol

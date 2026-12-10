@@ -3,5 +3,7 @@ opensearch_user: "{{ api_user | default('oaw') }}"
 opensearch_version: 2.19.6
 opensearch_dir: "/home/{{ opensearch_user }}/opensearch"
 opensearch_data_dir: ""
+# Where OpenSearch listens, on 127.0.0.1.
+opensearch_port: 9200
 opensearch_heap: "{{ [[ansible_facts['memtotal_mb'] // 2 // 1024, 1] | max, 31] | min }}g"
 opensearch_architecture: "{{ {'x86_64': 'x64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"

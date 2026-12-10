@@ -1,4 +1,12 @@
 ---
+# A developer's VM: plain HTTP on 127.0.0.1:nginx_local_port, for puma-dev on their Mac to pass on, with OpenSearch on
+# this host and fixed logins for api_hostnames.index. No Cloudflare, certificates or 1Password.
+nginx_local: false
+nginx_local_port: 6290
+# The logins for api_hostnames.index on a local host, as username: password.
+nginx_index_local_logins: {}
+# Where OpenSearch listens on a local host, behind nginx at 127.0.0.1:nginx_opensearch_port.
+nginx_local_opensearch_port: "{{ opensearch_port | default(9201) }}"
 # nginx.org's release, not Ubuntu's (see "Serving the API" in deploy/README.md). Changing it installs that release.
 nginx_version: 1.30.6
 # Where nginx looks up the OpenSearch cluster's address: systemd-resolved's stub, which Ubuntu uses.
@@ -20,3 +28,11 @@ nginx_opensearch_proxy: /etc/nginx/opensearch-proxy.conf
 # A password field's value is hashed for you, and a text field's value is an htpasswd hash that's used as it is.
 nginx_index_logins: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/nginx.htpasswd"
 nginx_index_htpasswd: /etc/nginx/htpasswd
+# Trace requests with OpenTelemetry, and send the spans to the Collector, which the otelcol role installs.
+nginx_otel: "{{ otelcol_install | default(false) | bool }}"
+# nginx.org's nginx-module-otel release for nginx_version, which its package's version names after nginx's.
+nginx_otel_module_version: 0.1.2
+# The percentage of requests that nginx starts a trace for. A request from the Worker follows the Worker's choice.
+nginx_otel_sample_percent: 100
+# Where nginx reports its connection counts to the Collector, on 127.0.0.1 only.
+nginx_status_port: 8080

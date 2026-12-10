@@ -45,7 +45,7 @@ The logger turns `err` into flat `exception.*` fields:
 | `service.name` | `oaworks.api` |
 | `deployment.environment.name` | `dev` or `live` |
 | `service.instance.id` | the pm2 process name; left out in the Worker |
-| `trace_id`, `span_id` | added when OpenTelemetry tracing is running |
+| `trace_id`, `span_id` | the OpenTelemetry span the line was written in, when the backend is traced; left out in the Worker |
 
 ## Choosing the fields
 
@@ -79,7 +79,7 @@ The `log_level` setting sets the lowest level that gets written. It defaults to 
 
 ## Reading logs
 
-pm2 writes each process's stdout to `~/.pm2/logs/<process>-out.log` and its stderr to `<process>-error.log`. It starts the API with [json-logs.cjs](../deploy/ansible/roles/api/files/json-logs.cjs) preloaded, which passes the logger's lines through and turns everything else Node prints into lines with the same fixed fields. It takes `deployment.environment.name` from `OTEL_RESOURCE_ATTRIBUTES`, which pm2 sets from `api_env`.
+pm2 writes each process's stdout to `~/.pm2/logs/<process>-out.log` and its stderr to `<process>-error.log`. It starts the API with [json-logs.cjs](../deploy/ansible/roles/api/files/json-logs.cjs) preloaded, which passes the logger's lines through and turns everything else Node prints into lines with the same fixed fields. It takes `deployment.environment.name` from `OTEL_RESOURCE_ATTRIBUTES`, which pm2 sets from `api_env`. On a host that sends to SigNoz (see [the deploy README](../deploy/README.md#logs-traces-and-metrics-in-signoz)), pm2 also preloads OpenTelemetry, and json-logs.cjs adds `trace_id` and `span_id` to every line written while a request is traced, the logger's included.
 
 | `event.name` | Level | Written for |
 |---|---|---|
@@ -88,6 +88,8 @@ pm2 writes each process's stdout to `~/.pm2/logs/<process>-out.log` and its stde
 | `oaworks.api.process.warned` | `warn` | a Node warning, such as a deprecation, with `exception.*` and `oaworks.api.process.warning_code` |
 | `oaworks.api.process.rejection_unhandled` | `error` | a promise rejection nothing handled, with `exception.*`; under pm2 the process keeps running, as it always has |
 | `oaworks.api.process.crashed` | `error` | an uncaught exception, including while the bundle loads, or an unhandled rejection outside pm2, with `exception.*` and `oaworks.api.process.crash_origin`; the process then exits and pm2 restarts it |
+
+logrotate rotates the files daily, to `<file>.1` and then `<file>.2.gz` and so on.
 
 Some plain text remains: Node's report when it runs out of heap, pm2's own "You have triggered an unhandledRejection" text beside the main process's `rejection_unhandled` lines, and lines in files from before. So read each line raw and skip any that isn't JSON:
 

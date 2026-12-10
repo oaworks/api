@@ -65,6 +65,38 @@ it('passes lines that are already JSON through unchanged, including pino\'s', ()
   expect(rawOut.split('\n').slice(1)).toEqual(['{"level":"info","message":"already"}', '{"level":30,"msg":"from pino"}', ''])
 })
 
+it('adds the active OpenTelemetry span\'s trace_id and span_id to each line, when tracing runs', () => {
+  // What @opentelemetry/api 1.x registers globally once tracing.cjs has started the SDK.
+  const { out } = run(`
+    const spanKey = Symbol.for('OpenTelemetry Context Key SPAN')
+    let span
+    globalThis[Symbol.for('opentelemetry.js.api.1')] = { context: { active: () => ({ getValue: (key) => key === spanKey ? span : undefined }) } }
+    span = { spanContext: () => ({ traceId: '0af7651916cd43dd8448eb211c80319c', spanId: 'b7ad6b7169203331' }) }
+    process.stdout.write('{"level":"info","message":"already"}\\n{}\\n')
+    console.log('printed')
+    span = { spanContext: () => ({ traceId: '00000000000000000000000000000000', spanId: '0000000000000000' }) }
+    console.log('invalid span')
+    span = undefined
+    console.log('no span')
+  `)
+  const ids = { trace_id: '0af7651916cd43dd8448eb211c80319c', span_id: 'b7ad6b7169203331' }
+  expect(out.slice(1).map((line) => [line.message, line.trace_id, line.span_id])).toEqual([
+    ['already', ids.trace_id, ids.span_id],
+    [undefined, ids.trace_id, ids.span_id],
+    ['printed', ids.trace_id, ids.span_id],
+    ['invalid span', undefined, undefined],
+    ['no span', undefined, undefined],
+  ])
+})
+
+it('leaves the numbers in JSON lines as they were written when it adds a trace', () => {
+  const { rawOut } = run(`
+    globalThis[Symbol.for('opentelemetry.js.api.1')] = { context: { active: () => ({ getValue: () => ({ spanContext: () => ({ traceId: '0af7651916cd43dd8448eb211c80319c', spanId: 'b7ad6b7169203331' }) }) }) } }
+    process.stdout.write('{"big":12345678901234567890}\\n')
+  `)
+  expect(rawOut.split('\n')[1]).toBe('{"big":12345678901234567890,"trace_id":"0af7651916cd43dd8448eb211c80319c","span_id":"b7ad6b7169203331"}')
+})
+
 it('logs each process warning once, as a warn line', () => {
   const { err } = run(`
     Buffer(1)

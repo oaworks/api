@@ -91,6 +91,9 @@ jobs:
       # The checks from here on are for what could break the host, lose data or break production's Worker.
       - name: Deploy the server to the runner
         run: ansible-playbook site.yml
+      # Uses the Collector that site.yml installed, which has queued what it collected until now.
+      - name: Stand in for SigNoz Cloud
+        run: $SCRIPTS/stand-in-for-signoz.sh
       - name: Check that OpenSearch at idx needs a login, and accepts a pre-hashed one
         run: |
           idx() { curl -sk --resolve idx.example.org:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$@" https://idx.example.org/; }
@@ -107,6 +110,8 @@ jobs:
         run: sudo jq -e '.index.url == "http://127.0.0.1:9200" and .cron == false' /home/oaw/api/server/secrets/server.json
       - name: Check that the Worker was deployed with the release
         run: $SCRIPTS/check-worker-deployed.sh
+      - name: Check that SigNoz gets nginx's and the API's traces, linked to each other and to the logs, and redacted
+        run: $SCRIPTS/check-telemetry.sh
 
       - name: Plan a new version with check mode, which changes nothing
         run: $SCRIPTS/plan-with-check-mode.sh

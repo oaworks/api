@@ -1,0 +1,14 @@
+# Written by Ansible (the otelcol role).
+[Service]
+ExecStart=
+ExecStart=/usr/bin/otelcol-contrib --config={{ otelcol_config }}
+{% if otelcol_destination == 'signoz_cloud' %}
+EnvironmentFile={{ otelcol_environment_file }}
+{% endif %}
+# The kernel kills the Collector beyond this, rather than another service, such as OpenSearch before. Its
+# memory_limiter refuses data before then, and Go collects garbage harder from GOMEMLIMIT.
+MemoryMax={{ otelcol_memory_max_mib }}M
+MemorySwapMax=0
+Environment=GOMEMLIMIT={{ (otelcol_memory_max_mib | int * 0.8) | int }}MiB
+Restart=always
+RestartSec=5

@@ -6,12 +6,16 @@ limit_req_zone $binary_remote_addr zone=test:500m rate=2r/s;
 
 # Without Cloudflare in front, requests can run for an hour.
 server {
+{% if nginx_local | bool %}
+    listen 127.0.0.1:{{ nginx_local_port }};
+{% else %}
     listen 443 ssl;
     listen [::]:443 ssl;
     http2 on;
 
     ssl_certificate     {{ nginx_test_certificate_dir }}/fullchain.pem;
     ssl_certificate_key {{ nginx_test_certificate_dir }}/privkey.pem;
+{% endif %}
 
     server_name {{ api_hostnames.test }};
 
@@ -24,6 +28,9 @@ server {
 
     location / {
         limit_req zone=test burst=100 nodelay;
+{% if nginx_otel | bool %}
+        otel_trace_context propagate;
+{% endif %}
         proxy_pass http://api;
         proxy_redirect off;
         proxy_set_header Connection "";
