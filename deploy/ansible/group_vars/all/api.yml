@@ -11,7 +11,8 @@ api_onepassword_vault: Backend Secrets
 api_onepassword_item: '{{ undef(hint="Set api_onepassword_item to the title or ID of the 1Password item with this environment''s secrets.") }}'
 # The Worker's username for OpenSearch at api_hostnames.index, when OpenTofu sets up a Worker (api_worker).
 api_worker_index_user: worker
-# The query string parameters that carry credentials or email addresses, whose values nginx's log redacts.
+# The query string parameters that carry credentials or email addresses, whose values nginx's log and the
+# Collector's traces redact.
 api_query_secrets: [apikey, auth, email, notify, orgkey, password, token]
 # The domain the API runs under. Its addresses come from it, such as static.<domain>, api.<domain> and its mailboxes.
 api_domain: oa.works

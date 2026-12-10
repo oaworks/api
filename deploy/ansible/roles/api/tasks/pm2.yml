@@ -11,6 +11,42 @@
     mode: "0644"
   register: api_json_logs
 
+- name: Install OpenTelemetry for the API's processes
+  when: api_tracing | bool
+  block:
+    - name: Create the folder for OpenTelemetry
+      ansible.builtin.file:
+        path: "{{ api_tracing_dir }}"
+        state: directory
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0755"
+
+    - name: Copy the script that starts OpenTelemetry, and its packages' versions
+      ansible.builtin.copy:
+        src: tracing/{{ item }}
+        dest: "{{ api_tracing_dir }}/{{ item }}"
+        owner: "{{ api_user }}"
+        group: "{{ api_user }}"
+        mode: "0644"
+      loop: [package.json, package-lock.json, tracing.cjs]
+      register: api_tracing_files
+
+    # npm writes this once an install has finished.
+    - name: Find OpenTelemetry's packages
+      ansible.builtin.stat:
+        path: "{{ api_tracing_dir }}/node_modules/.package-lock.json"
+      register: api_tracing_modules
+
+    - name: Install OpenTelemetry's packages
+      ansible.builtin.command:
+        cmd: npm ci --omit=dev --no-audit --no-fund
+        chdir: "{{ api_tracing_dir }}"
+      become: true
+      become_user: "{{ api_user }}"
+      changed_when: true
+      when: api_tracing_files is changed or not api_tracing_modules.stat.exists
+
 # pm2 never rotates its logs. pm2-logrotate copies and then truncates them, losing what's written in between;
 # reloadLogs reopens them instead, in cluster and fork mode alike. The pid file stops it starting a daemon.
 - name: Rotate pm2's logs daily
@@ -41,7 +77,8 @@
   ansible.builtin.set_fact:
     api_pm2: >-
       {{ api_process_list | pm2_ecosystem(api_pm2_name, api_port, api_server_settings, api_dir, api_pm2_watch,
-         api_kill_timeout, api_start_timeout * 1000, api_home ~ '/json-logs.cjs', api_env if api_env in api_processes else '') }}
+         api_kill_timeout, api_start_timeout * 1000, api_home ~ '/json-logs.cjs', api_env if api_env in api_processes else '',
+         tracing=(api_tracing_dir ~ '/tracing.cjs') if api_tracing | bool else none) }}
 
 - name: Read pm2's previous process file
   ansible.builtin.slurp:
@@ -81,6 +118,7 @@
     api_pm2_names: "{{ api_pm2.apps | map(attribute='name') | list }}"
     api_pm2_known: "{{ api_pm2_list.stdout | from_json | map(attribute='name') | list }}"
     api_pm2_online: "{{ api_pm2_list.stdout | from_json | selectattr('pm2_env.status', '==', 'online') | map(attribute='name') | list }}"
+    api_preloads_changed: "{{ api_json_logs is changed or api_tracing_files is changed }}"
     api_pm2_previous_names: >-
       {{ (api_pm2_previous.content | default('') | b64decode | default('{"apps": []}', true) | from_json).apps | map(attribute='name') | list }}
   block:
@@ -106,18 +144,18 @@
           register: api_pm2_started
 
     # Cluster mode reloads the main process without downtime; the others restart one at a time.
-    - name: Reload the processes with the new code or logging script
+    - name: Reload the processes with the new code, or logging or tracing script
       ansible.builtin.command: pm2 startOrReload {{ api_home }}/ecosystem.json --only {{ item }}
       loop: "{{ api_pm2_names }}"
       changed_when: true
-      when: api_pm2_file is not changed and (api_reload | bool or api_json_logs is changed)
+      when: api_pm2_file is not changed and (api_reload | bool or api_preloads_changed | bool)
       register: api_pm2_reloaded
 
     - name: Start any process that isn't running
       ansible.builtin.command: pm2 startOrRestart {{ api_home }}/ecosystem.json --only {{ item }}
       loop: "{{ api_pm2_names | difference(api_pm2_online) }}"
       changed_when: true
-      when: api_pm2_file is not changed and not (api_reload | bool or api_json_logs is changed)
+      when: api_pm2_file is not changed and not (api_reload | bool or api_preloads_changed | bool)
       register: api_pm2_revived
 
     - name: Save the process list for pm2 to restore after a reboot

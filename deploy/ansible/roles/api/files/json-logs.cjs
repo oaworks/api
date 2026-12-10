@@ -7,7 +7,8 @@
  * - an uncaught exception becomes one error line, and the process exits with 1;
  * - an unhandled rejection becomes one error line too, and the process exits with 1 unless something
  *   else listens for them, as pm2's cluster mode does;
- * - the process logs a line when it starts.
+ * - the process logs a line when it starts;
+ * - a line written while an OpenTelemetry span is active gets its trace_id and span_id.
  *
  * It uses no packages, as the server may have no node_modules.
  */
@@ -32,8 +33,27 @@ const environment = resourceAttribute('deployment.environment.name')
 if (environment) fixed['deployment.environment.name'] = environment
 if (env('name')) fixed['service.instance.id'] = env('name')
 
+// tracing.cjs registers the OpenTelemetry API here, if it ran. Reading it, rather than requiring
+// @opentelemetry/api, keeps this script free of packages. Both keys are fixed for the API's major version 1.
+const OTEL_API = Symbol.for('opentelemetry.js.api.1')
+const OTEL_SPAN = Symbol.for('OpenTelemetry Context Key SPAN')
+
+const traceContext = () => {
+  const { traceId, spanId } = globalThis[OTEL_API]?.context?.active().getValue(OTEL_SPAN)?.spanContext() ?? {}
+  return traceId && !/^0+$/.test(traceId) ? { trace_id: traceId, span_id: spanId } : {}
+}
+
 const line = (level, attributes, message) =>
-  JSON.stringify({ level, timestamp: new Date().toISOString(), ...fixed, ...attributes, message }) + '\n'
+  JSON.stringify({ level, timestamp: new Date().toISOString(), ...fixed, ...attributes, ...traceContext(), message }) + '\n'
+
+// Inserted as text, as parsing and writing a line again could change its numbers.
+const withTraceContext = (text) => {
+  const context = traceContext()
+  if (!context.trace_id) return text
+  const fields = JSON.stringify(context).slice(1, -1)
+  return text.replace(/^([ \t]*\{)(.*)(\}[ \t\r]*)$/gm, (whole, start, inside, end) =>
+    inside.includes('"trace_id":') ? whole : start + inside + (inside.trim() ? ',' : '') + fields + end)
+}
 
 const STACK_LINE_LIMIT = 1000
 
@@ -73,7 +93,7 @@ const capture = (stream, iostream, level) => {
   const wrapped = (chunk, encoding, callback) => {
     if (typeof encoding === 'function') [encoding, callback] = [undefined, encoding]
     const text = typeof chunk === 'string' && !encoding ? chunk : Buffer.from(chunk, typeof chunk === 'string' ? encoding : undefined).toString()
-    if (jsonAlready(text)) return write(text.endsWith('\n') ? text : text + '\n', callback)
+    if (jsonAlready(text)) return write(withTraceContext(text.endsWith('\n') ? text : text + '\n'), callback)
     if (!text.trim()) {
       if (callback) process.nextTick(callback)
       return true

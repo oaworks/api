@@ -1,0 +1,170 @@
+---
+# Sends the host's logs, traces and metrics to SigNoz Cloud through the OpenTelemetry Collector.
+- name: Check that the SigNoz Cloud region is set
+  ansible.builtin.assert:
+    that: otelcol_signoz_region is defined and otelcol_signoz_region is match('^[a-z0-9-]+$')
+    fail_msg: >-
+      The Collector sends to SigNoz Cloud at ingest.<region>.signoz.cloud. Set otelcol_signoz_region to the
+      account's region, such as us, eu or in, as SigNoz shows it under Settings, Ingestion.
+    quiet: true
+
+# op runs here, so hosts need no access to 1Password.
+- name: Read the SigNoz ingestion key from 1Password
+  ansible.builtin.command:
+    argv: [op, read, --no-newline, "{{ otelcol_signoz_key }}"]
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  no_log: true
+  register: otelcol_signoz_key_read
+
+- name: Check that 1Password has the SigNoz ingestion key
+  ansible.builtin.assert:
+    that: otelcol_signoz_key_read.stdout | default('') is match('^\\S+\\Z')
+    fail_msg: >-
+      1Password has no SigNoz ingestion key at {{ otelcol_signoz_key }}. Create one in SigNoz, under Settings,
+      Ingestion, and add it there. {{ otelcol_signoz_key_read.stderr | default('') }}
+    quiet: true
+
+# The package would create it too, but the Collector's folders and access to the logs need it first.
+- name: Create the Collector's group
+  ansible.builtin.group:
+    name: otelcol-contrib
+    system: true
+
+# adm can read nginx's logs.
+- name: Create the Collector's user
+  ansible.builtin.user:
+    name: otelcol-contrib
+    group: otelcol-contrib
+    groups: "{{ ['adm'] if nginx_install | default(false) | bool else [] }}"
+    append: true
+    system: true
+    create_home: false
+    shell: /sbin/nologin
+
+- name: Create pm2's log folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ api_user }}"
+    group: "{{ api_user }}"
+    mode: "0755"
+  loop:
+    - "{{ api_home }}/.pm2"
+    - "{{ api_home }}/.pm2/logs"
+
+# Only as far as the logs: the rest of api_user's home holds the settings' secrets.
+- name: Let the Collector read pm2's logs
+  ansible.posix.acl:
+    path: "{{ item.path }}"
+    entity: otelcol-contrib
+    etype: user
+    permissions: "{{ item.permissions }}"
+    state: present
+  loop:
+    - {path: "{{ api_home }}", permissions: x}
+    - {path: "{{ api_home }}/.pm2", permissions: x}
+    - {path: "{{ api_home }}/.pm2/logs", permissions: rx}
+
+- name: Create the Collector's folders
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.owner }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - {path: "{{ otelcol_config | dirname }}", owner: root, mode: "0755"}
+    - {path: /etc/systemd/system/otelcol-contrib.service.d, owner: root, mode: "0755"}
+    - {path: "{{ otelcol_storage_dir }}", owner: otelcol-contrib, mode: "0700"}
+
+- name: Give the Collector the SigNoz ingestion key
+  ansible.builtin.copy:
+    dest: "{{ otelcol_environment_file }}"
+    content: "SIGNOZ_INGESTION_KEY={{ otelcol_signoz_key_read.stdout }}\n"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Restart otelcol
+
+- name: Configure the Collector
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: "{{ otelcol_config }}"
+    mode: "0644"
+  notify: Restart otelcol
+
+# In place before the package, whose own configuration listens on every address, starts the Collector.
+- name: Run the Collector with this configuration, its key and a memory cap
+  ansible.builtin.template:
+    src: otelcol-contrib.conf.j2
+    dest: /etc/systemd/system/otelcol-contrib.service.d/oaworks.conf
+    mode: "0644"
+  notify: Restart otelcol
+
+- name: Find the installed Collector
+  ansible.builtin.command: dpkg-query --show --showformat=${Version} otelcol-contrib
+  register: otelcol_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Report the Collector that a run would install
+  ansible.builtin.debug:
+    msg: Would install otelcol-contrib {{ otelcol_version }}.
+  when: ansible_check_mode and otelcol_installed.stdout != otelcol_version
+  changed_when: true
+
+- name: Install the Collector
+  when: not ansible_check_mode and otelcol_installed.stdout != otelcol_version
+  vars:
+    otelcol_deb: "otelcol-contrib_{{ otelcol_version }}_linux_{{ otelcol_architecture }}.deb"
+    otelcol_url: "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v{{ otelcol_version }}/{{ otelcol_deb }}"
+  block:
+    - name: Create a download directory
+      ansible.builtin.tempfile:
+        state: directory
+      register: otelcol_download_dir
+
+    - name: Download the Collector
+      ansible.builtin.get_url:
+        url: "{{ otelcol_url }}"
+        checksum: "sha256:{{ otelcol_url }}.sha256"
+        dest: "{{ otelcol_download_dir.path }}/{{ otelcol_deb }}"
+        mode: "0644"
+
+    - name: Install the Collector's package
+      ansible.builtin.apt:
+        deb: "{{ otelcol_download_dir.path }}/{{ otelcol_deb }}"
+      notify: Restart otelcol
+
+    - name: Remove the download
+      ansible.builtin.file:
+        path: "{{ otelcol_download_dir.path }}"
+        state: absent
+
+- name: Start the Collector
+  ansible.builtin.systemd:
+    name: otelcol-contrib
+    state: started
+    enabled: true
+    daemon_reload: true
+  when: not ansible_check_mode or otelcol_installed.rc == 0
+
+# If a later role fails, handlers don't run, and the next run wouldn't notify them again.
+- name: Apply the Collector's configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for the Collector to report itself healthy
+  ansible.builtin.uri:
+    url: http://127.0.0.1:{{ otelcol_health_port }}/
+  register: otelcol_health
+  until: otelcol_health.status == 200
+  retries: 30
+  delay: 1
+  when: not ansible_check_mode

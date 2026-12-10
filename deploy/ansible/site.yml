@@ -5,6 +5,9 @@
   roles:
     - base
     - node
+    # Before nginx and the API, so that it's listening once they trace and log.
+    - role: otelcol
+      when: otelcol_install | default(false) | bool
     - role: nginx
       when: nginx_install | default(false) | bool
     - api

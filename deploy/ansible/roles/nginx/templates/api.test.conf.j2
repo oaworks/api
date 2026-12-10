@@ -24,6 +24,9 @@ server {
 
     location / {
         limit_req zone=test burst=100 nodelay;
+{% if nginx_otel | bool %}
+        otel_trace_context propagate;
+{% endif %}
         proxy_pass http://api;
         proxy_redirect off;
         proxy_set_header Connection "";

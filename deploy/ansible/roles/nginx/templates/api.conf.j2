@@ -16,6 +16,31 @@ proxy_read_timeout 180s;
 send_timeout 180s;
 
 underscores_in_headers on;
+{% if nginx_otel | bool %}
+
+# Traces go to the local Collector, which passes them on to SigNoz.
+otel_exporter {
+    endpoint 127.0.0.1:4317;
+}
+otel_service_name nginx;
+{% if api_env in ['dev', 'live'] %}
+otel_resource_attr deployment.environment.name {{ api_env }};
+{% endif %}
+{% if nginx_otel_sample_percent | int < 100 %}
+
+split_clients "$otel_trace_id" $trace_ratio_sampled {
+    {{ nginx_otel_sample_percent | int }}% on;
+    * off;
+}
+{% endif %}
+
+# A request that arrives in a trace, such as one from the Worker, keeps the trace's choice of whether to record it.
+map $otel_parent_id $trace_sampled {
+    "" {{ 'on' if nginx_otel_sample_percent | int >= 100 else '$trace_ratio_sampled' }};
+    default $otel_parent_sampled;
+}
+otel_trace $trace_sampled;
+{% endif %}
 
 # Requests through Cloudflare come from its addresses, with the visitor's in CF-Connecting-IP. The Droplet takes
 # requests from anywhere, so only Cloudflare is trusted to set it.
@@ -41,6 +66,10 @@ log_format json escape=json '{'
     '"http.server.request.duration":$request_time,'
     '"nginx.upstream.response_time":$log_upstream_response_time,'
     '"nginx.request_id":"$request_id",'
+{% if nginx_otel | bool %}
+    '"trace_id":"$otel_trace_id",'
+    '"span_id":"$otel_span_id",'
+{% endif %}
     '"cloudflare.ray_id":"$http_cf_ray"'
 '}';
 
@@ -115,6 +144,9 @@ server {
     listen 127.0.0.1:{{ nginx_opensearch_port }};
 
     access_log /var/log/nginx/opensearch.json.log json;
+{% if nginx_otel | bool %}
+    otel_trace_context propagate;
+{% endif %}
 
     client_max_body_size 0;
     proxy_request_buffering off;
@@ -210,6 +242,9 @@ server {
 
     location / {
         limit_req zone=api burst=4000;
+{% if nginx_otel | bool %}
+        otel_trace_context propagate;
+{% endif %}
         proxy_pass http://api;
         proxy_redirect off;
         proxy_set_header Connection "";
@@ -241,3 +276,21 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 }
+{% if nginx_otel | bool %}
+
+# Connection counts, for the Collector.
+server {
+    listen 127.0.0.1:{{ nginx_status_port }};
+
+    access_log off;
+    otel_trace off;
+
+    location = /status {
+        stub_status;
+    }
+
+    location / {
+        return 404;
+    }
+}
+{% endif %}

@@ -48,6 +48,22 @@
     dpkg_options: force-confnew
   notify: Reload nginx
 
+# Each release of nginx has its own build of the module.
+- name: Install nginx's OpenTelemetry module
+  ansible.builtin.apt:
+    name: "nginx-module-otel={{ nginx_version }}+{{ nginx_otel_module_version }}-1~{{ ansible_facts['distribution_release'] }}"
+  when: nginx_otel | bool
+  notify: Reload nginx
+
+# nginx.org's nginx.conf includes no folder of modules, and an nginx upgrade replaces it.
+- name: Load nginx's OpenTelemetry module
+  ansible.builtin.lineinfile:
+    path: /etc/nginx/nginx.conf
+    line: load_module modules/ngx_otel_module.so;
+    insertbefore: BOF
+    state: "{{ 'present' if nginx_otel | bool else 'absent' }}"
+  notify: Reload nginx
+
 - name: Install the Origin certificate
   ansible.builtin.copy:
     dest: "{{ nginx_origin_certificate }}"

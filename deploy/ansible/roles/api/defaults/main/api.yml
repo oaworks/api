@@ -49,6 +49,10 @@ api_start_timeout: 30
 # How long pm2 gives a process to finish its requests before killing it, in milliseconds.
 api_kill_timeout: 60000
 api_expose_port: false
+# Trace the API's HTTP requests with OpenTelemetry, and send them to the Collector, which the otelcol role installs.
+api_tracing: "{{ otelcol_install | default(false) | bool }}"
+# Outside api_dir, so that every release has it, with its own packages.
+api_tracing_dir: "{{ api_home }}/tracing"
 # How many days of pm2's logs to keep, as logrotate rotates them daily.
 api_logs_kept: 14
 api_packages:
