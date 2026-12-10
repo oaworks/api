@@ -49,6 +49,8 @@ api_start_timeout: 30
 # How long pm2 gives a process to finish its requests before killing it, in milliseconds.
 api_kill_timeout: 60000
 api_expose_port: false
+# How many days of pm2's logs to keep, as logrotate rotates them daily.
+api_logs_kept: 14
 api_packages:
   - curl
   - pdftk
