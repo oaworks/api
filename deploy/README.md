@@ -11,7 +11,7 @@ With a Cloudflare account, OpenTofu also sets up the Worker at `api.<domain>`, a
 ## Tools
 
 - [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13.1, for Droplets. `versions.tf` requires that exact version.
-- Python 3.12 or later. Install Ansible's pinned versions with either of these:
+- Python 3.12 or later, for Droplets and CI. A local VM can use Homebrew's `ansible` instead (see "A local VM"). Install Ansible's pinned versions with either of these:
 
   ```bash
   pipx install ansible-core==2.21.5 && pipx inject --include-apps ansible-core ansible-lint==26.10.1
@@ -104,26 +104,24 @@ OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy
 
 ## A local VM
 
-Use a Linux VM running Ubuntu with systemd. For development, give it:
-- 4 GB of memory: 2 GB is enough without OpenSearch.
-- 2 GB of disk for fixtures, and about 5 GB for the indexes.
+On a Mac:
 
 ```bash
-cd deploy/ansible
-cp inventory.local.example.yml inventory.local.yml   # then edit it
-ansible-playbook -i inventory.local.yml site.yml
-ansible-playbook -i inventory.local.yml verify.yml
+brew install lima ansible puma/puma/puma-dev
+brew tap ctrlspice/otel-desktop-viewer && brew install --cask otel-desktop-viewer
+sudo puma-dev -setup
+puma-dev -install
+mkdir -p ~/.puma-dev && echo 6290 > ~/.puma-dev/oaworks
+open -a "OTel Desktop Viewer"
+limactl start --name=oaworks --memory=4 --mount-none --containerd=none --tty=false \
+  --set='.portForwards=[{"guestPort":6290},{"guestIP":"0.0.0.0","guestIPMustBeZero":false,"proto":"any","ignore":true}]' \
+  template:ubuntu-22.04
+cd deploy/ansible && ansible-playbook -i inventory.lima.yml site.yml
 ```
 
-Hosts in the `local` group also get OpenSearch, installed as a systemd service from the release tarball and listening on `127.0.0.1:9200`. Its security plugin is off, so don't expose it.
+The API is at https://api.oaworks.test, OpenSearch at https://idx.oaworks.test (login `oaworks`, password `oaworks`), and the traces, logs and metrics in OTel Desktop Viewer. `limactl shell oaworks sudo -u oaw pm2 status` shows the API's processes.
 
-The role leaves alone an OpenSearch installed some other way, running or not. That means an `opensearch.service` that runs a different program, or something already answering on port 9200. On later runs it keeps the install's cluster name and data directory.
-
-Local hosts don't get `worker/secrets/settings.json` written, so connecting the API to an index stays your choice. Either write the settings yourself and rebuild, or set `api_write_settings: true` to write `index_url` (`http://127.0.0.1:9200`).
-
-The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever its bundle is rebuilt (`api_watch`). After changing the code, run `npm run build` in `api_dir`. Use `sudo -u oaw pm2 status` and `sudo -u oaw pm2 logs` to see it.
-
-`base` hardens SSH, so the first run on a new VM may need `ansible_user: root`. It gives `oaw` root's keys and then removes root's, so connect as `oaw` afterwards.
+To update a VM made before nginx ran locally, connect the API to OpenSearch, change its code, or use a VM that Lima doesn't run, see [Local VMs](../docs/local-vm.md).
 
 ## Which repository hosts clone
 
@@ -171,6 +169,8 @@ A host that `site.yml` hasn't configured yet may fail in check mode, which can't
 
 ## Serving the API
 
+On a local VM, nginx serves the same names under `oaworks.test` to puma-dev on the Mac (see [Local VMs](../docs/local-vm.md)).
+
 On a Droplet, nginx serves the API as production does, with production's timeouts, upload limit and rate limits. Its names come from `api_hostnames`, which OpenTofu sets from `domain` and `hostnames`:
 - **`backend`** (`bg.api.<domain>`) proxies to the API, and serves `/client` and `/docs` from it. It goes through Cloudflare.
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
@@ -207,7 +207,7 @@ hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.n
 
 ## Logs, traces and metrics in SigNoz
 
-On a Droplet, an OpenTelemetry Collector on the host sends to [SigNoz Cloud](https://signoz.io/). Set `otelcol_install: false` to send nothing.
+On a Droplet, an OpenTelemetry Collector on the host sends to [SigNoz Cloud](https://signoz.io/). A local VM sends to otel-desktop-viewer on your own machine instead (see "A local VM"). Set `otelcol_install: false` to send nothing.
 
 It sends:
 - **Logs:** pm2's log files, and nginx's JSON logs. Lines from `opensearch.json.log` have `oaworks.opensearch: true`.
@@ -325,7 +325,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
-| `api_domain` | `oa.works` | The domain the API runs under, which its addresses in the settings files come from. |
+| `api_domain` | `oa.works` (`oaworks.test` locally) | The domain the API runs under, which its addresses in the settings files come from. |
 | `api_hostnames` | from `api_domain` | The API's names (see "Serving the API"). OpenTofu sets them on a Droplet. |
 | `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
 | `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
@@ -346,9 +346,13 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
+| `opensearch_port` | `9200` (`9201` locally, behind nginx) | The port OpenSearch listens on, on `127.0.0.1`. Changing it moves an existing install. |
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
-| `nginx_install` | `true` on Droplets | Serve the API with nginx. |
+| `nginx_install` | `true` on Droplets and locally | Serve the API with nginx. |
+| `nginx_local` | `false` (`true` locally) | Serve the API over plain HTTP on `127.0.0.1:nginx_local_port`, for puma-dev on a Mac, with OpenSearch on the host and no Cloudflare, certificates or 1Password (see [Local VMs](../docs/local-vm.md)). |
+| `nginx_local_port` | `6290` | The port nginx serves the API's names on, with `nginx_local`. |
+| `nginx_index_local_logins` | `oaworks: oaworks` locally | The logins for `idx.<domain>`, as `username: password`, with `nginx_local`. |
 | `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run. |
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the OpenSearch cluster up with: systemd-resolved's, on Ubuntu. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username: password fields are hashed for you, text fields are htpasswd hashes used as they are. |
@@ -356,7 +360,9 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
 | `nginx_otel_sample_percent` | `100` | The percentage of requests that nginx starts a trace for, with the Collector installed. |
 | `nginx_status_port` | `8080` | The port on `127.0.0.1` where nginx reports its connections to the Collector. |
-| `otelcol_install` | `true` on Droplets | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
+| `otelcol_install` | `true` | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
+| `otelcol_destination` | `signoz_cloud` (`desktop_viewer` locally) | Where the Collector sends: SigNoz Cloud, or otel-desktop-viewer (see "A local VM"). |
+| `otelcol_desktop_viewer_endpoint` | `host.lima.internal:4317` | otel-desktop-viewer's OTLP gRPC address, as the VM reaches it: the Mac's `localhost`, from a Lima VM. |
 | `otelcol_signoz_region` | none | The SigNoz Cloud account's region, such as `us` or `eu`. Droplets need it. |
 | `otelcol_signoz_key` | `op://<vault>/<item>/signoz/ingestion_key` | The 1Password reference to SigNoz's ingestion key. |
 | `otelcol_drop_opensearch` | `false` | Drop the API's requests to OpenSearch from traces and logs, rather than tag them. |
@@ -373,9 +379,9 @@ Fixtures are JSON Lines dumps of the API's indexes, about 2 GB in total, which g
 `fixtures.yml` can overwrite the API's data, so it only runs on a host that allows destructive playbooks (see "Destructive playbooks").
 
 ```bash
-ansible-playbook -i inventory.local.yml fixtures.yml --tags get    # download into ~/api/fixtures
-ansible-playbook -i inventory.local.yml fixtures.yml --tags load   # load them into the API's index
-ansible-playbook -i inventory.local.yml fixtures.yml               # both
+ansible-playbook -i inventory.lima.yml fixtures.yml --tags get    # download into ~/api/fixtures
+ansible-playbook -i inventory.lima.yml fixtures.yml --tags load   # load them into the API's index
+ansible-playbook -i inventory.lima.yml fixtures.yml               # both
 ```
 
 `get` reads `/fixtures/_meta.json` from `fixtures_url` (default `https://static.oa.works`, where production's dumps are, whatever `api_domain` is). It downloads that file and one `<index>.jsonl` per index it lists, overwriting what's there. It fails if the dump hasn't finished. If a source never seems to finish, adding `?clear` to its fixtures URL makes it start again.
@@ -392,7 +398,7 @@ To generate fixtures from your own instance, add `static.folder` to its settings
 ## Tests
 
 ```bash
-ansible-playbook -i inventory.local.yml api-tests.yml -e test_file=test.jsonl
+ansible-playbook -i inventory.lima.yml api-tests.yml -e test_file=test.jsonl
 ```
 
 This calls `http://127.0.0.1:<api_port>/test?sheet=<test_file>` on the host, so the API must be running there. The response is saved as `~oaw/results/<name>_<timestamp>.json`. Add `-e api_tests_fetch=true` to copy it into this repository's `results/` as well. Without `test_file`, the playbook lists the files it can use.

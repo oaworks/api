@@ -11,6 +11,8 @@ local:
       api_domain: example.org
       api_releases: true
       nginx_install: true
+      # The runner is a local host, but CI tests production's nginx.
+      nginx_local: false
       api_origin_certificate: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.pem') }}"
       api_origin_key: "{{ lookup('file', lookup('env', 'ORIGIN_CERTIFICATE_DIR') ~ '/origin.key') }}"
       # Requests from 127.0.0.1 stand in for Cloudflare's.
@@ -30,8 +32,8 @@ local:
       nginx_opensearch_port: 9201
       # Pebble, from stand-in-for-lets-encrypt.sh.
       nginx_acme_server: https://localhost:14000/dir
-      # The runner is a local host, but CI tests a Droplet's Collector.
-      otelcol_install: true
+      # The runner is a local host, but CI tests production's destination.
+      otelcol_destination: signoz_cloud
       otelcol_signoz_region: us
       # A Collector stands in for SigNoz Cloud, from stand-in-for-signoz.sh.
       otelcol_signoz_endpoint: localhost:14317

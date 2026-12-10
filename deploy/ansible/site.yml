@@ -8,8 +8,9 @@
     # Before nginx and the API, so that it's listening once they trace and log.
     - role: otelcol
       when: otelcol_install | default(false) | bool
+    # Before nginx, which takes 127.0.0.1:9200 in front of it on a local host.
+    - role: opensearch
+      when: opensearch_install | default(false) | bool
     - role: nginx
       when: nginx_install | default(false) | bool
     - api
-    - role: opensearch
-      when: opensearch_install | default(false) | bool

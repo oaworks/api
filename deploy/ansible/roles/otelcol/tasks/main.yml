@@ -1,6 +1,14 @@
 ---
-# Sends the host's logs, traces and metrics to SigNoz Cloud through the OpenTelemetry Collector.
+# Sends the host's logs, traces and metrics to SigNoz Cloud, or a developer's otel-desktop-viewer, through the
+# OpenTelemetry Collector.
+- name: Check where the Collector sends
+  ansible.builtin.assert:
+    that: otelcol_destination in ['signoz_cloud', 'desktop_viewer']
+    fail_msg: otelcol_destination is {{ otelcol_destination }}, but must be signoz_cloud or desktop_viewer.
+    quiet: true
+
 - name: Check that the SigNoz Cloud region is set
+  when: otelcol_destination == 'signoz_cloud'
   ansible.builtin.assert:
     that: otelcol_signoz_region is defined and otelcol_signoz_region is match('^[a-z0-9-]+$')
     fail_msg: >-
@@ -10,6 +18,7 @@
 
 # op runs here, so hosts need no access to 1Password.
 - name: Read the SigNoz ingestion key from 1Password
+  when: otelcol_destination == 'signoz_cloud'
   ansible.builtin.command:
     argv: [op, read, --no-newline, "{{ otelcol_signoz_key }}"]
   delegate_to: localhost
@@ -21,6 +30,7 @@
   register: otelcol_signoz_key_read
 
 - name: Check that 1Password has the SigNoz ingestion key
+  when: otelcol_destination == 'signoz_cloud'
   ansible.builtin.assert:
     that: otelcol_signoz_key_read.stdout | default('') is match('^\\S+\\Z')
     fail_msg: >-
@@ -82,6 +92,7 @@
     - {path: "{{ otelcol_storage_dir }}", owner: otelcol-contrib, mode: "0700"}
 
 - name: Give the Collector the SigNoz ingestion key
+  when: otelcol_destination == 'signoz_cloud'
   ansible.builtin.copy:
     dest: "{{ otelcol_environment_file }}"
     content: "SIGNOZ_INGESTION_KEY={{ otelcol_signoz_key_read.stdout }}\n"
@@ -90,6 +101,13 @@
     mode: "0600"
   no_log: true
   diff: false
+  notify: Restart otelcol
+
+- name: Remove the SigNoz ingestion key, which the desktop viewer doesn't need
+  when: otelcol_destination != 'signoz_cloud'
+  ansible.builtin.file:
+    path: "{{ otelcol_environment_file }}"
+    state: absent
   notify: Restart otelcol
 
 - name: Configure the Collector

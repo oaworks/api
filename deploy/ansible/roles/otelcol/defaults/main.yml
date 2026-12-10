@@ -2,18 +2,23 @@
 # The OpenTelemetry Collector's otelcol-contrib release, from GitHub. Changing it installs that release.
 otelcol_version: 0.166.0
 otelcol_architecture: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
+# Where the Collector sends: signoz_cloud, or desktop_viewer, otel-desktop-viewer on a developer's machine.
+otelcol_destination: signoz_cloud
 # The SigNoz Cloud region that the account's data lives in: us, eu or in, as in its ingest.<region>.signoz.cloud.
 otelcol_signoz_region: '{{ undef(hint="Set otelcol_signoz_region to the SigNoz Cloud region of the account, such as us or eu.") }}'
 # Only CI sets this, to send to a stand-in for SigNoz.
 otelcol_signoz_endpoint: "ingest.{{ otelcol_signoz_region }}.signoz.cloud:443"
 # The 1Password reference to the SigNoz Cloud ingestion key.
 otelcol_signoz_key: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/signoz/ingestion_key"
+# otel-desktop-viewer's OTLP gRPC address, as the VM reaches it. Lima's VMs reach their host's 127.0.0.1 by this name.
+otelcol_desktop_viewer_endpoint: host.lima.internal:4317
 # Drop the spans of the API's requests to OpenSearch, and nginx's log lines for them, rather than send them tagged.
 otelcol_drop_opensearch: false
 # A hard cap on the Collector's memory: the kernel kills it beyond this, and it refuses data well before.
 otelcol_memory_max_mib: 512
-# How many batches, as they arrive from the logs and the processes, it keeps on disk while it can't send.
-otelcol_queue_batches: 20000
+# How many batches, as they arrive from the logs and the processes, it keeps on disk while it can't send. The desktop
+# viewer is often closed, so a developer's VM keeps much less.
+otelcol_queue_batches: "{{ 20000 if otelcol_destination == 'signoz_cloud' else 200 }}"
 # The most items it sends at once.
 otelcol_batch_items: 1000
 otelcol_config: /etc/otelcol-contrib/oaworks.yaml

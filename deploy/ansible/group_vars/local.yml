@@ -9,3 +9,14 @@ api_env: local
 api_update: false
 # Restart the API when a developer rebuilds it.
 api_watch: true
+# Send logs, traces and metrics to otel-desktop-viewer on the developer's machine.
+otelcol_install: true
+otelcol_destination: desktop_viewer
+# Serve the API at https://<name>.oaworks.test on the developer's Mac, which puma-dev passes on to nginx here.
+nginx_install: true
+nginx_local: true
+api_domain: oaworks.test
+nginx_index_local_logins:
+  oaworks: oaworks
+# nginx takes 127.0.0.1:9200, where the API finds its index, as on a Droplet, and passes requests on to OpenSearch.
+opensearch_port: "{{ 9201 if nginx_install | bool and nginx_local | bool else 9200 }}"

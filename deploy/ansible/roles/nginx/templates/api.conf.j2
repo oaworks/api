@@ -1,4 +1,17 @@
 # Written by Ansible (the nginx role), from production's site in api_config.
+{% macro listen() %}
+{% if nginx_local | bool %}
+    # puma-dev, on the developer's Mac, serves HTTPS, and Lima passes its requests on.
+    listen 127.0.0.1:{{ nginx_local_port }};
+{% else %}
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+
+    ssl_certificate     {{ nginx_origin_certificate }};
+    ssl_certificate_key {{ nginx_origin_key }};
+{% endif %}
+{% endmacro %}
 
 client_header_timeout 10m;
 client_body_timeout 10m;
@@ -18,7 +31,7 @@ send_timeout 180s;
 underscores_in_headers on;
 {% if nginx_otel | bool %}
 
-# Traces go to the local Collector, which passes them on to SigNoz.
+# Traces go to the local Collector, which passes them on.
 otel_exporter {
     endpoint 127.0.0.1:4317;
 }
@@ -42,12 +55,14 @@ map $otel_parent_id $trace_sampled {
 otel_trace $trace_sampled;
 {% endif %}
 
+{% if not nginx_local | bool %}
 # Requests through Cloudflare come from its addresses, with the visitor's in CF-Connecting-IP. The Droplet takes
 # requests from anywhere, so only Cloudflare is trusted to set it.
 {% for range in api_cloudflare_ip_ranges %}
 set_real_ip_from {{ range }};
 {% endfor %}
 real_ip_header CF-Connecting-IP;
+{% endif %}
 
 # Logs one JSON object per request, with OpenTelemetry's names for its fields.
 log_format json escape=json '{'
@@ -130,6 +145,12 @@ upstream api {
     keepalive_timeout 4s;
 }
 
+{% if nginx_local | bool %}
+upstream opensearch {
+    server 127.0.0.1:{{ nginx_local_opensearch_port }};
+    keepalive 16;
+}
+{% else %}
 # DigitalOcean moves the cluster to new addresses, so nginx looks its name up again as the DNS record expires.
 upstream opensearch {
     zone opensearch 64k;
@@ -137,6 +158,7 @@ upstream opensearch {
     server {{ api_opensearch.host }}:{{ api_opensearch.port }} resolve;
     keepalive 16;
 }
+{% endif %}
 
 # The API's index, at http://127.0.0.1:{{ nginx_opensearch_port }} as on production's host. Like a direct
 # connection, it has no limit on request size and doesn't buffer.
@@ -160,6 +182,7 @@ server {
     }
 }
 
+{% if not nginx_local | bool %}
 server {
     listen 80;
     listen [::]:80;
@@ -188,15 +211,10 @@ server {
         return 301 https://$host$request_uri;
     }
 }
+{% endif %}
 
 server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
-
-    ssl_certificate     {{ nginx_origin_certificate }};
-    ssl_certificate_key {{ nginx_origin_key }};
-
+{{ listen() }}
     server_name {{ api_hostnames.static }};
 
     access_log /var/log/nginx/access.json.log json;
@@ -213,13 +231,7 @@ server {
 }
 
 server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
-
-    ssl_certificate     {{ nginx_origin_certificate }};
-    ssl_certificate_key {{ nginx_origin_key }};
-
+{{ listen() }}
     # The Worker at api_hostnames.api hands on the requests it can't serve, which arrive here.
     server_name {{ api_hostnames.api }} {{ api_hostnames.backend }};
 
@@ -256,13 +268,7 @@ server {
 
 # OpenSearch for people and other servers, behind logins, as production's idx.oa.works is.
 server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
-
-    ssl_certificate     {{ nginx_origin_certificate }};
-    ssl_certificate_key {{ nginx_origin_key }};
-
+{{ listen() }}
     server_name {{ api_hostnames.index }};
 
     access_log /var/log/nginx/access.json.log json;
