@@ -1,0 +1,198 @@
+# Written by Ansible (the otelcol role).
+{% set opensearch_port = nginx_opensearch_port | default(9200) | int %}
+{% set secrets = api_query_secrets | join('|') %}
+{% set nginx = nginx_install | default(false) | bool %}
+extensions:
+  health_check:
+    endpoint: 127.0.0.1:{{ otelcol_health_port }}
+  # Keeps the log files' read positions, and what's waiting for SigNoz, across restarts.
+  file_storage:
+    directory: {{ otelcol_storage_dir }}
+    compaction:
+      on_start: true
+      directory: {{ otelcol_storage_dir }}
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+
+{% if nginx %}
+  # logrotate renames a log before nginx reopens it, so lines can still reach the .1 file after that.
+  file_log/nginx:
+    include:
+      - /var/log/nginx/*.json.log
+      - /var/log/nginx/*.json.log.1
+    start_at: end
+    storage: file_storage
+    resource:
+      service.name: nginx
+    operators:
+      - type: json_parser
+        timestamp:
+          parse_from: attributes.timestamp
+          layout_type: gotime
+          layout: "2006-01-02T15:04:05.000Z07:00"
+        severity:
+          parse_from: attributes["http.response.status_code"]
+          mapping:
+            info: [1xx, 2xx, 3xx]
+            warn: 4xx
+            error: 5xx
+      - type: trace_parser
+        if: attributes.trace_id != nil and attributes.trace_id != ""
+        trace_id:
+          parse_from: attributes.trace_id
+        span_id:
+          parse_from: attributes.span_id
+      - type: remove
+        if: attributes.trace_id != nil
+        field: attributes.trace_id
+      - type: remove
+        if: attributes.span_id != nil
+        field: attributes.span_id
+      - type: add
+        if: attributes["log.file.name"] startsWith "opensearch."
+        field: attributes["oaworks.opensearch"]
+        value: true
+
+  nginx:
+    endpoint: http://127.0.0.1:{{ nginx_status_port }}/status
+    collection_interval: 60s
+
+{% endif %}
+  # pm2's logs are the API's JSON lines (docs/logging.md), and some plain text, which is kept as it is.
+  file_log/pm2:
+    include:
+      - {{ api_home }}/.pm2/logs/*.log
+      - {{ api_home }}/.pm2/logs/*.log.1
+    start_at: end
+    storage: file_storage
+    resource:
+      service.name: oaworks.api
+    operators:
+      # Plain text lines have no other way to say which process wrote them.
+      - type: regex_parser
+        parse_from: attributes["log.file.name"]
+        regex: '^(?P<process>.+?)-(?:out|error)(?:-\d+)?\.log'
+      - type: move
+        if: attributes.process != nil
+        from: attributes.process
+        to: resource["service.instance.id"]
+      - type: json_parser
+        if: body matches "^\\s*\\{"
+        on_error: send_quiet
+        timestamp:
+          parse_from: attributes.timestamp
+          layout_type: gotime
+          layout: "2006-01-02T15:04:05.000Z07:00"
+        severity:
+          parse_from: attributes.level
+      - type: move
+        if: attributes.message != nil
+        from: attributes.message
+        to: body
+{% for name in ['service.name', 'service.instance.id', 'deployment.environment.name'] %}
+      - type: move
+        if: attributes["{{ name }}"] != nil
+        from: attributes["{{ name }}"]
+        to: resource["{{ name }}"]
+{% endfor %}
+      - type: trace_parser
+        if: attributes.trace_id != nil
+        trace_id:
+          parse_from: attributes.trace_id
+        span_id:
+          parse_from: attributes.span_id
+      - type: remove
+        if: attributes.trace_id != nil
+        field: attributes.trace_id
+      - type: remove
+        if: attributes.span_id != nil
+        field: attributes.span_id
+
+  host_metrics:
+    collection_interval: 60s
+    scrapers:
+      cpu:
+      memory:
+      disk:
+      filesystem:
+      network:
+      load:
+      processes:
+
+processors:
+  # Refuses data before the Collector nears its memory cap, MemoryMax in its systemd unit.
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: {{ (otelcol_memory_max_mib | int * 0.8) | int }}
+    spike_limit_mib: {{ (otelcol_memory_max_mib | int * 0.2) | int }}
+
+  resource_detection:
+    detectors: [system]
+    system:
+      hostname_sources: [os]
+    override: false
+
+  # The API's requests to OpenSearch, at 127.0.0.1:{{ opensearch_port }}, through nginx on a Droplet, are most of its
+  # spans, so they're tagged, to hide in SigNoz. The query string can hold credentials, as in nginx's log.
+  transform/traces:
+    error_mode: ignore
+    trace_statements:
+      - set(span.attributes["oaworks.opensearch"], true) where span.attributes["net.host.port"] == {{ opensearch_port }}
+      - set(span.attributes["oaworks.opensearch"], true) where span.kind == SPAN_KIND_CLIENT and span.attributes["server.port"] == {{ opensearch_port }} and (span.attributes["server.address"] == "127.0.0.1" or span.attributes["server.address"] == "localhost")
+      - set(span.attributes["peer.service"], "opensearch") where span.kind == SPAN_KIND_CLIENT and span.attributes["oaworks.opensearch"] == true
+{% for attribute in ['url.full', 'url.query', 'http.target', 'http.url'] %}
+      - replace_pattern(span.attributes["{{ attribute }}"], "(^|[?&])({{ secrets }})=[^&#]+", "$${1}$${2}=REDACTED")
+{% endfor %}
+{% if otelcol_drop_opensearch | bool %}
+
+  filter/opensearch:
+    error_mode: ignore
+    traces:
+      span:
+        - span.attributes["oaworks.opensearch"] == true
+    logs:
+      log_record:
+        - log.attributes["oaworks.opensearch"] == true
+{% endif %}
+
+exporters:
+  otlp_grpc/destination:
+    endpoint: {{ otelcol_signoz_endpoint }}
+    headers:
+      signoz-ingestion-key: ${env:SIGNOZ_INGESTION_KEY}
+    # Keeps trying until the destination takes the data, from a queue on disk, so a restart or outage loses nothing.
+    retry_on_failure:
+      enabled: true
+      max_elapsed_time: 0
+    sending_queue:
+      enabled: true
+      storage: file_storage
+      sizer: requests
+      queue_size: {{ otelcol_queue_batches }}
+      batch:
+        flush_timeout: 5s
+        sizer: items
+        min_size: {{ otelcol_batch_items }}
+        max_size: {{ otelcol_batch_items }}
+
+service:
+  extensions: [health_check, file_storage]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource_detection, transform/traces{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
+      exporters: [otlp_grpc/destination]
+    metrics:
+      receivers: [otlp, host_metrics{{ ', nginx' if nginx else '' }}]
+      processors: [memory_limiter, resource_detection]
+      exporters: [otlp_grpc/destination]
+    logs:
+      receivers: [file_log/pm2{{ ', file_log/nginx' if nginx else '' }}]
+      processors: [memory_limiter, resource_detection{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
+      exporters: [otlp_grpc/destination]
