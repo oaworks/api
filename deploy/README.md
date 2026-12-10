@@ -195,7 +195,7 @@ nginx logs each request to `/var/log/nginx/access.json.log` as a line of JSON, w
 - `nginx.request_id`, which nginx also sends to the API in the `X-Request-ID` header, and gives back in the response's `X-Request-ID`, so that people can quote it. If the API sets its own `X-Request-ID`, the response has the API's instead.
 - `nginx.upstream.response_time`, how long the API took in seconds, or `null` when nginx served the request itself.
 
-The API reads credentials and email addresses from the query string, so `url.query` has the values of `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token` replaced with `REDACTED`, as OpenTelemetry recommends, and is `REDACTED` as a whole if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
+The API reads credentials and email addresses from the query string, so `url.query` has the values of the parameters in `api_query_secrets`, `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token`, replaced with `REDACTED`, as OpenTelemetry recommends, and is `REDACTED` as a whole if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
 
@@ -329,6 +329,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username: password fields are hashed for you, text fields are htpasswd hashes used as they are. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
 | `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
+| `api_query_secrets` | `apikey`, `auth`, `email`, `notify`, `orgkey`, `password`, `token` | The query string parameters whose values nginx's log redacts. |
 | `api_logs_kept` | `14` | How many days of pm2's logs to keep. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 

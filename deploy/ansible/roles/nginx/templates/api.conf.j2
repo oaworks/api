@@ -63,7 +63,7 @@ map $upstream_response_time $log_upstream_response_time {
 }
 
 # The API takes these in the query string, so the log redacts their values.
-{% set redacted = ['apikey', 'auth', 'email', 'notify', 'orgkey', 'password', 'token'] %}
+{% set redacted = api_query_secrets %}
 {% set query = namespace(previous='$args') %}
 {% for name in redacted %}
 map {{ query.previous }} $log_query_{{ name }} {
