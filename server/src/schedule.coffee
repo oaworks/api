@@ -1,3 +1,4 @@
+# These times may be offset in non-production environments by the schedule_offset_hours setting.
 
 # the typical reason to run only on one env is to avoid 
 # unnecessary double loading of very large datasets

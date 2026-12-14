@@ -72,6 +72,16 @@ _unique = {}
 _schedule = {}
 _scheduleLogger = (fnm) -> logger.child 'oaworks.api.schedule.task': fnm, 'oaworks.api.schedule.cron': _schedule[fnm].schedule
 
+# Cron jobs run schedule_offset_hours later by reading their times in a timezone that far behind UTC. POSIX zone names
+# have the sign inverted: Etc/GMT+3 is UTC-3. Only offsets with such a zone work, otherwise the jobs run unshifted.
+_scheduleTimezone = (offset, fnm) ->
+  return if not offset
+  if Number.isInteger(offset) and -14 <= offset <= 12
+    'Etc/GMT' + (if offset > 0 then '+' else '-') + Math.abs offset
+  else
+    _scheduleLogger(fnm).error {'event.name': 'oaworks.api.schedule.offset_invalid', 'oaworks.api.schedule.offset_hours': offset}, 'schedule_offset_hours must be a whole number from -14 to 12, scheduling without it'
+    undefined
+
 P = () ->
   # the context here is the fetch event
   @started = Date.now() # not strictly accurate in a workers environment, but handy nevertheless, used for comparison when logs are finally written
@@ -233,6 +243,10 @@ P = () ->
 
         if a[k]._schedule and not _schedule[nd] and @S.bg is true and @S.cron isnt false and ((@S.dev and a[k]._dev isnt false) or (not @S.dev and a[k]._live isnt false))
           _schedule[nd] = schedule: a[k]._schedule, fn: a[k]
+          cronTimezone = if a[k]._schedule in ['loop', 'startup'] then undefined else _scheduleTimezone @S.schedule_offset_hours, nd
+          if cronTimezone
+            _schedule[nd].timezone = cronTimezone
+            _schedule[nd].offset_hours = @S.schedule_offset_hours
           _scheduleLogger(nd).debug {'event.name': 'oaworks.api.schedule.registered'}, 'scheduled task registered'
           sfn = (fnm) =>
             return () =>
@@ -280,6 +294,8 @@ P = () ->
           if a[k]._schedule in ['loop', 'startup']
             lpd = await sfn nd
             lpd()
+          else if cronTimezone
+            cron.schedule a[k]._schedule, sfn(nd), timezone: cronTimezone
           else
             cron.schedule a[k]._schedule, sfn nd
 

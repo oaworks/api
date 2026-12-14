@@ -1,8 +1,12 @@
+import cron from 'node-cron'
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadFragments } from '../support/fragments.js'
 
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
 
 // Runs the backend's first request, which registers and starts the 'startup' tasks. The browser build logs through console.log, which is simplest to read here.
 const runAtStartup = async (task, args, schedule = 'startup') => {
@@ -57,5 +61,41 @@ describe('a scheduled task', () => {
       'exception.type': 'TypeError',
       'exception.message': 'no items',
     })
+  })
+})
+
+describe('schedule_offset_hours', () => {
+  // Registers a 21:00 UTC job on a backend with the given settings, then lets two seconds of the clock pass from just before `start`.
+  const runsAround = async (start, settings) => {
+    vi.useFakeTimers({ now: new Date(start) })
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    let runs = 0
+    const { P } = loadFragments(['worker/src/api.coffee', 'worker/src/utilities/logger.coffee'], { settings, globals: { pino: browserPino, cron } })
+    P.uid = () => 'request-id'
+    P.datetime = () => start
+    P.task = async () => { runs++ }
+    P.task._schedule = '0 21 * * *'
+    try { await P.call({ request: { url: '/task', method: 'GET', headers: {} } }) } catch {}
+    await vi.advanceTimersByTimeAsync(2000)
+    return runs
+  }
+
+  it('runs the job at its usual time when there is no offset', async () => {
+    expect(await runsAround('2026-12-14T20:59:59Z', {})).toBe(1)
+    expect(await runsAround('2026-12-14T23:59:59Z', {})).toBe(0)
+  })
+
+  it('runs the job that many hours later, across midnight', async () => {
+    expect(await runsAround('2026-12-14T23:59:59Z', { schedule_offset_hours: 3 })).toBe(1)
+    expect(await runsAround('2026-12-14T20:59:59Z', { schedule_offset_hours: 3 })).toBe(0)
+  })
+
+  it('runs the job earlier for a negative offset', async () => {
+    expect(await runsAround('2026-12-14T17:59:59Z', { schedule_offset_hours: -3 })).toBe(1)
+  })
+
+  it('runs the job unshifted, and logs an error, for an offset with no timezone', async () => {
+    expect(await runsAround('2026-12-14T20:59:59Z', { schedule_offset_hours: 13 })).toBe(1)
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('oaworks.api.schedule.offset_invalid'))
   })
 })
