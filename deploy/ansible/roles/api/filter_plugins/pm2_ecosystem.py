@@ -14,7 +14,7 @@ def pm2_ecosystem(processes, name, port, server=None, cwd='.', watch=False, kill
 
     preload is the path of the script that makes the processes' output JSON log lines
     (json-logs.cjs), which Node loads before the API, with its own warnings turned off.
-    environment, dev or live, is the deployment.environment.name that those lines carry.
+    environment, such as dev, live or staging, is the deployment.environment.name that those lines carry.
     """
     apps = []
     for process in processes:

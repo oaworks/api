@@ -55,7 +55,8 @@ domain        = "example.com"   # the domain the API runs under
 # droplet_size               = "s-8vcpu-16gb-480gb-intel"  # a slug from `doctl compute size list`
 # cloudflare_zone_id         = "…"            # the zone that holds the hostnames
 # cloudflare_account_id      = "…"            # the account that runs the Worker at api.<domain>
-# worker_name                = "example-api"  # the Worker's name, name by default
+# environment                = "live"        # live, dev or staging: see "A staging instance"
+# worker_name                = "example-api"  # the Worker's name, paradigm and so on for the environment, else name
 # hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
 # opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
@@ -66,7 +67,7 @@ domain        = "example.com"   # the domain the API runs under
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env` if you set `environment`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
 
 ```bash
 cd ../ansible
@@ -82,6 +83,8 @@ On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as producti
 - Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
 - A Droplet created before OpenTofu set `monitoring` keeps running without DigitalOcean's metrics agent, since adding it would replace the Droplet. Install it once on the Droplet, from DigitalOcean's [package repository](https://docs.digitalocean.com/products/monitoring/how-to/install-metrics-agent-repository/).
 
+`environment` says which API the instance runs: `live`, `dev` or `staging`. OpenTofu writes it into the inventory as the host's `api_env`, so the two can't disagree. Inventory host variables beat `group_vars/all/overrides.yml`, so it overrides an `api_env` there. It also names the Worker, and so its key-value store, as production's are: `paradigm` for live, `paradigm_b` for dev and `paradigm_staging` for staging, unless you give `worker_name`. Without `environment`, the Worker is `worker_name`, or else `name`, and `api_env` is Ansible's own. The Droplet, the cluster and the state file follow `name` either way.
+
 To remove everything, tell OpenTofu to forget the cluster, since it refuses to delete it, then destroy the rest:
 
 ```bash
@@ -91,6 +94,23 @@ tofu destroy
 ```
 
 Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel. That deletes its data.
+
+### A staging instance
+
+Staging runs alongside production, on its own domain, and behaves like `live`, with the differences under "The API's settings and secrets". Its `terraform.tfvars` for `oaworks.dev`, whose zone Cloudflare holds:
+
+```hcl
+state_bucket          = "example-tofu-state"
+name                  = "api-staging"
+ssh_key_names         = ["my laptop"]
+environment           = "staging"
+domain                = "oaworks.dev"
+cloudflare_zone_id    = "…"
+cloudflare_account_id = "…"
+hostnames             = { backend = "bg-api.oaworks.dev" }   # Cloudflare's free certificate doesn't cover bg.api.oaworks.dev
+```
+
+`api`, `static` and `index` already sit directly under the zone. Its Worker is `paradigm_staging`, and its pm2 processes are `paradigm_staging`, `paradigm_staging_async` and so on. A local host keeps `paradigm_b`.
 
 ## Running from another machine
 
@@ -138,7 +158,7 @@ The repository must be public, and its URL HTTPS. A run also moves an existing c
 
 ## Running the API, and deploying a new version
 
-Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev` or `live`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev`, `live` or `staging`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
 
 On a Droplet (`api_releases`), each run of `site.yml`:
 1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
@@ -176,7 +196,7 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
 - **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password item's `nginx.htpasswd` section (`nginx_index_logins`), as production's `idx.oa.works` does. Each field there is a login, and its label is the username. A password field's value is hashed for you into `/etc/nginx/htpasswd`, salted by `idx.<domain>` and the username, so the file only changes when a login does. A text field's value is an htpasswd hash, such as from `openssl passwd -6`, which goes in as it is. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
 
-`api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
+`api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named for the `environment` or by `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate, which is from Let's Encrypt, against the system's CAs, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 
@@ -232,9 +252,17 @@ Once a user's entries are in the store, nothing changes them, so a user changed 
 
 ## Schedules
 
-The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live`, and as dev otherwise.
+The server runs the scheduled jobs in the commit's `server/src/schedule.coffee`: reloading journals and permissions, fetching sources' changes, and running the report queues. The file's `_dev` and `_live` flags say which jobs run on dev and which on live. The server counts as live with `api_env: live` or `staging`, and as dev otherwise.
 
-With `api_schedules` on, the server runs them. It's on by default for `api_env: live` with releases, because a live instance should behave like live, and off otherwise. Set `api_schedules: false` to turn them off on a live instance, or `true` to run them on a dev one. Off, `site.yml` writes `cron: false` into the server's settings, which stops it running any. They need releases, so they only run on Droplets.
+With `api_schedules` on, the server runs them. It's on by default for `api_env: live` and `staging` with releases, because a live instance should behave like live, and off otherwise. Set `api_schedules: false` to turn them off on a live instance, or `true` to run them on a dev one. Off, `site.yml` writes `cron: false` into the server's settings, which stops it running any. They need releases, so they only run on Droplets.
+
+The server's `schedule_offset_hours` setting, a whole number of hours from -14 to 12, runs every job that has a cron expression that many hours later, so that an instance running beside production doesn't repeat its jobs at the same moment. Staging has 3, so a job at `0 21 * * *` runs at 00:00 UTC. The server reads each expression in the timezone that many hours behind UTC, so days and weeks shift with the hours. Jobs that run at startup or in a loop aren't affected. `/status` lists the `timezone` and `offset_hours` of each job it shifted. Any other value is logged as an error, and the jobs run unshifted. Set it for another instance with `api_files_overrides`:
+
+```yaml
+api_files_overrides:
+  server/secrets/server.json:
+    schedule_offset_hours: 6
+```
 
 A scheduled job that the code doesn't define stops the server starting, even with `cron: false`. So before building, each run checks that the commit defines every job in its schedule, and names any that it doesn't.
 
@@ -255,7 +283,11 @@ A new destructive playbook imports the `protection` role before its other tasks,
 
 ## The API's settings and secrets
 
-`api_env` is `dev` unless you set `live`. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
+`api_env` is `dev` unless you set `live` or `staging`. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. `staging` has only what differs from live, whose files it takes first:
+- `worker/secrets/zenodo.json`'s `token` is empty, so deposits can't mint real Zenodo DOIs, since staging runs with `dev: false`. Give it a token (a sandbox's, say) with `api_files_overrides`.
+- `server/secrets/server.json`'s `schedule_offset_hours` is 3 (see "Schedules").
+
+Its `settings.json` keeps `name: Paradigm`, since the API builds its header names from it, including the `x-paradigm-system` that the Worker authenticates to the server with. Its processes report `staging` as their `deployment.environment.name`. `api_env` selects live's process list, port and schedules through `api_env_base`, which is `live` for `staging` and `api_env` otherwise. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
 
 ```yaml
 # group_vars/all/overrides.yml
@@ -279,7 +311,7 @@ Change any value with `api_files_overrides`. **With `api_domain` left as `oa.wor
 - Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
 - Both environments send log emails to OA.Works' addresses.
 
-Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (no `cloudflare_account_id`), turn it off:
+`staging` refuses `api_domain: oa.works`, and its `api_domain` defaults to `oaworks.dev`. Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (no `cloudflare_account_id`), turn it off:
 
 ```yaml
 api_files_overrides:
@@ -300,9 +332,9 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
-| `api_domain` | `oa.works` | The domain the API runs under, which its addresses in the settings files come from. |
+| `api_domain` | `oa.works` (`oaworks.dev` for `staging`) | The domain the API runs under, which its addresses in the settings files come from. |
 | `api_hostnames` | from `api_domain` | The API's names (see "Serving the API"). OpenTofu sets them on a Droplet. |
-| `api_port` | `3000` for `live`, `4000` otherwise | The API's port, as production has them. |
+| `api_port` | `3000` for `live` and `staging`, `4000` otherwise | The API's port, as production has them. |
 | `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |
 | `api_releases_kept` | `1` | How many old releases to keep, besides the running one and the one before it. |
 | `api_data_dir` | `/home/oaw/data` | Where the API keeps data that must outlive a release (`directory` in `server.json`). |
@@ -310,8 +342,9 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
-| `api_env` | `dev` (`local` locally) | `dev` or `live`: write the settings files that production runs that API with, reading secrets from 1Password. `local` writes only `api_settings`. |
-| `api_schedules` | on for `live` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
+| `api_env` | `dev` (`local` locally) | `dev`, `live` or `staging`: write the settings files that production runs that API with, or for `staging`, live's with a few differences, reading secrets from 1Password. `local` writes only `api_settings`. |
+| `api_env_base` | `live` for `staging`, else `api_env` | Which production API the host behaves like, for its processes, port and schedules. |
+| `api_schedules` | on for `live` and `staging` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
 | `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |

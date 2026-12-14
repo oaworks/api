@@ -94,8 +94,19 @@ variable "cloudflare_account_id" {
   default     = null
 }
 
+variable "environment" {
+  description = "Which API this instance runs: live, dev or staging. Sets Ansible's api_env, and names the Worker paradigm, paradigm_b or paradigm_staging, as production's are. Null leaves both to you."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.environment == null ? true : contains(["live", "dev", "staging"], var.environment)
+    error_message = "environment must be live, dev or staging."
+  }
+}
+
 variable "worker_name" {
-  description = "The Worker's name in the Cloudflare account, name by default. Production's are paradigm (live) and paradigm_b (dev)."
+  description = "The Worker's name in the Cloudflare account. By default paradigm, paradigm_b or paradigm_staging for the environment, or name if there is none. Production's are paradigm (live) and paradigm_b (dev)."
   type        = string
   default     = null
 }

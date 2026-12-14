@@ -10,6 +10,7 @@ resource "local_sensitive_file" "inventory" {
           for name, value in {
             ansible_host           = digitalocean_droplet.api.ipv4_address
             ansible_user           = "oaw"
+            api_env                = var.environment
             api_domain             = var.domain
             api_hostnames          = local.hostnames
             api_origin_certificate = one(cloudflare_origin_ca_certificate.origin[*].certificate)

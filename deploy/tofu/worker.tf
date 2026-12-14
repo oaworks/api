@@ -2,8 +2,9 @@
 # api.<domain>'s DNS record, the Droplet. The API's build uploads its code and secrets (the api role's
 # worker tasks), so OpenTofu creates it once, with placeholder code, and then leaves it alone.
 locals {
-  worker      = var.cloudflare_account_id != null && var.cloudflare_zone_id != null
-  worker_name = coalesce(var.worker_name, var.name)
+  worker               = var.cloudflare_account_id != null && var.cloudflare_zone_id != null
+  environment_suffixes = { live = "", dev = "_b", staging = "_staging" }
+  worker_name          = coalesce(var.worker_name, var.environment == null ? var.name : "paradigm${local.environment_suffixes[var.environment]}")
 }
 
 resource "cloudflare_workers_kv_namespace" "api" {

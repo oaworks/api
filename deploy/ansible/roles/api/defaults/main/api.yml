@@ -9,8 +9,8 @@ api_write_settings: true
 api_settings:
   index:
     url: "{{ index_url }}"
-# Which of production's APIs this host runs, dev or live: it writes the settings files (api_files.yml) that production runs
-# that API with. local writes only api_settings.
+# Which API this host runs: dev or live write the settings files (api_files.yml) that production runs that API with, and
+# staging writes live's, with a few differences. local writes only api_settings.
 api_env: dev
 # The lowest level the API logs, as worker/secrets/settings.json's log_level, which the Worker and server both read.
 api_log_level: info
@@ -29,7 +29,7 @@ api_worker_environment: {}
 # Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
 # cron: false, which stops it running any. Someone who runs a live instance wants it to behave like live,
 # so they turn the jobs off deliberately. They need releases, which hosts without them can't have.
-api_schedules: "{{ api_env == 'live' and api_releases | bool }}"
+api_schedules: "{{ api_env_base == 'live' and api_releases | bool }}"
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.

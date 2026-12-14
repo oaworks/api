@@ -18,4 +18,6 @@ api_processes:
     - {suffix: _report_doqueue, heap: 8192, serves: [async_runner, report._doqueue]}
     - {suffix: _report_doreversequeue, heap: 6072, serves: [async_runner, report._doreversequeue]}
     - {suffix: _makecsv, heap: 8192, serves: [async_runner, _makecsv]}
-api_pm2_name: "{{ 'paradigm' if api_env == 'live' else 'paradigm_b' }}"
+# Names follow production's: paradigm, paradigm_b for dev, and paradigm_<api_env> for any other. Local hosts keep _b.
+api_name_suffix: "{{ {'live': '', 'dev': '_b', 'local': '_b'}.get(api_env, '_' ~ api_env) }}"
+api_pm2_name: "paradigm{{ api_name_suffix }}"
