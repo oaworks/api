@@ -24,7 +24,7 @@ The build reads its settings from JSON files in `worker/secrets` and `server/sec
 
 If `secrets/construct.json` exists, every build also deploys the Worker to the Cloudflare account it names.
 
-For a development VM with OpenSearch, see "A local VM" in [deploy/README.md](deploy/README.md).
+For a development VM with OpenSearch, see [Local VMs](docs/local-vm.md).
 
 ## Tests
 

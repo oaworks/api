@@ -104,26 +104,7 @@ OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy
 
 ## A local VM
 
-On a Mac:
-
-```bash
-brew install lima ansible puma/puma/puma-dev
-brew tap ctrlspice/otel-desktop-viewer && brew install --cask otel-desktop-viewer
-sudo puma-dev -setup
-puma-dev -install
-mkdir -p ~/.puma-dev && echo 6290 > ~/.puma-dev/oaworks
-open -a "OTel Desktop Viewer"
-limactl start --name=oaworks --memory=4 --mount-none --containerd=none --tty=false \
-  --set='.portForwards=[{"guestPort":6290},{"guestIP":"0.0.0.0","guestIPMustBeZero":false,"proto":"any","ignore":true}]' \
-  template:ubuntu-22.04
-cd deploy/ansible && ansible-playbook -i inventory.lima.yml site.yml
-```
-
-The API is at https://api.oaworks.test, OpenSearch at https://idx.oaworks.test (login `oaworks`, password `oaworks`), and the traces, logs and metrics in OTel Desktop Viewer. `limactl shell oaworks sudo -u oaw pm2 status` shows the API's processes.
-
-To update a VM made before nginx ran locally, connect the API to OpenSearch, change its code, or use a VM that Lima doesn't run, see [Local VMs](../docs/local-vm.md).
-
-To share your VM with a colleague, see "Sharing your VM" in [Local VMs](../docs/local-vm.md#sharing-your-vm).
+To run the API in a VM on your Mac, see [Local VMs](../docs/local-vm.md).
 
 ## Which repository hosts clone
 
@@ -355,7 +336,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
 | `nginx_otel_sample_percent` | `100` | The percentage of requests that nginx starts a trace for, with the Collector installed. |
 | `nginx_status_port` | `8080` | The port on `127.0.0.1` where nginx reports its connections to the Collector. |
-| `oashare_install` | `false` (`true` locally, with `nginx_local`) | Install dumbpipe and the `oashare` command, which shares nginx with a colleague (see "Sharing your VM" in [Local VMs](../docs/local-vm.md#sharing-your-vm)). |
+| `oashare_install` | `false` (`true` locally, with `nginx_local`) | Install dumbpipe and the `oashare` command, which shares nginx with a colleague (see "Share it with a colleague" in [Local VMs](../docs/local-vm.md#share-it-with-a-colleague)). |
 | `oashare_domain` | `oashare.test` | The domain a colleague reaches a shared VM under. With `nginx_local`, nginx also serves `api_hostnames` under it. |
 | `oashare_port` | `6291` | The port on the colleague's Mac where dumbpipe listens, which `oashare start` puts in their command. |
 | `oashare_dumbpipe_version` | `0.40.4` | The dumbpipe release to install. Changing it installs that release on the next run, and needs its checksums in `oashare_dumbpipe_sha256`. |

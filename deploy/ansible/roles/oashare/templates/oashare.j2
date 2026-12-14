@@ -13,20 +13,22 @@ colleague_command() {
 case "${1:-}" in
   start)
     sudo systemctl start oashare.service
-    echo "Sharing. Your colleague runs:"
+    echo "Sharing started. Your colleague runs:"
     colleague_command
     ;;
   stop)
     sudo systemctl stop oashare.service
+    echo "Sharing stopped."
+    echo "Next time you run 'oashare start' the same URL can be used."
     ;;
   rotate)
     sudo sh -c 'umask 077 && echo "IROH_SECRET=$(openssl rand -hex 32)" > "$1.new" && mv "$1.new" "$1"' sh "$secret_file"
     sudo systemctl try-restart oashare.service
     if systemctl is-active --quiet oashare.service; then
-      echo "Sharing with a new ticket. Your colleague runs:"
+      echo "Sharing started with a new URL. Your colleague runs:"
       colleague_command
     else
-      echo "The next start shares with a new ticket."
+      echo "The next start shares with a new URL."
     fi
     ;;
   *)
