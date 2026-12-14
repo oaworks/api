@@ -149,3 +149,44 @@
   ansible.builtin.apt:
     name: "{{ base_packages }}"
     update_cache: true
+
+- name: Find the installed doctl version
+  ansible.builtin.command: /usr/local/bin/doctl version
+  register: base_doctl_installed
+  changed_when: false
+  failed_when: false
+
+- name: Install doctl
+  when: base_doctl_version not in base_doctl_installed.stdout
+  block:
+    - name: Make a directory for doctl's download
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: doctl-
+      register: base_doctl_download_dir
+
+    - name: Download doctl
+      ansible.builtin.get_url:
+        url: "{{ base_doctl_release_url }}/doctl-{{ base_doctl_version }}-linux-{{ base_dpkg_architecture }}.tar.gz"
+        checksum: "sha256:{{ base_doctl_release_url }}/doctl-{{ base_doctl_version }}-checksums.sha256"
+        dest: "{{ base_doctl_download_dir.path }}/doctl.tar.gz"
+        mode: "0644"
+
+    - name: Unpack doctl
+      ansible.builtin.unarchive:
+        src: "{{ base_doctl_download_dir.path }}/doctl.tar.gz"
+        dest: /usr/local/bin
+        include: doctl
+        remote_src: true
+
+    - name: Make doctl executable
+      ansible.builtin.file:
+        path: /usr/local/bin/doctl
+        mode: "0755"
+
+  always:
+    - name: Remove doctl's download
+      ansible.builtin.file:
+        path: "{{ base_doctl_download_dir.path }}"
+        state: absent
+      when: base_doctl_download_dir.path is defined
