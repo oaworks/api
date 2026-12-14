@@ -28,9 +28,15 @@ jobs:
           # The version production runs.
           node-version: 24.22.1
           cache: npm
-          cache-dependency-path: package.json
+          cache-dependency-path: |
+            package.json
+            worker/package.json
 
-      - name: Install dependencies
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install app dependencies
+        working-directory: worker
         run: npm install --no-audit --no-fund
 
       - name: Run tests

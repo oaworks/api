@@ -1,0 +1,388 @@
+[
+    {
+        "scope": "https://www.ebi.ac.uk:443",
+        "method": "GET",
+        "path": "/europepmc/webservices/rest/search?query=DOI%3A10.7189%2Fjogh.14.04198&resulttype=core&format=json",
+        "body": "",
+        "status": 200,
+        "response": {
+            "version": "6.9",
+            "hitCount": 1,
+            "request": {
+                "queryString": "DOI:10.7189/jogh.14.04198",
+                "resultType": "core",
+                "cursorMark": "*",
+                "pageSize": 25,
+                "sort": "",
+                "synonym": false
+            },
+            "resultList": {
+                "result": [
+                    {
+                        "id": "39611220",
+                        "source": "MED",
+                        "pmid": "39611220",
+                        "pmcid": "PMC11605490",
+                        "fullTextIdList": {
+                            "fullTextId": [
+                                "PMC11605490"
+                            ]
+                        },
+                        "doi": "10.7189/jogh.14.04198",
+                        "title": "Building capacity for maternal, newborn and child health research in low-income country settings: A research fellowship experience in Ethiopia.",
+                        "authorString": "Alemu K, Taddesse L, Pons-Duran C, Hunegnaw BM, Fite RO, Bekele AB, Goddard FG, Nigussie AK, Berhan Y, Bekele D, Getachew T, Abate E, Tollera G, Chan GJ.",
+                        "authorList": {
+                            "author": [
+                                {
+                                    "fullName": "Alemu K",
+                                    "lastName": "Alemu",
+                                    "firstName": "Kassahun",
+                                    "initials": "K",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Taddesse L",
+                                    "lastName": "Taddesse",
+                                    "firstName": "Lisanu",
+                                    "initials": "L",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Pons-Duran C",
+                                    "lastName": "Pons-Duran",
+                                    "firstName": "Clara",
+                                    "initials": "C",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Hunegnaw BM",
+                                    "lastName": "Hunegnaw",
+                                    "firstName": "Bezawit Mesfin",
+                                    "initials": "BM",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Pediatric and Child Health, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Fite RO",
+                                    "lastName": "Fite",
+                                    "firstName": "Robera Olana",
+                                    "initials": "RO",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Bekele AB",
+                                    "lastName": "Bekele",
+                                    "firstName": "Abebe Belayneh",
+                                    "initials": "AB",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Goddard FG",
+                                    "lastName": "Goddard",
+                                    "firstName": "Frederick Gb",
+                                    "initials": "FG",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Nigussie AK",
+                                    "lastName": "Nigussie",
+                                    "firstName": "Assaye K",
+                                    "initials": "AK",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "College of Medicine and Health Sciences, Bahir Dar University, Bahir Dar, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Berhan Y",
+                                    "lastName": "Berhan",
+                                    "firstName": "Yifru",
+                                    "initials": "Y",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Bekele D",
+                                    "lastName": "Bekele",
+                                    "firstName": "Delayehu",
+                                    "initials": "D",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Getachew T",
+                                    "lastName": "Getachew",
+                                    "firstName": "Theodros",
+                                    "initials": "T",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Health System and Reproductive Health Research Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Abate E",
+                                    "lastName": "Abate",
+                                    "firstName": "Ebba",
+                                    "initials": "E",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Director General, Ethiopian Public Health Institute, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Tollera G",
+                                    "lastName": "Tollera",
+                                    "firstName": "Getachew",
+                                    "initials": "G",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Deputy Director General Office for Research and Technology Transfer Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia."
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "fullName": "Chan GJ",
+                                    "lastName": "Chan",
+                                    "firstName": "Grace J",
+                                    "initials": "GJ",
+                                    "authorAffiliationDetailsList": {
+                                        "authorAffiliation": [
+                                            {
+                                                "affiliation": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA."
+                                            },
+                                            {
+                                                "affiliation": "Department of Pediatrics, Boston Children's Hospital, Harvard Medical School, Boston, Massachusetts, USA."
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        "authorIdList": {
+                            "authorId": [
+                                {
+                                    "type": "ORCID",
+                                    "value": "0000-0002-6486-0531"
+                                }
+                            ]
+                        },
+                        "dataLinksTagsList": {
+                            "dataLinkstag": [
+                                "supporting_data"
+                            ]
+                        },
+                        "journalInfo": {
+                            "volume": "14",
+                            "journalIssueId": 3844296,
+                            "dateOfPublication": "2024 Nov",
+                            "monthOfPublication": 11,
+                            "yearOfPublication": 2024,
+                            "journal": {
+                                "medlineAbbreviation": "J Glob Health",
+                                "title": "Journal of global health",
+                                "essn": "2047-2986",
+                                "issn": "2047-2978",
+                                "isoabbreviation": "J Glob Health",
+                                "nlmid": "101578780"
+                            },
+                            "printPublicationDate": "2024-11-01"
+                        },
+                        "pubYear": "2024",
+                        "pageInfo": "04198",
+                        "abstractText": "<h4>Background</h4>There is a need to build research capacity to improve maternal, newborn, and child health (MNCH) in low- and middle-income countries (LMICs). To address this gap, we co-designed the HaSET (meaning 'happiness' in Amharic) MNCH Research Fellowship programme for academics and policymakers in collaboration with the Ministry of Health (MOH) and academic institutions in Ethiopia.<h4>Methods</h4>Based on interviews and focus group discussions regarding a landscape analysis of the MNCH research environment, we developed an innovative 'learning by doing' model in which fellows identified research questions, developed proposals, obtained institutional review board (IRB) approvals, conducted research, analysed data, disseminated their findings, and developed policy briefs. Postdoctoral fellows were paired with policymakers and health professionals at the MoH to facilitate the translation of research findings into policy and programmes. Each pair received mentorship from a member of the HaSET's scientific advisory group (SAG) who had expertise in research methods, data analysis, dissemination, and translation of evidence into policy.<h4>Results</h4>The HaSET MNCH Research Fellowship curriculum included 10 modules covering topics from biostatistics to study operations and professional development. From March 2021 to July 2023, five postdoctoral fellows from local universities and four policymakers from the MoH and government research institutes underwent the HaSET programme, where they learned to gather high-quality evidence on priority research questions and guide the implementation of national policies and programmes. Leveraging existing data, the fellows produced 15 manuscripts and 11 policy briefs. The programme established a functional research link between the MoH, regional health bureaus, and local universities, while utilising the SAG's expertise in mentorship.<h4>Conclusions</h4>This robust and comprehensive HaSET MNCH Research Fellowship produced the first cohort of dedicated fellows trained in evidence-based medicine and mentored them to become effective public health professionals. They conducted high-quality studies to inform policy decisions on MNCH interventions in Ethiopia. Given its sustainability and scalability, researchers and academic institutions can further adapt the fellowship curriculum within capacity-building programmes to educate the next generation of research leaders in LMICs.",
+                        "affiliation": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia.",
+                        "publicationStatus": "epublish",
+                        "language": "eng",
+                        "pubModel": "Electronic",
+                        "pubTypeList": {
+                            "pubType": [
+                                "research-article",
+                                "Journal Article"
+                            ]
+                        },
+                        "meshHeadingList": {
+                            "meshHeading": [
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Humans"
+                                },
+                                {
+                                    "majorTopic_YN": "Y",
+                                    "descriptorName": "Fellowships and Scholarships"
+                                },
+                                {
+                                    "majorTopic_YN": "Y",
+                                    "descriptorName": "Developing Countries"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Curriculum"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Child"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Infant, Newborn"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Ethiopia"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Female"
+                                },
+                                {
+                                    "majorTopic_YN": "Y",
+                                    "descriptorName": "Capacity Building"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Child Health"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Maternal Health"
+                                },
+                                {
+                                    "majorTopic_YN": "N",
+                                    "descriptorName": "Infant Health"
+                                }
+                            ]
+                        },
+                        "subsetList": {
+                            "subset": [
+                                {
+                                    "code": "IM",
+                                    "name": "Index Medicus"
+                                }
+                            ]
+                        },
+                        "fullTextUrlList": {
+                            "fullTextUrl": [
+                                {
+                                    "availability": "Subscription required",
+                                    "availabilityCode": "S",
+                                    "documentStyle": "doi",
+                                    "site": "DOI",
+                                    "url": "https://doi.org/10.7189/jogh.14.04198"
+                                },
+                                {
+                                    "availability": "Open access",
+                                    "availabilityCode": "OA",
+                                    "documentStyle": "html",
+                                    "site": "Europe_PMC",
+                                    "url": "https://europepmc.org/articles/PMC11605490"
+                                },
+                                {
+                                    "availability": "Open access",
+                                    "availabilityCode": "OA",
+                                    "documentStyle": "pdf",
+                                    "site": "Europe_PMC",
+                                    "url": "https://europepmc.org/articles/PMC11605490?pdf=render"
+                                }
+                            ]
+                        },
+                        "isOpenAccess": "Y",
+                        "inEPMC": "Y",
+                        "inPMC": "Y",
+                        "citedByCount": 1,
+                        "hasReferences": "Y",
+                        "hasTextMinedTerms": "Y",
+                        "hasDbCrossReferences": "N",
+                        "hasPDF": "Y",
+                        "hasBook": "N",
+                        "hasSuppl": "N",
+                        "hasLabsLinks": "N",
+                        "hasData": "Y",
+                        "license": "cc by",
+                        "authMan": "N",
+                        "epmcAuthMan": "N",
+                        "nihAuthMan": "N",
+                        "hasTMAccessionNumbers": "Y",
+                        "tmAccessionTypeList": {
+                            "accessionType": [
+                                "doi"
+                            ]
+                        },
+                        "dateOfCompletion": "2024-11-29",
+                        "dateOfCreation": "2024-11-29",
+                        "dateOfRevision": "2024-12-07",
+                        "electronicPublicationDate": "2024-11-29",
+                        "firstPublicationDate": "2024-11-29",
+                        "firstIndexDate": "2024-11-29",
+                        "fullTextReceivedDate": "2025-02-05",
+                        "hasEvaluations": "N"
+                    }
+                ]
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json;charset=UTF-8"
+        }
+    }
+]

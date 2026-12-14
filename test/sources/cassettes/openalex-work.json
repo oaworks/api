@@ -1,0 +1,2403 @@
+[
+    {
+        "scope": "https://api.openalex.org:443",
+        "method": "GET",
+        "path": "/works/https://doi.org/10.7189/jogh.14.04198?mailto=tests%40oa.works",
+        "body": "",
+        "status": 200,
+        "response": {
+            "id": "https://openalex.org/W4404863250",
+            "doi": "https://doi.org/10.7189/jogh.14.04198",
+            "title": "Building capacity for maternal, newborn and child health research in low-income country settings: A research fellowship experience in Ethiopia",
+            "display_name": "Building capacity for maternal, newborn and child health research in low-income country settings: A research fellowship experience in Ethiopia",
+            "publication_year": 2024,
+            "publication_date": "2024-11-29",
+            "ids": {
+                "openalex": "https://openalex.org/W4404863250",
+                "doi": "https://doi.org/10.7189/jogh.14.04198",
+                "pmid": "https://pubmed.ncbi.nlm.nih.gov/39611220"
+            },
+            "language": "en",
+            "primary_location": {
+                "id": "doi:10.7189/jogh.14.04198",
+                "doi": "https://doi.org/10.7189/jogh.14.04198",
+                "is_oa": true,
+                "landing_page_url": "http://dx.doi.org/10.7189/jogh.14.04198",
+                "pdf_url": null,
+                "source": {
+                    "id": "https://openalex.org/S2736978234",
+                    "display_name": "Journal of Global Health",
+                    "issn_l": "2047-2978",
+                    "issn": [
+                        "2047-2978",
+                        "2047-2986"
+                    ],
+                    "is_oa": true,
+                    "is_in_doaj": true,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "doaj",
+                        "doyens",
+                        "jufo-1",
+                        "ki-jl-1",
+                        "medline",
+                        "norway-1"
+                    ],
+                    "host_organization": "https://openalex.org/P4310311848",
+                    "host_organization_name": "Edinburgh University Global Health Society",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310311848"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Edinburgh University Global Health Society"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by",
+                "license_id": "https://openalex.org/licenses/cc-by",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Global Health",
+                "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+                "crossref",
+                "doaj",
+                "pubmed"
+            ],
+            "open_access": {
+                "is_oa": true,
+                "oa_status": "gold",
+                "oa_url": "http://dx.doi.org/10.7189/jogh.14.04198",
+                "any_repository_has_fulltext": true
+            },
+            "authorships": [
+                {
+                    "author_position": "first",
+                    "author": {
+                        "id": "https://openalex.org/A5114160724",
+                        "display_name": "Kassahun Alemu",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [],
+                    "countries": [],
+                    "is_corresponding": false,
+                    "raw_author_name": "Kassahun Alemu",
+                    "raw_affiliation_strings": [
+                        "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia",
+                            "institution_ids": []
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5029977208",
+                        "display_name": "Lisanu Taddesse",
+                        "orcid": "https://orcid.org/0000-0001-9720-981X",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0001-9720-981X"
+                        ]
+                    },
+                    "institutions": [],
+                    "countries": [],
+                    "is_corresponding": false,
+                    "raw_author_name": "Lisanu Taddesse",
+                    "raw_affiliation_strings": [
+                        "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia",
+                            "institution_ids": []
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5040079271",
+                        "display_name": "Clara Pons‐Duran",
+                        "orcid": "https://orcid.org/0000-0002-9840-7559",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-9840-7559"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I136199984",
+                            "display_name": "Harvard University",
+                            "ror": "https://ror.org/03vek6s52",
+                            "country_code": "US",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "US"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Clara Pons-Duran",
+                    "raw_affiliation_strings": [
+                        "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA",
+                            "institution_ids": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5016623726",
+                        "display_name": "Bezawit Mesfin Hunegnaw",
+                        "orcid": "https://orcid.org/0000-0001-9956-0099",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0001-9956-0099"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210159389",
+                            "display_name": "St. Paul's Hospital Millennium Medical College",
+                            "ror": "https://ror.org/04ax47y98",
+                            "country_code": "ET",
+                            "type": "healthcare",
+                            "lineage": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Bezawit Mesfin Hunegnaw",
+                    "raw_affiliation_strings": [
+                        "Department of Pediatric and Child Health, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Pediatric and Child Health, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5087815010",
+                        "display_name": "Robera Olana Fite",
+                        "orcid": "https://orcid.org/0000-0002-3992-891X",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-3992-891X"
+                        ]
+                    },
+                    "institutions": [],
+                    "countries": [],
+                    "is_corresponding": false,
+                    "raw_author_name": "Robera Olana Fite",
+                    "raw_affiliation_strings": [
+                        "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia",
+                            "institution_ids": []
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5040224894",
+                        "display_name": "Adane Bekele",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [],
+                    "countries": [],
+                    "is_corresponding": false,
+                    "raw_author_name": "Abebe Belayneh Bekele",
+                    "raw_affiliation_strings": [
+                        "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia",
+                            "institution_ids": []
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5022222873",
+                        "display_name": "Frederick G. B. Goddard",
+                        "orcid": "https://orcid.org/0000-0001-7585-0120",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0001-7585-0120"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I136199984",
+                            "display_name": "Harvard University",
+                            "ror": "https://ror.org/03vek6s52",
+                            "country_code": "US",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "US"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Frederick GB Goddard",
+                    "raw_affiliation_strings": [
+                        "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA",
+                            "institution_ids": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5062287391",
+                        "display_name": "Assaye K. Nigussie",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I57092466",
+                            "display_name": "Bahir Dar University",
+                            "ror": "https://ror.org/01670bg46",
+                            "country_code": "ET",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I57092466"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Assaye K Nigussie",
+                    "raw_affiliation_strings": [
+                        "College of Medicine and Health Sciences, Bahir Dar University, Bahir Dar, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "College of Medicine and Health Sciences, Bahir Dar University, Bahir Dar, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I57092466"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5072442781",
+                        "display_name": "Yifru Berhan",
+                        "orcid": "https://orcid.org/0000-0002-3779-0718",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-3779-0718"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210159389",
+                            "display_name": "St. Paul's Hospital Millennium Medical College",
+                            "ror": "https://ror.org/04ax47y98",
+                            "country_code": "ET",
+                            "type": "healthcare",
+                            "lineage": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Yifru Berhan",
+                    "raw_affiliation_strings": [
+                        "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5060103817",
+                        "display_name": "Delayehu Bekele",
+                        "orcid": "https://orcid.org/0000-0002-9243-2622",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-9243-2622"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210159389",
+                            "display_name": "St. Paul's Hospital Millennium Medical College",
+                            "ror": "https://ror.org/04ax47y98",
+                            "country_code": "ET",
+                            "type": "healthcare",
+                            "lineage": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Delayehu Bekele",
+                    "raw_affiliation_strings": [
+                        "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210159389"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5107885124",
+                        "display_name": "Theodros Getachew",
+                        "orcid": "https://orcid.org/0000-0002-6486-0531",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-6486-0531"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210098092",
+                            "display_name": "Ethiopian Public Health Institute",
+                            "ror": "https://ror.org/00xytbp33",
+                            "country_code": "ET",
+                            "type": "facility",
+                            "lineage": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Theodros Getachew",
+                    "raw_affiliation_strings": [
+                        "Health System and Reproductive Health Research Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Health System and Reproductive Health Research Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5064708366",
+                        "display_name": "Ebba Abate",
+                        "orcid": null,
+                        "observed_orcids": []
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210098092",
+                            "display_name": "Ethiopian Public Health Institute",
+                            "ror": "https://ror.org/00xytbp33",
+                            "country_code": "ET",
+                            "type": "facility",
+                            "lineage": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Ebba Abate",
+                    "raw_affiliation_strings": [
+                        "Director General, Ethiopian Public Health Institute, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Director General, Ethiopian Public Health Institute, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "middle",
+                    "author": {
+                        "id": "https://openalex.org/A5058082003",
+                        "display_name": "Getachew Tollera",
+                        "orcid": "https://orcid.org/0000-0002-5575-8439",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-5575-8439"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I4210098092",
+                            "display_name": "Ethiopian Public Health Institute",
+                            "ror": "https://ror.org/00xytbp33",
+                            "country_code": "ET",
+                            "type": "facility",
+                            "lineage": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "ET"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Getachew Tollera",
+                    "raw_affiliation_strings": [
+                        "Deputy Director General Office for Research and Technology Transfer Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Deputy Director General Office for Research and Technology Transfer Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia",
+                            "institution_ids": [
+                                "https://openalex.org/I4210098092"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author_position": "last",
+                    "author": {
+                        "id": "https://openalex.org/A5046541890",
+                        "display_name": "Grace J Chan",
+                        "orcid": "https://orcid.org/0000-0002-2716-1643",
+                        "observed_orcids": [
+                            "https://orcid.org/0000-0002-2716-1643"
+                        ]
+                    },
+                    "institutions": [
+                        {
+                            "id": "https://openalex.org/I1288882113",
+                            "display_name": "Boston Children's Hospital",
+                            "ror": "https://ror.org/00dvg7y05",
+                            "country_code": "US",
+                            "type": "healthcare",
+                            "lineage": [
+                                "https://openalex.org/I1288882113"
+                            ]
+                        },
+                        {
+                            "id": "https://openalex.org/I136199984",
+                            "display_name": "Harvard University",
+                            "ror": "https://ror.org/03vek6s52",
+                            "country_code": "US",
+                            "type": "education",
+                            "lineage": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ],
+                    "countries": [
+                        "US"
+                    ],
+                    "is_corresponding": false,
+                    "raw_author_name": "Grace J Chan",
+                    "raw_affiliation_strings": [
+                        "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA",
+                        "Department of Pediatrics, Boston Children’s Hospital, Harvard Medical School, Boston, Massachusetts, USA"
+                    ],
+                    "raw_orcid": null,
+                    "affiliations": [
+                        {
+                            "raw_affiliation_string": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA",
+                            "institution_ids": [
+                                "https://openalex.org/I136199984"
+                            ]
+                        },
+                        {
+                            "raw_affiliation_string": "Department of Pediatrics, Boston Children’s Hospital, Harvard Medical School, Boston, Massachusetts, USA",
+                            "institution_ids": [
+                                "https://openalex.org/I1288882113",
+                                "https://openalex.org/I136199984"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 2,
+            "institutions_distinct_count": 5,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [],
+            "apc_list": {
+                "value": 1200,
+                "currency": "USD",
+                "value_usd": 1200
+            },
+            "apc_paid": {
+                "value": 1200,
+                "currency": "USD",
+                "value_usd": 1200
+            },
+            "fwci": 0.5309,
+            "has_fulltext": true,
+            "cited_by_count": 1,
+            "citation_normalized_percentile": {
+                "value": 0.72446681,
+                "is_in_top_1_percent": false,
+                "is_in_top_10_percent": false
+            },
+            "cited_by_percentile_year": {
+                "min": 93,
+                "max": 96
+            },
+            "biblio": {
+                "volume": "14",
+                "issue": null,
+                "first_page": "04198",
+                "last_page": "04198"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+                "id": "https://openalex.org/T10629",
+                "display_name": "Health Policy Implementation Science",
+                "score": 0.5044000148773193,
+                "subfield": {
+                    "id": "https://openalex.org/subfields/3600",
+                    "display_name": "General Health Professions"
+                },
+                "field": {
+                    "id": "https://openalex.org/fields/36",
+                    "display_name": "Health Professions"
+                },
+                "domain": {
+                    "id": "https://openalex.org/domains/4",
+                    "display_name": "Health Sciences"
+                }
+            },
+            "topics": [
+                {
+                    "id": "https://openalex.org/T10629",
+                    "display_name": "Health Policy Implementation Science",
+                    "score": 0.5044000148773193,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/3600",
+                        "display_name": "General Health Professions"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/36",
+                        "display_name": "Health Professions"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T11731",
+                    "display_name": "Global Health and Surgery",
+                    "score": 0.23019999265670776,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2739",
+                        "display_name": "Public Health, Environmental and Occupational Health"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                },
+                {
+                    "id": "https://openalex.org/T12168",
+                    "display_name": "Health and Medical Research Impacts",
+                    "score": 0.17589999735355377,
+                    "subfield": {
+                        "id": "https://openalex.org/subfields/2739",
+                        "display_name": "Public Health, Environmental and Occupational Health"
+                    },
+                    "field": {
+                        "id": "https://openalex.org/fields/27",
+                        "display_name": "Medicine"
+                    },
+                    "domain": {
+                        "id": "https://openalex.org/domains/4",
+                        "display_name": "Health Sciences"
+                    }
+                }
+            ],
+            "keywords": [
+                {
+                    "id": "https://openalex.org/keywords/research-capacity-building",
+                    "display_name": "research capacity building",
+                    "score": 0.9869999885559082
+                },
+                {
+                    "id": "https://openalex.org/keywords/maternal-newborn-and-child-health",
+                    "display_name": "maternal, newborn and child health",
+                    "score": 0.972000002861023
+                },
+                {
+                    "id": "https://openalex.org/keywords/hands-on-learning",
+                    "display_name": "hands-on learning",
+                    "score": 0.7400000095367432
+                },
+                {
+                    "id": "https://openalex.org/keywords/evidence-informed-policy",
+                    "display_name": "evidence-informed policy",
+                    "score": 0.7710000276565552
+                },
+                {
+                    "id": "https://openalex.org/keywords/research-to-policy-translation",
+                    "display_name": "research-to-policy translation",
+                    "score": 0.5870000123977661
+                },
+                {
+                    "id": "https://openalex.org/keywords/mentoring",
+                    "display_name": "mentoring",
+                    "score": 0.8399999737739563
+                },
+                {
+                    "id": "https://openalex.org/keywords/postdoctoral-researchers",
+                    "display_name": "postdoctoral researchers",
+                    "score": 0.6269999742507935
+                },
+                {
+                    "id": "https://openalex.org/keywords/ethiopia",
+                    "display_name": "Ethiopia",
+                    "score": 0.7710000276565552
+                },
+                {
+                    "id": "https://openalex.org/keywords/low-and-middle-income-countries",
+                    "display_name": "low- and middle-income countries",
+                    "score": 0.8579999804496765
+                }
+            ],
+            "concepts": [
+                {
+                    "id": "https://openalex.org/C2992125907",
+                    "wikidata": "https://www.wikidata.org/wiki/Q1741837",
+                    "display_name": "Child health",
+                    "level": 2,
+                    "score": 0.5885139107704163
+                },
+                {
+                    "id": "https://openalex.org/C2779622097",
+                    "wikidata": "https://www.wikidata.org/wiki/Q1417724",
+                    "display_name": "Capacity building",
+                    "level": 2,
+                    "score": 0.528819739818573
+                },
+                {
+                    "id": "https://openalex.org/C3018472363",
+                    "wikidata": "https://www.wikidata.org/wiki/Q177323",
+                    "display_name": "Low and middle income countries",
+                    "level": 3,
+                    "score": 0.5267966389656067
+                },
+                {
+                    "id": "https://openalex.org/C3018804484",
+                    "wikidata": "https://www.wikidata.org/wiki/Q10294",
+                    "display_name": "Low income",
+                    "level": 2,
+                    "score": 0.46240928769111633
+                },
+                {
+                    "id": "https://openalex.org/C50522688",
+                    "wikidata": "https://www.wikidata.org/wiki/Q189833",
+                    "display_name": "Economic growth",
+                    "level": 1,
+                    "score": 0.4419023096561432
+                },
+                {
+                    "id": "https://openalex.org/C83864248",
+                    "wikidata": "https://www.wikidata.org/wiki/Q177323",
+                    "display_name": "Developing country",
+                    "level": 2,
+                    "score": 0.4235961139202118
+                },
+                {
+                    "id": "https://openalex.org/C2781112155",
+                    "wikidata": "https://www.wikidata.org/wiki/Q1417724",
+                    "display_name": "Capacity development",
+                    "level": 2,
+                    "score": 0.41695636510849
+                },
+                {
+                    "id": "https://openalex.org/C71924100",
+                    "wikidata": "https://www.wikidata.org/wiki/Q11190",
+                    "display_name": "Medicine",
+                    "level": 0,
+                    "score": 0.4161004424095154
+                },
+                {
+                    "id": "https://openalex.org/C2983493262",
+                    "wikidata": "https://www.wikidata.org/wiki/Q6786626",
+                    "display_name": "Maternal health",
+                    "level": 4,
+                    "score": 0.4143497943878174
+                },
+                {
+                    "id": "https://openalex.org/C99454951",
+                    "wikidata": "https://www.wikidata.org/wiki/Q932068",
+                    "display_name": "Environmental health",
+                    "level": 1,
+                    "score": 0.37178146839141846
+                },
+                {
+                    "id": "https://openalex.org/C17744445",
+                    "wikidata": "https://www.wikidata.org/wiki/Q36442",
+                    "display_name": "Political science",
+                    "level": 0,
+                    "score": 0.3638654053211212
+                },
+                {
+                    "id": "https://openalex.org/C512399662",
+                    "wikidata": "https://www.wikidata.org/wiki/Q3505712",
+                    "display_name": "Family medicine",
+                    "level": 1,
+                    "score": 0.2811592221260071
+                },
+                {
+                    "id": "https://openalex.org/C45355965",
+                    "wikidata": "https://www.wikidata.org/wiki/Q1643441",
+                    "display_name": "Socioeconomics",
+                    "level": 1,
+                    "score": 0.2574160099029541
+                },
+                {
+                    "id": "https://openalex.org/C144024400",
+                    "wikidata": "https://www.wikidata.org/wiki/Q21201",
+                    "display_name": "Sociology",
+                    "level": 0,
+                    "score": 0.21689480543136597
+                },
+                {
+                    "id": "https://openalex.org/C162324750",
+                    "wikidata": "https://www.wikidata.org/wiki/Q8134",
+                    "display_name": "Economics",
+                    "level": 0,
+                    "score": 0.17801019549369812
+                },
+                {
+                    "id": "https://openalex.org/C2986740045",
+                    "wikidata": "https://www.wikidata.org/wiki/Q31207",
+                    "display_name": "Health services",
+                    "level": 3,
+                    "score": 0.1567211151123047
+                },
+                {
+                    "id": "https://openalex.org/C2908647359",
+                    "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+                    "display_name": "Population",
+                    "level": 2,
+                    "score": 0.09268677234649658
+                },
+                {
+                    "id": "https://openalex.org/C107826830",
+                    "wikidata": "https://www.wikidata.org/wiki/Q929380",
+                    "display_name": "Environmental resource management",
+                    "level": 1,
+                    "score": 0.07448890805244446
+                }
+            ],
+            "mesh": [
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000067576",
+                    "descriptor_name": "Child Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068097",
+                    "descriptor_name": "Maternal Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D000068104",
+                    "descriptor_name": "Infant Health",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D002648",
+                    "descriptor_name": "Child",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003479",
+                    "descriptor_name": "Curriculum",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D003906",
+                    "descriptor_name": "Developing Countries",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005002",
+                    "descriptor_name": "Ethiopia",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005257",
+                    "descriptor_name": "Fellowships and Scholarships",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D005260",
+                    "descriptor_name": "Female",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D006801",
+                    "descriptor_name": "Humans",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D007231",
+                    "descriptor_name": "Infant, Newborn",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": false
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                },
+                {
+                    "descriptor_ui": "D057191",
+                    "descriptor_name": "Capacity Building",
+                    "qualifier_ui": null,
+                    "qualifier_name": null,
+                    "is_major_topic": true
+                }
+            ],
+            "locations_count": 3,
+            "locations": [
+                {
+                    "id": "doi:10.7189/jogh.14.04198",
+                    "doi": "https://doi.org/10.7189/jogh.14.04198",
+                    "is_oa": true,
+                    "landing_page_url": "http://dx.doi.org/10.7189/jogh.14.04198",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S2736978234",
+                        "display_name": "Journal of Global Health",
+                        "issn_l": "2047-2978",
+                        "issn": [
+                            "2047-2978",
+                            "2047-2986"
+                        ],
+                        "is_oa": true,
+                        "is_in_doaj": true,
+                        "is_core": true,
+                        "listed_in": [
+                            "cwts-core",
+                            "doaj",
+                            "doyens",
+                            "jufo-1",
+                            "ki-jl-1",
+                            "medline",
+                            "norway-1"
+                        ],
+                        "host_organization": "https://openalex.org/P4310311848",
+                        "host_organization_name": "Edinburgh University Global Health Society",
+                        "host_organization_lineage": [
+                            "https://openalex.org/P4310311848"
+                        ],
+                        "host_organization_lineage_names": [
+                            "Edinburgh University Global Health Society"
+                        ],
+                        "type": "journal"
+                    },
+                    "license": "cc-by",
+                    "license_id": "https://openalex.org/licenses/cc-by",
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Journal of Global Health",
+                    "raw_type": "journal-article"
+                },
+                {
+                    "id": "pmid:39611220",
+                    "doi": null,
+                    "is_oa": false,
+                    "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/39611220",
+                    "pdf_url": null,
+                    "source": {
+                        "id": "https://openalex.org/S4306525036",
+                        "display_name": "PubMed",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": false,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I1299303238",
+                        "host_organization_name": "National Institutes of Health",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I1299303238"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": null,
+                    "license_id": null,
+                    "version": "publishedVersion",
+                    "is_accepted": true,
+                    "is_published": true,
+                    "raw_source_name": "Journal of global health",
+                    "raw_type": "Journal Article"
+                },
+                {
+                    "id": "pmh:oai:pubmedcentral.nih.gov:11605490",
+                    "doi": null,
+                    "is_oa": true,
+                    "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11605490",
+                    "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11605490/pdf/jogh-14-04198.pdf",
+                    "source": {
+                        "id": "https://openalex.org/S2764455111",
+                        "display_name": "PubMed Central",
+                        "issn_l": null,
+                        "issn": null,
+                        "is_oa": true,
+                        "is_in_doaj": false,
+                        "is_core": false,
+                        "listed_in": [],
+                        "host_organization": "https://openalex.org/I1299303238",
+                        "host_organization_name": "National Institutes of Health",
+                        "host_organization_lineage": [
+                            "https://openalex.org/I1299303238"
+                        ],
+                        "host_organization_lineage_names": [],
+                        "type": "repository"
+                    },
+                    "license": "cc-by",
+                    "license_id": "https://openalex.org/licenses/cc-by",
+                    "version": "submittedVersion",
+                    "is_accepted": false,
+                    "is_published": false,
+                    "raw_source_name": "J Glob Health",
+                    "raw_type": "Text"
+                }
+            ],
+            "best_oa_location": {
+                "id": "doi:10.7189/jogh.14.04198",
+                "doi": "https://doi.org/10.7189/jogh.14.04198",
+                "is_oa": true,
+                "landing_page_url": "http://dx.doi.org/10.7189/jogh.14.04198",
+                "pdf_url": null,
+                "source": {
+                    "id": "https://openalex.org/S2736978234",
+                    "display_name": "Journal of Global Health",
+                    "issn_l": "2047-2978",
+                    "issn": [
+                        "2047-2978",
+                        "2047-2986"
+                    ],
+                    "is_oa": true,
+                    "is_in_doaj": true,
+                    "is_core": true,
+                    "listed_in": [
+                        "cwts-core",
+                        "doaj",
+                        "doyens",
+                        "jufo-1",
+                        "ki-jl-1",
+                        "medline",
+                        "norway-1"
+                    ],
+                    "host_organization": "https://openalex.org/P4310311848",
+                    "host_organization_name": "Edinburgh University Global Health Society",
+                    "host_organization_lineage": [
+                        "https://openalex.org/P4310311848"
+                    ],
+                    "host_organization_lineage_names": [
+                        "Edinburgh University Global Health Society"
+                    ],
+                    "type": "journal"
+                },
+                "license": "cc-by",
+                "license_id": "https://openalex.org/licenses/cc-by",
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Global Health",
+                "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [
+                {
+                    "display_name": "Partnerships for the goals",
+                    "score": 1,
+                    "id": "https://metadata.un.org/sdg/17"
+                },
+                {
+                    "display_name": "Good health and well-being",
+                    "score": 0.8048999905586243,
+                    "id": "https://metadata.un.org/sdg/3"
+                },
+                {
+                    "display_name": "Quality education",
+                    "score": 0.6164000034332275,
+                    "id": "https://metadata.un.org/sdg/4"
+                },
+                {
+                    "display_name": "Reduced inequalities",
+                    "score": 0.4000000059604645,
+                    "id": "https://metadata.un.org/sdg/10"
+                }
+            ],
+            "sustainable_development_goals_aurora": [
+                {
+                    "display_name": "No poverty",
+                    "score": 0.47999998927116394,
+                    "id": "https://metadata.un.org/sdg/1"
+                }
+            ],
+            "study_designs": [],
+            "awards": [
+                {
+                    "id": "https://openalex.org/G1992547879",
+                    "display_name": "Harvard T.H. Chan School of Public Health - to strengthen maternal and child health research initiatives in Ethiopia by providing technical and operational support to EPHI and partner academi...",
+                    "funder_award_id": "INV-006752",
+                    "funder_id": "https://openalex.org/F4320306137",
+                    "funder_display_name": "Bill and Melinda Gates Foundation"
+                },
+                {
+                    "id": "https://openalex.org/G2015058667",
+                    "display_name": "Harvard T.H. Chan School of Public Health - to develop and test innovations to improve antenatal care for pregnant women in Ethiopia and apply lessons learned to improving program delivery in...",
+                    "funder_award_id": "INV-003612",
+                    "funder_id": "https://openalex.org/F4320306137",
+                    "funder_display_name": "Bill and Melinda Gates Foundation"
+                },
+                {
+                    "id": "https://openalex.org/G4550125974",
+                    "display_name": "Children's Hospital Boston - to understand the epidemiology of childhood diseases in Ethiopia",
+                    "funder_award_id": "INV-010382",
+                    "funder_id": "https://openalex.org/F4320306137",
+                    "funder_display_name": "Bill and Melinda Gates Foundation"
+                }
+            ],
+            "funders": [
+                {
+                    "id": "https://openalex.org/F4320306137",
+                    "display_name": "Bill and Melinda Gates Foundation",
+                    "ror": "https://ror.org/0456r8d26"
+                },
+                {
+                    "id": "https://openalex.org/F4320313892",
+                    "display_name": "Saint Paul's Hospital Millennium Medical College",
+                    "ror": "https://ror.org/04ax47y98"
+                }
+            ],
+            "has_content": {
+                "pdf": false,
+                "grobid_xml": false
+            },
+            "content_urls": null,
+            "referenced_works_count": 24,
+            "referenced_works": [
+                "https://openalex.org/W1965611030",
+                "https://openalex.org/W2046153799",
+                "https://openalex.org/W2050261341",
+                "https://openalex.org/W2053994773",
+                "https://openalex.org/W2117275875",
+                "https://openalex.org/W2334477539",
+                "https://openalex.org/W2580626871",
+                "https://openalex.org/W2605983154",
+                "https://openalex.org/W2738135553",
+                "https://openalex.org/W2774691963",
+                "https://openalex.org/W2776959814",
+                "https://openalex.org/W2792701821",
+                "https://openalex.org/W2894410671",
+                "https://openalex.org/W2900155956",
+                "https://openalex.org/W2909389781",
+                "https://openalex.org/W2939606317",
+                "https://openalex.org/W3043264898",
+                "https://openalex.org/W3114244170",
+                "https://openalex.org/W3132090289",
+                "https://openalex.org/W3146552925",
+                "https://openalex.org/W3159866564",
+                "https://openalex.org/W3213184595",
+                "https://openalex.org/W4200083158",
+                "https://openalex.org/W4319737045"
+            ],
+            "related_works": [
+                "https://openalex.org/W4246863434",
+                "https://openalex.org/W2022499692",
+                "https://openalex.org/W2130753524",
+                "https://openalex.org/W4376626251",
+                "https://openalex.org/W2318166153",
+                "https://openalex.org/W4287218968",
+                "https://openalex.org/W1485993917",
+                "https://openalex.org/W2172156743",
+                "https://openalex.org/W2591792824",
+                "https://openalex.org/W56929558"
+            ],
+            "abstract_inverted_index": {
+                "10": [
+                    166
+                ],
+                "11": [
+                    233
+                ],
+                "15": [
+                    230
+                ],
+                "2021": [
+                    180
+                ],
+                "Background:": [
+                    0
+                ],
+                "There": [
+                    1
+                ],
+                "is": [
+                    2
+                ],
+                "a": [
+                    3,
+                    65,
+                    134,
+                    239
+                ],
+                "need": [
+                    4
+                ],
+                "to": [
+                    5,
+                    9,
+                    118,
+                    172,
+                    181,
+                    207,
+                    282,
+                    292,
+                    319
+                ],
+                "build": [
+                    6
+                ],
+                "research": [
+                    7,
+                    71,
+                    85,
+                    123,
+                    147,
+                    198,
+                    213,
+                    241,
+                    325
+                ],
+                "capacity": [
+                    8
+                ],
+                "improve": [
+                    10
+                ],
+                "maternal,": [
+                    11
+                ],
+                "newborn,": [
+                    12
+                ],
+                "and": [
+                    13,
+                    19,
+                    41,
+                    51,
+                    60,
+                    102,
+                    112,
+                    127,
+                    152,
+                    175,
+                    190,
+                    196,
+                    215,
+                    222,
+                    232,
+                    249,
+                    262,
+                    279,
+                    304,
+                    307
+                ],
+                "child": [
+                    14
+                ],
+                "health": [
+                    15,
+                    113,
+                    247,
+                    286
+                ],
+                "(MNCH)": [
+                    16
+                ],
+                "in": [
+                    17,
+                    33,
+                    43,
+                    54,
+                    81,
+                    146,
+                    257,
+                    276,
+                    299,
+                    327
+                ],
+                "low-": [
+                    18
+                ],
+                "middle-income": [
+                    20
+                ],
+                "countries": [
+                    21
+                ],
+                "(LMICs).": [
+                    22
+                ],
+                "To": [
+                    23
+                ],
+                "address": [
+                    24
+                ],
+                "this": [
+                    25
+                ],
+                "gap,": [
+                    26
+                ],
+                "we": [
+                    27,
+                    73
+                ],
+                "co-designed": [
+                    28
+                ],
+                "the": [
+                    29,
+                    46,
+                    69,
+                    116,
+                    120,
+                    137,
+                    194,
+                    201,
+                    217,
+                    227,
+                    244,
+                    254,
+                    269,
+                    313,
+                    321
+                ],
+                "HaSET": [
+                    30,
+                    160,
+                    202,
+                    264
+                ],
+                "(meaning": [
+                    31
+                ],
+                "'happiness'": [
+                    32
+                ],
+                "Amharic)": [
+                    34
+                ],
+                "MNCH": [
+                    35,
+                    70,
+                    161,
+                    265,
+                    297
+                ],
+                "Research": [
+                    36,
+                    162,
+                    266
+                ],
+                "Fellowship": [
+                    37,
+                    163,
+                    267
+                ],
+                "programme": [
+                    38,
+                    237
+                ],
+                "for": [
+                    39
+                ],
+                "academics": [
+                    40
+                ],
+                "policymakers": [
+                    42,
+                    111,
+                    192
+                ],
+                "collaboration": [
+                    44
+                ],
+                "with": [
+                    45,
+                    110
+                ],
+                "Ministry": [
+                    47
+                ],
+                "of": [
+                    48,
+                    68,
+                    122,
+                    136,
+                    154,
+                    219,
+                    272,
+                    324
+                ],
+                "Health": [
+                    49
+                ],
+                "(MOH)": [
+                    50
+                ],
+                "academic": [
+                    52,
+                    308
+                ],
+                "institutions": [
+                    53,
+                    309
+                ],
+                "Ethiopia.": [
+                    55,
+                    300
+                ],
+                "Methods:": [
+                    56
+                ],
+                "Based": [
+                    57
+                ],
+                "on": [
+                    58,
+                    211,
+                    296
+                ],
+                "interviews": [
+                    59
+                ],
+                "focus": [
+                    61
+                ],
+                "group": [
+                    62,
+                    141
+                ],
+                "discussions": [
+                    63
+                ],
+                "regarding": [
+                    64
+                ],
+                "landscape": [
+                    66
+                ],
+                "analysis": [
+                    67
+                ],
+                "environment,": [
+                    72
+                ],
+                "developed": [
+                    74,
+                    87,
+                    103
+                ],
+                "an": [
+                    75
+                ],
+                "innovative": [
+                    76
+                ],
+                "'learning": [
+                    77
+                ],
+                "by": [
+                    78
+                ],
+                "doing'": [
+                    79
+                ],
+                "model": [
+                    80
+                ],
+                "which": [
+                    82
+                ],
+                "fellows": [
+                    83,
+                    107,
+                    186,
+                    228,
+                    274
+                ],
+                "identified": [
+                    84
+                ],
+                "questions,": [
+                    86
+                ],
+                "proposals,": [
+                    88
+                ],
+                "obtained": [
+                    89
+                ],
+                "institutional": [
+                    90
+                ],
+                "review": [
+                    91
+                ],
+                "board": [
+                    92
+                ],
+                "(IRB)": [
+                    93
+                ],
+                "approvals,": [
+                    94
+                ],
+                "conducted": [
+                    95,
+                    289
+                ],
+                "research,": [
+                    96
+                ],
+                "analysed": [
+                    97
+                ],
+                "data,": [
+                    98,
+                    226
+                ],
+                "disseminated": [
+                    99
+                ],
+                "their": [
+                    100
+                ],
+                "findings,": [
+                    101
+                ],
+                "policy": [
+                    104,
+                    126,
+                    234,
+                    294
+                ],
+                "briefs.": [
+                    105,
+                    235
+                ],
+                "Postdoctoral": [
+                    106
+                ],
+                "were": [
+                    108
+                ],
+                "paired": [
+                    109
+                ],
+                "professionals": [
+                    114
+                ],
+                "at": [
+                    115
+                ],
+                "MoH": [
+                    117,
+                    195
+                ],
+                "facilitate": [
+                    119
+                ],
+                "translation": [
+                    121,
+                    153
+                ],
+                "findings": [
+                    124
+                ],
+                "into": [
+                    125,
+                    156
+                ],
+                "programmes.": [
+                    128,
+                    223
+                ],
+                "Each": [
+                    129
+                ],
+                "pair": [
+                    130
+                ],
+                "received": [
+                    131
+                ],
+                "mentorship": [
+                    132
+                ],
+                "from": [
+                    133,
+                    170,
+                    187,
+                    193
+                ],
+                "member": [
+                    135
+                ],
+                "HaSET's": [
+                    138
+                ],
+                "scientific": [
+                    139
+                ],
+                "advisory": [
+                    140
+                ],
+                "(SAG)": [
+                    142
+                ],
+                "who": [
+                    143
+                ],
+                "had": [
+                    144
+                ],
+                "expertise": [
+                    145,
+                    256
+                ],
+                "methods,": [
+                    148
+                ],
+                "data": [
+                    149
+                ],
+                "analysis,": [
+                    150
+                ],
+                "dissemination,": [
+                    151
+                ],
+                "evidence": [
+                    155,
+                    210
+                ],
+                "policy.": [
+                    157
+                ],
+                "Results:": [
+                    158
+                ],
+                "The": [
+                    159,
+                    236
+                ],
+                "curriculum": [
+                    164,
+                    315
+                ],
+                "included": [
+                    165
+                ],
+                "modules": [
+                    167
+                ],
+                "covering": [
+                    168
+                ],
+                "topics": [
+                    169
+                ],
+                "biostatistics": [
+                    171
+                ],
+                "study": [
+                    173
+                ],
+                "operations": [
+                    174
+                ],
+                "professional": [
+                    176
+                ],
+                "development.": [
+                    177
+                ],
+                "From": [
+                    178
+                ],
+                "March": [
+                    179
+                ],
+                "July": [
+                    182
+                ],
+                "2023,": [
+                    183
+                ],
+                "five": [
+                    184
+                ],
+                "postdoctoral": [
+                    185
+                ],
+                "local": [
+                    188,
+                    250
+                ],
+                "universities": [
+                    189
+                ],
+                "four": [
+                    191
+                ],
+                "government": [
+                    197
+                ],
+                "institutes": [
+                    199
+                ],
+                "underwent": [
+                    200
+                ],
+                "programme,": [
+                    203
+                ],
+                "where": [
+                    204
+                ],
+                "they": [
+                    205
+                ],
+                "learned": [
+                    206
+                ],
+                "gather": [
+                    208
+                ],
+                "high-quality": [
+                    209,
+                    290
+                ],
+                "priority": [
+                    212
+                ],
+                "questions": [
+                    214
+                ],
+                "guide": [
+                    216
+                ],
+                "implementation": [
+                    218
+                ],
+                "national": [
+                    220
+                ],
+                "policies": [
+                    221
+                ],
+                "Leveraging": [
+                    224
+                ],
+                "existing": [
+                    225
+                ],
+                "produced": [
+                    229,
+                    268
+                ],
+                "manuscripts": [
+                    231
+                ],
+                "established": [
+                    238
+                ],
+                "functional": [
+                    240
+                ],
+                "link": [
+                    242
+                ],
+                "between": [
+                    243
+                ],
+                "MoH,": [
+                    245
+                ],
+                "regional": [
+                    246
+                ],
+                "bureaus,": [
+                    248
+                ],
+                "universities,": [
+                    251
+                ],
+                "while": [
+                    252
+                ],
+                "utilising": [
+                    253
+                ],
+                "SAG's": [
+                    255
+                ],
+                "mentorship.": [
+                    258
+                ],
+                "Conclusions:": [
+                    259
+                ],
+                "This": [
+                    260
+                ],
+                "robust": [
+                    261
+                ],
+                "comprehensive": [
+                    263
+                ],
+                "first": [
+                    270
+                ],
+                "cohort": [
+                    271
+                ],
+                "dedicated": [
+                    273
+                ],
+                "trained": [
+                    275
+                ],
+                "evidence-based": [
+                    277
+                ],
+                "medicine": [
+                    278
+                ],
+                "mentored": [
+                    280
+                ],
+                "them": [
+                    281
+                ],
+                "become": [
+                    283
+                ],
+                "effective": [
+                    284
+                ],
+                "public": [
+                    285
+                ],
+                "professionals.": [
+                    287
+                ],
+                "They": [
+                    288
+                ],
+                "studies": [
+                    291
+                ],
+                "inform": [
+                    293
+                ],
+                "decisions": [
+                    295
+                ],
+                "interventions": [
+                    298
+                ],
+                "Given": [
+                    301
+                ],
+                "its": [
+                    302
+                ],
+                "sustainability": [
+                    303
+                ],
+                "scalability,": [
+                    305
+                ],
+                "researchers": [
+                    306
+                ],
+                "can": [
+                    310
+                ],
+                "further": [
+                    311
+                ],
+                "adapt": [
+                    312
+                ],
+                "fellowship": [
+                    314
+                ],
+                "within": [
+                    316
+                ],
+                "capacity-building": [
+                    317
+                ],
+                "programmes": [
+                    318
+                ],
+                "educate": [
+                    320
+                ],
+                "next": [
+                    322
+                ],
+                "generation": [
+                    323
+                ],
+                "leaders": [
+                    326
+                ],
+                "LMICs.": [
+                    328
+                ]
+            },
+            "counts_by_year": [
+                {
+                    "year": 2026,
+                    "cited_by_count": 1
+                }
+            ],
+            "updated_date": "2026-09-21T07:43:02.447757",
+            "created_date": "2025-10-10T00:00:00"
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    }
+]

@@ -1,0 +1,632 @@
+[
+    {
+        "scope": "https://api.crossref.org:443",
+        "method": "GET",
+        "path": "/works/10.7189/jogh.14.04198",
+        "body": "",
+        "status": 200,
+        "response": {
+            "status": "ok",
+            "message-type": "work",
+            "message-version": "1.0.0",
+            "message": {
+                "indexed": {
+                    "date-parts": [
+                        [
+                            2026,
+                            1,
+                            24
+                        ]
+                    ],
+                    "date-time": "2026-01-24T11:58:29Z",
+                    "timestamp": 1769255909968,
+                    "version": "3.49.0"
+                },
+                "reference-count": 25,
+                "publisher": "International Society of Global Health",
+                "content-domain": {
+                    "domain": [],
+                    "crossmark-restriction": false
+                },
+                "short-container-title": [
+                    "J Glob Health"
+                ],
+                "DOI": "10.7189/jogh.14.04198",
+                "type": "journal-article",
+                "created": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ],
+                    "date-time": "2024-11-29T09:27:51Z",
+                    "timestamp": 1732872471000
+                },
+                "source": "Crossref",
+                "is-referenced-by-count": 1,
+                "title": [
+                    "Building capacity for maternal, newborn and child health research in low-income country settings: A research fellowship experience in Ethiopia"
+                ],
+                "prefix": "10.7189",
+                "volume": "14",
+                "author": [
+                    {
+                        "given": "Kassahun",
+                        "family": "Alemu",
+                        "sequence": "first",
+                        "affiliation": [
+                            {
+                                "name": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Lisanu",
+                        "family": "Taddesse",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Clara",
+                        "family": "Pons-Duran",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Bezawit Mesfin",
+                        "family": "Hunegnaw",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Pediatric and Child Health, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Robera Olana",
+                        "family": "Fite",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Abebe Belayneh",
+                        "family": "Bekele",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "HaSET Maternal and Child Health Research Program, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Frederick GB",
+                        "family": "Goddard",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Assaye K",
+                        "family": "Nigussie",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "College of Medicine and Health Sciences, Bahir Dar University, Bahir Dar, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Yifru",
+                        "family": "Berhan",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Delayehu",
+                        "family": "Bekele",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Obstetrics and Gynecology, Saint Paul's Hospital Millennium Medical College, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Theodros",
+                        "family": "Getachew",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Health System and Reproductive Health Research Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Ebba",
+                        "family": "Abate",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Director General, Ethiopian Public Health Institute, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Getachew",
+                        "family": "Tollera",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Deputy Director General Office for Research and Technology Transfer Directorate, Ethiopian Public Health Institute, Addis Ababa, Ethiopia"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    },
+                    {
+                        "given": "Grace J",
+                        "family": "Chan",
+                        "sequence": "additional",
+                        "affiliation": [
+                            {
+                                "name": "Department of Epidemiology, Harvard T.H. Chan School of Public Health, Boston, Massachusetts, USA"
+                            },
+                            {
+                                "name": "Department of Pediatrics, Boston Children’s Hospital, Harvard Medical School, Boston, Massachusetts, USA"
+                            }
+                        ],
+                        "role": [
+                            {
+                                "role": "author",
+                                "vocabulary": "crossref"
+                            }
+                        ]
+                    }
+                ],
+                "member": "4223",
+                "published-online": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "reference": [
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R1",
+                        "unstructured": "United Nations Development Programme. Human Development Report. New York, USA: Work for Human Development; 2015. Available: https://hdr.undp.org/content/human-development-report-2015. Accessed: 3 November 2024."
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R2",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e175",
+                        "DOI": "10.1016/S2214-109X(21)00491-5",
+                        "article-title": "Building research capacity to correct global health’s wrongs.",
+                        "volume": "10",
+                        "author": "Masekela",
+                        "year": "2022",
+                        "journal-title": "Lancet Glob Health"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R3",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e1001612",
+                        "DOI": "10.1371/journal.pmed.1001612",
+                        "article-title": "Building research capacity in Africa: equity and global health collaborations.",
+                        "volume": "11",
+                        "author": "Chu",
+                        "year": "2014",
+                        "journal-title": "PLoS Med"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R4",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1104",
+                        "DOI": "10.1186/s12889-020-08875-3",
+                        "article-title": "African-led health research and capacity building-is it working?",
+                        "volume": "20",
+                        "author": "Kasprowicz",
+                        "year": "2020",
+                        "journal-title": "BMC Public Health"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R5",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e012332",
+                        "DOI": "10.1136/bmjopen-2016-012332",
+                        "article-title": "Health research capacity development in low and middle income countries: reality or rhetoric? A systematic meta-narrative review of the qualitative literature.",
+                        "volume": "7",
+                        "author": "Franzen",
+                        "year": "2017",
+                        "journal-title": "BMJ Open"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R6",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "23",
+                        "DOI": "10.1186/s12992-019-0465-y",
+                        "article-title": "A narrative review of health research capacity strengthening in low and middle-income countries: lessons for conflict-affected areas.",
+                        "volume": "15",
+                        "author": "Bowsher",
+                        "year": "2019",
+                        "journal-title": "Global Health"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R7",
+                        "doi-asserted-by": "crossref",
+                        "unstructured": "Bernstein S. The United Nations and the Governance of Sustainable Development Goals. In: Kanie N, Biermann F, editors. Governing through goals: Sustainable Development Goals as governance innovation. Cambridge, Massachusetts, USA: MIT Press; 2017.",
+                        "DOI": "10.7551/mitpress/9780262035620.003.0009"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R8",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1846904",
+                        "DOI": "10.1080/16549716.2020.1846904",
+                        "article-title": "Strengthening research capacity in LMICs to address the global NCD burden.",
+                        "volume": "13",
+                        "author": "Malekzadeh",
+                        "year": "2020",
+                        "journal-title": "Glob Health Action"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R9",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "696",
+                        "DOI": "10.1186/s12913-017-2638-9",
+                        "article-title": "“It takes more than a fellowship program”: reflections on capacity strengthening for health systems research in sub-Saharan Africa.",
+                        "volume": "17",
+                        "author": "Izugbara",
+                        "year": "2017",
+                        "journal-title": "BMC Health Serv Res"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R10",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1321",
+                        "DOI": "10.1016/0277-9536(92)90035-O",
+                        "article-title": "Research capacity building in international health: definitions, evaluations and strategies for success.",
+                        "volume": "35",
+                        "author": "Trostle",
+                        "year": "1992",
+                        "journal-title": "Soc Sci Med"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R11",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e004692",
+                        "DOI": "10.1136/bmjgh-2020-004692",
+                        "article-title": "Embed capacity development within all global health research.",
+                        "volume": "6",
+                        "author": "Adegnika",
+                        "year": "2021",
+                        "journal-title": "BMJ Glob Health"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R12",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1379",
+                        "DOI": "10.1016/0277-9536(92)90041-N",
+                        "article-title": "Building applied health research capacity in less-developed countries: problems encountered by the ADDR Project.",
+                        "volume": "35",
+                        "author": "Trostle",
+                        "year": "1992",
+                        "journal-title": "Soc Sci Med"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R13",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1699",
+                        "DOI": "10.1016/S0277-9536(01)00338-0",
+                        "article-title": "Research capacity strengthening in the South.",
+                        "volume": "54",
+                        "author": "Nchinda",
+                        "year": "2002",
+                        "journal-title": "Soc Sci Med"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R14",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "17S",
+                        "DOI": "10.1177/1090198116633455",
+                        "article-title": "Claim your space: leadership development as a research capacity building goal in global health.",
+                        "volume": "43",
+                        "author": "Airhihenbuwa",
+                        "year": "2016",
+                        "journal-title": "Health Educ Behav"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R15",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1901390",
+                        "DOI": "10.1080/16549716.2021.1901390",
+                        "article-title": "Strengthening routine health data analysis in Ethiopia: the Operational Research and Coaching for Analysts (ORCA) experience.",
+                        "volume": "14",
+                        "author": "Busza",
+                        "year": "2021",
+                        "journal-title": "Glob Health Action"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R16",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "1024",
+                        "DOI": "10.15171/ijhpm.2018.61",
+                        "article-title": "Health Professional Training and Capacity Strengthening Through International Academic Partnerships: The First Five Years of the Human Resources for Health Program in Rwanda.",
+                        "volume": "7",
+                        "author": "Cancedda",
+                        "year": "2018",
+                        "journal-title": "Int J Health Policy Manag"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R17",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "825",
+                        "DOI": "10.1186/s12913-017-2657-6",
+                        "article-title": "Research capacity building integrated into PHIT projects: leveraging research and research funding to build national capacity.",
+                        "volume": "17",
+                        "author": "Hedt-Gauthier",
+                        "year": "2017",
+                        "journal-title": "BMC Health Serv Res"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R18",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "04010",
+                        "DOI": "10.7189/13.04010",
+                        "article-title": "Setting a research agenda to advance maternal, newborn, and child health in Ethiopia: An adapted CHNRI prioritization exercise.",
+                        "volume": "13",
+                        "author": "Korte",
+                        "year": "2023",
+                        "journal-title": "J Glob Health"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R19",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "825",
+                        "DOI": "10.1186/s12913-017-2657-6",
+                        "article-title": "Research capacity building integrated into PHIT projects: leveraging research and research funding to build national capacity.",
+                        "volume": "17",
+                        "author": "Hedt-Gauthier",
+                        "year": "2017",
+                        "journal-title": "BMC Health Serv Res"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R20",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "299",
+                        "DOI": "10.1007/s13142-011-0040-4",
+                        "article-title": "Insights on conducting research in low-resource settings: examples from Vietnam and Uganda.",
+                        "volume": "1",
+                        "author": "Baumann",
+                        "year": "2011",
+                        "journal-title": "Transl Behav Med"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R21",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "105",
+                        "DOI": "10.1186/s12961-018-0384-z",
+                        "article-title": "Evaluating health research priority-setting in low-income countries: a case study of health research priority-setting in Zambia.",
+                        "volume": "16",
+                        "author": "Kapiriri",
+                        "year": "2018",
+                        "journal-title": "Health Res Policy Syst"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R22",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e2021033",
+                        "DOI": "10.29392/001c.22125",
+                        "article-title": "Gaps in maternal, newborn, and child health research: a scoping review of 72 years in Ethiopia.",
+                        "volume": "5",
+                        "author": "Chan",
+                        "year": "2021",
+                        "journal-title": "Journal of Global Health Reports"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R23",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "e39",
+                        "DOI": "10.1093/ije/dyab225",
+                        "article-title": "Cohort profile: the Birhan health and demographic surveillance system.",
+                        "volume": "51",
+                        "author": "Bekele",
+                        "year": "2022",
+                        "journal-title": "Int J Epidemiol"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R24",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "6",
+                        "DOI": "10.3138/jammi.2018-0020",
+                        "article-title": "Development of a competency-based medical education curriculum for antimicrobial stewardship.",
+                        "volume": "4",
+                        "author": "Rennert-May",
+                        "year": "2019",
+                        "journal-title": "J Assoc Med Microbiol Infect Dis Can"
+                    },
+                    {
+                        "key": "key-10.7189/jogh.14.04198-202411291006-R25",
+                        "doi-asserted-by": "publisher",
+                        "first-page": "ofx117",
+                        "DOI": "10.1093/ofid/ofx117",
+                        "article-title": "Developing Interactive Antimicrobial Stewardship and Infection Prevention Curricula for Diverse Learners: A Tailored Approach.",
+                        "volume": "4",
+                        "author": "Nori",
+                        "year": "2017",
+                        "journal-title": "Open Forum Infect Dis"
+                    }
+                ],
+                "container-title": [
+                    "Journal of Global Health"
+                ],
+                "original-title": [],
+                "link": [
+                    {
+                        "URL": "https://jogh.org/2024/jogh-14-04198",
+                        "content-type": "unspecified",
+                        "content-version": "vor",
+                        "intended-application": "similarity-checking"
+                    }
+                ],
+                "deposited": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ],
+                    "date-time": "2024-11-29T09:27:55Z",
+                    "timestamp": 1732872475000
+                },
+                "score": 1,
+                "resource": {
+                    "primary": {
+                        "URL": "https://jogh.org/2024/jogh-14-04198"
+                    }
+                },
+                "subtitle": [],
+                "short-title": [],
+                "issued": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "references-count": 25,
+                "URL": "https://doi.org/10.7189/jogh.14.04198",
+                "relation": {},
+                "ISSN": [
+                    "2047-2978",
+                    "2047-2986"
+                ],
+                "issn-type": [
+                    {
+                        "value": "2047-2978",
+                        "type": "print"
+                    },
+                    {
+                        "value": "2047-2986",
+                        "type": "electronic"
+                    }
+                ],
+                "subject": [],
+                "published": {
+                    "date-parts": [
+                        [
+                            2024,
+                            11,
+                            29
+                        ]
+                    ]
+                },
+                "article-number": "04198"
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json"
+        }
+    }
+]

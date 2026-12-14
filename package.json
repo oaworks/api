@@ -2,14 +2,17 @@
   "scripts": {
     "build": "coffee construct.coffee",
     "start": "node --watch server/dist/server.min.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:record": "NOCK_BACK_MODE=record vitest run"
   },
   "dependencies": {
     "coffeescript": "^2.7.0",
     "uglify-js": "^3.17.4"
   },
   "devDependencies": {
+    "nock": "15.0.0",
     "node-cron": "^3.0.0",
+    "node-fetch": "2.7.0",
     "pino": "^10.4.0",
     "vitest": "4.1.12"
   }
