@@ -155,6 +155,7 @@
   register: base_doctl_installed
   changed_when: false
   failed_when: false
+  check_mode: false
 
 - name: Install doctl
   when: base_doctl_version not in base_doctl_installed.stdout
