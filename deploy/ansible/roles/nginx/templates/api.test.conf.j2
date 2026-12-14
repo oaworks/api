@@ -17,7 +17,11 @@ server {
     ssl_certificate_key {{ nginx_test_certificate_dir }}/privkey.pem;
 {% endif %}
 
+{% if nginx_local | bool and oashare_domain and api_hostnames.test.endswith('.' ~ api_domain) %}
+    server_name {{ api_hostnames.test }} {{ api_hostnames.test[:-(api_domain | length)] ~ oashare_domain }};
+{% else %}
     server_name {{ api_hostnames.test }};
+{% endif %}
 
     access_log /var/log/nginx/access.json.log json;
 

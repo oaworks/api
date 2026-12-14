@@ -1,0 +1,32 @@
+# Written by Ansible (the oashare role). oashare starts and stops it.
+[Unit]
+Description=Share this VM's nginx through dumbpipe
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+EnvironmentFile={{ oashare_secret_file }}
+ExecStart=/usr/local/bin/dumbpipe listen-tcp --host 127.0.0.1:{{ nginx_local_port }}
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+MemoryMax=256M

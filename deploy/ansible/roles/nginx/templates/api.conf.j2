@@ -12,6 +12,12 @@
     ssl_certificate_key {{ nginx_origin_key }};
 {% endif %}
 {% endmacro %}
+{# The same names under oashare_domain, for a colleague the VM is shared with through oashare. #}
+{% macro share_names() %}
+{%- if nginx_local | bool and oashare_domain -%}
+{%- for name in varargs if name.endswith('.' ~ api_domain) %} {{ name[:-(api_domain | length)] ~ oashare_domain }}{% endfor -%}
+{%- endif -%}
+{% endmacro %}
 
 client_header_timeout 10m;
 client_body_timeout 10m;
@@ -215,7 +221,7 @@ server {
 
 server {
 {{ listen() }}
-    server_name {{ api_hostnames.static }};
+    server_name {{ api_hostnames.static }}{{ share_names(api_hostnames.static) }};
 
     access_log /var/log/nginx/access.json.log json;
 
@@ -233,7 +239,7 @@ server {
 server {
 {{ listen() }}
     # The Worker at api_hostnames.api hands on the requests it can't serve, which arrive here.
-    server_name {{ api_hostnames.api }} {{ api_hostnames.backend }};
+    server_name {{ api_hostnames.api }} {{ api_hostnames.backend }}{{ share_names(api_hostnames.api, api_hostnames.backend) }};
 
     access_log /var/log/nginx/access.json.log json;
 
@@ -269,7 +275,7 @@ server {
 # OpenSearch for people and other servers, behind logins, as production's idx.oa.works is.
 server {
 {{ listen() }}
-    server_name {{ api_hostnames.index }};
+    server_name {{ api_hostnames.index }}{{ share_names(api_hostnames.index) }};
 
     access_log /var/log/nginx/access.json.log json;
 

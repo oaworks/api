@@ -18,5 +18,7 @@ nginx_local: true
 api_domain: oaworks.test
 nginx_index_local_logins:
   oaworks: oaworks
+# Let the developer share nginx with a colleague, with oashare start (see docs/local-vm.md).
+oashare_install: "{{ nginx_install | bool and nginx_local | bool }}"
 # nginx takes 127.0.0.1:9200, where the API finds its index, as on a Droplet, and passes requests on to OpenSearch.
 opensearch_port: "{{ 9201 if nginx_install | bool and nginx_local | bool else 9200 }}"

@@ -25,6 +25,37 @@ nginx listens on `127.0.0.1:6290` over plain HTTP, and has no certificates of it
 
 If `*.oaworks.test` requests hang, puma-dev probably isn't running, and `.test` names then can't be looked up at all. It can't start while something else on the Mac holds port 80 or 443, such as another Lima VM whose ports Lima forwards, or Tailscale serving something (`tailscale serve status`). `sudo lsof -nP -iTCP:80 -iTCP:443 -sTCP:LISTEN` shows what holds them, and `~/Library/Logs/puma-dev.log` says `accept: invalid argument` when puma-dev couldn't get one. Free the ports, then run `puma-dev -uninstall && puma-dev -install`.
 
+## Sharing your VM
+
+To let a colleague use your VM's API and OpenSearch:
+
+```bash
+limactl shell oaworks oashare start    # prints the command your colleague runs, with its ticket
+limactl shell oaworks oashare stop
+limactl shell oaworks oashare rotate   # a new ticket: every ticket you've handed out stops working
+```
+
+A VM made before `oashare` needs `site.yml` run again first. The ticket stays the same from one `start` to the next until you rotate it, and sharing stops when the VM does.
+
+Your colleague sets up their Mac once, after setting up puma-dev as in "A local VM" if they haven't:
+
+```bash
+brew install dumbpipe
+mkdir -p ~/.puma-dev && echo 6291 > ~/.puma-dev/oashare
+```
+
+Then they run the command `start` printed, and leave it running:
+
+```bash
+dumbpipe connect-tcp --addr 127.0.0.1:6291 <ticket>
+```
+
+Your VM is then at https://api.oashare.test, https://bg.api.oashare.test, https://test.api.oashare.test, https://idx.oashare.test and https://static.oashare.test on their Mac, while their own stays at `*.oaworks.test`.
+
+**The ticket is the only access control.** While you share, anyone with it reaches your API and OpenSearch, whose security plugin is off, and whose login at idx is `oaworks`, password `oaworks`. `rotate` cuts everyone off.
+
+dumbpipe hasn't reached 1.0, so keep it up to date on both sides: `brew upgrade dumbpipe` on the Mac, and `oashare_dumbpipe_version` for the VM, which the next run of `site.yml` installs.
+
 ## Connecting the API to OpenSearch
 
 OpenSearch's security plugin is off. The API doesn't use it until you choose to. Either write `worker/secrets/settings.json` yourself and rebuild, or have Ansible write `index_url` into it:

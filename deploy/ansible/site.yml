@@ -13,4 +13,6 @@
       when: opensearch_install | default(false) | bool
     - role: nginx
       when: nginx_install | default(false) | bool
+    - role: oashare
+      when: oashare_install | default(false) | bool
     - api

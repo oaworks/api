@@ -1,0 +1,85 @@
+---
+# Lets a developer share their VM's nginx with a colleague through dumbpipe, on demand, with the oashare command.
+- name: Check that nginx serves the API locally
+  ansible.builtin.assert:
+    that: nginx_install | default(false) | bool and nginx_local | default(false) | bool
+    fail_msg: oashare shares nginx on a local host, so it needs nginx_install and nginx_local, or oashare_install false.
+    quiet: true
+
+- name: Find the installed dumbpipe
+  ansible.builtin.command: /usr/local/bin/dumbpipe --version
+  register: oashare_dumbpipe_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Report the dumbpipe that a run would install
+  ansible.builtin.debug:
+    msg: Would install dumbpipe {{ oashare_dumbpipe_version }}.
+  when: ansible_check_mode and oashare_dumbpipe_installed.stdout != 'dumbpipe ' ~ oashare_dumbpipe_version
+  changed_when: true
+
+- name: Install dumbpipe
+  when: not ansible_check_mode and oashare_dumbpipe_installed.stdout != 'dumbpipe ' ~ oashare_dumbpipe_version
+  vars:
+    oashare_dumbpipe_archive: "dumbpipe-v{{ oashare_dumbpipe_version }}-linux-{{ ansible_facts['architecture'] }}.tar.gz"
+  block:
+    - name: Create a download directory
+      ansible.builtin.tempfile:
+        state: directory
+      register: oashare_download_dir
+
+    - name: Download dumbpipe
+      ansible.builtin.get_url:
+        url: "https://github.com/n0-computer/dumbpipe/releases/download/v{{ oashare_dumbpipe_version }}/{{ oashare_dumbpipe_archive }}"
+        checksum: "sha256:{{ oashare_dumbpipe_sha256[ansible_facts['architecture']] }}"
+        dest: "{{ oashare_download_dir.path }}/{{ oashare_dumbpipe_archive }}"
+        mode: "0644"
+
+    - name: Unpack dumbpipe
+      ansible.builtin.unarchive:
+        src: "{{ oashare_download_dir.path }}/{{ oashare_dumbpipe_archive }}"
+        dest: "{{ oashare_download_dir.path }}"
+        remote_src: true
+
+    - name: Install dumbpipe's binary
+      ansible.builtin.copy:
+        src: "{{ oashare_download_dir.path }}/dumbpipe"
+        dest: /usr/local/bin/dumbpipe
+        remote_src: true
+        owner: root
+        group: root
+        mode: "0755"
+      notify: Restart oashare
+
+    - name: Remove the download
+      ansible.builtin.file:
+        path: "{{ oashare_download_dir.path }}"
+        state: absent
+
+- name: Create the folder for the secret key
+  ansible.builtin.file:
+    path: "{{ oashare_secret_file | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+# Only once: the tickets a developer has handed out name this key. oashare rotate replaces it.
+- name: Create dumbpipe's secret key
+  ansible.builtin.shell:
+    cmd: umask 077 && echo "IROH_SECRET=$(openssl rand -hex 32)" > {{ oashare_secret_file }}
+    creates: "{{ oashare_secret_file }}"
+
+- name: Install the oashare service, which shares nginx while it runs
+  ansible.builtin.template:
+    src: oashare.service.j2
+    dest: /etc/systemd/system/oashare.service
+    mode: "0644"
+  notify: Restart oashare
+
+- name: Install the oashare command
+  ansible.builtin.template:
+    src: oashare.j2
+    dest: /usr/local/bin/oashare
+    mode: "0755"

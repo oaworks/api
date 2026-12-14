@@ -123,6 +123,8 @@ The API is at https://api.oaworks.test, OpenSearch at https://idx.oaworks.test (
 
 To update a VM made before nginx ran locally, connect the API to OpenSearch, change its code, or use a VM that Lima doesn't run, see [Local VMs](../docs/local-vm.md).
 
+To share your VM with a colleague, see "Sharing your VM" in [Local VMs](../docs/local-vm.md#sharing-your-vm).
+
 ## Which repository hosts clone
 
 Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
@@ -353,6 +355,10 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
 | `nginx_otel_sample_percent` | `100` | The percentage of requests that nginx starts a trace for, with the Collector installed. |
 | `nginx_status_port` | `8080` | The port on `127.0.0.1` where nginx reports its connections to the Collector. |
+| `oashare_install` | `false` (`true` locally, with `nginx_local`) | Install dumbpipe and the `oashare` command, which shares nginx with a colleague (see "Sharing your VM" in [Local VMs](../docs/local-vm.md#sharing-your-vm)). |
+| `oashare_domain` | `oashare.test` | The domain a colleague reaches a shared VM under. With `nginx_local`, nginx also serves `api_hostnames` under it. |
+| `oashare_port` | `6291` | The port on the colleague's Mac where dumbpipe listens, which `oashare start` puts in their command. |
+| `oashare_dumbpipe_version` | `0.40.4` | The dumbpipe release to install. Changing it installs that release on the next run, and needs its checksums in `oashare_dumbpipe_sha256`. |
 | `otelcol_install` | `true` | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
 | `otelcol_destination` | `signoz_cloud` (`desktop_viewer` locally) | Where the Collector sends: SigNoz Cloud, or otel-desktop-viewer (see "A local VM"). |
 | `otelcol_desktop_viewer_endpoint` | `host.lima.internal:4317` | otel-desktop-viewer's OTLP gRPC address, as the VM reaches it: the Mac's `localhost`, from a Lima VM. |

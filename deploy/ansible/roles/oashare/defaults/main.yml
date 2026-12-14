@@ -1,0 +1,11 @@
+---
+# dumbpipe's release, from GitHub. Changing it installs that release, and needs its checksums below.
+oashare_dumbpipe_version: 0.40.4
+# dumbpipe publishes no checksum files, so these are the release's Linux archives' SHA-256s, as GitHub lists them.
+oashare_dumbpipe_sha256:
+  x86_64: 579cca9f0a52fe5ffff4e5872afa70c5d7c35f9400e271d5fdfc2f2eb0799d46
+  aarch64: 71da64f13fec9f429626ea42df36d91fbed3b3b8e8dedd4038f41661d0eed9d7
+# Holds the dumbpipe endpoint's secret key, which every ticket names, so only root can read it.
+oashare_secret_file: /etc/oashare/secret.env
+# The port on the colleague's Mac where dumbpipe listens, and puma-dev sends oashare_domain's names.
+oashare_port: 6291

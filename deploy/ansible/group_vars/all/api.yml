@@ -23,3 +23,6 @@ api_hostnames:
   static: "static.{{ api_domain }}"
   index: "idx.{{ api_domain }}"          # OpenSearch, behind logins
   test: "test.api.{{ api_domain }}"      # this server, without Cloudflare
+# The domain a colleague reaches a developer's VM under, once it's shared with oashare. With nginx_local, nginx also
+# serves api_hostnames under it, such as api.oashare.test.
+oashare_domain: oashare.test

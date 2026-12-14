@@ -1,0 +1,36 @@
+#!/bin/bash
+# Written by Ansible (the oashare role). Shares this VM's nginx with a colleague through dumbpipe, from start to stop.
+set -euo pipefail
+
+secret_file={{ oashare_secret_file }}
+
+colleague_command() {
+  local ticket
+  ticket=$(sudo sh -c 'set -a && . "$1" && exec /usr/local/bin/dumbpipe generate-ticket' sh "$secret_file")
+  echo "dumbpipe connect-tcp --addr 127.0.0.1:{{ oashare_port }} $ticket"
+}
+
+case "${1:-}" in
+  start)
+    sudo systemctl start oashare.service
+    echo "Sharing. Your colleague runs:"
+    colleague_command
+    ;;
+  stop)
+    sudo systemctl stop oashare.service
+    ;;
+  rotate)
+    sudo sh -c 'umask 077 && echo "IROH_SECRET=$(openssl rand -hex 32)" > "$1.new" && mv "$1.new" "$1"' sh "$secret_file"
+    sudo systemctl try-restart oashare.service
+    if systemctl is-active --quiet oashare.service; then
+      echo "Sharing with a new ticket. Your colleague runs:"
+      colleague_command
+    else
+      echo "The next start shares with a new ticket."
+    fi
+    ;;
+  *)
+    echo "Usage: oashare start|stop|rotate" >&2
+    exit 2
+    ;;
+esac

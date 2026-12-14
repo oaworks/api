@@ -1,0 +1,15 @@
+---
+- name: Find whether oashare is sharing
+  ansible.builtin.systemd:
+    name: oashare.service
+    daemon_reload: true
+  register: oashare_service
+  listen: Restart oashare
+
+# Restarting it when it's stopped would start sharing.
+- name: Restart oashare if it's sharing
+  ansible.builtin.systemd:
+    name: oashare.service
+    state: restarted
+  when: oashare_service.status.ActiveState in ['active', 'activating']
+  listen: Restart oashare
