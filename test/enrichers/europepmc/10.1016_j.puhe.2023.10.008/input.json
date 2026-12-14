@@ -1,0 +1,8 @@
+{
+  "description": "DOI Europe PMC knows only as an abstract, looked up with everything asked for, so the not-in-Europe-PMC record isn't checked",
+  "rec": {
+    "DOI": "10.1016/j.puhe.2023.10.008"
+  },
+  "refresh": true,
+  "everything_asked": true
+}

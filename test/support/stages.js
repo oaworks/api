@@ -1,9 +1,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { expect } from 'vitest'
+import { expect, vi } from 'vitest'
 
 const recording = ['record', 'update'].includes(process.env.NOCK_BACK_MODE)
+
+export const useFixedClock = () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-10-22T00:00:00Z'))
+}
 const enrichersDir = fileURLToPath(new URL('../enrichers', import.meta.url))
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))

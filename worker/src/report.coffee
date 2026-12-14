@@ -762,34 +762,7 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     everything = true if rec.supplements.length
     
-    if rec.DOI or rec.PMCID
-      # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
-      # Not the rebuild's refresh, which is true for almost every rebuild: Europe PMC is asked when the work is due (IE-102), or when everything was asked for
-      if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, (true if everything_asked), rec.published_year) else await @src.epmc.doi rec.DOI, (true if everything_asked), rec.published_year)
-        rec.PMCID = epmc.pmcid if not rec.PMCID and epmc.pmcid
-        for pt in (epmc.pubTypeList?.pubType ? [])
-          rec.pubtype ?= []
-          rec.pubtype.push(pt) if pt not in rec.pubtype
-
-    rec.has_epmc_fulltext = false # it appears this should default to false in all cases https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
-    if epmc?
-      rec.has_epmc_fulltext = epmc.inEPMC is 'Y'
-      delete rec.epmc_licence
-      if rec.has_epmc_fulltext
-        lic = await @src.epmc.licence rec.PMCID, epmc, undefined, refresh
-        rec.epmc_licence = lic?.licence
-      rec.data_availability_statement = await @src.epmc.statement rec.PMCID, epmc, refresh
-      rec.has_data_availability_statement = true if rec.data_availability_statement
-      if rec.data_availability_statement and urlordois = await @src.epmc.statement.url rec.PMCID, epmc, rec.data_availability_statement
-        for dor in urlordois
-          if typeof dor is 'string' and dor.includes 'doi.org/'
-            dord = dor.split('doi.org/')[1].toLowerCase()
-            rec.data_availability_doi ?= []
-            rec.data_availability_doi.push(dord) if dord not in rec.data_availability_doi
-          else
-            rec.data_availability_url ?= []
-            rec.data_availability_url.push(dor) if dor not in rec.data_availability_url
-      rec.submitted_date ?= await @src.epmc.submitted rec.PMCID, epmc
+    epmc = await @report.works.process._europepmc rec, epmc, refresh, everything_asked
 
     rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
     rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
@@ -901,6 +874,37 @@ P.report.works.process._unpaywall = (rec) ->
     rec.published_year = oadoi.year if oadoi.year
     rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
   return oadoi
+
+P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
+  if rec.DOI or rec.PMCID
+    # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
+    # Not the rebuild's refresh, which is true for almost every rebuild: Europe PMC is asked when the work is due (IE-102), or when everything was asked for
+    if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, (true if everything_asked), rec.published_year) else await @src.epmc.doi rec.DOI, (true if everything_asked), rec.published_year)
+      rec.PMCID = epmc.pmcid if not rec.PMCID and epmc.pmcid
+      for pt in (epmc.pubTypeList?.pubType ? [])
+        rec.pubtype ?= []
+        rec.pubtype.push(pt) if pt not in rec.pubtype
+
+  rec.has_epmc_fulltext = false # it appears this should default to false in all cases https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
+  if epmc?
+    rec.has_epmc_fulltext = epmc.inEPMC is 'Y'
+    delete rec.epmc_licence
+    if rec.has_epmc_fulltext
+      lic = await @src.epmc.licence rec.PMCID, epmc, undefined, refresh
+      rec.epmc_licence = lic?.licence
+    rec.data_availability_statement = await @src.epmc.statement rec.PMCID, epmc, refresh
+    rec.has_data_availability_statement = true if rec.data_availability_statement
+    if rec.data_availability_statement and urlordois = await @src.epmc.statement.url rec.PMCID, epmc, rec.data_availability_statement
+      for dor in urlordois
+        if typeof dor is 'string' and dor.includes 'doi.org/'
+          dord = dor.split('doi.org/')[1].toLowerCase()
+          rec.data_availability_doi ?= []
+          rec.data_availability_doi.push(dord) if dord not in rec.data_availability_doi
+        else
+          rec.data_availability_url ?= []
+          rec.data_availability_url.push(dor) if dor not in rec.data_availability_url
+    rec.submitted_date ?= await @src.epmc.submitted rec.PMCID, epmc
+  return epmc
 
 
 

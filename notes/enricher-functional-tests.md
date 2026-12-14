@@ -43,7 +43,7 @@ Each step is its own commit (conventional commits).
 | PubMed | none (mirror only) | `src_pubmed` |
 | Permissions and journal OA type | Crossref, Unpaywall | `permissions_*`, `src_doaj_journals`, `src_crossref_journals`, `src_ror`, `src_oadoi` (searched as a dataset) |
 | Funder country | | `report_orgs` |
-| Europe PMC | Europe PMC, NCBI (full-text fallback) | `src_epmc`, `src_epmc_notinepmc`, full-text XML on disk under `S.directory` |
+| Europe PMC | Europe PMC, NCBI (full-text fallback) | `src_epmc`, `src_epmc_notinepmc`, `licences` (empty in production), full-text XML on disk under `S.directory` |
 | Final derivations | | |
 
 ## How mirroring fits
@@ -70,7 +70,7 @@ Inputs are chosen from the `report_works` fixtures, picking DOIs that cover each
 
 ## Things to fix along the way
 
-- Inject a clock. `updated`, `took`, the `*_date` fields, refresh windows and Europe PMC's 3-year rule all use the current time.
+- Inject a clock. `updated`, `took`, the `*_date` fields, refresh windows and Europe PMC's 3-year rule all use the current time. Until then, stage tests that write timestamps fix `Date` with `useFixedClock`.
 - Make the previous `report_works` record an explicit input to the stages instead of an index read.
 - Make clients report "unavailable" separately from "not found". Europe PMC caches a 0-result search as "not in EPMC", so an outage must never look like an empty result.
 - Reset the in-memory `_report_publishers` and `_processing_orgs` caches between tests.

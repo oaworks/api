@@ -1,0 +1,24 @@
+[
+  {
+    "call": "src.epmc",
+    "args": [
+      "pmcid:\"PMC9706431\""
+    ]
+  },
+  {
+    "call": "src.epmc.notinepmc",
+    "args": [
+      "PMC9706431"
+    ]
+  },
+  {
+    "call": "src.epmc.notinepmc",
+    "args": [
+      {
+        "id": "PMC9706431",
+        "pmcid": "PMC9706431",
+        "checkedAt": 1792627200000
+      }
+    ]
+  }
+]

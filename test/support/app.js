@@ -32,9 +32,16 @@ const compileWorker = () => {
 
 const nodeFs = { ...fs.promises, createReadStream: fs.createReadStream, createWriteStream: fs.createWriteStream }
 
+// Europe PMC full text is cached under directory/epmc/fulltext, and the cache silently does nothing if that folder is missing.
+const emptyDirectory = () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'oaworks-test-'))
+  fs.mkdirSync(path.join(directory, 'epmc/fulltext'), { recursive: true })
+  return directory
+}
+
 export const testSettings = () => ({
   cron: false,
-  directory: fs.mkdtempSync(path.join(os.tmpdir(), 'oaworks-test-')),
+  directory: emptyDirectory(),
   index: { url: process.env.TEST_OPENSEARCH_URL ?? 'http://localhost:9200' },
 })
 
