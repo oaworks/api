@@ -171,7 +171,7 @@ P.deposit = (params, file, dev) ->
     await @deposits dep
 
     if (dep.type isnt 'review' or file?) and dep.archivable?.archivable isnt false and (not exists?.zenodo?.already or dev)
-      bcc = [@S.log?.logs, 'shared@oa.works']
+      bcc = [@S.log?.logs, ...(@S.deposit?.bcc ? ['shared@oa.works'])]
       tos = []
       if typeof uc?.owner is 'string' and uc.owner.includes('@') and not dep.error
         tos.push uc.owner
@@ -198,7 +198,7 @@ P.deposit = (params, file, dev) ->
       delete dep.confirmed
 
       ml =
-        from: 'deposits@oa.works'
+        from: @S.deposit?.from ? 'deposits@oa.works'
         to: tos
         subject: (parts.subject ? dep.type + ' deposit')
         html: parts.content
