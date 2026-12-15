@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, vi } from 'vitest'
+import { attributeFailureTo } from './case-files.js'
 
 const recording = ['record', 'update'].includes(process.env.NOCK_BACK_MODE)
 const enrichersDir = fileURLToPath(new URL('../enrichers', import.meta.url))
@@ -127,5 +128,5 @@ export const emptyIndexes = (app, names) => fakeIndexes(app, Object.fromEntries(
 export const expectToMatchFile = (actual, file) => {
   const stored = JSON.parse(JSON.stringify(actual ?? null))
   if (recording && !fs.existsSync(file)) fs.writeFileSync(file, `${JSON.stringify(stored, null, 2)}\n`)
-  expect(stored).toEqual(readJson(file))
+  attributeFailureTo(file, () => expect(stored).toEqual(readJson(file)))
 }
