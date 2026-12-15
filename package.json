@@ -1,6 +1,7 @@
 {
   "scripts": {
     "build": "coffee construct.coffee",
+    "watch": "nodemon --quiet --watch worker/src --watch server/src --ext coffee,js --exec 'node rebuild.mjs'",
     "start": "node --watch server/dist/server.min.js",
     "test": "vitest run"
   },
@@ -9,6 +10,7 @@
     "uglify-js": "^3.17.4"
   },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "pino": "^10.4.0",
     "vitest": "4.1.12"
   }

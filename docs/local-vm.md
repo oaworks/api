@@ -118,7 +118,13 @@ The API's code lives in the VM, at `/home/oaw/api`. To edit it as `oaw`, once:
    ```
 2. In VS Code, install the [Remote - SSH extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh), run **Remote-SSH: Connect to Host…**, choose `oaworks-local` and open `/home/oaw/api`.
 
-After a change, run `npm run build` in VS Code's terminal. The API restarts by itself.
+Then, in VS Code's terminal, leave this running while you work:
+
+```bash
+npm run watch
+```
+
+When you save a file in `worker/src` or `server/src`, it rebuilds the API, and prints a line once the API has restarted with your change. For any other change, such as to the settings or `client`, run `npm run build`.
 
 ## When something's wrong
 
