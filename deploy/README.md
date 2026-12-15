@@ -36,7 +36,12 @@ Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never b
 To run your own instance, first change `name` and `domain` in `tofu/live/main.tf`, and `key` in `tofu/live/state.tf`, and commit them.
 
 Once, by hand:
-1. Create a private DigitalOcean Spaces bucket, with versioning on, so that earlier states can be recovered. Give each environment its own.
+1. Create a private DigitalOcean Spaces bucket. Give each environment its own. Turn on versioning, so that earlier states can be recovered, which [only the API can do](https://docs.digitalocean.com/products/spaces/how-to/enable-versioning/), with a full-access Spaces key:
+
+   ```bash
+   aws s3api put-bucket-versioning --bucket <bucket> --endpoint-url https://<region>.digitaloceanspaces.com --versioning-configuration Status=Enabled
+   ```
+
 2. Create a Spaces access key that can read and write that bucket only.
 3. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
 
@@ -412,7 +417,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 
 The item needs a field for each `op://` value in `api_files.yml`, and, for a Droplet, one called `environment`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
 
-The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Live sends mail through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to; staging uses `mg.` at its own `api_domain`, which must be a sending domain in the same Mailgun account.
+The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Live sends mail through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to; staging sends through `mg.` at its own `api_domain`, which its own Mailgun key must be able to send from.
 
 Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
 - Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
