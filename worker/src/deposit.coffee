@@ -25,7 +25,7 @@ P.deposit = (params, file, dev) ->
   dep[k] = params[k] for k in ['embedded', 'demo', 'pilot', 'live', 'email', 'plugin']
   dep.pilot = Date.now() if dep.pilot is true
   dep.live = Date.now() if dep.live is true
-  sandbox = if dev or dep.demo then true else false # always a boolean, as the zenodo functions fall back to @params.dev when given undefined
+  sandbox = if dev or dep.demo or @S.src.zenodo?.always_sandbox then true else false # always a boolean, as the zenodo functions fall back to @params.dev when given undefined
   dep.name = file?.filename ? file?.name
   dep.from = params.from if params.from isnt 'anonymous'
   # if confirmed is true the submitter has confirmed this is the right file (and decode saves it as a "true" string, not bool, so doesn't clash in ES). If confirmed is the checksum this is a resubmit by an admin
