@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Stands in for the parts of Cloudflare's API that deploying the Worker uses: uploading a Worker's code
-and secrets, and reading its bindings. The Worker starts with a key-value store bound as Paradigm, as
-OpenTofu creates it. Each request is logged to a JSON Lines file, with a secret's settings parsed.
+and secrets, and reading its bindings. <Worker> starts with a key-value store bound as Paradigm, as if
+created by hand. As on Cloudflare, uploading any other Worker creates it, with no bindings. Each request
+is logged to a JSON Lines file, with a secret's settings parsed.
 
-Usage: fake_cloudflare.py <port> <token> <log>
+Usage: fake_cloudflare.py <port> <token> <log> <Worker>
 """
 import json
 import re
@@ -12,8 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SCRIPT = re.compile(r'^/client/v4/accounts/[^/]+/workers/scripts/([^/]+)(/secrets|/settings)?$')
 
-port, token, log = sys.argv[1:4]
-bindings = {'Paradigm': {'type': 'kv_namespace', 'name': 'Paradigm'}}
+port, token, log, worker = sys.argv[1:5]
+workers = {worker: {'Paradigm': {'type': 'kv_namespace', 'name': 'Paradigm'}}}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -37,7 +38,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(403, {'success': False, 'errors': [{'code': 10000, 'message': 'Authentication error'}]})
             if not match:
                 return self.reply(404, {'success': False, 'errors': [{'code': 7003, 'message': 'No route'}]})
-            part = match.group(2)
+            name, part = match.groups()
+            if self.command == 'PUT' and part is None:
+                workers.setdefault(name, {})
+            elif name not in workers:
+                return self.reply(404, {'success': False, 'errors': [{'code': 10007, 'message': 'This Worker does not exist on your account.'}]})
+            bindings = workers.get(name)
             if self.command == 'PUT' and part == '/secrets':
                 secret = json.loads(body)
                 entry['secret'] = secret['name']

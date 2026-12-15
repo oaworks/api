@@ -1,11 +1,7 @@
 ---
 # Uploads the running release's Worker and its secrets to Cloudflare, as production's build does, once the
 # release answers. construct.coffee keeps the system token that the release's server was built with.
-- name: Find which release the Worker runs
-  ansible.builtin.slurp:
-    path: "{{ api_home }}/.worker-release"
-  register: api_worker_release
-  failed_when: false
+# worker_check.yml has already found which release the Worker runs (api_worker_release).
 
 # Check mode can't run construct.coffee, so it reports the deploy instead.
 - name: Report that a run would deploy the Worker
@@ -24,7 +20,6 @@
     api_worker_secrets: >-
       {{ api_settings_resolved | default({}) | dict2items | map(attribute='key') | select('match', '^worker/secrets/[^/]+\.json$')
          | map('regex_replace', '^worker/secrets/([^.]+)\.json$', '\1') | map('upper') | map('regex_replace', '^', 'SECRETS_') | list }}
-    api_worker_api: https://api.cloudflare.com/client/v4/accounts/{{ api_worker.account_id }}/workers/scripts/{{ api_worker.name }}
   block:
     - name: Upload the Worker and its secrets
       block:

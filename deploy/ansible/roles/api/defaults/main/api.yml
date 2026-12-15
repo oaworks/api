@@ -18,12 +18,13 @@ api_log_level: info
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
-# Where the Worker finds OpenSearch: idx.<domain> with its own login, when OpenTofu sets up a Worker.
+# Where the Worker finds OpenSearch: idx.<domain> with its own login, when the host has one.
 api_worker_index_url: >-
   {{ ('https://' ~ api_worker_index_user ~ ':' ~ api_worker.index_password ~ '@' ~ api_hostnames.index)
      if api_worker is defined else index_url }}
-# The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts.
+# The 1Password reference to a Cloudflare API token that can edit the Worker, and needs nothing else.
 api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/construct/api_token"
+api_worker_api: "https://api.cloudflare.com/client/v4/accounts/{{ api_worker.account_id }}/workers/scripts/{{ api_worker.name }}"
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
 # Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get

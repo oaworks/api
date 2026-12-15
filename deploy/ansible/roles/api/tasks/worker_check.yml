@@ -1,0 +1,36 @@
+---
+# Uploading a Worker creates it if there's none of that name, so this refuses to unless it's already there. It runs
+# before the release is built, and in check mode.
+- name: Find which release the Worker runs
+  ansible.builtin.slurp:
+    path: "{{ api_home }}/.worker-release"
+  register: api_worker_release
+  failed_when: false
+
+- name: Check that the Worker to deploy to exists
+  when: (api_worker_release.content | default('') | b64decode | trim) != api_release
+  block:
+    - name: Ask Cloudflare for the Worker
+      ansible.builtin.uri:
+        url: "{{ api_worker_api }}/settings"
+        headers:
+          Authorization: Bearer {{ api_worker_token_resolved }}
+        return_content: true
+      check_mode: false
+      no_log: true
+      failed_when: false
+      register: api_worker_found
+
+    - name: Check that Cloudflare has the Worker, with its key-value store
+      vars:
+        api_worker_found_bindings: "{{ (api_worker_found.json | default({})).result.bindings | default([]) }}"
+      ansible.builtin.assert:
+        that:
+          - api_worker_found.status == 200
+          - "'Paradigm' in (api_worker_found_bindings | selectattr('type', 'equalto', 'kv_namespace') | map(attribute='name'))"
+        fail_msg: >-
+          {{ 'Cloudflare has no key-value store bound as Paradigm to' if api_worker_found.status == 200
+          else 'Cloudflare answered ' ~ api_worker_found.status ~ ' when asked for' }} the Worker {{ api_worker.name }}.
+          Create the Worker and its store by hand in Cloudflare, and check that construct/api_token in 1Password can edit
+          the Worker: see "The Worker" in deploy/README.md.
+        quiet: true

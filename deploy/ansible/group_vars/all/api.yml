@@ -11,7 +11,7 @@ api_port: "{{ 3000 if api_env_base == 'live' else 4000 }}"
 api_onepassword_vault: Backend Secrets
 # The title or ID of the item in that vault with this environment's secrets, which dev, live, nginx and the Worker need.
 api_onepassword_item: '{{ undef(hint="Set api_onepassword_item to the title or ID of the 1Password item with this environment''s secrets.") }}'
-# The Worker's username for OpenSearch at api_hostnames.index, when OpenTofu sets up a Worker (api_worker).
+# The Worker's username for OpenSearch at api_hostnames.index, when the host has one (api_worker).
 api_worker_index_user: worker
 # The domain the API runs under. Its addresses come from it, such as static.<domain>, api.<domain> and its mailboxes.
 api_domain: "{{ 'oaworks.dev' if api_env | default('') == 'staging' else 'oa.works' }}"

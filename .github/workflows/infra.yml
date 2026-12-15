@@ -112,6 +112,8 @@ jobs:
 
       - name: Plan a new version with check mode, which changes nothing
         run: $SCRIPTS/plan-with-check-mode.sh
+      - name: Refuse to deploy a Worker that doesn't exist
+        run: $SCRIPTS/refuse-missing-worker.sh
       - name: Deploy the server to the runner, keeping the release it replaces
         run: $SCRIPTS/deploy-keeping-previous-release.sh
       - name: Keep the running release when a build fails
