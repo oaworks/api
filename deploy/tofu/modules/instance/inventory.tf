@@ -1,10 +1,11 @@
 resource "local_sensitive_file" "inventory" {
-  filename        = "${path.module}/../ansible/inventory.yml"
+  filename        = "${path.module}/../../../ansible/inventory.${var.environment}.yml"
   file_permission = "0600"
 
   # Leaves out unset variables, so Ansible's defaults apply.
   content = yamlencode({
-    droplet = {
+    droplet = { children = { (var.environment) = {} } }
+    (var.environment) = {
       hosts = {
         (var.name) = {
           for name, value in {
@@ -21,7 +22,7 @@ resource "local_sensitive_file" "inventory" {
             )
             api_worker = local.worker ? {
               account_id     = var.cloudflare_account_id
-              name           = local.worker_name
+              name           = var.worker_name
               index_password = random_password.worker_index[0].result
             } : null
             api_opensearch = {

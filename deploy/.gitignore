@@ -1,8 +1,10 @@
-tofu/.terraform/
-tofu/*.tfstate
-tofu/*.tfstate.*
-tofu/*.tfvars
-ansible/inventory.yml
+tofu/**/.terraform/
+tofu/**/*.tfstate
+tofu/**/*.tfstate.*
+tofu/**/*.tfvars
+ansible/inventory.live.yml
+ansible/inventory.staging.yml
 ansible/inventory.local.yml
-ansible/group_vars/all/overrides.yml
+ansible/inventory.yml
+ansible/group_vars/*/overrides.yml
 __pycache__/

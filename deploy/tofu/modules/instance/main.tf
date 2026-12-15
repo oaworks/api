@@ -14,6 +14,7 @@ resource "digitalocean_droplet" "api" {
   ssh_keys   = [for key in data.digitalocean_ssh_key.operators : key.id]
 
   user_data = templatefile("${path.module}/cloud-init.yaml", {
+    environment     = var.environment
     ssh_public_keys = [for key in data.digitalocean_ssh_key.operators : key.public_key]
   })
 
@@ -103,7 +104,7 @@ resource "digitalocean_database_firewall" "opensearch" {
 }
 
 locals {
-  hostnames = var.domain == null ? null : {
+  hostnames = {
     api     = coalesce(var.hostnames.api, "api.${var.domain}")
     backend = coalesce(var.hostnames.backend, "bg.api.${var.domain}")
     static  = coalesce(var.hostnames.static, "static.${var.domain}")
@@ -131,13 +132,6 @@ resource "cloudflare_dns_record" "api" {
   content = each.value.address
   ttl     = 1
   proxied = contains(local.proxied, each.value.name)
-
-  lifecycle {
-    precondition {
-      condition     = var.domain != null
-      error_message = "Set domain, which the hostnames follow."
-    }
-  }
 }
 
 # nginx serves the proxied names with a certificate that only Cloudflare trusts, as production does.

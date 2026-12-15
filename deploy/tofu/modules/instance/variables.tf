@@ -1,5 +1,25 @@
+variable "environment" {
+  description = "Which API this instance runs, live or staging. Ansible refuses to deploy any other to it."
+  type        = string
+
+  validation {
+    condition     = contains(["live", "staging"], var.environment)
+    error_message = "environment must be live or staging."
+  }
+}
+
 variable "name" {
   description = "Droplet name. The OpenSearch cluster is named after it."
+  type        = string
+}
+
+variable "domain" {
+  description = "Domain the API runs under, such as \"example.com\". Ansible takes the API's addresses from it."
+  type        = string
+}
+
+variable "worker_name" {
+  description = "The Worker at api.<domain>, which must exist already, with a key-value store bound to it as Paradigm."
   type        = string
 }
 
@@ -7,17 +27,20 @@ variable "region" {
   description = "DigitalOcean region slug, for the Droplet and the OpenSearch cluster."
   type        = string
   default     = "nyc3"
+  nullable    = false
 }
 
 variable "image" {
-  type    = string
-  default = "ubuntu-22-04-x64"
+  type     = string
+  default  = "ubuntu-22-04-x64"
+  nullable = false
 }
 
 variable "droplet_size" {
   description = "DigitalOcean Droplet size slug. List them with `doctl compute size list` or the API's /v2/sizes."
   type        = string
   default     = "s-8vcpu-16gb-480gb-intel"
+  nullable    = false
 }
 
 variable "ssh_key_names" {
@@ -34,17 +57,20 @@ variable "opensearch_version" {
   description = "DigitalOcean offers 2.19, 3.3 and 3.6."
   type        = string
   default     = "2.19"
+  nullable    = false
 }
 
 variable "opensearch_size" {
   description = "The OpenSearch cluster's node size. DigitalOcean's API lists them under options.opensearch at /v2/databases/options."
   type        = string
   default     = "db-s-4vcpu-8gb"
+  nullable    = false
 }
 
 variable "opensearch_node_count" {
-  type    = number
-  default = 1
+  type     = number
+  default  = 1
+  nullable = false
 }
 
 variable "opensearch_storage_gib" {
@@ -57,18 +83,14 @@ variable "opensearch_trusted_sources" {
   description = "IPv4 addresses or CIDR ranges also allowed to reach the OpenSearch cluster directly, besides the Droplet."
   type        = list(string)
   default     = []
+  nullable    = false
 }
 
 variable "droplet_vpc_inbound_ports" {
   description = "TCP ports on the Droplet also open to the rest of its VPC, such as a tunnel other machines in the VPC use. Empty opens none."
   type        = list(string)
   default     = []
-}
-
-variable "domain" {
-  description = "Domain the API runs under, such as \"example.com\". Ansible takes the API's addresses from it."
-  type        = string
-  default     = null
+  nullable    = false
 }
 
 variable "hostnames" {
@@ -85,28 +107,12 @@ variable "hostnames" {
     index   = optional(string)
     test    = optional(string)
   })
-  default = {}
+  default  = {}
+  nullable = false
 }
 
 variable "cloudflare_account_id" {
   description = "Cloudflare account that runs the Worker at api.<domain>, with cloudflare_zone_id. Null sets up no Worker."
-  type        = string
-  default     = null
-}
-
-variable "environment" {
-  description = "Which API this instance runs: live, dev or staging. Sets Ansible's api_env, and names the Worker paradigm, paradigm_b or paradigm_staging, as production's are. Null leaves both to you."
-  type        = string
-  default     = null
-
-  validation {
-    condition     = var.environment == null ? true : contains(["live", "dev", "staging"], var.environment)
-    error_message = "environment must be live, dev or staging."
-  }
-}
-
-variable "worker_name" {
-  description = "The Worker's name in the Cloudflare account. By default paradigm, paradigm_b or paradigm_staging for the environment, or name if there is none. Production's are paradigm (live) and paradigm_b (dev)."
   type        = string
   default     = null
 }

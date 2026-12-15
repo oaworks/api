@@ -1,4 +1,4 @@
-# The state is kept in a DigitalOcean Spaces bucket, so tofu can run from any machine, and each instance
+# The state is kept in a DigitalOcean Spaces bucket, so tofu can run from any machine, and each environment
 # has its own file there. It holds the OpenSearch password and the Origin certificate's key, so OpenTofu
 # encrypts it with state_passphrase. Without the passphrase, the state can't be read.
 terraform {
@@ -7,7 +7,7 @@ terraform {
       s3 = "https://${var.state_region}.digitaloceanspaces.com"
     }
     bucket       = var.state_bucket
-    key          = "${var.name}/terraform.tfstate"
+    key          = "api-staging/terraform.tfstate"
     region       = "us-east-1"
     use_lockfile = true
 
@@ -40,7 +40,7 @@ terraform {
 }
 
 variable "state_bucket" {
-  description = "Spaces bucket that keeps the state of every instance."
+  description = "Spaces bucket that keeps every environment's state."
   type        = string
 }
 
