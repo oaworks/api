@@ -1,0 +1,11 @@
+---
+- name: Find the file that says which environment the host is for
+  ansible.builtin.stat:
+    path: /etc/oaworks/environment
+  register: environment_file
+
+- name: Read which environment the host is for
+  ansible.builtin.slurp:
+    path: /etc/oaworks/environment
+  register: environment_content
+  when: environment_file.stat.exists

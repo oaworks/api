@@ -2,6 +2,12 @@
 - name: Configure an API host
   hosts: all
   become: true
+  pre_tasks:
+    - name: Refuse to deploy to the wrong environment
+      ansible.builtin.import_role:
+        name: environment
+      tags: [always]
+      any_errors_fatal: true
   roles:
     - base
     - node

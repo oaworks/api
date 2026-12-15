@@ -1,0 +1,4 @@
+---
+environment_droplet: "{{ ['droplet', 'live', 'staging'] | intersect(group_names) | length > 0 }}"
+environment_address: "{{ ansible_host | default(inventory_hostname) }}"
+environment_onepassword_field: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/environment"

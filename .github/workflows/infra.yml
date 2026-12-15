@@ -83,6 +83,8 @@ jobs:
         run: |
           echo "$PWD/tests/bin" >> "$GITHUB_PATH"
           echo "OP_TEST_ITEMS=$PWD/tests/onepassword-items.json" >> "$GITHUB_ENV"
+      - name: Refuse to deploy to the wrong environment
+        run: $SCRIPTS/refuse-wrong-environment.sh
       - name: Stand in for Cloudflare
         run: $SCRIPTS/stand-in-for-cloudflare.sh
       - name: Stand in for Let's Encrypt
