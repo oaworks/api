@@ -23,12 +23,16 @@ const runningApi = async () => {
   }
 }
 
+// Replaces what's on the terminal's current line, which is "Building changes…" if a newer save interrupted the last build.
+const overwriteLine = text => process.stdout.write(process.stdout.isTTY ? `\r\x1b[K${text}` : text)
+
+overwriteLine(process.stdout.isTTY ? 'Building changes…' : 'Building changes…\n')
 const { stdout } = spawnSync('coffee construct.coffee build server 2>&1', { shell: true, encoding: 'utf8', maxBuffer: Infinity })
 const built = read('server/dist/server.js').match(/^S\.built = "(.*)";$/m)?.[1]
 
 // construct.coffee exits with 0 even if bundling fails, which leaves the previous bundle in place.
 if (!built || !read('server/dist/server.min.js').includes(built)) {
-  console.log(stdout)
+  overwriteLine(`${stdout}\n`)
   console.log('Build failed, so the API is still running the last one that worked.')
   process.exit(1)
 }
@@ -37,11 +41,11 @@ const giveUp = Date.now() + restartTimeout
 while (Date.now() < giveUp) {
   const api = await runningApi()
   if (api?.built === built) {
-    console.log(`API v${api.version} is running the build from ${built.split(' ')[4]}`)
+    overwriteLine(`API v${api.version} is running the build from ${built.split(' ')[4]}\n`)
     process.exit()
   }
   await sleep(250)
 }
 
-console.log(`Built, but the API at ${url} isn't running it. See \`pm2 logs\`.`)
+overwriteLine(`Built, but the API at ${url} isn't running it. See \`pm2 logs\`.\n`)
 process.exit(1)
