@@ -41,7 +41,7 @@ An instance here is a DigitalOcean Droplet running the API's server under pm2 be
 
 You need:
 - **DigitalOcean:** an API token, your SSH key added to the account, and a private Spaces bucket, with versioning on, and an access key for it. OpenTofu keeps its state there, so that any machine can deploy.
-- **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, its account's ID, and an API token that can edit the zone's DNS, SSL and certificates, and Workers routes, and the account's Workers scripts and Workers KV storage.
+- **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, its account's ID, and a Worker named `paradigm` with a key-value store, both made by hand, and an API token for each of OpenTofu and Ansible. See "The Worker" in [deploy/README.md](deploy/README.md).
 - **1Password:** a vault with an item holding the API's secrets, a service account token that can read the vault, and the `op` CLI on your machine.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
 
@@ -51,14 +51,14 @@ Make one item in the vault for the instance, of any category, with a field for e
 
 | Section | Fields |
 | --- | --- |
-| none | `root_email`, the root user's email address |
+| none | `root_email`, the root user's email address, and `environment`, a text field with the value `live` |
 | `encrypt` | `salt` and `iv`, which encrypt the email addresses the API stores. To read data copied from production, they must be production's. |
 | `report` | `orgs_sheet`: a Google Sheet's ID |
 | `mail` | `apikey`: Mailgun's |
 | `zenodo` | `token` and `sandbox` |
 | `doaj`, `google`, `oadoi` and `openalex` | `apikey` |
 | `openai` | `key`, for extracting grant IDs |
-| `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the account's Workers scripts |
+| `construct` | `api_token`, for deploying the Worker: a Cloudflare API token that can edit the Worker |
 | `nginx.htpasswd` | a field for each login to OpenSearch at `idx.example.com`: its label is the username, and its value the password |
 
 A dev API deposits to Zenodo's sandbox, with `sandbox`. A live API deposits to Zenodo itself, with `token`, unless the request to `/deposit` has `demo=true`, as a query parameter or as a form field alongside the file; then it uses the sandbox too. The ShareYourPaper embed sends `demo=true` when it's created with `shareyourpaper({demo: true, …})`, or when its page's address contains `/demo` on an OA.Works domain. To be sure nothing reaches Zenodo itself, leave `token` empty: a deposit without `demo` then stops with "No Zenodo credentials available". A demo deposit is still saved in the `deposits` index, with `demo` set, and still sends the usual emails.
@@ -69,13 +69,13 @@ Ansible hashes the logins' passwords into nginx's htpasswd file. Production's lo
 
 ### 2. Create the Droplet, OpenSearch and DNS
 
+In `deploy/tofu/live`, change `name` to `example-api` and `domain` to `example.com` in `main.tf`, and `key` to `example-api/terraform.tfstate` in `state.tf`. Commit them, then run:
+
 ```bash
-cd deploy/tofu
+cd deploy/tofu/live
 cat > terraform.tfvars <<'EOF'
 state_bucket          = "example-tofu-state"
-name                  = "example-api"
 ssh_key_names         = ["my laptop"]
-domain                = "example.com"
 cloudflare_zone_id    = "…"
 cloudflare_account_id = "…"
 EOF
@@ -86,7 +86,7 @@ tofu init
 tofu apply
 ```
 
-This creates DNS records for `bg.api.example.com`, `static.example.com` and `idx.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.yml`, with the Droplet's address and the OpenSearch cluster's details.
+This creates DNS records for `bg.api.example.com`, `static.example.com` and `idx.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.live.yml`, with the Droplet's address and the OpenSearch cluster's details.
 
 Playbooks that could change or delete the Droplet's data, such as `fixtures.yml`, refuse to run on it unless you allow them. See "Destructive playbooks" in [deploy/README.md](deploy/README.md).
 
@@ -98,15 +98,14 @@ hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.c
 
 ### 3. Choose what to run
 
-Put these in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores:
+Put these in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
 
 ```yaml
-api_env: live
 api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
 ```
 
-The scheduled jobs in `server/src/schedule.coffee`, such as reloading journals and fetching sources' changes, run by default with `api_env: live`. Set `api_schedules` to change that. See "Schedules" in [deploy/README.md](deploy/README.md).
+The scheduled jobs in `server/src/schedule.coffee`, such as reloading journals and fetching sources' changes, run by default. Set `api_schedules` to change that. See "Schedules" in [deploy/README.md](deploy/README.md).
 
 To deploy from a fork, set `api_repo` and `api_ref` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).
 
@@ -115,11 +114,11 @@ To deploy from a fork, set `api_repo` and `api_ref` too. See "Which repository h
 ```bash
 export OP_SERVICE_ACCOUNT_TOKEN=…
 cd deploy/ansible
-ansible-playbook -i inventory.yml site.yml
-ansible-playbook -i inventory.yml verify.yml
+ansible-playbook -i inventory.live.yml site.yml
+ansible-playbook -i inventory.live.yml verify.yml
 ```
 
-nginx then serves the API. Once it answers, Ansible deploys the same release to the Worker:
+It asks you to type `example.com`, since this deploys to live. nginx then serves the API. Once it answers, Ansible deploys the same release to the Worker:
 
 ```bash
 curl https://bg.api.example.com/status

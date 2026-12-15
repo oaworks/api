@@ -6,11 +6,13 @@ OpenTofu (`tofu/`) creates the cloud resources:
 
 Ansible (`ansible/`) configures the software on a host, which is either that Droplet or a local VM. It also runs tasks against a host: loading fixtures and running the API's tests.
 
-With a Cloudflare account, OpenTofu also sets up the Worker at `api.<domain>`, and Ansible deploys it with each release (see "The Worker").
+There are two environments, `live` and `staging`, each with its own folder in `tofu/`, inventory and settings. Checks stop a run that would mix them up (see "Deploying to the right environment").
+
+With a Cloudflare account, OpenTofu also routes `api.<domain>` to a Worker that you create by hand, and Ansible deploys to it with each release (see "The Worker").
 
 ## Tools
 
-- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13.1, for Droplets. `versions.tf` requires that exact version.
+- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13.1, for Droplets.
 - Python 3.12 or later. Install Ansible's pinned versions with either of these:
 
   ```bash
@@ -29,50 +31,60 @@ Run `ansible-playbook` from `deploy/ansible`, so it picks up `ansible.cfg`.
 
 ## A Droplet
 
-OpenTofu keeps its state in a DigitalOcean Spaces bucket, so that it can run from any machine. Each instance has its own file there, `<name>/terraform.tfstate`, which OpenTofu encrypts with a passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password. Once, before the first instance:
-1. Create a private Spaces bucket, with versioning on, so that earlier states can be recovered.
+Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never be mixed up: the instance's name, its domain and its Worker. `state.tf` fixes where its state is kept. Both call the same module, `tofu/modules/instance`. These steps use `live`; for staging, use `staging` in its place.
+
+To run your own instance, first change `name` and `domain` in `tofu/live/main.tf`, and `key` in `tofu/live/state.tf`, and commit them.
+
+Once, by hand:
+1. Create a private DigitalOcean Spaces bucket, with versioning on, so that earlier states can be recovered. Both environments can use it.
 2. Create a Spaces access key that can write to it.
+3. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
 
-```bash
-cd deploy/tofu
-export DIGITALOCEAN_TOKEN=…
-export CLOUDFLARE_API_TOKEN=…   # with cloudflare_zone_id: it must edit the zone's DNS, SSL and certificates, and Workers routes,
-                                # and with cloudflare_account_id, the account's Workers scripts and Workers KV storage
-export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
-export TF_VAR_state_passphrase=…                     # at least 16 characters
-tofu init
-```
-
-Put your settings in `terraform.tfvars`, which git ignores:
+Put your settings in `tofu/live/terraform.tfvars`, which git ignores:
 
 ```hcl
 state_bucket  = "example-tofu-state"
 # state_region = "nyc3"         # the bucket's region
-name          = "api-test"
 ssh_key_names = ["my laptop"]   # names of keys in the DigitalOcean account
-domain        = "example.com"   # the domain the API runs under
 # region                     = "nyc3"
 # droplet_size               = "s-8vcpu-16gb-480gb-intel"  # a slug from `doctl compute size list`
 # cloudflare_zone_id         = "…"            # the zone that holds the hostnames
 # cloudflare_account_id      = "…"            # the account that runs the Worker at api.<domain>
-# environment                = "live"        # live, dev or staging: see "A staging instance"
-# worker_name                = "example-api"  # the Worker's name, paradigm and so on for the environment, else name
-# hostnames                  = { backend = "bg-api.example.com" }  # see "Serving the API"
+# hostnames                  = { backend = "bg-api.example.com" }  # live only: see "Serving the API"
 # opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
 # opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
 # opensearch_storage_gib     = 400            # within the range DigitalOcean allows for opensearch_size
 ```
 
+Then create the resources:
+
 ```bash
+cd deploy/tofu/live
+export DIGITALOCEAN_TOKEN=…
+export CLOUDFLARE_API_TOKEN=…                        # with cloudflare_zone_id: see "The Worker"
+export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
+export TF_VAR_state_passphrase=…                     # at least 16 characters
+tofu init
 tofu apply
 ```
 
-`tofu apply` writes `deploy/ansible/inventory.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env` if you set `environment`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys. Then configure the Droplet:
+OpenTofu encrypts the state with the passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password.
+
+`tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys.
+
+Say which 1Password item has the environment's secrets (see "The API's settings and secrets") in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
+
+```yaml
+api_onepassword_vault: Example Live Secrets
+api_onepassword_item: Example API   # by title or ID
+```
+
+Then configure the Droplet:
 
 ```bash
-cd ../ansible
-ansible-playbook -i inventory.yml site.yml
-ansible-playbook -i inventory.yml verify.yml
+cd deploy/ansible
+ansible-playbook -i inventory.live.yml site.yml
+ansible-playbook -i inventory.live.yml verify.yml
 ```
 
 On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
@@ -83,44 +95,105 @@ On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as producti
 - Changing `image` or `region` replaces the Droplet, and its disk with it. `site.yml` puts back the checkout and settings, but not fixtures or results.
 - A Droplet created before OpenTofu set `monitoring` keeps running without DigitalOcean's metrics agent, since adding it would replace the Droplet. Install it once on the Droplet, from DigitalOcean's [package repository](https://docs.digitalocean.com/products/monitoring/how-to/install-metrics-agent-repository/).
 
-`environment` says which API the instance runs: `live`, `dev` or `staging`. OpenTofu writes it into the inventory as the host's `api_env`, so the two can't disagree. Inventory host variables beat `group_vars/all/overrides.yml`, so it overrides an `api_env` there. It also names the Worker, and so its key-value store, as production's are: `paradigm` for live, `paradigm_b` for dev and `paradigm_staging` for staging, unless you give `worker_name`. Without `environment`, the Worker is `worker_name`, or else `name`, and `api_env` is Ansible's own. The Droplet, the cluster and the state file follow `name` either way.
-
 To remove everything, tell OpenTofu to forget the cluster, since it refuses to delete it, then destroy the rest:
 
 ```bash
-cd deploy/tofu
-tofu state rm digitalocean_database_cluster.opensearch
+cd deploy/tofu/live
+tofu state rm module.instance.digitalocean_database_cluster.opensearch
 tofu destroy
 ```
 
-Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel. That deletes its data.
+Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel, which deletes its data, and the Worker and its key-value store in Cloudflare's dashboard.
 
 ### A staging instance
 
-Staging runs alongside production, on its own domain, and behaves like `live`, with the differences under "The API's settings and secrets". Its `terraform.tfvars` for `oaworks.dev`, whose zone Cloudflare holds:
+Staging runs alongside live, at `oaworks.dev`, and behaves like it, with the differences under "The API's settings and secrets". Follow the steps above with `staging` in place of `live`:
 
-```hcl
-state_bucket          = "example-tofu-state"
-name                  = "api-staging"
-ssh_key_names         = ["my laptop"]
-environment           = "staging"
-domain                = "oaworks.dev"
-cloudflare_zone_id    = "…"
-cloudflare_account_id = "…"
-hostnames             = { backend = "bg-api.oaworks.dev" }   # Cloudflare's free certificate doesn't cover bg.api.oaworks.dev
+```bash
+cd deploy/tofu/staging && tofu init && tofu apply
+cd ../../ansible && ansible-playbook -i inventory.staging.yml site.yml
 ```
 
-`api`, `static` and `index` already sit directly under the zone. Its Worker is `paradigm_staging`, and its pm2 processes are `paradigm_staging`, `paradigm_staging_async` and so on. A local host keeps `paradigm_b`.
+Its Worker is `paradigm-staging`, and its pm2 processes are `paradigm_staging`, `paradigm_staging_async` and so on.
+
+Give each environment its own credentials, so that staging's can't change live:
+- **The state's passphrase:** a different one for each. The wrong one can't read the state.
+- **1Password:** a vault for each, and a service account for each that can only read that vault.
+- **Cloudflare:** tokens for each, limited to its own Worker and zone (see "The Worker").
+
+### Deploying to the right environment
+
+Before it changes anything, `site.yml` checks that:
+- The run is for one environment.
+- A Droplet's `api_env` matches its group in the inventory, `live` or `staging`.
+- `group_vars/all/overrides.yml` doesn't exist, when deploying to a Droplet, because both environments would read it. A local host may use it.
+- The host's `/etc/oaworks/environment` names the same environment. cloud-init writes it on new Droplets. A local host needn't have it, but can't have a Droplet's.
+- The 1Password item has the environment's name in a field called `environment`, outside any section.
+
+To run only these checks, use `--tags always`:
+
+```bash
+ansible-playbook -i inventory.staging.yml site.yml --tags always
+```
+
+A run on live then asks you to type its domain. To answer without a terminal, pass `-e confirm_domain=oa.works`. Check mode doesn't ask.
+
+### Moving an existing live instance to this layout
+
+Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars`.
+
+1. Move its files, rather than copying them:
+
+   ```bash
+   cd deploy
+   mv tofu/terraform.tfvars tofu/live/
+   mkdir -p ansible/group_vars/live
+   mv ansible/group_vars/all/overrides.yml ansible/group_vars/live/
+   rm -r tofu/.terraform ansible/inventory.yml
+   ```
+
+2. Delete `name`, `domain` and `worker_name` from `tofu/live/terraform.tfvars`. Check that they're what `tofu/live/main.tf` has, and that `key` in `tofu/live/state.tf` is the old `<name>/terraform.tfstate`.
+3. With the tokens you've been using, since this plan still reads the key-value store, run:
+
+   ```bash
+   cd tofu/live
+   tofu init
+   tofu plan
+   ```
+
+   The plan must only:
+   - move resources, each shown as "has moved to `module.instance.…`"
+   - forget `cloudflare_workers_script.api` and `cloudflare_workers_kv_namespace.api`, each shown as "will be removed from the OpenTofu state but will not be destroyed"
+   - create `module.instance.local_sensitive_file.inventory`, the new inventory file.
+
+   If it would change or destroy anything, or create anything else, stop. Otherwise run `tofu apply`.
+4. Mark the Droplet as live's:
+
+   ```bash
+   ssh oaw@<host> 'sudo mkdir -p /etc/oaworks && echo live | sudo tee /etc/oaworks/environment'
+   ```
+
+5. Add a text field called `environment`, with the value `live`, to the instance's 1Password item, outside any section.
+6. Check it all, changing nothing:
+
+   ```bash
+   cd ../../ansible
+   ansible-playbook -i inventory.live.yml site.yml --check --diff
+   ```
+
+7. Replace the Cloudflare tokens with narrower ones (see "The Worker").
+
+**After that, never run `tofu apply` for live from a commit with the old layout,** where `main.tf` is directly in `deploy/tofu`. It would destroy and recreate everything, OpenSearch and its data included, because `prevent_destroy` goes with the configuration. It would also upload a placeholder over the Worker. With `terraform.tfvars` moved away, the old layout stops to ask for its variables: don't answer.
 
 ## Running from another machine
 
 OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
 - **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
-- **The instance's `terraform.tfvars`, and `deploy/ansible/group_vars/all/overrides.yml`,** which git ignores. Keep them in 1Password too.
+- **The environment's `terraform.tfvars`, in its folder in `deploy/tofu`, and `deploy/ansible/group_vars/<environment>/overrides.yml`,** which git ignores. Keep them in 1Password too.
 - **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
 - **An SSH key the Droplet accepts.**
 
-`tofu init`, then `tofu apply`, write `deploy/ansible/inventory.yml` there, changing nothing else. Then run `site.yml` as usual.
+In the environment's folder, `tofu init`, then `tofu apply`, write its inventory there, changing nothing else. Then run `site.yml` as usual.
 
 ## A local VM
 
@@ -147,7 +220,7 @@ The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever i
 
 ## Which repository hosts clone
 
-Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/all/overrides.yml`, which git ignores and Ansible reads for every host:
+Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/live/overrides.yml` or `group_vars/staging/overrides.yml`, which git ignores, or on a local host in its inventory:
 
 ```yaml
 api_repo: https://github.com/<you>/api.git
@@ -178,10 +251,10 @@ On a local VM, the API runs from `api_dir` itself, and pm2 restarts it whenever 
 Check mode reports what each task would change, and changes nothing on the host. `--diff` also shows the changes in files, except those that hold secrets:
 
 ```bash
-ansible-playbook -i inventory.yml site.yml --check --diff
+ansible-playbook -i inventory.staging.yml site.yml --check --diff
 ```
 
-It still reads 1Password, and git's and pm2's state on the host. On a Droplet:
+It still reads 1Password, git's and pm2's state on the host, and whether the Worker exists in Cloudflare. On a Droplet:
 - **A new commit at `api_ref`, or changed settings:** check mode can't build the release, so it reports it as one change, "Would build `<release>` from commit `<commit>`, switch to it, deploy its Worker, and remove old releases", and stops checking the api role. It doesn't show what the release would change in pm2 or Cloudflare, or check its scheduled jobs.
 - **A release that's already built,** as when rolling back: it shows the switch and "Would deploy `<release>`'s Worker", but not pm2's reload.
 
@@ -196,7 +269,7 @@ On a Droplet, nginx serves the API as production does, with production's timeout
 - **`static`** (`static.<domain>`) serves `~oaw/static`. It goes through Cloudflare.
 - **`index`** (`idx.<domain>`) serves OpenSearch, to anyone with a login from the 1Password item's `nginx.htpasswd` section (`nginx_index_logins`), as production's `idx.oa.works` does. Each field there is a login, and its label is the username. A password field's value is hashed for you into `/etc/nginx/htpasswd`, salted by `idx.<domain>` and the username, so the file only changes when a login does. A text field's value is an htpasswd hash, such as from `openssl passwd -6`, which goes in as it is. It goes through Cloudflare, so a request can take at most 100 seconds and send at most 100 MB.
 
-`api` (`api.<domain>`) is the Cloudflare Worker's. With `cloudflare_account_id` set, OpenTofu sets up what production's was given by hand: the Worker, named for the `environment` or by `worker_name`, with a key-value store bound to it as `Paradigm`, which production's live settings expect; a route from `api.<domain>/*` to it; and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu creates the Worker with placeholder code, which answers 503, and leaves it to the API's build afterwards. It also makes the Worker a login for `index`.
+`api` (`api.<domain>`) is the Cloudflare Worker's (see "The Worker"). With `cloudflare_account_id` set, OpenTofu creates a route from `api.<domain>/*` to it, and a DNS record that points `api.<domain>` at the Droplet. The Worker hands the requests it can't serve on to that record, and nginx serves them as it does `backend`. OpenTofu also makes the Worker a login for `index`.
 
 nginx also listens on `127.0.0.1:9200`, where production's API finds its OpenSearch, and passes requests on to the managed cluster. It checks the cluster's certificate, which is from Let's Encrypt, against the system's CAs, and adds the cluster's login, which only root can read on the Droplet. Like a direct connection, it doesn't limit the size of requests, and lets them run for an hour. The cluster itself only accepts the Droplet, and any addresses in `opensearch_trusted_sources`: everyone else goes through `idx.<domain>`.
 
@@ -217,16 +290,31 @@ nginx logs each request to `/var/log/nginx/access.json.log` as a line of JSON, w
 
 The API reads credentials and email addresses from the query string, so `url.query` has the values of `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token` replaced with `REDACTED`, as OpenTelemetry recommends, and is `REDACTED` as a whole if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
 
-Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone:
+Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone, in `tofu/live/terraform.tfvars`:
 
 ```hcl
-domain    = "dev.example.net"
 hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net", index = "idx-dev.example.net" }
 ```
 
 ## The Worker
 
-When OpenTofu has set up a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the field `api_token` in the 1Password item's `construct` section (`api_worker_token`). It must be able to edit the account's Workers scripts. It's read with the settings, so that if it's missing, the run stops before building.
+You create each environment's Worker and its key-value store by hand, and neither OpenTofu nor Ansible creates or deletes them. Uploading a Worker replaces any other of that name, and creating one needs a token that can edit every Worker in the account, live's included.
+
+Live's Worker is `paradigm`, and staging's is `paradigm-staging` (`worker_name` in the environment's `main.tf`). Once, before the environment's first `tofu apply`, in Cloudflare's dashboard:
+1. Check that the account has no Worker of that name. If it does, stop, and find out what it's for.
+2. Create a key-value (KV) namespace.
+3. Create a Worker with that name. Any code will do, since the first deploy replaces it.
+4. Bind the namespace to the Worker as `Paradigm`, the name that live's and staging's settings expect.
+
+Then create two account-owned API tokens for the environment. Cloudflare can [limit a token to specific Workers](https://developers.cloudflare.com/workers/authorization/workers/), once they exist:
+- **For Ansible,** in the 1Password item's `construct` section, as `api_token`: Editor on that Worker only.
+- **For OpenTofu,** as `CLOUDFLARE_API_TOKEN`: Editor on that Worker, and edit access to DNS, SSL and Certificates, and Workers Routes on the environment's zone only.
+
+Neither needs any permission for KV, so staging's tokens can't read live's store.
+
+### Deploying it
+
+When the inventory names a Worker, each run deploys the running release's Worker once the release answers. It uses production's own mechanism: it writes `secrets/construct.json` into the release, runs `construct.coffee deploy worker secrets` there, and removes the file. That uploads the release's `worker/dist/worker.min.js`, and each `worker/secrets/*.json` as a secret, with the system token that the release's server was built with. The Cloudflare API token comes from the field `api_token` in the 1Password item's `construct` section (`api_worker_token`). It's read with the settings, so that if it's missing, the run stops before building. The run also stops before building if Cloudflare doesn't have the Worker, with a store bound as `Paradigm`, because uploading would create it.
 
 `construct.coffee` reports Cloudflare's refusals but exits successfully, so the run checks what it printed. Then it checks that Cloudflare lists the key-value store and every secret among the Worker's bindings. If either check fails, so does the run, and the next run tries again. `~oaw/.worker-release` records the release the Worker runs: a run with nothing new doesn't deploy it, and switching back to an earlier release deploys that release's Worker.
 
@@ -283,18 +371,16 @@ A new destructive playbook imports the `protection` role before its other tasks,
 
 ## The API's settings and secrets
 
-`api_env` is `dev` unless you set `live` or `staging`. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. `staging` has only what differs from live, whose files it takes first:
+`api_env` says which API a host runs. On a Droplet, OpenTofu sets it to `live` or `staging`. Elsewhere it's `dev` unless you set it, or `local` for local hosts. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. `staging` has only what differs from live, whose files it takes first:
 - `worker/secrets/zenodo.json`'s `token` is empty, so deposits can't mint real Zenodo DOIs, since staging runs with `dev: false`. Give it a token (a sandbox's, say) with `api_files_overrides`.
 - `server/secrets/server.json`'s `schedule_offset_hours` is 3 (see "Schedules").
 
 Its `settings.json` keeps `name: Paradigm`, since the API builds its header names from it, including the `x-paradigm-system` that the Worker authenticates to the server with. Its processes report `staging` as their `deployment.environment.name`. `api_env` selects live's process list, port and schedules through `api_env_base`, which is `live` for `staging` and `api_env` otherwise. Each secret in them is a 1Password secret reference, `op://<vault>/<item>/[<section>/]<field>`, into one item for the environment:
 
 ```yaml
-# group_vars/all/overrides.yml
-api_env: live
-api_onepassword_vault: Backend Secrets
+# group_vars/live/overrides.yml
+api_onepassword_vault: Example Live Secrets
 api_onepassword_item: Example API   # by title or ID
-api_domain: example.com   # default oa.works; on a Droplet, OpenTofu's domain sets it
 ```
 
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
@@ -302,7 +388,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 2. Fails, listing them, if any reference has no value.
 3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
 
-The item needs a field for each `op://` value in `api_files.yml`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. Production would have two items, one for its dev API and one for its live API. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
+The item needs a field for each `op://` value in `api_files.yml`, and, for a Droplet, one called `environment`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
 
 The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
 
@@ -342,15 +428,16 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_start_timeout` | `30` | How long, in seconds, a new process may take to answer. pm2 keeps the old one running meanwhile. |
 | `api_kill_timeout` | `60000` | How long, in milliseconds, pm2 gives a process to finish its requests before killing it. |
 | `api_write_settings` | `true` (`false` locally) | Write the settings files: `api_settings`, by default only `index.url`, and the files for `api_env`. |
-| `api_env` | `dev` (`local` locally) | `dev`, `live` or `staging`: write the settings files that production runs that API with, or for `staging`, live's with a few differences, reading secrets from 1Password. `local` writes only `api_settings`. |
+| `api_env` | `dev` (`local` locally) | `dev`, `live` or `staging`: write the settings files that production runs that API with, or for `staging`, live's with a few differences, reading secrets from 1Password. `local` writes only `api_settings`. OpenTofu sets it on a Droplet. |
 | `api_env_base` | `live` for `staging`, else `api_env` | Which production API the host behaves like, for its processes, port and schedules. |
 | `api_schedules` | on for `live` and `staging` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
-| `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts, for deploying the Worker. |
+| `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the Worker, for deploying it. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
 | `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
 | `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
+| `confirm_domain` | none | Live's domain, to deploy to live without being asked for it (see "Deploying to the right environment"). Only with `-e`. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |
@@ -400,11 +487,13 @@ Test files live in `fixtures/` and are named `test*.jsonl`: one JSON object per 
 ## Continuous integration
 
 The "Deployment tests" workflow, `.github/workflows/infra.yml`, runs on pull requests that change `deploy/` or the workflow, whose longer steps are scripts in `.github/workflows/infra/`. It creates nothing outside its runner:
-- It checks OpenTofu's formatting and validates the configuration.
+- It checks OpenTofu's formatting and validates each environment's configuration.
 - It lints the playbooks and runs the filters' unit tests.
 - It configures an `ubuntu-22.04` runner, the Ubuntu that Droplets run, as a `local` host with `site.yml`, OpenSearch included. The runner builds the pull request's own commit, served to the api role with `git daemon`, with made-up secrets from a stand-in for `op` (`ansible/tests/bin/op`), a stand-in for Cloudflare's API (`ansible/tests/fake_cloudflare.py`), and Let's Encrypt's test server, [Pebble](https://github.com/letsencrypt/pebble), in place of Let's Encrypt.
 
 It then checks what could break a host, lose data or break production's Worker, rather than everything a run does:
+- `site.yml` refuses to deploy to the wrong environment.
+- A Worker that doesn't exist isn't created by deploying to it.
 - `idx.<domain>` refuses requests without a valid login.
 - nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in, redacts credentials in the query strings it logs, and gives back the request ID it logs.
 - `test.api.<domain>` serves the API with the certificate certbot got, limits a visitor who changes `CF-Connecting-IP` with each request, and serves a renewed certificate once certbot renews it.
