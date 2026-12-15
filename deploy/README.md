@@ -36,8 +36,8 @@ Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never b
 To run your own instance, first change `name` and `domain` in `tofu/live/main.tf`, and `key` in `tofu/live/state.tf`, and commit them.
 
 Once, by hand:
-1. Create a private DigitalOcean Spaces bucket, with versioning on, so that earlier states can be recovered. Both environments can use it.
-2. Create a Spaces access key that can write to it.
+1. Create a private DigitalOcean Spaces bucket, with versioning on, so that earlier states can be recovered. Give each environment its own.
+2. Create a Spaces access key that can read and write that bucket only.
 3. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
 
 Put your settings in `tofu/live/terraform.tfvars`, which git ignores:
@@ -117,9 +117,29 @@ cd ../../ansible && ansible-playbook -i inventory.staging.yml site.yml
 Its Worker is `paradigm-staging`, and its pm2 processes are `paradigm_staging`, `paradigm_staging_async` and so on.
 
 Give each environment its own credentials, so that staging's can't change live:
-- **The state's passphrase:** a different one for each. The wrong one can't read the state.
+- **The state:** a Spaces bucket for each, an access key for each that only reaches its own bucket, and a different passphrase. The wrong passphrase can't read the state.
 - **1Password:** a vault for each, and a service account for each that can only read that vault.
 - **Cloudflare:** tokens for each, limited to its own Worker and zone (see "The Worker").
+
+### Starting staging with a copy of live's data
+
+OpenTofu can adopt an OpenSearch cluster that you made from live's backup. Before staging's first `tofu apply`:
+
+1. In DigitalOcean's control panel, [fork live's cluster](https://docs.digitalocean.com/products/databases/opensearch/how-to/fork-clusters/) as `api-staging-opensearch`. OpenTofu can't rename a cluster, so with any other name its plan fails.
+2. Reset the password of the fork's `doadmin`, the login to OpenSearch itself, because the fork copies live's. The API's users are data in the index, so this doesn't affect them.
+3. Set `region`, `opensearch_version`, `opensearch_size`, `opensearch_node_count` and `opensearch_storage_gib` in `tofu/staging/terraform.tfvars` to what the fork has, or `tofu apply` changes the fork to match them.
+4. Adopt it, with the ID from `doctl databases list`, and check the plan:
+
+   ```bash
+   cd deploy/tofu/staging
+   tofu init
+   tofu import module.instance.digitalocean_database_cluster.opensearch <cluster ID>
+   tofu plan
+   ```
+
+   The plan must not create, change or destroy the cluster.
+
+Staging's 1Password item needs live's `encrypt` salt and IV to read the copy. The copy has live's users with their API keys, and organisations' keys, so protect staging as you would live. For users' keys to work on staging, see "Users' API keys".
 
 ### Deploying to the right environment
 

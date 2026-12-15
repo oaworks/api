@@ -1,6 +1,6 @@
-# The state is kept in a DigitalOcean Spaces bucket, so tofu can run from any machine, and each environment
-# has its own file there. It holds the OpenSearch password and the Origin certificate's key, so OpenTofu
-# encrypts it with state_passphrase. Without the passphrase, the state can't be read.
+# The state is kept in a DigitalOcean Spaces bucket, so tofu can run from any machine. It holds
+# the OpenSearch password and the Origin certificate's key, so OpenTofu encrypts it with state_passphrase.
+# Without the passphrase, the state can't be read.
 terraform {
   backend "s3" {
     endpoints = {
@@ -40,7 +40,7 @@ terraform {
 }
 
 variable "state_bucket" {
-  description = "Spaces bucket that keeps every environment's state."
+  description = "Spaces bucket that keeps this environment's state."
   type        = string
 }
 
