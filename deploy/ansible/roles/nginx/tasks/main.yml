@@ -79,6 +79,8 @@
     nginx_index_logins_path: "{{ nginx_index_logins | regex_replace('^op://', '') | split('/') }}"
   ansible.builtin.command:
     argv: [op, item, get, "{{ nginx_index_logins_path[1] }}", --vault, "{{ nginx_index_logins_path[0] }}", --reveal, --format, json]
+  environment:
+    OP_ACCOUNT: "{{ api_onepassword_account }}"
   delegate_to: localhost
   become: false
   check_mode: false

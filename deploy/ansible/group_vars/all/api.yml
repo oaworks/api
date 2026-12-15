@@ -7,6 +7,8 @@ api_dir: "{{ api_home }}/api"
 api_env_base: "{{ 'live' if api_env | default('') == 'staging' else api_env | default('') }}"
 # Production's live API listens on 3000, and its dev API on 4000.
 api_port: "{{ 3000 if api_env_base == 'live' else 4000 }}"
+# The 1Password account that op reads from, unless it has a service account's token. Live and staging set their own.
+api_onepassword_account: "{{ lookup('env', 'OP_ACCOUNT') }}"
 # The 1Password vault that the secrets' references name.
 api_onepassword_vault: Backend Secrets
 # The title or ID of the item in that vault with this environment's secrets, which dev, live, nginx and the Worker need.

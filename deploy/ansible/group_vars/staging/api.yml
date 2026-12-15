@@ -1,0 +1,5 @@
+---
+# OA.Works' staging item. Another instance sets all three in overrides.yml, which loads after this file.
+api_onepassword_account: PX7BWDGSQBDBLLPQMT7HQTA2ZM
+api_onepassword_vault: dg2otfrdtgzk2pzsvciych3pm4
+api_onepassword_item: rffvcvnquwrrpanoxfwcvuphiu

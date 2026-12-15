@@ -52,6 +52,8 @@
 - name: Read which environment the 1Password item is for
   ansible.builtin.command:
     argv: [op, read, --no-newline, "{{ environment_onepassword_field }}"]
+  environment:
+    OP_ACCOUNT: "{{ api_onepassword_account }}"
   delegate_to: localhost
   become: false
   check_mode: false
@@ -68,7 +70,7 @@
     fail_msg: >-
       1Password has {{ environment_onepassword_value or 'no value' }} for {{ environment_onepassword_field }}, which
       must be {{ api_env }}{{ ' (' ~ (environment_onepassword_error | trim) ~ ')' if environment_onepassword_error else '' }}.
-      Point api_onepassword_vault and api_onepassword_item at {{ api_env }}'s item, in
+      Point api_onepassword_account, api_onepassword_vault and api_onepassword_item at {{ api_env }}'s item, in
       group_vars/{{ api_env }}/overrides.yml, and give that item a text field, environment, outside any section.
     quiet: true
 

@@ -42,7 +42,7 @@ An instance here is a DigitalOcean Droplet running the API's server under pm2 be
 You need:
 - **DigitalOcean:** an API token, your SSH key added to the account, and a private Spaces bucket, with versioning on, and an access key for it. OpenTofu keeps its state there, so that any machine can deploy.
 - **Cloudflare:** the zone that holds `example.com`, with its SSL/TLS encryption mode set to "Full (strict)". You need its zone ID, its account's ID, and a Worker named `paradigm` with a key-value store, both made by hand, and an API token for each of OpenTofu and Ansible. See "The Worker" in [deploy/README.md](deploy/README.md).
-- **1Password:** a vault with an item holding the API's secrets, a service account token that can read the vault, and the `op` CLI on your machine.
+- **1Password:** a vault with an item holding the API's secrets, a service account token that can read the vault, and the `op` CLI on your machine. Step 3 names its account, vault and item.
 - **OpenTofu and Ansible:** see "Tools" in [deploy/README.md](deploy/README.md).
 
 ### 1. Put the secrets in 1Password
@@ -98,9 +98,10 @@ hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.c
 
 ### 3. Choose what to run
 
-Put these in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
+`live` and `staging` hosts read OA.Works' own 1Password items by default, from `deploy/ansible/group_vars/live/api.yml` and `group_vars/staging/api.yml`. To read yours, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores (or edit `api.yml`):
 
 ```yaml
+api_onepassword_account: …               # the account's ID, or its sign-in address
 api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
 ```

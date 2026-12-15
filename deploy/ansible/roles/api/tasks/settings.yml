@@ -34,6 +34,8 @@
     - name: Read the secrets from 1Password
       ansible.builtin.command:
         argv: [op, read, --no-newline, "{{ item }}"]
+      environment:
+        OP_ACCOUNT: "{{ api_onepassword_account }}"
       loop: "{{ api_secrets | onepassword_references }}"
       delegate_to: localhost
       become: false

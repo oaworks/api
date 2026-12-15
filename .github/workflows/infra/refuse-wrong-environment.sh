@@ -9,14 +9,15 @@ trap 'rm -rf "$d" "$overrides"; sudo rm -f /etc/oaworks/environment' EXIT
 host() {
   echo "{hosts: {$1: {ansible_connection: local, ansible_python_interpreter: /usr/bin/python3, $2}}}"
 }
-live=$(host live-host "api_env: live, api_domain: example.org, api_onepassword_item: Live")
-staging=$(host staging-host "api_env: staging, api_domain: staging.example.org, api_onepassword_item: Staging")
+live=$(host live-host "api_env: live, api_domain: example.org, api_onepassword_vault: Backend Secrets, api_onepassword_item: Live")
+staging=$(host staging-host "api_env: staging, api_domain: staging.example.org, api_onepassword_vault: Backend Secrets, api_onepassword_item: Staging")
 
 cat > "$d/live.yml" <<< "{droplet: {children: {live: {}}}, live: $live}"
 cat > "$d/staging.yml" <<< "{droplet: {children: {staging: {}}}, staging: $staging}"
 cat > "$d/both.yml" <<< "{droplet: {children: {live: {}, staging: {}}}, live: $live, staging: $staging}"
 cat > "$d/old.yml" <<< "{droplet: $live}"
 cat > "$d/local.yml" <<< "{local: $(host local-host "api_env: local")}"
+cat > "$d/bare.yml" <<< "{live: {hosts: {live-host: {}}}, staging: {hosts: {staging-host: {}}}}"
 
 mark() { echo "$1" | sudo install -D -m 0644 /dev/stdin /etc/oaworks/environment; }
 unmark() { sudo rm -f /etc/oaworks/environment; }
@@ -55,6 +56,18 @@ answers() {
     sleep 5
   } | script -qefc "ansible-playbook -i '$d/live.yml' site.yml --tags always" "$d/terminal" > /dev/null
 }
+
+# Takes a host, then the account, vault and item that its group's variables give it.
+reads() {
+  echo "reads: $1 reads $4"
+  ansible-inventory -i "$d/bare.yml" --host "$1" > "$d/host"
+  for value in "${@:2}"; do
+    grep -qF "\"$value\"" "$d/host" || { cat "$d/host"; echo "$1 doesn't read $value"; exit 1; }
+  done
+}
+
+reads live-host PX7BWDGSQBDBLLPQMT7HQTA2ZM bsab4daikszjdbv6b6fs5aqdse zsabsm5e6u2czjkuynqgtxglpm
+reads staging-host PX7BWDGSQBDBLLPQMT7HQTA2ZM dg2otfrdtgzk2pzsvciych3pm4 rffvcvnquwrrpanoxfwcvuphiu
 
 mark staging
 passes staging

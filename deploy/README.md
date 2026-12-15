@@ -77,9 +77,10 @@ OpenTofu encrypts the state with the passphrase, because it holds the OpenSearch
 
 `tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys.
 
-Say which 1Password item has the environment's secrets (see "The API's settings and secrets") in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
+`live` and `staging` read OA.Works' own 1Password items by default (see "The API's settings and secrets"). To read another, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
 
 ```yaml
+api_onepassword_account: …   # the account's ID, or its sign-in address
 api_onepassword_vault: Example Live Secrets
 api_onepassword_item: Example API   # by title or ID
 ```
@@ -406,11 +407,14 @@ Its `settings.json` keeps `name: Paradigm`, since the API builds its header name
 
 ```yaml
 # group_vars/live/overrides.yml
+api_onepassword_account: …   # the account's ID, or its sign-in address
 api_onepassword_vault: Example Live Secrets
 api_onepassword_item: Example API   # by title or ID
 ```
 
-Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`) or with `op signin`. Each run then:
+`group_vars/live/api.yml` and `group_vars/staging/api.yml` name OA.Works' own items, and `overrides.yml` in the same folder wins. Hosts that aren't `live` or `staging` read the item that their inventory names, with the account that `OP_ACCOUNT` has, if it's set.
+
+Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`, which `op` uses whatever the account is) or with `op signin`. Each run then:
 1. Reads each reference that the files name with `op read`, on the machine running Ansible. Hosts need no access to 1Password.
 2. Fails, listing them, if any reference has no value.
 3. Writes the files into the API's checkout, readable only by `oaw`, with `api_settings` over the server's, so the server always uses this host's index. It rebuilds the API if they changed.
@@ -460,8 +464,9 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_schedules` | on for `live` and `staging` with `api_releases`, else off | Run the scheduled jobs in the commit's `server/src/schedule.coffee` (see "Schedules"). Off, the server's settings get `cron: false`. |
 | `api_worker_token` | `op://<vault>/<item>/construct/api_token` | The 1Password reference to a Cloudflare API token that can edit the Worker, for deploying it. |
 | `api_worker_environment` | none | Environment variables for deploying the Worker, such as `NODE_EXTRA_CA_CERTS` behind a proxy. |
-| `api_onepassword_vault` | `Backend Secrets` | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
-| `api_onepassword_item` | none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
+| `api_onepassword_account` | `$OP_ACCOUNT` (OA.Works' for `live` and `staging`) | The 1Password account that `op` signs in to, by ID or sign-in address. A service account's token overrides it. |
+| `api_onepassword_vault` | `Backend Secrets` (OA.Works' for `live` and `staging`) | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
+| `api_onepassword_item` | OA.Works' for `live` and `staging`, else none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
 | `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `confirm_domain` | none | Live's domain, to deploy to live without being asked for it (see "Deploying to the right environment"). Only with `-e`. |

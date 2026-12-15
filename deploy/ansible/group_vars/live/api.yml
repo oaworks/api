@@ -1,0 +1,5 @@
+---
+# OA.Works' live item. Another instance sets all three in overrides.yml, which loads after this file.
+api_onepassword_account: PX7BWDGSQBDBLLPQMT7HQTA2ZM
+api_onepassword_vault: bsab4daikszjdbv6b6fs5aqdse
+api_onepassword_item: zsabsm5e6u2czjkuynqgtxglpm
