@@ -101,18 +101,22 @@ oashare rotate
 
 The API's code lives in the VM, at `/home/oaw/api`. To edit it as `oaw`, once:
 
-1. Let `oaw` log in with your key:
-   ```bash
-   limactl shell oaworks sh -c 'sudo install -d -o oaw -g oaw -m 700 /home/oaw/.ssh && sudo install -o oaw -g oaw -m 600 "$HOME/.ssh/authorized_keys" /home/oaw/.ssh/authorized_keys'
+1. Add this line to the top of your Mac's `~/.ssh/config`, unless it already includes `~/.lima/*/ssh.config`:
    ```
-2. Add this to the top of your mac's `~/.ssh/config`:
-   ```
-   Host lima-oaworks
-     User oaw
-     ControlPath none
    Include ~/.lima/oaworks/ssh.config
    ```
-3. In VS Code, install the [Remote - SSH extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh), run **Remote-SSH: Connect to Host…**, choose `lima-oaworks` and open `/home/oaw/api`.
+   And this to the bottom:
+   ```
+   Host oaworks-local
+     HostName localhost
+     User oaw
+     ProxyJump lima-oaworks
+     IdentityFile ~/.lima/_config/user
+     IdentitiesOnly yes
+     HostKeyAlias lima-oaworks
+     UserKnownHostsFile ~/.lima/oaworks/ssh.known_hosts
+   ```
+2. In VS Code, install the [Remote - SSH extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh), run **Remote-SSH: Connect to Host…**, choose `oaworks-local` and open `/home/oaw/api`.
 
 After a change, run `npm run build` in VS Code's terminal. The API restarts by itself.
 

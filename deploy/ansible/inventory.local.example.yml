@@ -4,8 +4,9 @@
 #   ansible-playbook -i inventory.local.yml site.yml
 local:
   hosts:
-    # A VM reached over SSH. Connect as root the first time; base creates oaw
-    # with root's keys, then removes root's keys, so later runs connect as oaw.
+    # A VM reached over SSH. Connect the first time as root, or a user with
+    # passwordless sudo. base creates oaw with that user's keys, then removes
+    # root's keys, so later runs can connect as oaw.
     dev-vm:
       ansible_host: 192.168.64.10
       ansible_user: oaw
