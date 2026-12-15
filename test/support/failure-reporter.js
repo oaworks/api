@@ -1,0 +1,31 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { stripVTControlCharacters } from 'node:util'
+
+const describeError = (error) => ({
+  message: stripVTControlCharacters(error.message ?? String(error)),
+  diff: error.diff ? stripVTControlCharacters(error.diff) : undefined,
+})
+
+// Writes every failure, with its test file, to TEST_FAILURES_FILE for the PR comment step in CI.
+export default class FailureReporter {
+  onInit(vitest) {
+    this.root = vitest.config.root
+  }
+
+  onTestRunEnd(testModules, unhandledErrors) {
+    const output = process.env.TEST_FAILURES_FILE
+    if (!output) return
+    const failures = []
+    for (const testModule of testModules) {
+      const testFile = path.relative(this.root, testModule.moduleId)
+      for (const error of testModule.errors()) failures.push({ test: testFile, testFile, errors: [describeError(error)] })
+      for (const testCase of testModule.children.allTests('failed')) {
+        failures.push({ test: testCase.fullName, testFile, errors: testCase.result().errors.map(describeError) })
+      }
+    }
+    for (const error of unhandledErrors) failures.push({ test: 'Unhandled error', errors: [describeError(error)] })
+    fs.mkdirSync(path.dirname(output), { recursive: true })
+    fs.writeFileSync(output, `${JSON.stringify(failures, null, 2)}\n`)
+  }
+}
