@@ -30,6 +30,26 @@
     key: "{{ base_root_keys_content.content | b64decode }}"
   when: base_root_keys_content is not skipped
 
+- name: Find the connecting user's authorized keys
+  ansible.builtin.stat:
+    path: ~/.ssh/authorized_keys
+  become: false
+  register: base_connecting_keys
+
+- name: Read the connecting user's authorized keys
+  ansible.builtin.slurp:
+    path: ~/.ssh/authorized_keys
+  become: false
+  register: base_connecting_keys_content
+  when: base_connecting_keys.stat.exists and base_connecting_keys.stat.size > 0
+
+# After root's, whose copy of the same key can carry a forced command that this one replaces.
+- name: Give the user the connecting user's authorized keys
+  ansible.posix.authorized_key:
+    user: "{{ base_user }}"
+    key: "{{ base_connecting_keys_content.content | b64decode }}"
+  when: base_connecting_keys_content is not skipped
+
 - name: Remove root's authorized keys
   ansible.builtin.copy:
     dest: /root/.ssh/authorized_keys

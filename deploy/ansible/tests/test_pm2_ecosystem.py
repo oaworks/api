@@ -61,6 +61,24 @@ class Pm2EcosystemTest(unittest.TestCase):
         app = pm2_ecosystem([{'suffix': ''}], 'paradigm_b', 4000, preload='/home/oaw/json-logs.cjs')['apps'][0]
         self.assertEqual(app['env'], {'port': '4000'})
 
+    def test_starts_tracing_before_the_json_logs_and_sends_it_to_the_collector(self):
+        apps = pm2_ecosystem(PROCESSES[:2], 'paradigm', 3000, SERVER, preload='/home/oaw/json-logs.cjs',
+                             environment='live', tracing='/home/oaw/tracing/tracing.cjs')['apps']
+        self.assertEqual(apps[1]['node_args'], [
+            '--max_old_space_size=3072', '--require=/home/oaw/tracing/tracing.cjs',
+            '--require=/home/oaw/json-logs.cjs', '--no-warnings'])
+        self.assertEqual([app['env']['OTEL_RESOURCE_ATTRIBUTES'] for app in apps], [
+            'deployment.environment.name=live,service.instance.id=paradigm',
+            'deployment.environment.name=live,service.instance.id=paradigm_async',
+        ])
+        self.assertEqual(apps[0]['env']['OTEL_SERVICE_NAME'], 'oaworks.api')
+        self.assertEqual(apps[0]['env']['OTEL_EXPORTER_OTLP_ENDPOINT'], 'http://127.0.0.1:4318')
+        self.assertEqual(apps[0]['env']['OTEL_LOGS_EXPORTER'], 'none')
+
+    def test_sets_no_opentelemetry_exporters_without_tracing(self):
+        app = pm2_ecosystem([{'suffix': ''}], 'paradigm_b', 4000, preload='/home/oaw/json-logs.cjs', environment='dev')['apps'][0]
+        self.assertEqual(sorted(name for name in app['env'] if name.startswith('OTEL_')), ['OTEL_RESOURCE_ATTRIBUTES'])
+
     def test_fails_when_server_json_lacks_a_process_setting(self):
         with self.assertRaises(ValueError) as raised:
             pm2_ecosystem(PROCESSES, 'paradigm', 3000, {'async': 'http://127.0.0.1:3001'})

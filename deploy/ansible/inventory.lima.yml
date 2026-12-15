@@ -1,0 +1,7 @@
+---
+# The Lima VM that deploy/README.md's "A local VM" starts. Lima writes the VM's SSH settings, including its user, who
+# has passwordless sudo, to ssh.config each time it starts the VM.
+local:
+  hosts:
+    lima-oaworks:
+      ansible_ssh_common_args: "-F {{ lookup('env', 'HOME') }}/.lima/oaworks/ssh.config"

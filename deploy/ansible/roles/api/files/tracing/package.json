@@ -1,0 +1,12 @@
+{
+  "name": "oaworks-api-tracing",
+  "private": true,
+  "description": "OpenTelemetry for the API's Node processes, preloaded by pm2 (see deploy/README.md).",
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/instrumentation-http": "0.301.2",
+    "@opentelemetry/instrumentation-runtime-node": "0.38.0",
+    "@opentelemetry/instrumentation-undici": "0.35.1",
+    "@opentelemetry/sdk-node": "0.301.2"
+  }
+}
