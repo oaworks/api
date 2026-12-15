@@ -392,6 +392,8 @@ A new destructive playbook imports the `protection` role before its other tasks,
 ## The API's settings and secrets
 
 `api_env` says which API a host runs. On a Droplet, OpenTofu sets it to `live` or `staging`. Elsewhere it's `dev` unless you set it, or `local` for local hosts. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. `staging` has only what differs from live, whose files it takes first:
+- `worker/secrets/mail.json` sends through Mailgun's `mg.` subdomain of `api_domain` (`mg.oaworks.dev`), as `OA.Works staging <donotreply@mg.oaworks.dev>`, so that staging never sends as production.
+- `worker/secrets/settings.json`'s `auth.from` and `deposit.from` are `login@` and `deposits@` at `api_domain`, and `deposit.bcc` is empty, so deposit emails copy in only the logs mailbox, not `shared@oa.works`.
 - `worker/secrets/zenodo.json`'s `token` is empty, so deposits can't mint real Zenodo DOIs, since staging runs with `dev: false`. Give it a token (a sandbox's, say) with `api_files_overrides`.
 - `server/secrets/server.json`'s `schedule_offset_hours` is 3 (see "Schedules").
 
@@ -410,7 +412,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 
 The item needs a field for each `op://` value in `api_files.yml`, and, for a Droplet, one called `environment`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
 
-The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Mail is still sent through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to.
+The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Live sends mail through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to; staging uses `mg.` at its own `api_domain`, which must be a sending domain in the same Mailgun account.
 
 Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
 - Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.

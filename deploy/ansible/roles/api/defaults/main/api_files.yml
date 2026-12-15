@@ -94,9 +94,19 @@ api_files_env:
         report._doreversequeue: http://127.0.0.1:3147
         _makecsv: http://127.0.0.1:3144
 
-  # Live's files, except that deposits can't mint real Zenodo DOIs (staging runs with dev false), and that the
-  # scheduled jobs run later, so that they don't overlap production's.
+  # Live's files, except that deposits can't mint real Zenodo DOIs (staging runs with dev false), that mail goes
+  # out from staging's own domain and copies in nobody at production's, and that the scheduled jobs run later,
+  # so that they don't overlap production's.
   staging:
+    worker/secrets/mail.json:
+      domain: "mg.{{ api_domain }}"
+      from: "OA.Works staging <donotreply@mg.{{ api_domain }}>"
+    worker/secrets/settings.json:
+      auth:
+        from: "login@{{ api_domain }}"
+      deposit:
+        from: "deposits@{{ api_domain }}"
+        bcc: []
     worker/secrets/zenodo.json:
       token: ""
     server/secrets/server.json:
