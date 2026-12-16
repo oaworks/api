@@ -15,7 +15,7 @@ api_env: dev
 # The domain whose mailboxes get the API's own mail: its logs, alerts and notices, and the sysadmin's. Senders stay on api_domain.
 api_inbox_domain: "{{ api_domain }}"
 # The lowest level the API logs, as worker/secrets/settings.json's log_level, which the Worker and server both read.
-api_log_level: info
+api_log_level: debug
 # Values to write over the settings files', by file. For example:
 #   server/secrets/server.json:
 #     kv: false

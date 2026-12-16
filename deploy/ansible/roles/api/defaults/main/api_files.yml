@@ -55,6 +55,11 @@ api_files_shared:
       url: "{{ index_url }}"
     bg: true
     directory: "{{ api_data_dir }}"
+    # Days to leave between asking Europe PMC about the same work: light for works under 3 years old (or of unknown year)
+    # that it lacks or has no full text for, heavy for the rest (worker/src/sources/epmc.coffee).
+    epmc_damp:
+      light: 14
+      heavy: 56
 
 api_files_env:
   dev:
