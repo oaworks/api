@@ -9,27 +9,30 @@ api_write_settings: true
 api_settings:
   index:
     url: "{{ index_url }}"
-# Which of production's APIs this host runs, dev or live: it writes the settings files (api_files.yml) that production runs
-# that API with. local writes only api_settings.
+# Which API this host runs: dev or live write the settings files (api_files.yml) that production runs that API with, and
+# staging writes live's, with a few differences. local writes only api_settings.
 api_env: dev
+# The domain whose mailboxes get the API's own mail: its logs, alerts and notices, and the sysadmin's. Senders stay on api_domain.
+api_inbox_domain: "{{ api_domain }}"
 # The lowest level the API logs, as worker/secrets/settings.json's log_level, which the Worker and server both read.
 api_log_level: info
 # Values to write over the settings files', by file. For example:
 #   server/secrets/server.json:
 #     kv: false
 api_files_overrides: {}
-# Where the Worker finds OpenSearch: idx.<domain> with its own login, when OpenTofu sets up a Worker.
+# Where the Worker finds OpenSearch: idx.<domain> with its own login, when the host has one.
 api_worker_index_url: >-
   {{ ('https://' ~ api_worker_index_user ~ ':' ~ api_worker.index_password ~ '@' ~ api_hostnames.index)
      if api_worker is defined else index_url }}
-# The 1Password reference to a Cloudflare API token that can edit the account's Workers scripts.
+# The 1Password reference to a Cloudflare API token that can edit the Worker, and needs nothing else.
 api_worker_token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/construct/api_token"
+api_worker_api: "https://api.cloudflare.com/client/v4/accounts/{{ api_worker.account_id }}/workers/scripts/{{ api_worker.name }}"
 # Environment variables for deploying the Worker, such as NODE_EXTRA_CA_CERTS behind a proxy.
 api_worker_environment: {}
 # Run the scheduled jobs in the commit's server/src/schedule.coffee. Off, the server's settings get
 # cron: false, which stops it running any. Someone who runs a live instance wants it to behave like live,
 # so they turn the jobs off deliberately. They need releases, which hosts without them can't have.
-api_schedules: "{{ api_env == 'live' and api_releases | bool }}"
+api_schedules: "{{ api_env_base == 'live' and api_releases | bool }}"
 # Build each version in its own folder beside the running one, and switch to it once it builds.
 api_releases: false
 # How many old releases to keep, besides the running one and the one before it.

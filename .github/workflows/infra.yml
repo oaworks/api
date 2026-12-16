@@ -27,9 +27,9 @@ jobs:
       - name: Check formatting
         run: tofu fmt -check -recursive
       - name: Install the providers
-        run: tofu init -backend=false -input=false
-      - name: Validate the configuration
-        run: tofu validate
+        run: for environment in live staging; do tofu -chdir=$environment init -backend=false -input=false; done
+      - name: Validate each environment
+        run: for environment in live staging; do tofu -chdir=$environment validate; done
 
   ansible:
     name: Ansible tests on the CI runner
@@ -83,6 +83,8 @@ jobs:
         run: |
           echo "$PWD/tests/bin" >> "$GITHUB_PATH"
           echo "OP_TEST_ITEMS=$PWD/tests/onepassword-items.json" >> "$GITHUB_ENV"
+      - name: Refuse to deploy to the wrong environment
+        run: $SCRIPTS/refuse-wrong-environment.sh
       - name: Stand in for Cloudflare
         run: $SCRIPTS/stand-in-for-cloudflare.sh
       - name: Stand in for Let's Encrypt
@@ -110,6 +112,8 @@ jobs:
 
       - name: Plan a new version with check mode, which changes nothing
         run: $SCRIPTS/plan-with-check-mode.sh
+      - name: Refuse to deploy a Worker that doesn't exist
+        run: $SCRIPTS/refuse-missing-worker.sh
       - name: Deploy the server to the runner, keeping the release it replaces
         run: $SCRIPTS/deploy-keeping-previous-release.sh
       - name: Keep the running release when a build fails

@@ -1,0 +1,29 @@
+---
+# Stops a run that would deploy to the wrong environment, before it changes anything. Import this first, with
+# tags: [always], so that running a playbook with --tags doesn't skip it.
+- name: Check that the run is for one environment
+  vars:
+    environment_groups: >-
+      {{ ansible_play_hosts_all | map('extract', hostvars, 'group_names') | flatten | unique
+         | intersect(['live', 'staging', 'local']) | sort }}
+  ansible.builtin.assert:
+    that: environment_groups | length <= 1
+    fail_msg: >-
+      This run would deploy to {{ environment_groups | join(' and ') }} together. Give it one inventory, or choose
+      one of them with --limit.
+    quiet: true
+  run_once: true
+
+- name: Check a Droplet
+  ansible.builtin.include_tasks:
+    file: droplet.yml
+    apply:
+      tags: [always]
+  when: environment_droplet | bool
+
+- name: Check any other host
+  ansible.builtin.include_tasks:
+    file: other.yml
+    apply:
+      tags: [always]
+  when: not environment_droplet | bool

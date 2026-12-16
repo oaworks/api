@@ -1,0 +1,18 @@
+---
+- name: Read the host's environment
+  ansible.builtin.import_tasks: marker.yml
+
+- name: Check that the host isn't a Droplet, or marked for another environment
+  when: environment_file.stat.exists
+  vars:
+    environment_marked: "{{ environment_content.content | b64decode | trim }}"
+  ansible.builtin.assert:
+    that:
+      - environment_marked not in ['live', 'staging']
+      - environment_marked == api_env
+    fail_msg: >-
+      {{ inventory_hostname }} is marked {{ environment_marked }} in its /etc/oaworks/environment, but this
+      inventory has it as a local host, with api_env {{ api_env }}.
+      {{ 'Use -i inventory.' ~ environment_marked ~ '.yml instead.' if environment_marked in ['live', 'staging']
+         else 'Check that the inventory names the right host.' }}
+    quiet: true

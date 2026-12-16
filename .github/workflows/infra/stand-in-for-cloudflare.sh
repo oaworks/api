@@ -26,7 +26,7 @@ sudo update-ca-certificates
 # construct.coffee and Ansible read /etc/hosts, and only call Cloudflare on port 443,
 # so nginx serves the stand-in, once installed.
 echo "127.0.0.1 api.cloudflare.com" | sudo tee -a /etc/hosts
-setsid nohup python3 tests/fake_cloudflare.py 8787 test-cloudflare-token "$d/cloudflare.log" > "$d/cloudflare.out" 2>&1 &
+setsid nohup python3 tests/fake_cloudflare.py 8787 test-cloudflare-token "$d/cloudflare.log" ci-api > "$d/cloudflare.out" 2>&1 &
 sudo mkdir -p /etc/nginx/conf.d
 sudo tee /etc/nginx/conf.d/fake-cloudflare.conf <<EOF
 server {

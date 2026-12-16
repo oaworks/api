@@ -7,3 +7,7 @@ users:
     ssh_authorized_keys: ${jsonencode(ssh_public_keys)}
 packages:
   - python3
+write_files:
+  # Ansible's environment role refuses to deploy any other environment here.
+  - path: /etc/oaworks/environment
+    content: "${environment}\n"

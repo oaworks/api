@@ -7,8 +7,16 @@
 
 - name: Check that schedules are asked for only where they can run
   ansible.builtin.assert:
-    that: not api_schedules | bool or (api_releases | bool and api_env in ['dev', 'live'])
-    fail_msg: api_schedules needs api_env dev or live, and releases (api_releases), as on a Droplet.
+    that: not api_schedules | bool or (api_releases | bool and api_env_base in ['dev', 'live'])
+    fail_msg: api_schedules needs api_env dev, live or staging, and releases (api_releases), as on a Droplet.
+    quiet: true
+
+- name: Check that staging doesn't use production's domain
+  ansible.builtin.assert:
+    that: api_env != 'staging' or api_domain != 'oa.works'
+    fail_msg: >-
+      api_env staging with api_domain oa.works would use production's key-value store and backend.
+      Set api_domain to staging's own domain.
     quiet: true
 
 - name: Choose the settings and fill in their secrets

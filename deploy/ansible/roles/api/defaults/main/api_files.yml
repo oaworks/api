@@ -1,6 +1,7 @@
 ---
 # The settings files of production's APIs, by path in the API. api_files_shared has what dev and live have in
 # common, and api_files_env what each has of its own. A host's files are its api_env's, combined recursively over the shared ones.
+# Staging has only its differences from live, whose files it takes first.
 # Each value of the form op://<vault>/<item>/[<section>/]<field> is read from 1Password. That covers
 # the secrets, and the values that would give access or name a person if published here. They all come
 # from the environment's own item. Its fields outside any section fill settings.json, and each of its
@@ -14,9 +15,9 @@ api_files_shared:
     log_level: "{{ api_log_level }}"
     log:
       from: "system@{{ api_domain }}"
-      logs: "routing+backend-logs@{{ api_domain }}"
-      alert: "routing+uptime.alerts@{{ api_domain }}"
-      notify: "routing+backend-system-info@{{ api_domain }}"
+      logs: "routing+backend-logs@{{ api_inbox_domain }}"
+      alert: "routing+uptime.alerts@{{ api_inbox_domain }}"
+      notify: "routing+backend-system-info@{{ api_inbox_domain }}"
     encrypt:
       salt: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/salt"
       iv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/iv"
@@ -33,7 +34,8 @@ api_files_shared:
     domain: mg.openaccessbutton.org
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/apikey"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
-    to: "sysadmin@{{ api_domain }}"
+    # Untagged on staging: the API puts it, unencoded, in the query strings it sends to Unpaywall and OpenAlex, where a + means a space.
+    to: "sysadmin@{{ api_inbox_domain }}"
   worker/secrets/zenodo.json:
     token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/token"
     sandbox: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/sandbox"
@@ -92,3 +94,27 @@ api_files_env:
         report._doqueue: http://127.0.0.1:3143
         report._doreversequeue: http://127.0.0.1:3147
         _makecsv: http://127.0.0.1:3144
+
+  # Live's files, except that every deposit goes to Zenodo's sandbox and none can mint a real DOI (staging runs
+  # with dev false, so always_sandbox does it, and the empty token leaves a deposit for review if that setting is
+  # ever lost), that mail goes out from staging's own domain and copies in nobody at production's, and that the
+  # scheduled jobs run later, so that they don't overlap production's.
+  staging:
+    worker/secrets/mail.json:
+      domain: "mg.{{ api_domain }}"
+      from: "OA.Works staging <donotreply@mg.{{ api_domain }}>"
+    worker/secrets/settings.json:
+      auth:
+        from: "login@{{ api_domain }}"
+      deposit:
+        from: "deposits@{{ api_domain }}"
+        bcc: []
+      log:
+        logs: "routing+staging-backend-logs@{{ api_inbox_domain }}"
+        alert: "routing+staging-uptime.alerts@{{ api_inbox_domain }}"
+        notify: "routing+staging-backend-system-info@{{ api_inbox_domain }}"
+    worker/secrets/zenodo.json:
+      always_sandbox: true
+      token: ""
+    server/secrets/server.json:
+      schedule_offset_hours: 3

@@ -1,0 +1,94 @@
+---
+- name: Check that the inventory says which environment the Droplet is for
+  ansible.builtin.assert:
+    that: "'live' in group_names or 'staging' in group_names"
+    fail_msg: >-
+      {{ inventory_hostname }} is in the group droplet, but not in live or staging, so this inventory is from before
+      each environment had its own. Use -i inventory.live.yml or -i inventory.staging.yml, which tofu apply writes in
+      deploy/tofu/live and deploy/tofu/staging.
+    quiet: true
+
+- name: Check that api_env is the Droplet's environment
+  ansible.builtin.assert:
+    that: api_env in group_names
+    fail_msg: >-
+      {{ inventory_hostname }} is a {{ ['live', 'staging'] | intersect(group_names) | first }} host, but api_env is
+      {{ api_env }}. Remove whatever sets api_env, such as -e: the inventory that tofu apply writes already does.
+    quiet: true
+
+- name: Check that the environments don't share overrides
+  ansible.builtin.assert:
+    that: (playbook_dir ~ '/group_vars/all/overrides.yml') is not exists
+    fail_msg: >-
+      group_vars/all/overrides.yml would give live and staging the same settings and secrets. Move it to
+      group_vars/{{ api_env }}/overrides.yml, or to the other environment's folder if it's for that one.
+    quiet: true
+
+- name: Read the Droplet's environment
+  ansible.builtin.import_tasks: marker.yml
+
+- name: Check that the Droplet says which environment it is for
+  ansible.builtin.assert:
+    that: environment_file.stat.exists
+    fail_msg: >-
+      {{ inventory_hostname }} has no /etc/oaworks/environment to say which environment it's for. If
+      {{ environment_address }} is the {{ api_env }} Droplet, run this once:
+      ssh {{ ansible_user | default('oaw') }}@{{ environment_address }}
+      'sudo mkdir -p /etc/oaworks && echo {{ api_env }} | sudo tee /etc/oaworks/environment'
+    quiet: true
+
+- name: Check that the Droplet is for this environment
+  vars:
+    environment_marked: "{{ environment_content.content | b64decode | trim }}"
+  ansible.builtin.assert:
+    that: environment_marked == api_env
+    fail_msg: >-
+      {{ inventory_hostname }} ({{ environment_address }}) is marked {{ environment_marked }} in its
+      /etc/oaworks/environment, but this run would deploy {{ api_env }} to it. Run tofu apply in
+      deploy/tofu/{{ api_env }} to write its inventory again.
+    quiet: true
+
+# op runs here, so hosts need no access to 1Password. The next task reports an error from it.
+- name: Read which environment the 1Password item is for
+  ansible.builtin.command:
+    argv: [op, read, --no-newline, "{{ environment_onepassword_field }}"]
+  environment:
+    OP_ACCOUNT: "{{ api_onepassword_account }}"
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  register: environment_onepassword
+
+- name: Check that the 1Password item is for this environment
+  vars:
+    environment_onepassword_value: "{{ environment_onepassword.stdout | default('') | trim }}"
+    environment_onepassword_error: "{{ environment_onepassword.stderr | default('', true) or environment_onepassword.msg | default('') }}"
+  ansible.builtin.assert:
+    that: environment_onepassword_value == api_env
+    fail_msg: >-
+      1Password has {{ environment_onepassword_value or 'no value' }} for {{ environment_onepassword_field }}, which
+      must be {{ api_env }}{{ ' (' ~ (environment_onepassword_error | trim) ~ ')' if environment_onepassword_error else '' }}.
+      Point api_onepassword_account, api_onepassword_vault and api_onepassword_item at {{ api_env }}'s item, in
+      group_vars/{{ api_env }}/overrides.yml, and give that item a text field, environment, outside any section.
+    quiet: true
+
+- name: Confirm a deployment to live
+  when: api_env == 'live' and not ansible_check_mode
+  block:
+    # Without a terminal, this doesn't wait, and its answer is empty.
+    - name: Ask for live's domain
+      ansible.builtin.pause:
+        prompt: >-
+          This deploys to LIVE: {{ inventory_hostname }} ({{ environment_address }}). Type {{ api_domain }} to continue
+      register: environment_confirmed
+      when: confirm_domain is not defined
+
+    - name: Check the answer
+      ansible.builtin.assert:
+        that: confirm_domain | default(environment_confirmed.user_input) | default('') | trim == api_domain
+        fail_msg: >-
+          Nothing was deployed to live, because its domain wasn't confirmed. Run again in a terminal and type
+          {{ api_domain }}, or pass -e confirm_domain={{ api_domain }}.
+        quiet: true

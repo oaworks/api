@@ -64,6 +64,15 @@ describe('deposits to Zenodo from a live API', () => {
     expect(record.zenodo.url).toBe('https://zenodo.org/record/123')
   })
 
+  it('sends every deposit to the sandbox when always_sandbox is set, even with a live token', async () => {
+    const { record, requests } = await deposit({ zenodo: { ...tokens, always_sandbox: true } })
+
+    expect(depositions(requests)).not.toHaveLength(0)
+    expect(new Set(requests.map((url) => url.host))).toEqual(new Set(['sandbox.zenodo.org']))
+    expect(tokensUsed(requests)).toEqual(new Set(['sandbox-token']))
+    expect(record.zenodo.url).toBe('https://sandbox.zenodo.org/record/123')
+  })
+
   it('leaves a demo deposit for review when there is no sandbox token', async () => {
     const { record, requests } = await deposit({ demo: true, zenodo: { token: 'live-token' } })
 
