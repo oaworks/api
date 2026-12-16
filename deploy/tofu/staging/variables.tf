@@ -1,7 +1,8 @@
-# ../modules/instance/variables.tf describes these, and has their defaults.
+# ../modules/instance/variables.tf describes these. The defaults here are OA.Works' staging: terraform.tfvars can
+# override them, and null means the module's own default.
 variable "region" {
   type    = string
-  default = null
+  default = "nyc3"
 }
 
 variable "image" {
@@ -11,49 +12,50 @@ variable "image" {
 
 variable "droplet_size" {
   type    = string
-  default = null
+  default = "s-8vcpu-16gb-480gb-intel"
 }
 
 variable "ssh_key_names" {
-  type = list(string)
+  type    = list(string)
+  default = ["oaworks-deploy-staging"]
 }
 
 variable "opensearch_version" {
   type    = string
-  default = null
+  default = "2.19"
 }
 
 variable "opensearch_size" {
   type    = string
-  default = null
+  default = "gd-8vcpu-32gb-intel"
 }
 
 variable "opensearch_node_count" {
   type    = number
-  default = null
+  default = 1
 }
 
 variable "opensearch_storage_gib" {
   type    = number
-  default = null
+  default = 1000
 }
 
 variable "opensearch_trusted_sources" {
   type    = list(string)
-  default = null
+  default = []
 }
 
 variable "droplet_vpc_inbound_ports" {
   type    = list(string)
-  default = null
+  default = []
 }
 
 variable "cloudflare_account_id" {
   type    = string
-  default = null
+  default = "ae5f2c362bc000dcf0deed7b7a6c592d"
 }
 
 variable "cloudflare_zone_id" {
   type    = string
-  default = null
+  default = "7975d8868057a694b80c8ba0e6890537"
 }

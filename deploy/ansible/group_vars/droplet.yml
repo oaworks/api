@@ -1,4 +1,5 @@
 ---
+ansible_ssh_private_key_file: "~/.ssh/oaworks-deploy-{{ api_env }}"
 # DigitalOcean's cloud firewall replaces ufw.
 base_ufw: false
 # Build each version beside the running one, so an upgrade has no downtime.

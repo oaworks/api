@@ -42,6 +42,7 @@ terraform {
 variable "state_bucket" {
   description = "Spaces bucket that keeps this environment's state."
   type        = string
+  default     = "oix-terraform-state"
 }
 
 variable "state_region" {

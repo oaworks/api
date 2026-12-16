@@ -2,7 +2,7 @@
 
 OpenTofu (`tofu/`) creates the cloud resources:
 - On DigitalOcean: a Droplet with a cloud firewall and DigitalOcean's metrics agent, and a managed OpenSearch cluster.
-- On Cloudflare: DNS records, if you give it a zone.
+- On Cloudflare: DNS records and a certificate, unless `cloudflare_zone_id` is null.
 
 Ansible (`ansible/`) configures the software on a host, which is either that Droplet or a local VM. It also runs tasks against a host: loading fixtures and running the API's tests.
 
@@ -31,42 +31,37 @@ Run `ansible-playbook` from `deploy/ansible`, so it picks up `ansible.cfg`.
 
 ## A Droplet
 
-Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never be mixed up: the instance's name, its domain and its Worker. `state.tf` fixes where its state is kept. Both call the same module, `tofu/modules/instance`. These steps use `live`; for staging, use `staging` in its place.
+Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never be mixed up: the instance's name, its domain and its Worker. `state.tf` fixes where its state is kept, and `variables.tf` has the other settings, such as sizes. Their defaults are OA.Works' own. Both folders call the same module, `tofu/modules/instance`. These steps use `live`; for staging, use `staging` in its place.
 
-To run your own instance, first change `name` and `domain` in `tofu/live/main.tf`, and `key` in `tofu/live/state.tf`, and commit them.
+To deploy OA.Works' own live or staging, you need:
+- **The environment's tokens and its state's passphrase,** as the environment variables below.
+- **Its SSH key:** the private key, at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`. To use another file, set `ansible_ssh_private_key_file` in `deploy/ansible/group_vars/<environment>/overrides.yml`.
+- **For live only, `droplet_vpc_inbound_ports`,** in `tofu/live/terraform.tfvars`, which git ignores. It has no default, so OpenTofu asks for it if it's missing. Use the value live has now: answering `[]` closes any ports that are open.
+
+```hcl
+# tofu/live/terraform.tfvars
+droplet_vpc_inbound_ports = […]   # TCP ports open to the rest of the Droplet's VPC: [] for none
+```
+
+For an environment that's already running, skip to "Then create the resources". To run your own instance, read "Your own instance" first.
 
 Once, by hand:
-1. Create a private DigitalOcean Spaces bucket. Give each environment its own. Turn on versioning, so that earlier states can be recovered, which [only the API can do](https://docs.digitalocean.com/products/spaces/how-to/enable-versioning/), with a full-access Spaces key:
+1. Create a private DigitalOcean Spaces bucket, with the name that `state_bucket` has in `state.tf`. Give each environment its own. Turn on versioning, so that earlier states can be recovered, which [only the API can do](https://docs.digitalocean.com/products/spaces/how-to/enable-versioning/), with a full-access Spaces key:
 
    ```bash
    aws s3api put-bucket-versioning --bucket <bucket> --endpoint-url https://<region>.digitaloceanspaces.com --versioning-configuration Status=Enabled
    ```
 
 2. Create a Spaces access key that can read and write that bucket only.
-3. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
-
-Put your settings in `tofu/live/terraform.tfvars`, which git ignores:
-
-```hcl
-state_bucket  = "example-tofu-state"
-# state_region = "nyc3"         # the bucket's region
-ssh_key_names = ["my laptop"]   # names of keys in the DigitalOcean account
-# region                     = "nyc3"
-# droplet_size               = "s-8vcpu-16gb-480gb-intel"  # a slug from `doctl compute size list`
-# cloudflare_zone_id         = "…"            # the zone that holds the hostnames
-# cloudflare_account_id      = "…"            # the account that runs the Worker at api.<domain>
-# hostnames                  = { backend = "bg-api.example.com" }  # live only: see "Serving the API"
-# opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
-# opensearch_version         = "2.19"         # DigitalOcean offers 2.19, 3.3 and 3.6
-# opensearch_storage_gib     = 400            # within the range DigitalOcean allows for opensearch_size
-```
+3. Add the environment's SSH key to the DigitalOcean account, under the name that `ssh_key_names` has in `variables.tf`.
+4. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
 
 Then create the resources:
 
 ```bash
 cd deploy/tofu/live
 export DIGITALOCEAN_TOKEN=…
-export CLOUDFLARE_API_TOKEN=…                        # with cloudflare_zone_id: see "The Worker"
+export CLOUDFLARE_API_TOKEN=…                        # see "The Worker"
 export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
 export TF_VAR_state_passphrase=…                     # at least 16 characters
 tofu init
@@ -75,7 +70,7 @@ tofu apply
 
 OpenTofu encrypts the state with the passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password.
 
-`tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with your keys.
+`tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with the keys in `ssh_key_names`.
 
 `live` and `staging` read OA.Works' own 1Password items by default (see "The API's settings and secrets"). To read another, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
 
@@ -111,9 +106,34 @@ tofu destroy
 
 Then delete the cluster, `<name>-opensearch`, in DigitalOcean's control panel, which deletes its data, and the Worker and its key-value store in Cloudflare's dashboard.
 
+### Your own instance
+
+The defaults are OA.Works' own, so change these first. Commit the ones in `main.tf` and `state.tf`:
+- **`main.tf`:** `name` and `domain`, and `worker_name` if your Worker has another name.
+- **`state.tf`:** `key`, and the defaults of `state_bucket` and, if the bucket isn't in `nyc3`, `state_region`.
+- **`variables.tf`:** the defaults of the settings below. Or leave the file alone, and set them in `terraform.tfvars`, which wins, and can set `state_bucket` and `state_region` too.
+
+```hcl
+# tofu/live/terraform.tfvars
+ssh_key_names             = ["my laptop"]   # names of keys in the DigitalOcean account
+cloudflare_zone_id        = "…"             # the zone that holds the hostnames, or null for nothing in Cloudflare
+cloudflare_account_id     = "…"             # the account that runs the Worker at api.<domain>, or null for no Worker
+droplet_vpc_inbound_ports = []
+opensearch_size           = "db-s-4vcpu-8gb"
+opensearch_storage_gib    = null            # within the range DigitalOcean allows for opensearch_size: null lets it choose
+# opensearch_version         = "2.19"       # DigitalOcean offers 2.19, 3.3 and 3.6
+# opensearch_node_count      = 1
+# opensearch_trusted_sources = ["203.0.113.7"]  # also allowed to reach the cluster directly, not through idx
+# region                     = "nyc3"
+# droplet_size               = "s-8vcpu-16gb-480gb-intel"  # a slug from `doctl compute size list`
+# hostnames                  = { backend = "bg-api.example.com" }  # live only: see "Serving the API"
+```
+
+Then set your 1Password item, and `ansible_ssh_private_key_file`, in `deploy/ansible/group_vars/live/overrides.yml`. Both are described above.
+
 ### A staging instance
 
-Staging runs alongside live, at `oaworks.dev`, and behaves like it, with the differences under "The API's settings and secrets". Follow the steps above with `staging` in place of `live`:
+Staging runs alongside live, at `oaworks.dev`, and behaves like it, with the differences under "The API's settings and secrets". Follow the steps above with `staging` in place of `live`. It needs no `terraform.tfvars`:
 
 ```bash
 cd deploy/tofu/staging && tofu init && tofu apply
@@ -133,7 +153,7 @@ OpenTofu can adopt an OpenSearch cluster that you made from live's backup. Befor
 
 1. In DigitalOcean's control panel, [fork live's cluster](https://docs.digitalocean.com/products/databases/opensearch/how-to/fork-clusters/) as `api-staging-opensearch`. OpenTofu can't rename a cluster, so with any other name its plan fails.
 2. Reset the password of the fork's `doadmin`, the login to OpenSearch itself, because the fork copies live's. The API's users are data in the index, so this doesn't affect them.
-3. Set `region`, `opensearch_version`, `opensearch_size`, `opensearch_node_count` and `opensearch_storage_gib` in `tofu/staging/terraform.tfvars` to what the fork has, or `tofu apply` changes the fork to match them.
+3. Check that the fork has the `region`, `opensearch_version`, `opensearch_size`, `opensearch_node_count` and `opensearch_storage_gib` that `tofu/staging/variables.tf` has as defaults. Change any that differ there, and commit them, or `tofu apply` changes the fork to match.
 4. Adopt it, with the ID from `doctl databases list`, and check the plan:
 
    ```bash
@@ -178,7 +198,7 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
    rm -r tofu/.terraform ansible/inventory.yml
    ```
 
-2. Delete `name`, `domain` and `worker_name` from `tofu/live/terraform.tfvars`. Check that they're what `tofu/live/main.tf` has, and that `key` in `tofu/live/state.tf` is the old `<name>/terraform.tfstate`.
+2. Delete `name`, `domain` and `worker_name` from `tofu/live/terraform.tfvars`. Check that they're what `tofu/live/main.tf` has, and that `key` in `tofu/live/state.tf` is the old `<name>/terraform.tfstate`. Then delete each setting whose value is already its default in `tofu/live/variables.tf` or `state.tf`, and keep the rest. For OA.Works' live, that leaves only `droplet_vpc_inbound_ports`. For any other instance, also add the settings that the file left to the old defaults, because the defaults are now OA.Works' live's (see "Your own instance").
 3. With the tokens you've been using, since this plan still reads the key-value store, run:
 
    ```bash
@@ -193,10 +213,10 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
    - create `module.instance.local_sensitive_file.inventory`, the new inventory file.
 
    If it would change or destroy anything, or create anything else, stop. Otherwise run `tofu apply`.
-4. Mark the Droplet as live's:
+4. Save the private key that the Droplet accepts as `~/.ssh/oaworks-deploy-live`, unless `ansible/group_vars/live/overrides.yml` sets `ansible_ssh_private_key_file`, which wins. Then use it to mark the Droplet as live's:
 
    ```bash
-   ssh oaw@<host> 'sudo mkdir -p /etc/oaworks && echo live | sudo tee /etc/oaworks/environment'
+   ssh -i ~/.ssh/oaworks-deploy-live oaw@<host> 'sudo mkdir -p /etc/oaworks && echo live | sudo tee /etc/oaworks/environment'
    ```
 
 5. Add a text field called `environment`, with the value `live`, to the instance's 1Password item, outside any section.
@@ -215,9 +235,12 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
 
 OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
 - **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
-- **The environment's `terraform.tfvars`, in its folder in `deploy/tofu`, and `deploy/ansible/group_vars/<environment>/overrides.yml`,** which git ignores. Keep them in 1Password too.
 - **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
-- **An SSH key the Droplet accepts.**
+- **The environment's SSH key,** at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`.
+- **For live only, `deploy/tofu/live/terraform.tfvars`,** with its `droplet_vpc_inbound_ports`.
+- **`deploy/ansible/group_vars/<environment>/overrides.yml`,** if the environment has one. Without it, a run puts back the defaults of everything it sets.
+
+Git ignores `terraform.tfvars` and `overrides.yml`, so keep them in 1Password too.
 
 In the environment's folder, `tofu init`, then `tofu apply`, write its inventory there, changing nothing else. Then run `site.yml` as usual.
 
@@ -246,7 +269,13 @@ The API runs under pm2 as `oaw`, as on a Droplet, and pm2 restarts it whenever i
 
 ## Which repository hosts clone
 
-Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/live/overrides.yml` or `group_vars/staging/overrides.yml`, which git ignores, or on a local host in its inventory:
+Hosts clone `https://github.com/oaworks/api.git` at `main` unless told otherwise. Every run of `site.yml` moves the checkout to the tip of `api_ref`, and rebuilds the API if that changed anything. To put a branch on staging, push it to `api_repo`, then run:
+
+```bash
+ansible-playbook -i inventory.staging.yml site.yml -e api_ref=my-branch
+```
+
+The next run without `-e api_ref` goes back to `main`. To keep a branch there for longer, or to deploy from another repository, such as a fork, put the settings in `deploy/ansible/group_vars/live/overrides.yml` or `group_vars/staging/overrides.yml`, which git ignores, or on a local host in its inventory:
 
 ```yaml
 api_repo: https://github.com/<you>/api.git
@@ -429,7 +458,7 @@ Change any value with `api_files_overrides`. **With `api_domain` left as `oa.wor
 - Each `npm run build` pings `settings.json`'s `bg`, production's backend, and fails if it doesn't answer.
 - Both environments send log emails to OA.Works' addresses.
 
-`staging` refuses `api_domain: oa.works`, and its `api_domain` defaults to `oaworks.dev`. Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (no `cloudflare_account_id`), turn it off:
+`staging` refuses `api_domain: oa.works`, and its `api_domain` defaults to `oaworks.dev`. Under another domain, the key-value store is at its own Worker's `/kv`. Without a Worker (`cloudflare_account_id = null`), turn it off:
 
 ```yaml
 api_files_overrides:
@@ -446,7 +475,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `api_repo` | `https://github.com/oaworks/api.git` | Repository to clone. |
-| `api_ref` | `main` | Branch, tag or commit to check out. |
+| `api_ref` | `main` | Branch, tag or commit to check out. `-e api_ref=<branch>` puts a branch on staging (see "Which repository hosts clone"). |
 | `api_update` | `true` (`false` locally) | Move an existing checkout to `api_repo` and the tip of `api_ref`. |
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
@@ -472,6 +501,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `confirm_domain` | none | Live's domain, to deploy to live without being asked for it (see "Deploying to the right environment"). Only with `-e`. |
+| `ansible_ssh_private_key_file` | `~/.ssh/oaworks-deploy-<api_env>` on Droplets | The private key that Ansible connects with. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |

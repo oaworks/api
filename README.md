@@ -35,6 +35,16 @@ npm test
 
 Tests fake every outside request, so they need neither the network nor OpenSearch.
 
+## Deploying OA.Works' live and staging
+
+Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and its SSH key at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
+
+```bash
+cd deploy/ansible
+ansible-playbook -i inventory.live.yml site.yml
+ansible-playbook -i inventory.staging.yml site.yml -e api_ref=my-branch
+```
+
 ## Creating a new instance under a new domain
 
 An instance here is a DigitalOcean Droplet running the API's server under pm2 behind nginx, with a managed OpenSearch cluster, served through Cloudflare at `bg.api.<domain>`. These steps use `example.com`.
@@ -69,15 +79,18 @@ Ansible hashes the logins' passwords into nginx's htpasswd file. Production's lo
 
 ### 2. Create the Droplet, OpenSearch and DNS
 
-In `deploy/tofu/live`, change `name` to `example-api` and `domain` to `example.com` in `main.tf`, and `key` to `example-api/terraform.tfstate` in `state.tf`. Commit them, then run:
+In `deploy/tofu/live`, change `name` to `example-api` and `domain` to `example.com` in `main.tf`, and `key` to `example-api/terraform.tfstate` in `state.tf`. Commit them. The other defaults, in `state.tf` and `variables.tf`, are OA.Works' own, so set yours in `terraform.tfvars`, which git ignores, then run:
 
 ```bash
 cd deploy/tofu/live
 cat > terraform.tfvars <<'EOF'
-state_bucket          = "example-tofu-state"
-ssh_key_names         = ["my laptop"]
-cloudflare_zone_id    = "…"
-cloudflare_account_id = "…"
+state_bucket              = "example-tofu-state"
+ssh_key_names             = ["my laptop"]
+cloudflare_zone_id        = "…"
+cloudflare_account_id     = "…"
+droplet_vpc_inbound_ports = []
+opensearch_size           = "db-s-4vcpu-8gb"
+opensearch_storage_gib    = null   # DigitalOcean chooses
 EOF
 export DIGITALOCEAN_TOKEN=… CLOUDFLARE_API_TOKEN=…
 export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…   # the Spaces access key
@@ -85,6 +98,8 @@ export TF_VAR_state_passphrase=…   # encrypts the state: at least 16 character
 tofu init
 tofu apply
 ```
+
+For the other settings, see "Your own instance" in [deploy/README.md](deploy/README.md).
 
 This creates DNS records for `bg.api.example.com`, `static.example.com` and `idx.example.com`, which go through Cloudflare. It also creates a Cloudflare Origin certificate for nginx. It writes all this into `deploy/ansible/inventory.live.yml`, with the Droplet's address and the OpenSearch cluster's details.
 
@@ -98,12 +113,13 @@ hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.c
 
 ### 3. Choose what to run
 
-`live` and `staging` hosts read OA.Works' own 1Password items by default, from `deploy/ansible/group_vars/live/api.yml` and `group_vars/staging/api.yml`. To read yours, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores (or edit `api.yml`):
+`live` and `staging` hosts read OA.Works' own 1Password items by default, from `deploy/ansible/group_vars/live/api.yml` and `group_vars/staging/api.yml`. To read yours, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores, with your SSH key's file:
 
 ```yaml
 api_onepassword_account: …               # the account's ID, or its sign-in address
 api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
+ansible_ssh_private_key_file: ~/.ssh/id_ed25519   # otherwise ~/.ssh/oaworks-deploy-live
 ```
 
 For a `staging` host, also set `api_inbox_domain` in `group_vars/staging/overrides.yml` to a domain whose mailboxes should get staging's logs and alerts, or they go to OA.Works'.
