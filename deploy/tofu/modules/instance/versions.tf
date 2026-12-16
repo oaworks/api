@@ -1,5 +1,5 @@
 terraform {
-  required_version = "1.13.1"
+  required_version = "~> 1.13.1"
 
   # Tokens come from DIGITALOCEAN_TOKEN and CLOUDFLARE_API_TOKEN.
   required_providers {

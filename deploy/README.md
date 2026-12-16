@@ -12,7 +12,7 @@ With a Cloudflare account, OpenTofu also routes `api.<domain>` to a Worker that 
 
 ## Tools
 
-- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13.1, for Droplets.
+- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13, from 1.13.1, for Droplets.
 - Python 3.12 or later. Install Ansible's pinned versions with either of these:
 
   ```bash
