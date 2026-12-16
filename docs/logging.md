@@ -75,7 +75,7 @@ Redaction replaces whole values only. It doesn't look inside text, so remove sec
 | `info` | something that happened that an operator would want in the record, such as a task starting or finishing |
 | `debug` | detail for diagnosing problems, including decisions not to act; hidden by default |
 
-The `log_level` setting sets the lowest level that gets written. It defaults to `info`.
+The `log_level` setting sets the lowest level that gets written. It defaults to `info`, but Ansible's deployments set it to `debug`, through `api_log_level`.
 
 ## Reading logs
 

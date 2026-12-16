@@ -516,7 +516,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_onepassword_account` | `$OP_ACCOUNT` (OA.Works' for `live` and `staging`) | The 1Password account that `op` signs in to, by ID or sign-in address. A service account's token overrides it. |
 | `api_onepassword_vault` | `Backend Secrets` (OA.Works' for `live` and `staging`) | The 1Password vault that the secrets' references name: the settings files' and nginx's. |
 | `api_onepassword_item` | OA.Works' for `live` and `staging`, else none | The item in that vault with the environment's secrets, by title or ID. dev, live, nginx and the Worker need it. |
-| `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
+| `api_log_level` | `debug` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `confirm_domain` | none | Live's domain, to deploy to live without being asked for it (see "Deploying to the right environment"). Only with `-e`. |
 | `ansible_ssh_private_key_file` | `~/.ssh/oaworks-deploy-production` for `live`, `~/.ssh/oaworks-deploy-staging` for `staging` | The private key that Ansible connects with. |
