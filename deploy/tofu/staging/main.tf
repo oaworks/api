@@ -4,8 +4,6 @@ module "instance" {
   environment = "staging"
   name        = "api-staging"
   domain      = "oaworks.dev"
-  # Cloudflare's free certificate doesn't cover bg.api.oaworks.dev.
-  hostnames   = { backend = "bg-api.oaworks.dev" }
   worker_name = "paradigm-staging"
 
   region                     = var.region
