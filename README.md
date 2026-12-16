@@ -106,6 +106,8 @@ api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
 ```
 
+For a `staging` host, also set `api_inbox_domain` in `group_vars/staging/overrides.yml` to a domain whose mailboxes should get staging's logs and alerts, or they go to OA.Works'.
+
 The scheduled jobs in `server/src/schedule.coffee`, such as reloading journals and fetching sources' changes, run by default. Set `api_schedules` to change that. See "Schedules" in [deploy/README.md](deploy/README.md).
 
 To deploy from a fork, set `api_repo` and `api_ref` too. See "Which repository hosts clone" in [deploy/README.md](deploy/README.md).

@@ -1,5 +1,7 @@
 ---
-# OA.Works' staging item. Another instance sets all three in overrides.yml, which loads after this file.
+# OA.Works' staging item. Another instance sets all three of the 1Password settings in overrides.yml, which loads after this file.
 api_onepassword_account: PX7BWDGSQBDBLLPQMT7HQTA2ZM
 api_onepassword_vault: dg2otfrdtgzk2pzsvciych3pm4
 api_onepassword_item: rffvcvnquwrrpanoxfwcvuphiu
+# Staging's own mail goes to OA.Works' mailboxes, tagged +staging. Another instance sets its own domain in overrides.yml.
+api_inbox_domain: oa.works

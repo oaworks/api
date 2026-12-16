@@ -400,6 +400,7 @@ A new destructive playbook imports the `protection` role before its other tasks,
 `api_env` says which API a host runs. On a Droplet, OpenTofu sets it to `live` or `staging`. Elsewhere it's `dev` unless you set it, or `local` for local hosts. `site.yml` writes the settings files that production runs that API with, `worker/secrets/*.json` and `server/secrets/server.json`. They're defined in `ansible/roles/api/defaults/main/api_files.yml`, copied from OA.Works' `api_config` repository: `api_files_shared` has what dev and live have in common, and `api_files_env` what each has of its own. `staging` has only what differs from live, whose files it takes first:
 - `worker/secrets/mail.json` sends through Mailgun's `mg.` subdomain of `api_domain` (`mg.oaworks.dev`), as `OA.Works staging <donotreply@mg.oaworks.dev>`, so that staging never sends as production.
 - `worker/secrets/settings.json`'s `auth.from` and `deposit.from` are `login@` and `deposits@` at `api_domain`, and `deposit.bcc` is empty, so deposit emails copy in only the logs mailbox, not `shared@oa.works`.
+- `worker/secrets/settings.json`'s `log.logs`, `log.alert` and `log.notify` are tagged `+staging` (`routing+staging-backend-logs@`, and so on) at `api_inbox_domain`, so that staging's logs and alerts reach OA.Works' mailboxes, apart from live's. `mail.json`'s `to` isn't tagged, because the API puts it in the query strings it sends to Unpaywall and OpenAlex, where a `+` means a space.
 - `worker/secrets/zenodo.json`'s `always_sandbox` is true, so every deposit goes to Zenodo's sandbox, with `sandbox`'s token, with or without `demo`. `token` is empty, so nothing can reach Zenodo itself: if `always_sandbox` were lost, a deposit would be saved for review with the error "No Zenodo credentials available".
 - `server/secrets/server.json`'s `schedule_offset_hours` is 3 (see "Schedules").
 
@@ -412,7 +413,7 @@ api_onepassword_vault: Example Live Secrets
 api_onepassword_item: Example API   # by title or ID
 ```
 
-`group_vars/live/api.yml` and `group_vars/staging/api.yml` name OA.Works' own items, and `overrides.yml` in the same folder wins. Hosts that aren't `live` or `staging` read the item that their inventory names, with the account that `OP_ACCOUNT` has, if it's set.
+`group_vars/live/api.yml` and `group_vars/staging/api.yml` name OA.Works' own items, and `overrides.yml` in the same folder wins. `group_vars/staging/api.yml` also sets `api_inbox_domain` to `oa.works`; another instance's staging sets its own in `overrides.yml`. Hosts that aren't `live` or `staging` read the item that their inventory names, with the account that `OP_ACCOUNT` has, if it's set.
 
 Sign in to 1Password on the machine that runs Ansible, with a service account (`export OP_SERVICE_ACCOUNT_TOKEN=…`, which `op` uses whatever the account is) or with `op signin`. Each run then:
 1. Reads each reference that the files name with `op read`, on the machine running Ansible. Hosts need no access to 1Password.
@@ -421,7 +422,7 @@ Sign in to 1Password on the machine that runs Ansible, with a service account (`
 
 The item needs a field for each `op://` value in `api_files.yml`, and, for a Droplet, one called `environment`: see step 1 of [the README](../README.md). References follow 1Password's rules: names ignore case, and a vault or item named with characters other than letters, digits, `-`, `_`, `.` and spaces needs its ID instead. Each reference costs a service account two requests when the vault and item are given by ID, and three by name, so a live run reads about 40 to 60, against limits of 1,000 a day on 1Password's personal plans. As well as the secrets, the item holds the values that would give access or name someone if published here: the Google Sheet's ID and `root_email`.
 
-The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs are at `api_domain`. Live sends mail through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to; staging sends through `mg.` at its own `api_domain`, which its own Mailgun key must be able to send from.
+The API's addresses come from `api_hostnames` (see "Serving the API"): its static files at `static`, live's backend at `backend` and its key-value store at `api`'s `/kv`. The mailboxes that get its logs, alerts and notices are at `api_inbox_domain`, which is `api_domain` unless set (OA.Works' staging sets `oa.works`, since `oaworks.dev` has no mailboxes); senders stay on `api_domain`. Live sends mail through Mailgun's `mg.openaccessbutton.org`, which the Mailgun key belongs to; staging sends through `mg.` at its own `api_domain`, which its own Mailgun key must be able to send from.
 
 Change any value with `api_files_overrides`. **With `api_domain` left as `oa.works`, `live` points at production:**
 - Through `server.json`'s `kv`, the server reads and writes production's key-value store at `https://api.oa.works/kv`.
@@ -450,6 +451,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_clone` | `true` | `false` uses the checkout already in `api_dir`. |
 | `api_dir` | `/home/oaw/api` | Where the API lives. Every playbook uses it, and `api_user` and `api_port`, from `group_vars/all/api.yml`. |
 | `api_domain` | `oa.works` (`oaworks.dev` for `staging`) | The domain the API runs under, which its addresses in the settings files come from. |
+| `api_inbox_domain` | `api_domain` (`oa.works` in `group_vars/staging/api.yml`) | The domain whose mailboxes get the API's own mail: its logs, alerts and notices. The settings' senders stay on `api_domain`. |
 | `api_hostnames` | from `api_domain` | The API's names (see "Serving the API"). OpenTofu sets them on a Droplet. |
 | `api_port` | `3000` for `live` and `staging`, `4000` otherwise | The API's port, as production has them. |
 | `api_releases` | `false` (`true` on Droplets) | Build each version in its own folder beside the running one, and switch to it once it builds. |

@@ -12,6 +12,8 @@ api_settings:
 # Which API this host runs: dev or live write the settings files (api_files.yml) that production runs that API with, and
 # staging writes live's, with a few differences. local writes only api_settings.
 api_env: dev
+# The domain whose mailboxes get the API's own mail: its logs, alerts and notices, and the sysadmin's. Senders stay on api_domain.
+api_inbox_domain: "{{ api_domain }}"
 # The lowest level the API logs, as worker/secrets/settings.json's log_level, which the Worker and server both read.
 api_log_level: info
 # Values to write over the settings files', by file. For example:

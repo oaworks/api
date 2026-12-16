@@ -15,9 +15,9 @@ api_files_shared:
     log_level: "{{ api_log_level }}"
     log:
       from: "system@{{ api_domain }}"
-      logs: "routing+backend-logs@{{ api_domain }}"
-      alert: "routing+uptime.alerts@{{ api_domain }}"
-      notify: "routing+backend-system-info@{{ api_domain }}"
+      logs: "routing+backend-logs@{{ api_inbox_domain }}"
+      alert: "routing+uptime.alerts@{{ api_inbox_domain }}"
+      notify: "routing+backend-system-info@{{ api_inbox_domain }}"
     encrypt:
       salt: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/salt"
       iv: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/encrypt/iv"
@@ -34,7 +34,8 @@ api_files_shared:
     domain: mg.openaccessbutton.org
     apikey: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/mail/apikey"
     from: OA.Works <donotreply@mg.openaccessbutton.org>
-    to: "sysadmin@{{ api_domain }}"
+    # Untagged on staging: the API puts it, unencoded, in the query strings it sends to Unpaywall and OpenAlex, where a + means a space.
+    to: "sysadmin@{{ api_inbox_domain }}"
   worker/secrets/zenodo.json:
     token: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/token"
     sandbox: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/zenodo/sandbox"
@@ -108,6 +109,10 @@ api_files_env:
       deposit:
         from: "deposits@{{ api_domain }}"
         bcc: []
+      log:
+        logs: "routing+staging-backend-logs@{{ api_inbox_domain }}"
+        alert: "routing+staging-uptime.alerts@{{ api_inbox_domain }}"
+        notify: "routing+staging-backend-system-info@{{ api_inbox_domain }}"
     worker/secrets/zenodo.json:
       always_sandbox: true
       token: ""
