@@ -35,7 +35,7 @@ Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never b
 
 To deploy OA.Works' own live or staging, you need:
 - **The environment's tokens and its state's passphrase,** as the environment variables below.
-- **Its SSH key:** the private key, at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`. To use another file, set `ansible_ssh_private_key_file` in `deploy/ansible/group_vars/<environment>/overrides.yml`.
+- **Its SSH key:** the private key, at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. To use another file, set `ansible_ssh_private_key_file` in `deploy/ansible/group_vars/<environment>/overrides.yml`.
 - **For live only, `droplet_vpc_inbound_ports`,** in `tofu/live/terraform.tfvars`, which git ignores. It has no default, so OpenTofu asks for it if it's missing. Use the value live has now: answering `[]` closes any ports that are open.
 
 ```hcl
@@ -213,10 +213,10 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
    - create `module.instance.local_sensitive_file.inventory`, the new inventory file.
 
    If it would change or destroy anything, or create anything else, stop. Otherwise run `tofu apply`.
-4. Save the private key that the Droplet accepts as `~/.ssh/oaworks-deploy-live`, unless `ansible/group_vars/live/overrides.yml` sets `ansible_ssh_private_key_file`, which wins. Then use it to mark the Droplet as live's:
+4. Save the private key that the Droplet accepts as `~/.ssh/oaworks-deploy-production`, unless `ansible/group_vars/live/overrides.yml` sets `ansible_ssh_private_key_file`, which wins. Then use it to mark the Droplet as live's:
 
    ```bash
-   ssh -i ~/.ssh/oaworks-deploy-live oaw@<host> 'sudo mkdir -p /etc/oaworks && echo live | sudo tee /etc/oaworks/environment'
+   ssh -i ~/.ssh/oaworks-deploy-production oaw@<host> 'sudo mkdir -p /etc/oaworks && echo live | sudo tee /etc/oaworks/environment'
    ```
 
 5. Add a text field called `environment`, with the value `live`, to the instance's 1Password item, outside any section.
@@ -236,7 +236,7 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
 OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
 - **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
 - **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
-- **The environment's SSH key,** at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`.
+- **The environment's SSH key,** at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`.
 - **For live only, `deploy/tofu/live/terraform.tfvars`,** with its `droplet_vpc_inbound_ports`.
 - **`deploy/ansible/group_vars/<environment>/overrides.yml`,** if the environment has one. Without it, a run puts back the defaults of everything it sets.
 
@@ -501,7 +501,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `api_log_level` | `info` | The lowest level the API logs (`log_level` in `worker/secrets/settings.json`), for the Worker and the server. |
 | `api_files_overrides` | none | Values to write over the settings files', by file. |
 | `confirm_domain` | none | Live's domain, to deploy to live without being asked for it (see "Deploying to the right environment"). Only with `-e`. |
-| `ansible_ssh_private_key_file` | `~/.ssh/oaworks-deploy-<api_env>` on Droplets | The private key that Ansible connects with. |
+| `ansible_ssh_private_key_file` | `~/.ssh/oaworks-deploy-production` for `live`, `~/.ssh/oaworks-deploy-staging` for `staging` | The private key that Ansible connects with. |
 | `api_expose_port` | `false` | Open `api_port` in ufw. |
 | `node_version` | `24.22` | The Node.js minor release. Each run installs its newest patch release, and apt won't install another minor release, even with `apt upgrade`. |
 | `opensearch_version` | `2.19.6` | Release installed on local hosts, matching the managed cluster's 2.19. A later change doesn't upgrade an existing install. |

@@ -37,7 +37,7 @@ Tests fake every outside request, so they need neither the network nor OpenSearc
 
 ## Deploying OA.Works' live and staging
 
-Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and its SSH key at `~/.ssh/oaworks-deploy-live` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
+Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and its SSH key at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
 
 ```bash
 cd deploy/ansible
@@ -119,7 +119,7 @@ hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.c
 api_onepassword_account: …               # the account's ID, or its sign-in address
 api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
-ansible_ssh_private_key_file: ~/.ssh/id_ed25519   # otherwise ~/.ssh/oaworks-deploy-live
+ansible_ssh_private_key_file: ~/.ssh/id_ed25519   # otherwise ~/.ssh/oaworks-deploy-production
 ```
 
 For a `staging` host, also set `api_inbox_domain` in `group_vars/staging/overrides.yml` to a domain whose mailboxes should get staging's logs and alerts, or they go to OA.Works'.

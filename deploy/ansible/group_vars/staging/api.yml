@@ -5,3 +5,4 @@ api_onepassword_vault: dg2otfrdtgzk2pzsvciych3pm4
 api_onepassword_item: rffvcvnquwrrpanoxfwcvuphiu
 # Staging's own mail goes to OA.Works' mailboxes, tagged +staging. Another instance sets its own domain in overrides.yml.
 api_inbox_domain: oa.works
+ansible_ssh_private_key_file: ~/.ssh/oaworks-deploy-staging
