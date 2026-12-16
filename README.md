@@ -119,7 +119,7 @@ hostnames = { backend = "bg-api-dev.example.com", static = "static-dev.example.c
 api_onepassword_account: …               # the account's ID, or its sign-in address
 api_onepassword_vault: Example Secrets   # the vault from step 1
 api_onepassword_item: Example API        # the item from step 1, by title or ID
-ansible_ssh_private_key_file: ~/.ssh/id_ed25519   # otherwise ~/.ssh/oaworks-deploy-production
+ansible_ssh_private_key_file: ~/.ssh/id_rsa   # otherwise ~/.ssh/oaworks-deploy-production
 ```
 
 For a `staging` host, also set `api_inbox_domain` in `group_vars/staging/overrides.yml` to a domain whose mailboxes should get staging's logs and alerts, or they go to OA.Works'.
