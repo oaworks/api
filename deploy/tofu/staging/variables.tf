@@ -15,9 +15,9 @@ variable "droplet_size" {
   default = "s-8vcpu-16gb-480gb-intel"
 }
 
-variable "ssh_key_names" {
+variable "ssh_public_key_files" {
   type    = list(string)
-  default = ["oaworks-deploy-staging"]
+  default = ["~/.ssh/oaworks-deploy-staging.pub"]
 }
 
 variable "opensearch_version" {

@@ -43,13 +43,18 @@ variable "droplet_size" {
   nullable    = false
 }
 
-variable "ssh_key_names" {
-  description = "Names of SSH keys in the DigitalOcean account, given to root and oaw."
+variable "ssh_public_key_files" {
+  description = "Files on this machine with the SSH public keys to give root and oaw. Each key must be in the DigitalOcean account, under any name."
   type        = list(string)
 
   validation {
-    condition     = length(var.ssh_key_names) > 0
+    condition     = length(var.ssh_public_key_files) > 0
     error_message = "At least one SSH key is needed to reach the Droplet."
+  }
+
+  validation {
+    condition     = alltrue([for path in var.ssh_public_key_files : can(regex("^(ssh|ecdsa|sk)-\\S+ \\S+", file(pathexpand(path))))])
+    error_message = "Each must be a file that holds an SSH public key. To make one from its private key: ssh-keygen -y -f <private key> > <private key>.pub"
   }
 }
 

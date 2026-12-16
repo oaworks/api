@@ -35,7 +35,7 @@ Each environment is a folder in `tofu/`, whose `main.tf` fixes what must never b
 
 To deploy OA.Works' own live or staging, you need:
 - **The environment's tokens and its state's passphrase,** as the environment variables below.
-- **Its SSH key:** the private key, at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. To use another file, set `ansible_ssh_private_key_file` in `deploy/ansible/group_vars/<environment>/overrides.yml`.
+- **Your own SSH key for it,** at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`, with its `.pub` file beside it (see "Engineers' SSH keys"). To use another file, set `ssh_public_key_files` in `terraform.tfvars`, and `ansible_ssh_private_key_file` in `deploy/ansible/group_vars/<environment>/overrides.yml`.
 - **For live only, `droplet_vpc_inbound_ports`,** in `tofu/live/terraform.tfvars`, which git ignores. It has no default, so OpenTofu asks for it if it's missing. Use the value live has now: answering `[]` closes any ports that are open.
 
 ```hcl
@@ -53,7 +53,7 @@ Once, by hand:
    ```
 
 2. Create a Spaces access key that can read and write that bucket only.
-3. Add the environment's SSH key to the DigitalOcean account, under the name that `ssh_key_names` has in `variables.tf`.
+3. Add your SSH key for the environment to the DigitalOcean account (see "Engineers' SSH keys").
 4. In Cloudflare, create the Worker and its key-value store, then the API tokens (see "The Worker").
 
 Then create the resources:
@@ -70,7 +70,7 @@ tofu apply
 
 OpenTofu encrypts the state with the passphrase, because it holds the OpenSearch password and a certificate's key. Without the passphrase, nobody can read or change the instance with OpenTofu, so keep it in 1Password.
 
-`tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with the keys in `ssh_key_names`.
+`tofu apply` writes `deploy/ansible/inventory.live.yml` (ignored by git), which holds the Droplet's address, the OpenSearch cluster's address and login, `api_env`, `api_domain`, `api_hostnames`, the Origin certificate and its key, and Cloudflare's addresses. cloud-init has already created `oaw` with the keys in `ssh_public_key_files`.
 
 `live` and `staging` read OA.Works' own 1Password items by default (see "The API's settings and secrets"). To read another, set all three in `deploy/ansible/group_vars/live/overrides.yml`, which git ignores:
 
@@ -115,7 +115,7 @@ The defaults are OA.Works' own, so change these first. Commit the ones in `main.
 
 ```hcl
 # tofu/live/terraform.tfvars
-ssh_key_names             = ["my laptop"]   # names of keys in the DigitalOcean account
+ssh_public_key_files      = ["~/.ssh/id_rsa.pub"]  # the keys must be in the DigitalOcean account too
 cloudflare_zone_id        = "…"             # the zone that holds the hostnames, or null for nothing in Cloudflare
 cloudflare_account_id     = "…"             # the account that runs the Worker at api.<domain>, or null for no Worker
 droplet_vpc_inbound_ports = []
@@ -231,12 +231,30 @@ Do this once for an instance whose settings are in `deploy/tofu/terraform.tfvars
 
 **After that, never run `tofu apply` for live from a commit with the old layout,** where `main.tf` is directly in `deploy/tofu`. It would destroy and recreate everything, OpenSearch and its data included, because `prevent_destroy` goes with the configuration. It would also upload a placeholder over the Worker. With `terraform.tfvars` moved away, the old layout stops to ask for its variables: don't answer.
 
+## Engineers' SSH keys
+
+Each engineer has their own key for each environment. To make one for staging:
+
+```bash
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/oaworks-deploy-staging
+```
+
+Add `~/.ssh/oaworks-deploy-staging.pub` to the DigitalOcean account, under any name: OpenTofu finds it by the key itself, and stops if it isn't there.
+
+OpenTofu only gives keys to a Droplet when it creates it. After that, someone who already has access adds yours:
+
+```bash
+ssh -i ~/.ssh/oaworks-deploy-staging oaw@<host> 'cat >> ~/.ssh/authorized_keys' < colleague.pub
+```
+
+To take away someone's access, delete their line from that file, and their key from the DigitalOcean account.
+
 ## Running from another machine
 
 OpenTofu's state is in Spaces, and Ansible keeps none, so any machine can deploy. It needs:
 - **A checkout of this repository,** with OpenTofu and Ansible installed (see "Tools").
 - **The tokens:** DigitalOcean's, Cloudflare's, the Spaces key, the state's passphrase and 1Password's.
-- **The environment's SSH key,** at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`.
+- **Your own SSH key for the environment,** which the host must already accept (see "Engineers' SSH keys").
 - **For live only, `deploy/tofu/live/terraform.tfvars`,** with its `droplet_vpc_inbound_ports`.
 - **`deploy/ansible/group_vars/<environment>/overrides.yml`,** if the environment has one. Without it, a run puts back the defaults of everything it sets.
 

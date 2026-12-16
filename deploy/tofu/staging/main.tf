@@ -9,7 +9,7 @@ module "instance" {
   region                     = var.region
   image                      = var.image
   droplet_size               = var.droplet_size
-  ssh_key_names              = var.ssh_key_names
+  ssh_public_key_files       = var.ssh_public_key_files
   opensearch_version         = var.opensearch_version
   opensearch_size            = var.opensearch_size
   opensearch_node_count      = var.opensearch_node_count

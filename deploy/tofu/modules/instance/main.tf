@@ -1,6 +1,13 @@
-data "digitalocean_ssh_key" "operators" {
-  for_each = toset(var.ssh_key_names)
-  name     = each.value
+data "digitalocean_ssh_keys" "account" {}
+
+locals {
+  # Each key's type and body, without its comment, which DigitalOcean's copy may not share.
+  operator_keys = [for path in var.ssh_public_key_files : regex("^\\S+ \\S+", file(pathexpand(path)))]
+
+  operator_key_ids = {
+    for path, operator_key in zipmap(var.ssh_public_key_files, local.operator_keys) :
+    path => [for key in data.digitalocean_ssh_keys.account.ssh_keys : key.id if startswith(key.public_key, operator_key)]
+  }
 }
 
 resource "digitalocean_droplet" "api" {
@@ -11,11 +18,11 @@ resource "digitalocean_droplet" "api" {
   backups    = true
   ipv6       = true
   monitoring = true
-  ssh_keys   = [for key in data.digitalocean_ssh_key.operators : key.id]
+  ssh_keys   = flatten(values(local.operator_key_ids))
 
   user_data = templatefile("${path.module}/cloud-init.yaml", {
     environment     = var.environment
-    ssh_public_keys = [for key in data.digitalocean_ssh_key.operators : key.public_key]
+    ssh_public_keys = [for path in var.ssh_public_key_files : trimspace(file(pathexpand(path)))]
   })
 
   # Changing any of these would replace the Droplet and lose what's on its disk.
@@ -23,6 +30,11 @@ resource "digitalocean_droplet" "api" {
   # created before monitoring was set needs its metrics agent installed by hand.
   lifecycle {
     ignore_changes = [user_data, ssh_keys, monitoring]
+
+    precondition {
+      condition     = alltrue([for ids in values(local.operator_key_ids) : length(ids) > 0])
+      error_message = "Add these to the DigitalOcean team that DIGITALOCEAN_TOKEN belongs to, under any name: ${join(", ", [for path, ids in local.operator_key_ids : path if length(ids) == 0])}"
+    }
   }
 }
 

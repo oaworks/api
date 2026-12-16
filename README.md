@@ -37,7 +37,7 @@ Tests fake every outside request, so they need neither the network nor OpenSearc
 
 ## Deploying OA.Works' live and staging
 
-Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and its SSH key at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
+Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and your own SSH key for it at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
 
 ```bash
 cd deploy/ansible
@@ -85,7 +85,7 @@ In `deploy/tofu/live`, change `name` to `example-api` and `domain` to `example.c
 cd deploy/tofu/live
 cat > terraform.tfvars <<'EOF'
 state_bucket              = "example-tofu-state"
-ssh_key_names             = ["my laptop"]
+ssh_public_key_files      = ["~/.ssh/id_rsa.pub"]
 cloudflare_zone_id        = "…"
 cloudflare_account_id     = "…"
 droplet_vpc_inbound_ports = []
