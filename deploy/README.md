@@ -552,7 +552,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `nginx_otel_sample_percent` | `100` | The percentage of requests that nginx starts a trace for, with the Collector installed. |
 | `nginx_status_port` | `8080` | The port on `127.0.0.1` where nginx reports its connections to the Collector. |
 | `otelcol_install` | `true` on Droplets | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
-| `otelcol_signoz_region` | `us` | The SigNoz Cloud account's region, as in its `ingest.<region>.signoz.cloud`. |
+| `otelcol_signoz_region` | `us2` | The SigNoz Cloud account's region, as in the ingestion URL SigNoz shows under Settings, Ingestion: `ingest.<region>.signoz.cloud`. |
 | `otelcol_signoz_key` | `op://<vault>/<item>/signoz/ingestion_key` | The 1Password reference to SigNoz's ingestion key. |
 | `otelcol_drop_opensearch` | `false` | Drop the API's requests to OpenSearch from traces and logs, rather than tag them. |
 | `otelcol_memory_max_mib` | `512` | The most memory, in MiB, that the Collector may use. |

@@ -2,8 +2,8 @@
 # The OpenTelemetry Collector's otelcol-contrib release, from GitHub. Changing it installs that release.
 otelcol_version: 0.166.0
 otelcol_architecture: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
-# The SigNoz Cloud region that the account's data lives in: us, eu or in, as in its ingest.<region>.signoz.cloud.
-otelcol_signoz_region: us
+# The SigNoz Cloud region that the account's data lives in, as in the ingestion URL SigNoz shows under Settings, Ingestion.
+otelcol_signoz_region: us2
 # Only CI sets this, to send to a stand-in for SigNoz.
 otelcol_signoz_endpoint: "ingest.{{ otelcol_signoz_region }}.signoz.cloud:443"
 # The 1Password reference to the SigNoz Cloud ingestion key.
