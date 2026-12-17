@@ -23,9 +23,22 @@ try {
   const { UndiciInstrumentation } = require('@opentelemetry/instrumentation-undici')
   const { RuntimeNodeInstrumentation } = require('@opentelemetry/instrumentation-runtime-node')
 
-  new NodeSDK({
-    instrumentations: [new HttpInstrumentation(), new UndiciInstrumentation(), new RuntimeNodeInstrumentation()],
-  }).start()
+  const { IncomingMessage } = require('http')
+
+  // Without a router to give a route, spans would be named only for their method. These name them for the request,
+  // as nginx does: "GET /report/works" for one the API serves, "GET api.openalex.org/works" for one it makes. Only
+  // the path's first two segments, as after those they're often IDs, and never its query, which can hold credentials.
+  const route = (path) => (/^\/[^/?#]*(?:\/[^/?#]*)?/.exec(path || '') || ['/'])[0]
+  const http = new HttpInstrumentation({
+    requestHook: (span, request) => span.updateName(request instanceof IncomingMessage
+      ? `${request.method} ${route(request.url)}`
+      : `${request.method} ${request.getHeader('host') || request.host}${route(request.path)}`),
+  })
+  const undici = new UndiciInstrumentation({
+    requestHook: (span, request) => span.updateName(`${request.method} ${new URL(request.origin).host}${route(request.path)}`),
+  })
+
+  new NodeSDK({ instrumentations: [http, undici, new RuntimeNodeInstrumentation()] }).start()
 } catch (error) {
   process.stderr.write(`OpenTelemetry didn't start, so this process isn't traced: ${String(error && error.message).split('\n')[0]}\n`)
 }

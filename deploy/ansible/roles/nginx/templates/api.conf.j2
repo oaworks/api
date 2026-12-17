@@ -23,6 +23,13 @@ otel_exporter {
     endpoint 127.0.0.1:4317;
 }
 otel_service_name nginx;
+# Spans are named for the request, such as "GET bg.api.example.com/report/works", rather than for the location that
+# served it, which is / for nearly all of them. Only the path's first two segments: after those they're often IDs.
+map $uri $otel_route {
+    "~^(?<otel_path>/[^/]*(?:/[^/]*)?)" $otel_path;
+    default /;
+}
+otel_span_name "$request_method $host$otel_route";
 {% if api_env_base in ['dev', 'live'] %}
 otel_resource_attr deployment.environment.name {{ api_env }};
 {% endif %}
