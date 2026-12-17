@@ -51,8 +51,9 @@ const withTraceContext = (text) => {
   const context = traceContext()
   if (!context.trace_id) return text
   const fields = JSON.stringify(context).slice(1, -1)
-  return text.replace(/^([ \t]*\{)(.*)(\}[ \t\r]*)$/gm, (whole, start, inside, end) =>
-    inside.includes('"trace_id":') ? whole : start + inside + (inside.trim() ? ',' : '') + fields + end)
+  // Line by line, as ^ and $ under the m flag also stop at \r, U+2028 and U+2029, which a JSON string can hold.
+  return text.split('\n').map((row) => row.replace(/^([ \t]*\{)(.*)(\}[ \t\r]*)$/s, (whole, start, inside, end) =>
+    inside.includes('"trace_id":') ? whole : start + inside + (inside.trim() ? ',' : '') + fields + end)).join('\n')
 }
 
 const STACK_LINE_LIMIT = 1000
