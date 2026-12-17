@@ -63,9 +63,11 @@ const planComments = ({ failures, changedFiles, existingFileComments, existingSu
   const fileComments = []
   const failuresByTarget = groupByTarget(failures)
   for (const [path, pathFailures] of failuresByTarget) {
-    if (!changedFiles.includes(path)) continue
+    const existing = existingFileComments.get(path)
+    // A review comment can only be created on a file the pull request changes, but an existing one stays updatable.
+    if (!existing && !changedFiles.includes(path)) continue
     const body = fileCommentBody(path, pathFailures, context, true)
-    fileComments.push({ path, body: body.length > commentLimit ? fileCommentBody(path, pathFailures, context, false) : body, existingId: existingFileComments.get(path)?.id })
+    fileComments.push({ path, body: body.length > commentLimit ? fileCommentBody(path, pathFailures, context, false) : body, existingId: existing?.id })
   }
   for (const [path, comment] of existingFileComments) {
     if (failuresByTarget.has(path) || comment.body.includes(passingMarker)) continue

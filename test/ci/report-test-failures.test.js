@@ -73,3 +73,18 @@ it('drops the output from a file comment that is too long for GitHub, keeping th
   expect(body).toContain('**test 19**')
   expect(body).not.toContain('xxxxx')
 })
+
+it('keeps updating its comment on a file that still fails after the pull request stops changing it', async () => {
+  const { fileComments } = await report({
+    failures: [failure('test/a.test.js', 'does a thing', 'now failing differently')],
+    changedFiles: [],
+    reviewComments: [botComment(5, '<!-- enricher-tests:test/a.test.js -->\n\nold failure', { path: 'test/a.test.js' })],
+  })
+  expect(fileComments).toEqual([expect.objectContaining({ name: 'updateReviewComment', comment_id: 5, body: expect.stringContaining('now failing differently') })])
+})
+
+it('does not create a comment on a failing file the pull request does not change', async () => {
+  const { fileComments, summaries } = await report({ failures: [failure('test/a.test.js')], changedFiles: ['README.md'] })
+  expect(fileComments).toEqual([])
+  expect(summaries).toHaveLength(1)
+})
