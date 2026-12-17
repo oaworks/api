@@ -124,8 +124,8 @@ const run = async ({ github, context, core, failuresFile = process.env.TEST_FAIL
         if (existingId) await github.rest.pulls.updateReviewComment({ owner, repo, comment_id: existingId, body })
         else await github.rest.pulls.createReviewComment({ ...pull, commit_id: sha, path, body, subject_type: 'file' })
       } catch (error) {
-        if (error.status !== 422) throw error
-        core.warning(`Could not comment on ${path} (422: ${error.message}). Its failure is still in the summary comment.`)
+        if (![403, 404, 422].includes(error.status)) throw error
+        core.warning(`Could not comment on ${path} (${error.status}: ${error.message}). Its failure is still in the summary comment.`)
       }
     }
   } catch (error) {

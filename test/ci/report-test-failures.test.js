@@ -88,3 +88,23 @@ it('does not create a comment on a failing file the pull request does not change
   expect(fileComments).toEqual([])
   expect(summaries).toHaveLength(1)
 })
+
+it('carries on with the other files when one file comment is rejected', async () => {
+  const { fileComments, warnings } = await report({
+    failures: [failure('test/a.test.js'), failure('test/b.test.js')],
+    changedFiles: ['test/a.test.js', 'test/b.test.js'],
+    reject: (name, { path }) => name === 'createReviewComment' && path === 'test/a.test.js' && 404,
+  })
+  expect(fileComments).toEqual([expect.objectContaining({ path: 'test/b.test.js' })])
+  expect(warnings).toEqual([expect.stringMatching(/test\/a\.test\.js.*404/)])
+})
+
+it('warns that the token may be read-only when it cannot read or write the summary', async () => {
+  const { warnings, fileComments } = await report({
+    failures: [failure('test/a.test.js')],
+    changedFiles: ['test/a.test.js'],
+    reject: (name) => name === 'createComment' && 403,
+  })
+  expect(fileComments).toEqual([])
+  expect(warnings).toEqual([expect.stringContaining('only read the repository')])
+})
