@@ -28,6 +28,9 @@ receivers:
       - /var/log/nginx/*.json.log.1
     start_at: end
     storage: file_storage
+    retry_on_failure:
+      enabled: true
+      max_elapsed_time: 0
     resource:
       service.name: nginx
     operators:
@@ -71,6 +74,9 @@ receivers:
       - {{ api_home }}/.pm2/logs/*.log.1
     start_at: end
     storage: file_storage
+    retry_on_failure:
+      enabled: true
+      max_elapsed_time: 0
     resource:
       service.name: oaworks.api
     operators:
@@ -167,13 +173,15 @@ exporters:
     endpoint: {{ otelcol_signoz_endpoint }}
     headers:
       signoz-ingestion-key: ${env:SIGNOZ_INGESTION_KEY}
-    # Keeps trying until the destination takes the data, from a queue on disk, so a restart or outage loses nothing.
+    # Keeps trying until the destination takes the data, from a queue on disk. When that's full, it holds the
+    # pipelines up rather than drop what arrives, and the file_log receivers retry, so the logs wait in their files.
     retry_on_failure:
       enabled: true
       max_elapsed_time: 0
     sending_queue:
       enabled: true
       storage: file_storage
+      block_on_overflow: true
       sizer: requests
       queue_size: {{ otelcol_queue_batches }}
       batch:
