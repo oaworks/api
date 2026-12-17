@@ -35,6 +35,8 @@ npm test
 
 Tests fake every outside request, so they need neither the network nor OpenSearch.
 
+They run on every pull request, which gets a comment for each failure: see [docs/continuous-integration.md](docs/continuous-integration.md).
+
 ## Deploying OA.Works' live and staging
 
 Their settings are this repository's defaults. You need the environment's tokens and its state's passphrase, and your own SSH key for it at `~/.ssh/oaworks-deploy-production` or `~/.ssh/oaworks-deploy-staging`. Live also needs its `droplet_vpc_inbound_ports` in `deploy/tofu/live/terraform.tfvars`. Set up your machine, inventory included, with "Running from another machine" in [deploy/README.md](deploy/README.md). Then deploy `main`, or try a branch on staging:
