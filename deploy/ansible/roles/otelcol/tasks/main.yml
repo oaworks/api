@@ -39,6 +39,7 @@
     system: true
     create_home: false
     shell: /sbin/nologin
+  register: otelcol_user
 
 - name: Create pm2's log folder
   ansible.builtin.file:
@@ -51,8 +52,10 @@
     - "{{ api_home }}/.pm2"
     - "{{ api_home }}/.pm2/logs"
 
-# Only as far as the logs: the rest of api_user's home holds the settings' secrets.
+# Only as far as the logs: the rest of api_user's home holds the settings' secrets. A check run can't name a user
+# that it hasn't created, so it skips this until the Collector's user exists.
 - name: Let the Collector read pm2's logs
+  when: not (ansible_check_mode and otelcol_user is changed)
   ansible.posix.acl:
     path: "{{ item.path }}"
     entity: otelcol-contrib
