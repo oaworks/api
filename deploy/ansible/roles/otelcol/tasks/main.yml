@@ -5,6 +5,8 @@
 - name: Read the SigNoz ingestion key from 1Password
   ansible.builtin.command:
     argv: [op, read, --no-newline, "{{ otelcol_signoz_key }}"]
+  environment:
+    OP_ACCOUNT: "{{ api_onepassword_account }}"
   delegate_to: localhost
   become: false
   check_mode: false
