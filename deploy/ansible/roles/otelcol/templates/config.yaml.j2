@@ -144,6 +144,13 @@ processors:
       hostname_sources: [os]
     override: false
 
+  # Everything from this host is from its environment, whatever a line or span says, so staging's can't pass as live's.
+  resource/environment:
+    attributes:
+      - key: deployment.environment.name
+        value: "{{ otelcol_environment }}"
+        action: upsert
+
   # The API's requests to OpenSearch, at 127.0.0.1:{{ opensearch_port }}, through nginx on a Droplet, are most of its
   # spans, so they're tagged, to hide in SigNoz. The query strings of requests it serves, and makes to third parties,
   # can hold credentials.
@@ -195,13 +202,13 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, resource_detection, transform/traces{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
+      processors: [memory_limiter, resource_detection, resource/environment, transform/traces{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
       exporters: [otlp_grpc/destination]
     metrics:
       receivers: [otlp, host_metrics{{ ', nginx' if nginx else '' }}]
-      processors: [memory_limiter, resource_detection]
+      processors: [memory_limiter, resource_detection, resource/environment]
       exporters: [otlp_grpc/destination]
     logs:
       receivers: [file_log/pm2{{ ', file_log/nginx' if nginx else '' }}]
-      processors: [memory_limiter, resource_detection{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
+      processors: [memory_limiter, resource_detection, resource/environment{{ ', filter/opensearch' if otelcol_drop_opensearch | bool else '' }}]
       exporters: [otlp_grpc/destination]

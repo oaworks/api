@@ -64,6 +64,12 @@ describe.each(Object.entries(builds))('pino\'s %s build', (_, loggerFor) => {
     expect(lines[0]).not.toHaveProperty('service.instance.id')
   })
 
+  it('names the environment its settings give, though staging runs with live\'s', () => {
+    const { logger, lines } = loggerFor({ dev: false, environment: 'staging' })
+    logger.info({}, 'something')
+    expect(lines[0]['deployment.environment.name']).toBe('staging')
+  })
+
   it('flattens an err into exception fields', () => {
     const { logger, lines } = loggerFor({})
     logger.error({ err: new TypeError('no items') }, 'it failed')

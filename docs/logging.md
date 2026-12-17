@@ -43,7 +43,7 @@ The logger turns `err` into flat `exception.*` fields:
 | `level` | `debug`, `info`, `warn` or `error` |
 | `message` | the second argument |
 | `service.name` | `oaworks.api` |
-| `deployment.environment.name` | `dev` or `live` |
+| `deployment.environment.name` | The settings' `environment`, which Ansible sets to `api_env`, such as `live` or `staging`; `dev` or `live` without it |
 | `service.instance.id` | the pm2 process name; left out in the Worker |
 | `trace_id`, `span_id` | the OpenTelemetry span the line was written in, when the backend is traced; left out in the Worker |
 
