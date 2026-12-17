@@ -383,7 +383,7 @@ Put the account's ingestion key, from SigNoz's Settings, Ingestion, in the 1Pass
 
 The Collector listens only on `127.0.0.1`. It keeps what it hasn't sent on disk, in `/var/lib/otelcol-contrib`, and keeps trying until SigNoz takes it, so an outage or restart loses nothing. systemd stops it using more than `otelcol_memory_max_mib`, and it refuses data before then: the host has run out of memory before. To see what it's doing: `sudo journalctl -u otelcol-contrib`, and `curl 127.0.0.1:13133` for its health.
 
-Most of the API's spans are its requests to OpenSearch, through nginx at `127.0.0.1:9200`. The Collector tags them, and nginx's spans for them, with `oaworks.opensearch: true`, to filter out in SigNoz, or drops them, and their log lines, with `otelcol_drop_opensearch: true`. It redacts the values of the parameters in `api_query_secrets` in spans' URLs, as nginx's log does.
+Most of the API's spans are its requests to OpenSearch, through nginx at `127.0.0.1:9200`. The Collector tags them, and nginx's spans for them, with `oaworks.opensearch: true`, to filter out in SigNoz, or drops them, and their log lines, with `otelcol_drop_opensearch: true`. It redacts the values of the parameters in `api_query_secrets`, and in `otelcol_outbound_secrets`, which carry the API's credentials for third parties, in spans' URLs.
 
 nginx records every request (`nginx_otel_sample_percent`), and a request that arrives in a trace, such as from the Worker, follows that trace's choice. The API's processes record whatever nginx does, and every request they start themselves. Requests the API makes, to third parties too, carry its trace in a `traceparent` header. Tracing adds a few megabytes to each API process, which is small beside their heaps.
 
@@ -558,6 +558,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `otelcol_memory_max_mib` | `512` | The most memory, in MiB, that the Collector may use. |
 | `otelcol_version` | `0.166.0` | The `otelcol-contrib` release to install. Changing it installs that release on the next run. |
 | `api_query_secrets` | `apikey`, `auth`, `email`, `notify`, `orgkey`, `password`, `token` | The query string parameters whose values nginx's log and the traces redact. |
+| `otelcol_outbound_secrets` | `access_token`, `api_key`, `key` | The query string parameters of the API's requests to third parties whose values the traces redact. |
 | `api_logs_kept` | `14` | How many days of pm2's logs to keep. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 

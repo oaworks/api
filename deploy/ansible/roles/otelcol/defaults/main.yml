@@ -10,6 +10,9 @@ otelcol_signoz_endpoint: "ingest.{{ otelcol_signoz_region }}.signoz.cloud:443"
 otelcol_signoz_key: "op://{{ api_onepassword_vault }}/{{ api_onepassword_item }}/signoz/ingestion_key"
 # Drop the spans of the API's requests to OpenSearch, and nginx's log lines for them, rather than send them tagged.
 otelcol_drop_opensearch: false
+# The query string parameters that carry credentials in the API's requests to third parties, which the traces redact
+# as well as api_query_secrets.
+otelcol_outbound_secrets: [access_token, api_key, key]
 # A hard cap on the Collector's memory: the kernel kills it beyond this, and it refuses data well before.
 otelcol_memory_max_mib: 512
 # How many batches, as they arrive from the logs and the processes, it keeps on disk while it can't send.

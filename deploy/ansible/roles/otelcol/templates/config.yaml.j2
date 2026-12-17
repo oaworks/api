@@ -1,6 +1,6 @@
 # Written by Ansible (the otelcol role).
 {% set opensearch_port = nginx_opensearch_port | default(9200) | int %}
-{% set secrets = api_query_secrets | join('|') %}
+{% set secrets = (api_query_secrets + otelcol_outbound_secrets) | unique | join('|') %}
 {% set nginx = nginx_install | default(false) | bool %}
 extensions:
   health_check:
@@ -139,7 +139,8 @@ processors:
     override: false
 
   # The API's requests to OpenSearch, at 127.0.0.1:{{ opensearch_port }}, through nginx on a Droplet, are most of its
-  # spans, so they're tagged, to hide in SigNoz. The query string can hold credentials, as in nginx's log.
+  # spans, so they're tagged, to hide in SigNoz. The query strings of requests it serves, and makes to third parties,
+  # can hold credentials.
   transform/traces:
     error_mode: ignore
     trace_statements:
