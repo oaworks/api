@@ -155,11 +155,12 @@
 - name: Apply the Collector's configuration
   ansible.builtin.meta: flush_handlers
 
+# It compacts its queue on disk as it starts, which can take minutes after a long outage.
 - name: Wait for the Collector to report itself healthy
   ansible.builtin.uri:
     url: http://127.0.0.1:{{ otelcol_health_port }}/
   register: otelcol_health
   until: otelcol_health.status == 200
-  retries: 30
+  retries: 300
   delay: 1
   when: not ansible_check_mode
