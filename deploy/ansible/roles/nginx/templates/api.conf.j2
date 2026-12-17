@@ -26,17 +26,18 @@ otel_service_name nginx;
 {% if api_env_base in ['dev', 'live'] %}
 otel_resource_attr deployment.environment.name {{ api_env }};
 {% endif %}
-{% if nginx_otel_sample_percent | int < 100 %}
+{% set sample_percent = nginx_otel_sample_percent | int %}
+{% if 0 < sample_percent < 100 %}
 
 split_clients "$otel_trace_id" $trace_ratio_sampled {
-    {{ nginx_otel_sample_percent | int }}% on;
+    {{ sample_percent }}% on;
     * off;
 }
 {% endif %}
 
 # A request that arrives in a trace, such as one from the Worker, keeps the trace's choice of whether to record it.
 map $otel_parent_id $trace_sampled {
-    "" {{ 'on' if nginx_otel_sample_percent | int >= 100 else '$trace_ratio_sampled' }};
+    "" {{ 'off' if sample_percent <= 0 else 'on' if sample_percent >= 100 else '$trace_ratio_sampled' }};
     default $otel_parent_sampled;
 }
 otel_trace $trace_sampled;
