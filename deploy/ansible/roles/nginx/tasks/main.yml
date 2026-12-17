@@ -55,12 +55,15 @@
     dpkg_options: force-confnew
   notify: Restart nginx
 
-# If a run fails before its handlers do, the next run's install changes nothing, so it wouldn't notify again.
-# The binary a running nginx started from is gone once the package replaces it.
+# A run that fails before its handlers do drops the restart, and the next run's install changes nothing, so it
+# wouldn't notify again. nginx keeps mapping the binary and module that the package has since replaced, which shows
+# that a restart is due. It then happens at the role's usual flush, once the site's written.
 - name: Check that nginx is running the release that's installed
   ansible.builtin.shell: |
-    exe=$(readlink "/proc/$(systemctl show --property MainPID --value nginx)/exe")
-    case $exe in *' (deleted)') echo replaced;; esac
+    pid=$(systemctl show --property MainPID --value nginx)
+    if grep -q -e '/sbin/nginx (deleted)$' -e '/nginx/modules/.*\.so (deleted)$' "/proc/$pid/maps" 2>/dev/null; then
+      echo replaced
+    fi
   check_mode: false
   changed_when: nginx_running.stdout == 'replaced'
   register: nginx_running
@@ -74,12 +77,6 @@
     insertbefore: BOF
     state: "{{ 'present' if nginx_otel | bool else 'absent' }}"
   notify: Reload nginx
-
-# If a later task fails, handlers don't run, and the restart wouldn't be notified again. When the module's no longer
-# loaded, the previous run's site still uses its directives, which nginx -t rejects, so that waits for the new site.
-- name: Restart nginx onto its new module
-  ansible.builtin.meta: flush_handlers
-  when: nginx_otel | bool
 
 - name: Install the Origin certificate
   ansible.builtin.copy:
