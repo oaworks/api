@@ -40,20 +40,20 @@
     signed_by: https://nginx.org/keys/nginx_signing.key
 
 # nginx.org's package replaces Ubuntu's. Taking its configuration files, rather than keeping Ubuntu's,
-# leaves a host that ran Ubuntu's nginx configured as a new host is.
-- name: Install nginx
+# leaves a host that ran Ubuntu's nginx configured as a new host is. Each release of nginx has its own build of
+# the OpenTelemetry module, so they're installed together, and nginx restarts: a reload would keep the old binary,
+# which can't load the new module.
+- name: Install nginx, and its OpenTelemetry module
+  vars:
+    nginx_release: "{{ ansible_facts['distribution_release'] }}"
   ansible.builtin.apt:
-    name: "nginx={{ nginx_version }}-1~{{ ansible_facts['distribution_release'] }}"
+    name: >-
+      {{ ['nginx=' ~ nginx_version ~ '-1~' ~ nginx_release]
+         + (['nginx-module-otel=' ~ nginx_version ~ '+' ~ nginx_otel_module_version ~ '-1~' ~ nginx_release]
+            if nginx_otel | bool else []) }}
     update_cache: true
     dpkg_options: force-confnew
-  notify: Reload nginx
-
-# Each release of nginx has its own build of the module.
-- name: Install nginx's OpenTelemetry module
-  ansible.builtin.apt:
-    name: "nginx-module-otel={{ nginx_version }}+{{ nginx_otel_module_version }}-1~{{ ansible_facts['distribution_release'] }}"
-  when: nginx_otel | bool
-  notify: Reload nginx
+  notify: Restart nginx
 
 # nginx.org's nginx.conf includes no folder of modules, and an nginx upgrade replaces it.
 - name: Load nginx's OpenTelemetry module

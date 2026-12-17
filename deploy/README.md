@@ -544,7 +544,7 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
-| `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run. |
+| `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run, and restarts nginx. |
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the OpenSearch cluster up with: systemd-resolved's, on Ubuntu. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username: password fields are hashed for you, text fields are htpasswd hashes used as they are. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
