@@ -16,11 +16,16 @@ try {
   }
 } catch {}
 
-const { NodeSDK } = require('@opentelemetry/sdk-node')
-const { HttpInstrumentation } = require('@opentelemetry/instrumentation-http')
-const { UndiciInstrumentation } = require('@opentelemetry/instrumentation-undici')
-const { RuntimeNodeInstrumentation } = require('@opentelemetry/instrumentation-runtime-node')
+// A missing package, as while npm ci reinstalls them, or a failure to start mustn't stop the API: it runs untraced.
+try {
+  const { NodeSDK } = require('@opentelemetry/sdk-node')
+  const { HttpInstrumentation } = require('@opentelemetry/instrumentation-http')
+  const { UndiciInstrumentation } = require('@opentelemetry/instrumentation-undici')
+  const { RuntimeNodeInstrumentation } = require('@opentelemetry/instrumentation-runtime-node')
 
-new NodeSDK({
-  instrumentations: [new HttpInstrumentation(), new UndiciInstrumentation(), new RuntimeNodeInstrumentation()],
-}).start()
+  new NodeSDK({
+    instrumentations: [new HttpInstrumentation(), new UndiciInstrumentation(), new RuntimeNodeInstrumentation()],
+  }).start()
+} catch (error) {
+  process.stderr.write(`OpenTelemetry didn't start, so this process isn't traced: ${String(error && error.message).split('\n')[0]}\n`)
+}
