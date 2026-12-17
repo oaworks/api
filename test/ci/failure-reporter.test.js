@@ -41,6 +41,12 @@ const endRun = (testModules, reason = 'failed', unhandledErrors = []) => {
   return readFailures()
 }
 
+const moduleWith = (errors) => ({
+  moduleId: path.join(dir, 'a.test.js'),
+  errors: () => [],
+  children: { allSuites: () => [], allTests: () => [{ fullName: 'a test', result: () => ({ errors }) }] },
+})
+
 describe('a failing run', () => {
   it('reports failing tests and failing suite hooks against their test file', () => {
     const failures = runFixtures({
@@ -67,5 +73,10 @@ describe('a failing run', () => {
 
   it('reports nothing for a passing run', () => {
     expect(endRun([], 'passed')).toEqual([])
+  })
+
+  it('keeps reporting when an error message or diff is not a string', () => {
+    const [failure] = endRun([moduleWith([{ message: 42, diff: { a: 1 } }])])
+    expect(failure.errors).toEqual([{ message: '42', diff: '[object Object]' }])
   })
 })

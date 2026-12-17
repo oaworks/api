@@ -2,9 +2,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
+const plainText = (value) => stripVTControlCharacters(String(value))
+
 const describeError = (error) => ({
-  message: stripVTControlCharacters(error.message ?? String(error)),
-  diff: error.diff ? stripVTControlCharacters(error.diff) : undefined,
+  message: plainText(error.message ?? error),
+  diff: error.diff ? plainText(error.diff) : undefined,
 })
 
 // Writes every failure, with its test file, to TEST_FAILURES_FILE for the PR comment step in CI.
