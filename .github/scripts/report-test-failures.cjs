@@ -24,11 +24,12 @@ const failureOutput = (failure) =>
 const shortSha = (sha) => sha.slice(0, 7)
 const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-const fileCommentBody = (path, failures, { sha, runUrl }) =>
+const fileCommentBody = (path, failures, { sha, runUrl }, withOutput) =>
   [
     fileMarker(path),
     `**Failing at \`${shortSha(sha)}\`**`,
-    ...failures.flatMap((failure) => [`**${failure.test}**`, failureOutput(failure)]),
+    ...(withOutput ? [] : ['The output is too long for one comment: see the test run.']),
+    ...failures.flatMap((failure) => [`**${failure.test}**`, ...(withOutput ? [failureOutput(failure)] : [])]),
     `[Test run](${runUrl})`,
   ].join('\n\n')
 
@@ -63,7 +64,8 @@ const planComments = ({ failures, changedFiles, existingFileComments, existingSu
   const failuresByTarget = groupByTarget(failures)
   for (const [path, pathFailures] of failuresByTarget) {
     if (!changedFiles.includes(path)) continue
-    fileComments.push({ path, body: fileCommentBody(path, pathFailures, context), existingId: existingFileComments.get(path)?.id })
+    const body = fileCommentBody(path, pathFailures, context, true)
+    fileComments.push({ path, body: body.length > commentLimit ? fileCommentBody(path, pathFailures, context, false) : body, existingId: existingFileComments.get(path)?.id })
   }
   for (const [path, comment] of existingFileComments) {
     if (failuresByTarget.has(path) || comment.body.includes(passingMarker)) continue
