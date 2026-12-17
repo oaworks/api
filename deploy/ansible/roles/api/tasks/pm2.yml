@@ -48,7 +48,9 @@
       when: api_tracing_files is changed or not api_tracing_modules.stat.exists
 
 # pm2 never rotates its logs. pm2-logrotate copies and then truncates them, losing what's written in between;
-# reloadLogs reopens them instead, in cluster and fork mode alike. The pid file stops it starting a daemon.
+# pm2's daemon reopens them instead, in cluster and fork mode alike, on SIGUSR2. logrotate's systemd service forbids
+# the executable memory that Node needs, so it can't run pm2 reloadLogs. pkill checks that the pid is still the
+# daemon's, as a pid file left by a crash may name another process now.
 - name: Rotate pm2's logs daily
   ansible.builtin.copy:
     dest: /etc/logrotate.d/pm2-{{ api_user }}
@@ -63,7 +65,7 @@
           create 0644 {{ api_user }} {{ api_user }}
           sharedscripts
           postrotate
-              if [ -e {{ api_home }}/.pm2/pm2.pid ]; then runuser -u {{ api_user }} -- env HOME={{ api_home }} pm2 reloadLogs > /dev/null || true; fi
+              if [ -e {{ api_home }}/.pm2/pm2.pid ]; then pkill --signal USR2 --uid {{ api_user }} --pidfile {{ api_home }}/.pm2/pm2.pid --full 'God Daemon'; fi
           endscript
       }
     mode: "0644"
