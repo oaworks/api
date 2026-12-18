@@ -163,7 +163,7 @@ _w = () ->
         try fs.unlinkSync './worker/dist/worker.js'
       else
         fs.mkdirSync './worker/dist'
-      console.log await _exec 'cd ./worker && npm install'
+      console.log await _exec 'cd ./worker && npm ci'
       for fl in await _walk './worker/src'
         console.log fl
         if fl.endsWith '.coffee'
@@ -197,7 +197,7 @@ _w = () ->
         try fs.unlinkSync './server/dist/server.js'
       else
         fs.mkdirSync './server/dist'
-      console.log await _exec 'cd server && npm install'
+      console.log await _exec 'cd server && npm ci'
       for fl in await _walk './server/src'
         console.log fl
         if fl.endsWith '.coffee'
