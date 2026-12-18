@@ -2,6 +2,8 @@
 *package-lock*
 # Pins the API's OpenTelemetry packages on hosts.
 !deploy/ansible/roles/api/files/tracing/package-lock.json
+# Pins the tools that build the Worker's bundle.
+!worker/package-lock.json
 *secrets*
 server/dist/
 worker/dist/
