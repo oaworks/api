@@ -1,0 +1,11 @@
+{
+  "description": "OpenAlex ID of a retracted article, which permissions refuses as not a journal article",
+  "ident": "W4224284036",
+  "services": {
+    "permissions": {
+      "body": "DOI is not a journal article",
+      "status": 501
+    },
+    "permissions.journals.oa.type": "hybrid"
+  }
+}

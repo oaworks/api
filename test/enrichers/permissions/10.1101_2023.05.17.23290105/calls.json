@@ -1,0 +1,49 @@
+[
+  {
+    "call": "permissions",
+    "args": [
+      {
+        "DOI": "10.1101/2023.05.17.23290105"
+      },
+      null,
+      null,
+      {
+        "doi": "10.1101/2023.05.17.23290105",
+        "oa_status": "green",
+        "journal_is_oa": false,
+        "journal_is_in_doaj": false,
+        "journal_issns": null,
+        "best_oa_location": {
+          "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "license": "cc-by-nc-nd"
+        }
+      },
+      {
+        "DOI": "10.1101/2023.05.17.23290105",
+        "type": "posted-content"
+      }
+    ]
+  },
+  {
+    "call": "permissions.journals.oa.type",
+    "args": [
+      null,
+      null,
+      {
+        "doi": "10.1101/2023.05.17.23290105",
+        "oa_status": "green",
+        "journal_is_oa": false,
+        "journal_is_in_doaj": false,
+        "journal_issns": null,
+        "best_oa_location": {
+          "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+          "license": "cc-by-nc-nd"
+        }
+      },
+      {
+        "DOI": "10.1101/2023.05.17.23290105",
+        "type": "posted-content"
+      }
+    ]
+  }
+]

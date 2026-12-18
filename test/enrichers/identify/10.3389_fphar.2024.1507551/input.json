@@ -1,0 +1,14 @@
+{
+  "description": "Refresh requested (which process passes on as a 36-hour window) for a previous record ten days old, so refresh becomes true (suspected bug: the window is compared with the timestamp itself, so it never triggers)",
+  "ident": "10.3389/fphar.2024.1507551",
+  "refresh": 129600000,
+  "indexes": {
+    "report.works": [
+      {
+        "_id": "10.3389_fphar.2024.1507551",
+        "DOI": "10.3389/fphar.2024.1507551",
+        "updated": 1791763200000
+      }
+    ]
+  }
+}

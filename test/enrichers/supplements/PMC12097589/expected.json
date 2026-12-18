@@ -1,0 +1,115 @@
+{
+  "rec": {
+    "openalex": "W4410609536",
+    "PMCID": "PMC12097589",
+    "openalx": {
+      "id": "https://openalex.org/W4410609536",
+      "corresponding_author_ids": [
+        "https://openalex.org/A5044760766"
+      ],
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5044760766",
+            "display_name": "Chukwunalu Okolie Ossai"
+          },
+          "institutions": [
+            {
+              "display_name": "Delta State University"
+            }
+          ],
+          "is_corresponding": true
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038551239",
+            "display_name": "S.A. Ojobor"
+          },
+          "institutions": [
+            {
+              "display_name": "Delta State University"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5060336120",
+            "display_name": "ThankGod Oche Ogwuche"
+          },
+          "institutions": [
+            {
+              "display_name": "International Institute of Tropical Agriculture"
+            },
+            {
+              "display_name": "International Institute of Tropical Agriculture"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5042584276",
+            "display_name": "Stephanie Clara Akpeji"
+          },
+          "institutions": [
+            {
+              "display_name": "Novena University"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5058174708",
+            "display_name": "Alama Ifeakachukwu Sunday"
+          },
+          "institutions": [
+            {
+              "display_name": "Dennis Osadebay University"
+            }
+          ],
+          "is_corresponding": false
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5026409150",
+            "display_name": "Elohor Mercy Diebiru-Ojo"
+          },
+          "institutions": [
+            {
+              "display_name": "International Institute of Tropical Agriculture"
+            },
+            {
+              "display_name": "International Institute of Tropical Agriculture"
+            }
+          ],
+          "is_corresponding": false
+        }
+      ],
+      "authors_count": 6
+    },
+    "supplements": [
+      {
+        "_id": "all_paid_data-availability_cw__all_10.1371_journal.pone.0317477",
+        "osdid": "all_paid_data-availability_cw__all_10.1371_journal.pone.0317477",
+        "org": "all paid",
+        "sheets": "data-availability_cw__all",
+        "ror": "",
+        "updated": 1792540800000,
+        "mturk_has_data_availability_statement": true,
+        "pmcid": "PMC12097589"
+      }
+    ],
+    "orgs": [
+      "all paid"
+    ],
+    "has_data_availability_statement": true
+  }
+}

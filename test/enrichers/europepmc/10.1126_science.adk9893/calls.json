@@ -1,0 +1,2771 @@
+[
+  {
+    "call": "src.epmc",
+    "args": [
+      "pmcid:\"PMC11809290\""
+    ]
+  },
+  {
+    "call": "src.epmc.notinepmc",
+    "args": [
+      "PMC11809290"
+    ]
+  },
+  {
+    "call": "src.epmc",
+    "args": [
+      [
+        {
+          "id": "39607932",
+          "source": "MED",
+          "pmid": "39607932",
+          "pmcid": "PMC11809290",
+          "fullTextIdList": {
+            "fullTextId": [
+              "PMC11809290"
+            ]
+          },
+          "doi": "10.1126/science.adk9893",
+          "title": "Systematic in vitro evolution in &lt;i&gt;Plasmodium falciparum&lt;/i&gt; reveals key determinants of drug resistance.",
+          "authorString": "Luth MR, Godinez-Macias KP, Chen D, Okombo J, Thathy V, Cheng X, Daggupati S, Davies H, Dhingra SK, Economy JM, Edgar RCS, Gomez-Lorenzo MG, Istvan ES, Jado JC, LaMonte GM, Melillo B, Mok S, Narwal SK, Ndiaye T, Ottilie S, Palomo Diaz S, Park H, Peña S, Rocamora F, Sakata-Kato T, Small-Saunders JL, Summers RL, Tumwebaze PK, Vanaerschot M, Xia G, Yeo T, You A, Gamo FJ, Goldberg DE, Lee MCS, McNamara CW, Ndiaye D, Rosenthal PJ, Schreiber SL, Serra G, De Siqueira-Neto JL, Skinner-Adams TS, Uhlemann AC, Kato N, Lukens AK, Wirth DF, Fidock DA, Winzeler EA.",
+          "authorList": {
+            "author": [
+              {
+                "fullName": "Luth MR",
+                "lastName": "Luth",
+                "firstName": "Madeline R",
+                "initials": "MR",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-9059-1200"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Godinez-Macias KP",
+                "lastName": "Godinez-Macias",
+                "firstName": "Karla P",
+                "initials": "KP",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-6323-0204"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Chen D",
+                "lastName": "Chen",
+                "firstName": "Daisy",
+                "initials": "D",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-6516-7029"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Okombo J",
+                "lastName": "Okombo",
+                "firstName": "John",
+                "initials": "J",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-8680-2351"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Thathy V",
+                "lastName": "Thathy",
+                "firstName": "Vandana",
+                "initials": "V",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-7797-8638"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Cheng X",
+                "lastName": "Cheng",
+                "firstName": "Xiu",
+                "initials": "X",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Daggupati S",
+                "lastName": "Daggupati",
+                "firstName": "Sindhu",
+                "initials": "S",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0009-0003-9947-7254"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Davies H",
+                "lastName": "Davies",
+                "firstName": "Heledd",
+                "initials": "H",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-3475-0080"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, UK."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Dhingra SK",
+                "lastName": "Dhingra",
+                "firstName": "Satish K",
+                "initials": "SK",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Economy JM",
+                "lastName": "Economy",
+                "firstName": "Jan M",
+                "initials": "JM",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0009-0001-5148-0038"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Edgar RCS",
+                "lastName": "Edgar",
+                "firstName": "Rebecca C S",
+                "initials": "RCS",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-5974-8625"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Gomez-Lorenzo MG",
+                "lastName": "Gomez-Lorenzo",
+                "firstName": "Maria G",
+                "initials": "MG",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-2065-1145"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Istvan ES",
+                "lastName": "Istvan",
+                "firstName": "Eva S",
+                "initials": "ES",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-8666-3248"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Internal Medicine, Division of Infectious Diseases, Washington University School of Medicine, St. Louis, MO, USA."
+                    },
+                    {
+                      "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Jado JC",
+                "lastName": "Jado",
+                "firstName": "Juan Carlos",
+                "initials": "JC",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "LaMonte GM",
+                "lastName": "LaMonte",
+                "firstName": "Gregory M",
+                "initials": "GM",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Melillo B",
+                "lastName": "Melillo",
+                "firstName": "Bruno",
+                "initials": "B",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-9708-5287"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Chemical Biology and Therapeutics Science Program, Broad Institute, Cambridge, MA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Mok S",
+                "lastName": "Mok",
+                "firstName": "Sachel",
+                "initials": "S",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-9605-0154"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Narwal SK",
+                "lastName": "Narwal",
+                "firstName": "Sunil K",
+                "initials": "SK",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-5476-9753"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Ndiaye T",
+                "lastName": "Ndiaye",
+                "firstName": "Tolla",
+                "initials": "T",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Ottilie S",
+                "lastName": "Ottilie",
+                "firstName": "Sabine",
+                "initials": "S",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-9797-2612"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Palomo Diaz S",
+                "lastName": "Palomo Diaz",
+                "firstName": "Sara",
+                "initials": "S",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-5487-4841"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Park H",
+                "lastName": "Park",
+                "firstName": "Heekuk",
+                "initials": "H",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-5815-9717"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Peña S",
+                "lastName": "Peña",
+                "firstName": "Stella",
+                "initials": "S",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Rocamora F",
+                "lastName": "Rocamora",
+                "firstName": "Frances",
+                "initials": "F",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-2579-6733"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Sakata-Kato T",
+                "lastName": "Sakata-Kato",
+                "firstName": "Tomoyo",
+                "initials": "T",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-8089-5101"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                    },
+                    {
+                      "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Small-Saunders JL",
+                "lastName": "Small-Saunders",
+                "firstName": "Jennifer L",
+                "initials": "JL",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-6064-2249"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Summers RL",
+                "lastName": "Summers",
+                "firstName": "Robert L",
+                "initials": "RL",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-0840-1784"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                    },
+                    {
+                      "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Tumwebaze PK",
+                "lastName": "Tumwebaze",
+                "firstName": "Patrick K",
+                "initials": "PK",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Infectious Diseases Research Collaboration, Kampala, Uganda."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Vanaerschot M",
+                "lastName": "Vanaerschot",
+                "firstName": "Manu",
+                "initials": "M",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-9141-2347"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Xia G",
+                "lastName": "Xia",
+                "firstName": "Guoqin",
+                "initials": "G",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-7666-9550"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Chemistry, The Scripps Research Institute, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Yeo T",
+                "lastName": "Yeo",
+                "firstName": "Tomas",
+                "initials": "T",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-2923-6060"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "You A",
+                "lastName": "You",
+                "firstName": "Ashley",
+                "initials": "A",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Gamo FJ",
+                "lastName": "Gamo",
+                "firstName": "Francisco-Javier",
+                "initials": "FJ",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-1854-2882"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Goldberg DE",
+                "lastName": "Goldberg",
+                "firstName": "Daniel E",
+                "initials": "DE",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-3529-8399"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Internal Medicine, Division of Infectious Diseases, Washington University School of Medicine, St. Louis, MO, USA."
+                    },
+                    {
+                      "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Lee MCS",
+                "lastName": "Lee",
+                "firstName": "Marcus C S",
+                "initials": "MCS",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-4973-0915"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, UK."
+                    },
+                    {
+                      "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "McNamara CW",
+                "lastName": "McNamara",
+                "firstName": "Case W",
+                "initials": "CW",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-5754-3407"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Calibr, a division of The Scripps Research Institute, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Ndiaye D",
+                "lastName": "Ndiaye",
+                "firstName": "Daouda",
+                "initials": "D",
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Centre International de Recherche et de Formation en Génomique Appliquée et de Surveillance Sanitaire (CIGASS), Dakar, Senegal."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Rosenthal PJ",
+                "lastName": "Rosenthal",
+                "firstName": "Philip J",
+                "initials": "PJ",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-7953-7622"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Medicine, University of California, San Francisco, San Francisco, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Schreiber SL",
+                "lastName": "Schreiber",
+                "firstName": "Stuart L",
+                "initials": "SL",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0003-1922-7558"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Broad Institute of Harvard and MIT, Cambridge, MA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Serra G",
+                "lastName": "Serra",
+                "firstName": "Gloria",
+                "initials": "G",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-5474-6524"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "De Siqueira-Neto JL",
+                "lastName": "De Siqueira-Neto",
+                "firstName": "Jair Lage",
+                "initials": "JL",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-9574-8174"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Skinner-Adams TS",
+                "lastName": "Skinner-Adams",
+                "firstName": "Tina S",
+                "initials": "TS",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-7011-3850"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Institute for Biomedicine and Glycomics and School of Environment and Science, Griffith University, Nathan, QLD, Australia."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Uhlemann AC",
+                "lastName": "Uhlemann",
+                "firstName": "Anne-Catrin",
+                "initials": "AC",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-9798-4768"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Kato N",
+                "lastName": "Kato",
+                "firstName": "Nobutaka",
+                "initials": "N",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0009-0008-0085-2285"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                    },
+                    {
+                      "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Lukens AK",
+                "lastName": "Lukens",
+                "firstName": "Amanda K",
+                "initials": "AK",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-9560-7643"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                    },
+                    {
+                      "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Wirth DF",
+                "lastName": "Wirth",
+                "firstName": "Dyann F",
+                "initials": "DF",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-8604-4455"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                    },
+                    {
+                      "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Fidock DA",
+                "lastName": "Fidock",
+                "firstName": "David A",
+                "initials": "DA",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0001-6753-8938"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                    },
+                    {
+                      "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                    }
+                  ]
+                }
+              },
+              {
+                "fullName": "Winzeler EA",
+                "lastName": "Winzeler",
+                "firstName": "Elizabeth A",
+                "initials": "EA",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-4049-2113"
+                },
+                "authorAffiliationDetailsList": {
+                  "authorAffiliation": [
+                    {
+                      "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                    },
+                    {
+                      "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "authorIdList": {
+            "authorId": [
+              {
+                "type": "ORCID",
+                "value": "0000-0001-5476-9753"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-5815-9717"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-6064-2249"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-6516-7029"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-6753-8938"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-7011-3850"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-7666-9550"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-7797-8638"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-8680-2351"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-9059-1200"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-9574-8174"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0001-9797-2612"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-1854-2882"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-2579-6733"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-4049-2113"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-4973-0915"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-5474-6524"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-5487-4841"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-5754-3407"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-5974-8625"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-6323-0204"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-7953-7622"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-8089-5101"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-8604-4455"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-8666-3248"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-9141-2347"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-9560-7643"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-9605-0154"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-9708-5287"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0002-9798-4768"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-0840-1784"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-1922-7558"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-2065-1145"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-2923-6060"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-3475-0080"
+              },
+              {
+                "type": "ORCID",
+                "value": "0000-0003-3529-8399"
+              },
+              {
+                "type": "ORCID",
+                "value": "0009-0001-5148-0038"
+              },
+              {
+                "type": "ORCID",
+                "value": "0009-0003-9947-7254"
+              },
+              {
+                "type": "ORCID",
+                "value": "0009-0008-0085-2285"
+              }
+            ]
+          },
+          "dataLinksTagsList": {
+            "dataLinkstag": [
+              "supporting_data"
+            ]
+          },
+          "journalInfo": {
+            "issue": "6725",
+            "volume": "386",
+            "journalIssueId": 3860604,
+            "dateOfPublication": "2024 Nov",
+            "monthOfPublication": 11,
+            "yearOfPublication": 2024,
+            "journal": {
+              "medlineAbbreviation": "Science",
+              "title": "Science (New York, N.Y.)",
+              "essn": "1095-9203",
+              "issn": "0036-8075",
+              "isoabbreviation": "Science",
+              "nlmid": "0404511"
+            },
+            "printPublicationDate": "2024-11-01"
+          },
+          "pubYear": "2024",
+          "pageInfo": "eadk9893",
+          "abstractText": "Surveillance of drug resistance and the discovery of novel targets-key objectives in the fight against malaria-rely on identifying resistance-conferring mutations in <i>Plasmodium</i> parasites. Current approaches, while successful, require laborious experimentation or large sample sizes. To elucidate shared determinants of antimalarial resistance that can empower in silico inference, we examined the genomes of 724 <i>Plasmodium falciparum</i> clones, each selected in vitro for resistance to one of 118 compounds. We identified 1448 variants in 128 recurrently mutated genes, including drivers of antimalarial multidrug resistance. In contrast to naturally occurring variants, those selected in vitro are more likely to be missense or frameshift, involve bulky substitutions, and occur in conserved, ordered protein domains. Collectively, our dataset reveals mutation features that predict drug resistance in eukaryotic pathogens.",
+          "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA.",
+          "publicationStatus": "ppublish",
+          "language": "eng",
+          "pubModel": "Print-Electronic",
+          "pubTypeList": {
+            "pubType": [
+              "Research Support, Non-U.S. Gov't",
+              "research-article",
+              "Journal Article",
+              "Research Support, N.I.H., Extramural"
+            ]
+          },
+          "grantsList": {
+            "grant": [
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI172066",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI182318",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R37 AI050234",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI103058",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI152533",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI109023",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI169892",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI124678",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI154777",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIH HHS",
+                "acronym": "OD",
+                "grantId": "S10 OD026929",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIGMS NIH HHS",
+                "acronym": "GM",
+                "grantId": "T32 GM139790",
+                "orderIn": 0
+              },
+              {
+                "agency": "Gates Foundation",
+                "acronym": "GATES",
+                "grantId": "INV-008249",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIAID NIH HHS",
+                "acronym": "AI",
+                "grantId": "R01 AI185559",
+                "orderIn": 0
+              },
+              {
+                "agency": "NIGMS NIH HHS",
+                "acronym": "GM",
+                "grantId": "T32 GM008666",
+                "orderIn": 0
+              }
+            ]
+          },
+          "meshHeadingList": {
+            "meshHeading": [
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Humans"
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Plasmodium falciparum",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "DE",
+                      "qualifierName": "drug effects"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "GE",
+                      "qualifierName": "genetics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Malaria, Falciparum",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "DT",
+                      "qualifierName": "drug therapy"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "PS",
+                      "qualifierName": "parasitology"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Protozoan Proteins",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "GE",
+                      "qualifierName": "genetics"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "ME",
+                      "qualifierName": "metabolism"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "CH",
+                      "qualifierName": "chemistry"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Antimalarials",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "PD",
+                      "qualifierName": "pharmacology"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "TU",
+                      "qualifierName": "therapeutic use"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Directed Molecular Evolution"
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Drug Resistance, Multiple",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "GE",
+                      "qualifierName": "genetics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Drug Resistance",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "GE",
+                      "qualifierName": "genetics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Frameshift Mutation"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Mutation, Missense"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Genes, Protozoan"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Genome, Protozoan"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Protein Domains",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "GE",
+                      "qualifierName": "genetics"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "chemicalList": {
+            "chemical": [
+              {
+                "name": "Antimalarials",
+                "registryNumber": "0"
+              },
+              {
+                "name": "Protozoan Proteins",
+                "registryNumber": "0"
+              }
+            ]
+          },
+          "subsetList": {
+            "subset": [
+              {
+                "code": "IM",
+                "name": "Index Medicus"
+              }
+            ]
+          },
+          "fullTextUrlList": {
+            "fullTextUrl": [
+              {
+                "availability": "Open access",
+                "availabilityCode": "OA",
+                "documentStyle": "html",
+                "site": "Unpaywall",
+                "url": "https://escholarship.org/uc/item/44r4197v"
+              },
+              {
+                "availability": "Subscription required",
+                "availabilityCode": "S",
+                "documentStyle": "doi",
+                "site": "DOI",
+                "url": "https://doi.org/10.1126/science.adk9893"
+              },
+              {
+                "availability": "Open access",
+                "availabilityCode": "OA",
+                "documentStyle": "html",
+                "site": "Europe_PMC",
+                "url": "https://europepmc.org/articles/PMC11809290"
+              },
+              {
+                "availability": "Open access",
+                "availabilityCode": "OA",
+                "documentStyle": "pdf",
+                "site": "Europe_PMC",
+                "url": "https://europepmc.org/articles/PMC11809290?pdf=render"
+              }
+            ]
+          },
+          "isOpenAccess": "Y",
+          "inEPMC": "Y",
+          "inPMC": "Y",
+          "citedByCount": 29,
+          "hasReferences": "Y",
+          "hasTextMinedTerms": "Y",
+          "hasDbCrossReferences": "N",
+          "hasPDF": "Y",
+          "hasBook": "N",
+          "hasSuppl": "Y",
+          "hasLabsLinks": "Y",
+          "hasData": "Y",
+          "license": "cc by",
+          "authMan": "Y",
+          "epmcAuthMan": "N",
+          "nihAuthMan": "Y",
+          "manuscriptId": "NIHMS2048195",
+          "hasTMAccessionNumbers": "Y",
+          "tmAccessionTypeList": {
+            "accessionType": [
+              "pfam",
+              "uniprot",
+              "pdb",
+              "doi"
+            ]
+          },
+          "dateOfCompletion": "2024-11-28",
+          "dateOfCreation": "2024-11-28",
+          "dateOfRevision": "2025-05-30",
+          "electronicPublicationDate": "2024-11-29",
+          "firstPublicationDate": "2024-11-29",
+          "firstIndexDate": "2024-11-28",
+          "fullTextReceivedDate": "2025-11-28",
+          "hasEvaluations": "N",
+          "checkedAt": 1792627200000,
+          "calculated_licence": {
+            "licence": "cc-by",
+            "source": "epmc_api"
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "call": "src.epmc",
+    "args": [
+      "39607932",
+      {
+        "id": "39607932",
+        "source": "MED",
+        "pmid": "39607932",
+        "pmcid": "PMC11809290",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC11809290"
+          ]
+        },
+        "doi": "10.1126/science.adk9893",
+        "title": "Systematic in vitro evolution in &lt;i&gt;Plasmodium falciparum&lt;/i&gt; reveals key determinants of drug resistance.",
+        "authorString": "Luth MR, Godinez-Macias KP, Chen D, Okombo J, Thathy V, Cheng X, Daggupati S, Davies H, Dhingra SK, Economy JM, Edgar RCS, Gomez-Lorenzo MG, Istvan ES, Jado JC, LaMonte GM, Melillo B, Mok S, Narwal SK, Ndiaye T, Ottilie S, Palomo Diaz S, Park H, Peña S, Rocamora F, Sakata-Kato T, Small-Saunders JL, Summers RL, Tumwebaze PK, Vanaerschot M, Xia G, Yeo T, You A, Gamo FJ, Goldberg DE, Lee MCS, McNamara CW, Ndiaye D, Rosenthal PJ, Schreiber SL, Serra G, De Siqueira-Neto JL, Skinner-Adams TS, Uhlemann AC, Kato N, Lukens AK, Wirth DF, Fidock DA, Winzeler EA.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Luth MR",
+              "lastName": "Luth",
+              "firstName": "Madeline R",
+              "initials": "MR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9059-1200"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Godinez-Macias KP",
+              "lastName": "Godinez-Macias",
+              "firstName": "Karla P",
+              "initials": "KP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6323-0204"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen D",
+              "lastName": "Chen",
+              "firstName": "Daisy",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6516-7029"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Okombo J",
+              "lastName": "Okombo",
+              "firstName": "John",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8680-2351"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Thathy V",
+              "lastName": "Thathy",
+              "firstName": "Vandana",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7797-8638"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cheng X",
+              "lastName": "Cheng",
+              "firstName": "Xiu",
+              "initials": "X",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Daggupati S",
+              "lastName": "Daggupati",
+              "firstName": "Sindhu",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0003-9947-7254"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Davies H",
+              "lastName": "Davies",
+              "firstName": "Heledd",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3475-0080"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Dhingra SK",
+              "lastName": "Dhingra",
+              "firstName": "Satish K",
+              "initials": "SK",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Economy JM",
+              "lastName": "Economy",
+              "firstName": "Jan M",
+              "initials": "JM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0001-5148-0038"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Edgar RCS",
+              "lastName": "Edgar",
+              "firstName": "Rebecca C S",
+              "initials": "RCS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5974-8625"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Gomez-Lorenzo MG",
+              "lastName": "Gomez-Lorenzo",
+              "firstName": "Maria G",
+              "initials": "MG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2065-1145"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Istvan ES",
+              "lastName": "Istvan",
+              "firstName": "Eva S",
+              "initials": "ES",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8666-3248"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Internal Medicine, Division of Infectious Diseases, Washington University School of Medicine, St. Louis, MO, USA."
+                  },
+                  {
+                    "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Jado JC",
+              "lastName": "Jado",
+              "firstName": "Juan Carlos",
+              "initials": "JC",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "LaMonte GM",
+              "lastName": "LaMonte",
+              "firstName": "Gregory M",
+              "initials": "GM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Melillo B",
+              "lastName": "Melillo",
+              "firstName": "Bruno",
+              "initials": "B",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9708-5287"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Chemical Biology and Therapeutics Science Program, Broad Institute, Cambridge, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mok S",
+              "lastName": "Mok",
+              "firstName": "Sachel",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9605-0154"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Narwal SK",
+              "lastName": "Narwal",
+              "firstName": "Sunil K",
+              "initials": "SK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5476-9753"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ndiaye T",
+              "lastName": "Ndiaye",
+              "firstName": "Tolla",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ottilie S",
+              "lastName": "Ottilie",
+              "firstName": "Sabine",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9797-2612"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Palomo Diaz S",
+              "lastName": "Palomo Diaz",
+              "firstName": "Sara",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5487-4841"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Park H",
+              "lastName": "Park",
+              "firstName": "Heekuk",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5815-9717"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Peña S",
+              "lastName": "Peña",
+              "firstName": "Stella",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rocamora F",
+              "lastName": "Rocamora",
+              "firstName": "Frances",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2579-6733"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Sakata-Kato T",
+              "lastName": "Sakata-Kato",
+              "firstName": "Tomoyo",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8089-5101"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                  },
+                  {
+                    "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Small-Saunders JL",
+              "lastName": "Small-Saunders",
+              "firstName": "Jennifer L",
+              "initials": "JL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6064-2249"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Summers RL",
+              "lastName": "Summers",
+              "firstName": "Robert L",
+              "initials": "RL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0840-1784"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                  },
+                  {
+                    "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tumwebaze PK",
+              "lastName": "Tumwebaze",
+              "firstName": "Patrick K",
+              "initials": "PK",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Infectious Diseases Research Collaboration, Kampala, Uganda."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vanaerschot M",
+              "lastName": "Vanaerschot",
+              "firstName": "Manu",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9141-2347"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Xia G",
+              "lastName": "Xia",
+              "firstName": "Guoqin",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7666-9550"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Chemistry, The Scripps Research Institute, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yeo T",
+              "lastName": "Yeo",
+              "firstName": "Tomas",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2923-6060"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "You A",
+              "lastName": "You",
+              "firstName": "Ashley",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Gamo FJ",
+              "lastName": "Gamo",
+              "firstName": "Francisco-Javier",
+              "initials": "FJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1854-2882"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Medicines R&D, GSK, Tres Cantos, Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Goldberg DE",
+              "lastName": "Goldberg",
+              "firstName": "Daniel E",
+              "initials": "DE",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3529-8399"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Internal Medicine, Division of Infectious Diseases, Washington University School of Medicine, St. Louis, MO, USA."
+                  },
+                  {
+                    "affiliation": "Department of Molecular Microbiology, Washington University School of Medicine, St. Louis, MO, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lee MCS",
+              "lastName": "Lee",
+              "firstName": "Marcus C S",
+              "initials": "MCS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4973-0915"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, UK."
+                  },
+                  {
+                    "affiliation": "Biological Chemistry and Drug Discovery, Wellcome Centre for Anti-Infectives Research, University of Dundee, Dundee, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "McNamara CW",
+              "lastName": "McNamara",
+              "firstName": "Case W",
+              "initials": "CW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5754-3407"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Calibr, a division of The Scripps Research Institute, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ndiaye D",
+              "lastName": "Ndiaye",
+              "firstName": "Daouda",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Centre International de Recherche et de Formation en Génomique Appliquée et de Surveillance Sanitaire (CIGASS), Dakar, Senegal."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rosenthal PJ",
+              "lastName": "Rosenthal",
+              "firstName": "Philip J",
+              "initials": "PJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7953-7622"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medicine, University of California, San Francisco, San Francisco, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schreiber SL",
+              "lastName": "Schreiber",
+              "firstName": "Stuart L",
+              "initials": "SL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1922-7558"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Broad Institute of Harvard and MIT, Cambridge, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Serra G",
+              "lastName": "Serra",
+              "firstName": "Gloria",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5474-6524"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Química Farmacéutica, Departamento de Química Orgánica, Facultad de Química, Universidad de la República, Montevideo, Montevideo, Uruguay."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "De Siqueira-Neto JL",
+              "lastName": "De Siqueira-Neto",
+              "firstName": "Jair Lage",
+              "initials": "JL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9574-8174"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Skinner-Adams TS",
+              "lastName": "Skinner-Adams",
+              "firstName": "Tina S",
+              "initials": "TS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7011-3850"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute for Biomedicine and Glycomics and School of Environment and Science, Griffith University, Nathan, QLD, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Uhlemann AC",
+              "lastName": "Uhlemann",
+              "firstName": "Anne-Catrin",
+              "initials": "AC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9798-4768"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kato N",
+              "lastName": "Kato",
+              "firstName": "Nobutaka",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0008-0085-2285"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Global Health Drug Discovery Institute, Beijing, China."
+                  },
+                  {
+                    "affiliation": "Department of Protozoology, Nekken Institute for Tropical Medicine, Nagasaki University, Nagasaki, Japan."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lukens AK",
+              "lastName": "Lukens",
+              "firstName": "Amanda K",
+              "initials": "AK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9560-7643"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                  },
+                  {
+                    "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wirth DF",
+              "lastName": "Wirth",
+              "firstName": "Dyann F",
+              "initials": "DF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8604-4455"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Boston, MA, USA."
+                  },
+                  {
+                    "affiliation": "Infectious Disease and Microbiome Program, The Broad Institute, Cambridge, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Fidock DA",
+              "lastName": "Fidock",
+              "firstName": "David A",
+              "initials": "DA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6753-8938"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Microbiology and Immunology, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Center for Malaria Therapeutics and Antimicrobial Resistance, Columbia University Irving Medical Center, New York, NY, USA."
+                  },
+                  {
+                    "affiliation": "Division of Infectious Diseases, Department of Medicine, Columbia University Irving Medical Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Winzeler EA",
+              "lastName": "Winzeler",
+              "firstName": "Elizabeth A",
+              "initials": "EA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4049-2113"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA."
+                  },
+                  {
+                    "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California, San Diego, La Jolla, CA, USA."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5476-9753"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5815-9717"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6064-2249"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6516-7029"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6753-8938"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7011-3850"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7666-9550"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7797-8638"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8680-2351"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9059-1200"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9574-8174"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9797-2612"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1854-2882"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2579-6733"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4049-2113"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4973-0915"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5474-6524"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5487-4841"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5754-3407"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5974-8625"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6323-0204"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7953-7622"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8089-5101"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8604-4455"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8666-3248"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9141-2347"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9560-7643"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9605-0154"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9708-5287"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9798-4768"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0840-1784"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1922-7558"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2065-1145"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2923-6060"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3475-0080"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3529-8399"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0001-5148-0038"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0003-9947-7254"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0008-0085-2285"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "6725",
+          "volume": "386",
+          "journalIssueId": 3860604,
+          "dateOfPublication": "2024 Nov",
+          "monthOfPublication": 11,
+          "yearOfPublication": 2024,
+          "journal": {
+            "medlineAbbreviation": "Science",
+            "title": "Science (New York, N.Y.)",
+            "essn": "1095-9203",
+            "issn": "0036-8075",
+            "isoabbreviation": "Science",
+            "nlmid": "0404511"
+          },
+          "printPublicationDate": "2024-11-01"
+        },
+        "pubYear": "2024",
+        "pageInfo": "eadk9893",
+        "abstractText": "Surveillance of drug resistance and the discovery of novel targets-key objectives in the fight against malaria-rely on identifying resistance-conferring mutations in <i>Plasmodium</i> parasites. Current approaches, while successful, require laborious experimentation or large sample sizes. To elucidate shared determinants of antimalarial resistance that can empower in silico inference, we examined the genomes of 724 <i>Plasmodium falciparum</i> clones, each selected in vitro for resistance to one of 118 compounds. We identified 1448 variants in 128 recurrently mutated genes, including drivers of antimalarial multidrug resistance. In contrast to naturally occurring variants, those selected in vitro are more likely to be missense or frameshift, involve bulky substitutions, and occur in conserved, ordered protein domains. Collectively, our dataset reveals mutation features that predict drug resistance in eukaryotic pathogens.",
+        "affiliation": "Department of Pediatrics, University of California, San Diego, La Jolla, CA, USA.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI172066",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI182318",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R37 AI050234",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI103058",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI152533",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI109023",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI169892",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI124678",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI154777",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIH HHS",
+              "acronym": "OD",
+              "grantId": "S10 OD026929",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "T32 GM139790",
+              "orderIn": 0
+            },
+            {
+              "agency": "Gates Foundation",
+              "acronym": "GATES",
+              "grantId": "INV-008249",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIAID NIH HHS",
+              "acronym": "AI",
+              "grantId": "R01 AI185559",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "T32 GM008666",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Plasmodium falciparum",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "DE",
+                    "qualifierName": "drug effects"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Malaria, Falciparum",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "DT",
+                    "qualifierName": "drug therapy"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PS",
+                    "qualifierName": "parasitology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Protozoan Proteins",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CH",
+                    "qualifierName": "chemistry"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Antimalarials",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PD",
+                    "qualifierName": "pharmacology"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "TU",
+                    "qualifierName": "therapeutic use"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Directed Molecular Evolution"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Drug Resistance, Multiple",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Drug Resistance",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Frameshift Mutation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mutation, Missense"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genes, Protozoan"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genome, Protozoan"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Protein Domains",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Antimalarials",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Protozoan Proteins",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Unpaywall",
+              "url": "https://escholarship.org/uc/item/44r4197v"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1126/science.adk9893"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC11809290"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC11809290?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 29,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS2048195",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "pfam",
+            "uniprot",
+            "pdb",
+            "doi"
+          ]
+        },
+        "dateOfCompletion": "2024-11-28",
+        "dateOfCreation": "2024-11-28",
+        "dateOfRevision": "2025-05-30",
+        "electronicPublicationDate": "2024-11-29",
+        "firstPublicationDate": "2024-11-29",
+        "firstIndexDate": "2024-11-28",
+        "fullTextReceivedDate": "2025-11-28",
+        "hasEvaluations": "N",
+        "checkedAt": 1792627200000,
+        "calculated_licence": {
+          "licence": "cc-by",
+          "source": "epmc_api"
+        }
+      }
+    ]
+  }
+]

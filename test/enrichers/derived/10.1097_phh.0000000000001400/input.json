@@ -1,0 +1,14 @@
+{
+  "description": "Closed article with no PMC copy but a repository copy according to OpenAlex",
+  "rec": {
+    "DOI": "10.1097/phh.0000000000001400",
+    "oadoi_is_oa": false,
+    "crossref_is_oa": false,
+    "journal_oa_type": "hybrid",
+    "openalx": {
+      "open_access": {
+        "any_repository_has_fulltext": true
+      }
+    }
+  }
+}

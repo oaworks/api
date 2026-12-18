@@ -541,7 +541,6 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
   try
     started = await @epoch()
     cr ?= @params.process
-    givenpmcid = false
     refresh = true if refresh is 0
     refresh ?= @refresh
     everything ?= @params.everything
@@ -550,297 +549,34 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
 
     rec = {}
 
-    if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
-      givenpmcid = cr.toLowerCase().replace('pmc', 'PMC')
-      cr = undefined
-      openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, refresh
-      if not openalex? and epmc = await @src.epmc.pmc givenpmcid, refresh
-        cr = epmc.doi
+    {cr, openalex, epmc, givenpmcid, exists, refresh} = await @report.works.process._identify rec, cr, openalex, refresh, everything
 
-    if not openalex and cr and (cr.includes('openalex.org/') or cr.startsWith('W'))
-      cr = cr.split('openalex.org/')[1] if cr.includes 'openalex.org/'
-      openalex = cr
-      cr = undefined
-    
-    if typeof openalex is 'string'
-      openalex = openalex.split(if openalex.includes('doi.org') then 'doi.org/' else '/').pop()
-      openalex = openalex.replace /\/$/, ''
-      if openalex.startsWith '10.'
-        openalex = openalex.toLowerCase()
-        cr ?= openalex
-      if openalex.startsWith('W') or openalex.startsWith '10.'
-        try
-          ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, refresh
-          openalex = ox if ox?.id
-    if (typeof openalex is 'object' and openalex.ids?.doi) or (typeof openalex is 'string' and openalex.startsWith '10.')
-      soad = (if typeof openalex is 'string' and openalex.length then openalex else openalex.ids.doi.split('.org/')[1]).toLowerCase()
-      if soad
-        exists = await @report.works soad
-        exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt soad
-        refresh = true if exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
-    openalex = undefined if typeof openalex is 'string' and not (openalex.startsWith('W') or openalex.startsWith('10.'))
+    refresh = await @report.works.process._crossref rec, cr, exists, refresh, replaced
 
-    cr = openalex.ids.doi if not cr? and typeof openalex is 'object' and openalex?.ids?.doi
-    cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
-    cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
-    cr = cr.toLowerCase() if typeof cr is 'string'
-    cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
-    cr = undefined if typeof cr is 'object' and not cr.DOI
-
-    exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
-    exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt (if typeof cr is 'string' then cr else if typeof cr is 'object' and cr.DOI then cr.DOI else '').toLowerCase()
-    if refresh isnt true
-      if exists? and not everything
-        rec.PMCID = exists.PMCID if exists.PMCID? and exists.PMCID isnt 'PMC'
-        rec.pubtype = exists.pubtype if exists.pubtype?
-        rec.data_availability_statement = exists.data_availability_statement if exists.data_availability_statement?
-        rec.data_availability_url = exists.data_availability_url if exists.data_availability_url?
-        rec.data_availability_doi = exists.data_availability_doi if exists.data_availability_doi?      
-        rec.has_data_availability_statement = true if exists.data_availability_statement
-      refresh = true if not exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
-
-    openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
-    openalex = undefined if typeof openalex is 'string' or not openalex?.id
-
-    if typeof cr is 'object' and cr.DOI
-      refresh = true if exists?.updated and cr.indexed?.timestamp and exists.updated < cr.indexed.timestamp
-      rec.crossref ?= {}
-      rec.crossref.deposited = cr.deposited
-      rec.DOI = cr.DOI.toLowerCase()
-      rec.published_year = cr.year
-      rec.published_date = cr.published
-      rec.issn = cr.ISSN
-      rec[crv] = cr[crv] for crv in ['subject', 'subtitle', 'volume', 'issue', 'publisher', 'funder', 'subtype', 'assertion', 'relation']
-      for ass in (cr.assertion ? [])
-        assl = (ass.label ? '').toLowerCase()
-        if assl.includes('accepted') and assl.split(' ').length < 3
-          ad = await @dateparts ass.value
-          if ad?.date
-            if ad.timestamp
-              rec.accepted_date ?= ad.date
-            else
-              rec.bad_accepted_date ?= 'bad date ' + ad.date
-        if assl.includes 'received'
-          sd = await @dateparts ass.value
-          if sd?.date
-            if sd.timestamp
-              rec.submitted_date ?= sd.date
-            else
-              rec.bad_submitted_date ?= 'bad date ' + sd.date
-      delete f['doi-asserted-by'] for f in rec.funder ? []
-      rec.title = cr.title[0] if cr.title and typeof cr.title isnt 'string' and cr.title.length
-      rec.journal = cr['container-title'][0] if cr['container-title'] and cr['container-title'].length
-      rec['reference-count'] = cr['reference-count'] if cr['reference-count']?
-      for lc in cr.license ? []
-        if lc['content-version'] in ['am', 'vor', 'tdm', 'unspecified']
-          rec['crossref_license_url_' + lc['content-version']] = lc.URL
-          rec.publisher_license_crossref = lc.URL if not rec.publisher_license_crossref or rec.publisher_license_crossref.length < lc.URL.length
-      rec.crossref_is_oa = if not cr.is_oa? then false else cr.is_oa
-
-      brd = []
-      _rsup = (sup, ud) =>
-        sup.DOI = cr.DOI
-        sup.replaced = ud
-        await @report.orgs.supplements sup.osdid, ''
-        sup._id = sup.osdid = sup.osdid.split('_10.')[0] + '_' + sup.DOI.replace(/[\u{0080}-\u{FFFF}]/gu, '').toLowerCase().replace(/\//g, '_').replace(/ /g, '_')
-        brd.push sup
-      for ud in (cr['update-to'] ? [])
-        if ud.DOI and ud.DOI.length and ud.DOI isnt cr.DOI and ud.type and ud.type.toLowerCase() not in ['erratum', 'correction'] # some new version statements are for the same DOI, so no point changing anything
-          rec.replaces = []
-          rec.replaces.push DOI: ud.DOI, type: ud.type, updated: ud.updated?.timestamp
-          await @report.works(ud.DOI, '') if ude = await @report.works ud.DOI
-          _rsup(sup, ud.DOI) for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', 'DOI.keyword:"' + ud.DOI + '"'
-      await @report.orgs.supplements(brd) if brd.length
-      if replaced # if this was passed in by a secondary call to process
-        rec.replaces ?= []
-        rec.replaces.push DOI: replaced, type: 'relation'
-
-    if openalex?
-      try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
-      rec.openalx = JSON.parse JSON.stringify openalex
-      delete rec.openalx[dodgy] for dodgy in ['topics', 'primary_topic', 'keywords', 'concepts', 'domains', 'fields', 'subfields'] # avoid data type changes on openalex that caused save fails due to mapping mismatch
-      rec.publisher_license_v2 = rec.openalx.primary_location?.license # primary location is NOT always present
-      for ll in (rec.openalx.locations ? [])
-        rec.publisher_license_v2 = ll.license if ll.license and (not rec.publisher_license_v2 or ll.license.length < rec.publisher_license_v2) and ll.source?.type is 'journal'
-        rec.repository_license_v2 = ll.license if ll.license and (not rec.repository_license_v2 or ll.license.length < rec.repository_license_v2) and ll.source?.type is 'repository'
-      rec.openalex = openalex.id.split('/').pop() if openalex.id
-      rec.DOI = openalex.ids.doi.split('doi.org/').pop().toLowerCase() if not rec.DOI and openalex.ids?.doi?
-      rec.PMID = openalex.ids.pmid.split('/').pop() if openalex.ids?.pmid
-      rec.PMCID = 'PMC' + openalex.ids.pmcid.split('/').pop().toLowerCase().replace('pmc', '') if not rec.PMCID and openalex.ids?.pmcid
-      rec.title = openalex.title if openalex.title
-      rec[ok] = openalex[ok] for ok in ['authorships', 'concepts', 'cited_by_count', 'type', 'is_paratext', 'is_retracted']
-      rec.published_date = openalex.publication_date if openalex.publication_date
-      rec.published_year = openalex.publication_year if openalex.publication_year
-      rec.issn = openalex.host_venue.issn if openalex.host_venue?.issn and openalex.host_venue.issn.length
-      rec.biblio = openalex.biblio if openalex.biblio
-      rec['referenced_works'] = openalex['referenced_works'].length if openalex['referenced_works']
-      for c in rec.concepts ? []
-        delete c.wikidata
-        try c.score = Math.floor(c.score * 100)
-      for a in rec.authorships ? []
-        delete i.type for i in a.institutions ? []
-        a.author.orcid_number = a.author.orcid.split('/').pop() if a.author?.orcid and a.author.orcid.includes 'orcid.org/'
+    refresh = await @report.works.process._openalex rec, openalex, exists, refresh
 
     rec.DOI = cr.toLowerCase() if not rec.DOI and typeof cr is 'string'
     rec.PMCID = givenpmcid if givenpmcid and not rec.PMCID
 
-    if rec.DOI
-      oadoi = await @src.oadoi.doi rec.DOI, (if rec.published_year and rec.published_year > 2023 then 4838400000 else undefined) # adding the refresh here to force some 2025 updates to anything over 8 weeks old but prob don't do long term because of rate limits
-      rec.oadoi = oadoi?
-      for loc in oadoi?.oa_locations ? []
-        if loc.host_type is 'publisher'
-          rec.publisher_license ?= loc.license
-          rec.publisher_url_for_pdf ?= loc.url_for_pdf
-          rec.publisher_version ?= loc.version
-        if loc.host_type is 'repository'
-          if loc.url and loc.url.toLowerCase().includes 'pmc'
-            if not rec.PMCID
-              pp = loc.url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('?')[0].split('#')[0].split('.')[0].replace(/[^0-9]/g, '')
-              rec.PMCID = 'PMC' + pp if pp.length and not isNaN parseInt pp
-          if not rec.repository_url or not rec.repository_url.includes('pmc') or (not rec.repository_url.includes('ncbi.') and loc.url and loc.url.includes('ncbi.'))
-            for ok in ['license', 'url_for_pdf', 'url', 'version']
-              rec['repository_' + ok] = loc[ok] if loc[ok]
-      if rec.repository_url and rec.repository_url.toLowerCase().includes 'europepmc.'
-        try
-          maybepmcid = rec.repository_url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
-          rec.PMCID = 'PMC' + maybepmcid if not rec.PMCID and typeof maybepmcid is 'string' and maybepmcid.length and not isNaN parseInt maybepmcid
-        rec.repository_url_in_pmc = true
-      if rec.repository_url and rec.repository_url.toLowerCase().includes 'ncbi.'
-        try
-          maybepmid = rec.repository_url.toLowerCase().replace(/\/$/g, '').split('ncbi.').pop().split('/').pop().split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
-          rec.PMID = maybepmid if not rec.PMID and typeof maybepmid is 'string' and maybepmid.length and not isNaN parseInt maybepmid
-        rec.repository_url_in_pmc = true
-      if oadoi?
-        rec.best_oa_location_url = oadoi.best_oa_location?.url
-        rec.best_oa_location_url_for_pdf = oadoi.best_oa_location?.url_for_pdf
-        rec.oa_status = oadoi.oa_status
-        rec.has_repository_copy = oadoi.has_repository_copy
-        rec.has_oa_locations_embargoed = if oadoi.oa_locations_embargoed? and oadoi.oa_locations_embargoed.length then true else false
-        rec.title = oadoi.title
-        rec.issn = oadoi.journal_issns.split(',') if not rec.issn and typeof oadoi.journal_issns is 'string' and oadoi.journal_issns.length
-        rec.journal ?= oadoi.journal_name
-        rec.publisher ?= oadoi.publisher
-        rec.published_date = oadoi.published_date if oadoi.published_date
-        rec.published_year = oadoi.year if oadoi.year
-        rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
+    oadoi = await @report.works.process._unpaywall rec
 
-    rec.supplements = []
-    rec.orgs = []
-    if rec.DOI or rec.openalex or rec.PMCID
-      sqq = ''
-      if rec.DOI
-        sqq += 'DOI.keyword:"' + rec.DOI + '"'
-      if rec.openalex
-        sqq += (if sqq then ' OR ' else '') + 'openalex.keyword:"' + rec.openalex + '"'
-      if rec.PMCID
-        sqq += (if sqq then ' OR ' else '') + 'pmcid.keyword:"' + rec.PMCID + '"'
-      for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', sqq, sort: 'osdid.keyword': 'asc'
-        rec.orgs.push(sup.org) if sup.org not in rec.orgs
-        rec.email = sup.email if not rec.email and sup.email
-        rec.author_email_name = sup.author_email_name_ic if sup.author_email_name_ic
-        rec.has_data_availability_statement = true if sup.has_data_availability_statement_ic
-        rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.has_data_availability_statement_ic is false
-        rec.has_data_availability_statement = true if sup.mturk_has_data_availability_statement
-        rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.mturk_has_data_availability_statement is false
-        rec.pmc_has_data_availability_statement = sup.pmc_has_data_availability_statement if sup.pmc_has_data_availability_statement?
-        rec.supplements.push sup
+    await @report.works.process._supplements rec
 
-    rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
+    @report.works.process._previous rec, exists, refresh
 
-    if exists?
-      if not refresh?
-        rec.author_email_name = exists.author_email_name if not rec.author_email_name and exists.author_email_name and exists.email and rec.email and rec.email.toLowerCase() is exists.email.toLowerCase()
-        rec[k] ?= exists[k] for k of exists when k not in ['orgs_by_query', 'PMCID']
-      rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
+    await @report.works.process._authorEmail rec, exists, refresh
 
-    if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
-      email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
-      if rec.authorships.length is 1
-        rec.author_email_name = 'Dr. ' + rec.authorships[0].author?.display_name
-      else
-        ren = email.split('@')[0].toLowerCase().replace /[^a-z]/g, ''
-        best_initial = ''
-        best_name = ''
-        best_score = 1000000
-        for rn in rec.authorships
-          if ran = rn.author?.display_name
-            lvs = await @levenshtein ren, ran.toLowerCase().replace /[^a-z]/g, ''
-            score = lvs.distance / ran.length
-            if score < best_score
-              best_score = score
-              best_name = ran
-            if best_score > .2 and (ren.endsWith(ran.split(' ').pop().toLowerCase()) or (ran.split(' ')[0].length > 4 and ren.includes ran.split(' ')[0].toLowerCase()))
-              best_score = .1
-              best_name = ran
-            if not best_initial and ren.startsWith (ran.split(' ')[0].slice(0,1) + ran.split(' ').pop().slice(0,1)).toLowerCase()
-              best_initial = ran
-        if best_name and best_score < .7
-          rec.author_email_name = 'Dr. ' + best_name.split(' ').pop()
-        if not rec.author_email_name and best_initial
-          rec.author_email_name = 'Dr. ' + best_initial
+    pubmed = await @report.works.process._pubmed rec
 
-    rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
-
-    if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
-      if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
-        rec.PMCID = 'PMC' + pubmed.identifier.pmc.toLowerCase().replace('pmc', '') if not rec.PMCID and pubmed?.identifier?.pmc
-        rec.PMID = pubmed.identifier.pubmed if not rec.PMID and pubmed?.identifier?.pubmed
-        rec.pubtype = pubmed.type # this is a list
-        rec.submitted_date ?= pubmed.dates?.PubMedPubDate_received?.date
-        rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
-
-    if rec.DOI and not rec.journal_oa_type # restrict permissions only to records with orgs supplements? for now no
-      # can permissions work well enough if there is no DOI? For now assume not
-      permissions = await @permissions (await @copy rec), undefined, undefined, oadoi, cr
-      rec.can_archive = permissions?.best_permission?.can_archive
-      rec.can_archive = true if not rec.can_archive? and ((oadoi?.best_oa_location?.license ? '').includes('cc') or oadoi?.journal_is_in_doaj)
-      rec.version = permissions?.best_permission?.version
-      rec.journal_oa_type = await @permissions.journals.oa.type rec.issn, undefined, oadoi, cr # calculate journal oa type separately because it can be different for a journal in general than for what permissions calculates in more specificity
-      rec.journal_oa_type ?= 'unsuccessful'
+    await @report.works.process._permissions rec, oadoi, cr
 
     everything = true if rec.supplements.length
     
-    if rec.DOI or rec.PMCID
-      # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
-      # Not the rebuild's refresh, which is true for almost every rebuild: Europe PMC is asked when the work is due (IE-102), or when everything was asked for
-      if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, (true if everything_asked), rec.published_year) else await @src.epmc.doi rec.DOI, (true if everything_asked), rec.published_year)
-        rec.PMCID = epmc.pmcid if not rec.PMCID and epmc.pmcid
-        for pt in (epmc.pubTypeList?.pubType ? [])
-          rec.pubtype ?= []
-          rec.pubtype.push(pt) if pt not in rec.pubtype
+    epmc = await @report.works.process._europepmc rec, epmc, refresh, everything_asked
 
-    rec.has_epmc_fulltext = false # it appears this should default to false in all cases https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
-    if epmc?
-      rec.has_epmc_fulltext = epmc.inEPMC is 'Y'
-      delete rec.epmc_licence
-      if rec.has_epmc_fulltext
-        lic = await @src.epmc.licence rec.PMCID, epmc, undefined, refresh
-        rec.epmc_licence = lic?.licence
-      rec.data_availability_statement = await @src.epmc.statement rec.PMCID, epmc, refresh
-      rec.has_data_availability_statement = true if rec.data_availability_statement
-      if rec.data_availability_statement and urlordois = await @src.epmc.statement.url rec.PMCID, epmc, rec.data_availability_statement
-        for dor in urlordois
-          if typeof dor is 'string' and dor.includes 'doi.org/'
-            dord = dor.split('doi.org/')[1].toLowerCase()
-            rec.data_availability_doi ?= []
-            rec.data_availability_doi.push(dord) if dord not in rec.data_availability_doi
-          else
-            rec.data_availability_url ?= []
-            rec.data_availability_url.push(dor) if dor not in rec.data_availability_url
-      rec.submitted_date ?= await @src.epmc.submitted rec.PMCID, epmc
+    @report.works.process._derived rec
 
-    rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
-    rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
-    rec.pmc_has_data_availability_statement = false if rec.PMCID and rec.pmc_has_data_availability_statement isnt true # when there is a PMCID, explicitly default to false if there was no supplement to specify it
-    rec.has_data_availability_statement = true if rec.data_availability_statement # probably unnecessary
-    rec.has_data_availability_statement = true if rec.DOI and (rec.DOI.startsWith('10.1186') or rec.DOI.startsWith('10.12688') or rec.DOI.startsWith('10.1371'))
-    rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
-
-    for sup in rec.supplements
-      for k of sup
-        if k not in ['_id', 'updated', 'DOI', 'doi', 'email', 'has_open_data', 'is_preprint', 'openalex', 'paid', 'pmc_has_data_availability_statement', 'pmcid', 'publisher_license_crossref', 'publisher_simple']
-          rec[k] = sup[k] if rec[k]?
-          delete rec[k] if rec[k]? and sup[k] is 'NULL'
+    @report.works.process._supplementOverrides rec
 
     rec._id ?= if rec.DOI then rec.DOI.toLowerCase().replace(/\//g, '_') else if rec.openalex then rec.openalex.toLowerCase() else if rec.PMCID then rec.PMCID.toLowerCase() else undefined # and if no openalex it will get a default ID
     rec.supplemented = await @epoch()
@@ -897,6 +633,329 @@ P.report.works.process = (cr, openalex, refresh, everything, action, replaced, q
           try await @report.queued queued.toLowerCase(), ''
     return
 P.report.works.process._log = false
+
+# Finds the work from a DOI, PMCID or OpenAlex ID: looks it up in Europe PMC, OpenAlex and Crossref, loads its previous record from `report_works`, and decides whether to refresh. Later stages use the records it returns rather than fetching their own
+P.report.works.process._identify = (rec, cr, openalex, refresh, everything) ->
+  givenpmcid = false
+  if typeof cr is 'string' and cr.toLowerCase().startsWith 'pmc'
+    givenpmcid = cr.toLowerCase().replace('pmc', 'PMC')
+    cr = undefined
+    openalex ?= await @src.openalex.works.find undefined, undefined, givenpmcid, undefined, refresh
+    if not openalex? and epmc = await @src.epmc.pmc givenpmcid, refresh
+      cr = epmc.doi
+
+  if not openalex and cr and (cr.includes('openalex.org/') or cr.startsWith('W'))
+    cr = cr.split('openalex.org/')[1] if cr.includes 'openalex.org/'
+    openalex = cr
+    cr = undefined
+
+  if typeof openalex is 'string'
+    openalex = openalex.split(if openalex.includes('doi.org') then 'doi.org/' else '/').pop()
+    openalex = openalex.replace /\/$/, ''
+    if openalex.startsWith '10.'
+      openalex = openalex.toLowerCase()
+      cr ?= openalex
+    if openalex.startsWith('W') or openalex.startsWith '10.'
+      try
+        ox = await @src.openalex.works.find (if openalex.startsWith('10.') then openalex else undefined), (if openalex.startsWith('10.') then undefined else openalex), undefined, undefined, refresh
+        openalex = ox if ox?.id
+  if (typeof openalex is 'object' and openalex.ids?.doi) or (typeof openalex is 'string' and openalex.startsWith '10.')
+    soad = (if typeof openalex is 'string' and openalex.length then openalex else openalex.ids.doi.split('.org/')[1]).toLowerCase()
+    if soad
+      exists = await @report.works soad
+      exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt soad
+      refresh = true if exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
+  openalex = undefined if typeof openalex is 'string' and not (openalex.startsWith('W') or openalex.startsWith('10.'))
+
+  cr = openalex.ids.doi if not cr? and typeof openalex is 'object' and openalex?.ids?.doi
+  cr = cr.split('doi.org/').pop() if typeof cr is 'string' and cr.includes 'doi.org/'
+  cr = undefined if typeof cr is 'string' and not cr.startsWith '10.'
+  cr = cr.toLowerCase() if typeof cr is 'string'
+  cr = xref if typeof cr is 'string' and xref = await @src.crossref.works.doi cr, refresh, undefined, true # strict: if Crossref doesn't answer, fail this work, so the record we hold stays as it was
+  cr = undefined if typeof cr is 'object' and not cr.DOI
+
+  exists = await @report.works(if typeof cr is 'string' and cr.length then cr else cr.DOI) if cr? and not exists?
+  exists = undefined if exists?.DOI and exists.DOI.toLowerCase() isnt (if typeof cr is 'string' then cr else if typeof cr is 'object' and cr.DOI then cr.DOI else '').toLowerCase()
+  if refresh isnt true
+    if exists? and not everything
+      rec.PMCID = exists.PMCID if exists.PMCID? and exists.PMCID isnt 'PMC'
+      rec.pubtype = exists.pubtype if exists.pubtype?
+      rec.data_availability_statement = exists.data_availability_statement if exists.data_availability_statement?
+      rec.data_availability_url = exists.data_availability_url if exists.data_availability_url?
+      rec.data_availability_doi = exists.data_availability_doi if exists.data_availability_doi?
+      rec.has_data_availability_statement = true if exists.data_availability_statement
+    refresh = true if not exists?.updated or (refresh and refresh isnt true and exists and exists.updated < refresh)
+
+  openalex = await @src.openalex.works.find((if typeof cr is 'object' then cr.DOI else cr), undefined, undefined, undefined, refresh) if cr? and not openalex?
+  openalex = undefined if typeof openalex is 'string' or not openalex?.id
+  return {cr, openalex, epmc, givenpmcid, exists, refresh}
+
+# Transfers useful data from the Crossref record retrieved by `_identify` into the record, deletes the earlier versions it replaces and moves their supplements to this DOI, and refreshes if Crossref's record is newer than the previous one
+P.report.works.process._crossref = (rec, cr, exists, refresh, replaced) ->
+  return refresh if typeof cr isnt 'object' or not cr.DOI
+  refresh = true if exists?.updated and cr.indexed?.timestamp and exists.updated < cr.indexed.timestamp
+  rec.crossref ?= {}
+  rec.crossref.deposited = cr.deposited
+  rec.DOI = cr.DOI.toLowerCase()
+  rec.published_year = cr.year
+  rec.published_date = cr.published
+  rec.issn = cr.ISSN
+  rec[crv] = cr[crv] for crv in ['subject', 'subtitle', 'volume', 'issue', 'publisher', 'funder', 'subtype', 'assertion', 'relation']
+  for ass in (cr.assertion ? [])
+    assl = (ass.label ? '').toLowerCase()
+    if assl.includes('accepted') and assl.split(' ').length < 3
+      ad = await @dateparts ass.value
+      if ad?.date
+        if ad.timestamp
+          rec.accepted_date ?= ad.date
+        else
+          rec.bad_accepted_date ?= 'bad date ' + ad.date
+    if assl.includes 'received'
+      sd = await @dateparts ass.value
+      if sd?.date
+        if sd.timestamp
+          rec.submitted_date ?= sd.date
+        else
+          rec.bad_submitted_date ?= 'bad date ' + sd.date
+  delete f['doi-asserted-by'] for f in rec.funder ? []
+  rec.title = cr.title[0] if cr.title and typeof cr.title isnt 'string' and cr.title.length
+  rec.journal = cr['container-title'][0] if cr['container-title'] and cr['container-title'].length
+  rec['reference-count'] = cr['reference-count'] if cr['reference-count']?
+  for lc in cr.license ? []
+    if lc['content-version'] in ['am', 'vor', 'tdm', 'unspecified']
+      rec['crossref_license_url_' + lc['content-version']] = lc.URL
+      rec.publisher_license_crossref = lc.URL if not rec.publisher_license_crossref or rec.publisher_license_crossref.length < lc.URL.length
+  rec.crossref_is_oa = if not cr.is_oa? then false else cr.is_oa
+
+  brd = []
+  _rsup = (sup, ud) =>
+    sup.DOI = cr.DOI
+    sup.replaced = ud
+    await @report.orgs.supplements sup.osdid, ''
+    sup._id = sup.osdid = sup.osdid.split('_10.')[0] + '_' + sup.DOI.replace(/[\u{0080}-\u{FFFF}]/gu, '').toLowerCase().replace(/\//g, '_').replace(/ /g, '_')
+    brd.push sup
+  for ud in (cr['update-to'] ? [])
+    if ud.DOI and ud.DOI.length and ud.DOI isnt cr.DOI and ud.type and ud.type.toLowerCase() not in ['erratum', 'correction'] # some new version statements are for the same DOI, so no point changing anything
+      rec.replaces = []
+      rec.replaces.push DOI: ud.DOI, type: ud.type, updated: ud.updated?.timestamp
+      await @report.works(ud.DOI, '') if ude = await @report.works ud.DOI
+      _rsup(sup, ud.DOI) for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', 'DOI.keyword:"' + ud.DOI + '"'
+  await @report.orgs.supplements(brd) if brd.length
+  if replaced # if this was passed in by a secondary call to process
+    rec.replaces ?= []
+    rec.replaces.push DOI: replaced, type: 'relation'
+  return refresh
+
+# Transfers useful data from the OpenAlex record retrieved by `_identify` into the record, and refreshes if OpenAlex's record is newer than the previous one
+P.report.works.process._openalex = (rec, openalex, exists, refresh) ->
+  return refresh if not openalex?
+  try refresh = true if exists?.updated and not openalex.is_paratext and not openalex.is_retracted and openalex.updated_date and exists.updated < await @epoch openalex.updated_date
+  rec.openalx = JSON.parse JSON.stringify openalex
+  delete rec.openalx[dodgy] for dodgy in ['topics', 'primary_topic', 'keywords', 'concepts', 'domains', 'fields', 'subfields'] # avoid data type changes on openalex that caused save fails due to mapping mismatch
+  rec.publisher_license_v2 = rec.openalx.primary_location?.license # primary location is NOT always present
+  for ll in (rec.openalx.locations ? [])
+    rec.publisher_license_v2 = ll.license if ll.license and (not rec.publisher_license_v2 or ll.license.length < rec.publisher_license_v2) and ll.source?.type is 'journal'
+    rec.repository_license_v2 = ll.license if ll.license and (not rec.repository_license_v2 or ll.license.length < rec.repository_license_v2) and ll.source?.type is 'repository'
+  rec.openalex = openalex.id.split('/').pop() if openalex.id
+  rec.DOI = openalex.ids.doi.split('doi.org/').pop().toLowerCase() if not rec.DOI and openalex.ids?.doi?
+  rec.PMID = openalex.ids.pmid.split('/').pop() if openalex.ids?.pmid
+  rec.PMCID = 'PMC' + openalex.ids.pmcid.split('/').pop().toLowerCase().replace('pmc', '') if not rec.PMCID and openalex.ids?.pmcid
+  rec.title = openalex.title if openalex.title
+  rec[ok] = openalex[ok] for ok in ['authorships', 'concepts', 'cited_by_count', 'type', 'is_paratext', 'is_retracted']
+  rec.published_date = openalex.publication_date if openalex.publication_date
+  rec.published_year = openalex.publication_year if openalex.publication_year
+  rec.issn = openalex.host_venue.issn if openalex.host_venue?.issn and openalex.host_venue.issn.length
+  rec.biblio = openalex.biblio if openalex.biblio
+  rec['referenced_works'] = openalex['referenced_works'].length if openalex['referenced_works']
+  for c in rec.concepts ? []
+    delete c.wikidata
+    try c.score = Math.floor(c.score * 100)
+  for a in rec.authorships ? []
+    delete i.type for i in a.institutions ? []
+    a.author.orcid_number = a.author.orcid.split('/').pop() if a.author?.orcid and a.author.orcid.includes 'orcid.org/'
+  return refresh
+
+# Fetches the work's Unpaywall record and transfers its open access status and locations into the record. Returns the Unpaywall record for `_permissions`
+P.report.works.process._unpaywall = (rec) ->
+  return if not rec.DOI
+  oadoi = await @src.oadoi.doi rec.DOI, (if rec.published_year and rec.published_year > 2023 then 4838400000 else undefined) # adding the refresh here to force some 2025 updates to anything over 8 weeks old but prob don't do long term because of rate limits
+  rec.oadoi = oadoi?
+  for loc in oadoi?.oa_locations ? []
+    if loc.host_type is 'publisher'
+      rec.publisher_license ?= loc.license
+      rec.publisher_url_for_pdf ?= loc.url_for_pdf
+      rec.publisher_version ?= loc.version
+    if loc.host_type is 'repository'
+      if loc.url and loc.url.toLowerCase().includes 'pmc'
+        if not rec.PMCID
+          pp = loc.url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('?')[0].split('#')[0].split('.')[0].replace(/[^0-9]/g, '')
+          rec.PMCID = 'PMC' + pp if pp.length and not isNaN parseInt pp
+      if not rec.repository_url or not rec.repository_url.includes('pmc') or (not rec.repository_url.includes('ncbi.') and loc.url and loc.url.includes('ncbi.'))
+        for ok in ['license', 'url_for_pdf', 'url', 'version']
+          rec['repository_' + ok] = loc[ok] if loc[ok]
+  if rec.repository_url and rec.repository_url.toLowerCase().includes 'europepmc.'
+    try
+      maybepmcid = rec.repository_url.toLowerCase().split('pmc').pop().split('articles/').pop().split('/')[0].split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
+      rec.PMCID = 'PMC' + maybepmcid if not rec.PMCID and typeof maybepmcid is 'string' and maybepmcid.length and not isNaN parseInt maybepmcid
+    rec.repository_url_in_pmc = true
+  if rec.repository_url and rec.repository_url.toLowerCase().includes 'ncbi.'
+    try
+      maybepmid = rec.repository_url.toLowerCase().replace(/\/$/g, '').split('ncbi.').pop().split('/').pop().split('#')[0].split('?')[0].split('.')[0].replace(/[^0-9]/g, '')
+      rec.PMID = maybepmid if not rec.PMID and typeof maybepmid is 'string' and maybepmid.length and not isNaN parseInt maybepmid
+    rec.repository_url_in_pmc = true
+  if oadoi?
+    rec.best_oa_location_url = oadoi.best_oa_location?.url
+    rec.best_oa_location_url_for_pdf = oadoi.best_oa_location?.url_for_pdf
+    rec.oa_status = oadoi.oa_status
+    rec.has_repository_copy = oadoi.has_repository_copy
+    rec.has_oa_locations_embargoed = if oadoi.oa_locations_embargoed? and oadoi.oa_locations_embargoed.length then true else false
+    rec.title = oadoi.title
+    rec.issn = oadoi.journal_issns.split(',') if not rec.issn and typeof oadoi.journal_issns is 'string' and oadoi.journal_issns.length
+    rec.journal ?= oadoi.journal_name
+    rec.publisher ?= oadoi.publisher
+    rec.published_date = oadoi.published_date if oadoi.published_date
+    rec.published_year = oadoi.year if oadoi.year
+    rec.oadoi_is_oa = oadoi.is_oa if oadoi.is_oa?
+  return oadoi
+
+# Reads the organisations' supplements for the work and sets its orgs, email, greeting name and data availability from them, then counts its authors
+P.report.works.process._supplements = (rec) ->
+  rec.supplements = []
+  rec.orgs = []
+  if rec.DOI or rec.openalex or rec.PMCID
+    sqq = ''
+    if rec.DOI
+      sqq += 'DOI.keyword:"' + rec.DOI + '"'
+    if rec.openalex
+      sqq += (if sqq then ' OR ' else '') + 'openalex.keyword:"' + rec.openalex + '"'
+    if rec.PMCID
+      sqq += (if sqq then ' OR ' else '') + 'pmcid.keyword:"' + rec.PMCID + '"'
+    for await sup from @index._for 'paradigm_' + (if @S.dev then 'b_' else '') + 'report_orgs_supplements', sqq, sort: 'osdid.keyword': 'asc'
+      rec.orgs.push(sup.org) if sup.org not in rec.orgs
+      rec.email = sup.email if not rec.email and sup.email
+      rec.author_email_name = sup.author_email_name_ic if sup.author_email_name_ic
+      rec.has_data_availability_statement = true if sup.has_data_availability_statement_ic
+      rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.has_data_availability_statement_ic is false
+      rec.has_data_availability_statement = true if sup.mturk_has_data_availability_statement
+      rec.has_data_availability_statement = false if rec.has_data_availability_statement isnt true and sup.mturk_has_data_availability_statement is false
+      rec.pmc_has_data_availability_statement = sup.pmc_has_data_availability_statement if sup.pmc_has_data_availability_statement?
+      rec.supplements.push sup
+
+  rec.openalx.authors_count = rec.openalx.authorships.length if rec.openalx?.authorships? and not rec.openalx.authors_count?
+  return
+
+# Carries over values from the work's previous record: every field the record lacks when refresh isn't set, and a missing PMCID always
+P.report.works.process._previous = (rec, exists, refresh) ->
+  return if not exists?
+  if not refresh?
+    rec.author_email_name = exists.author_email_name if not rec.author_email_name and exists.author_email_name and exists.email and rec.email and rec.email.toLowerCase() is exists.email.toLowerCase()
+    rec[k] ?= exists[k] for k of exists when k not in ['orgs_by_query', 'PMCID']
+  rec.PMCID = exists.PMCID if (not rec.PMCID or rec.PMCID is 'PMC') and exists.PMCID? and exists.PMCID isnt 'PMC'
+  return
+
+# Works out a greeting name ("Dr. …") for the contact email by matching it to the authors' names, then encrypts the email
+P.report.works.process._authorEmail = (rec, exists, refresh) ->
+  if rec.authorships? and rec.email and not rec.author_email_name and (refresh or not exists?.authorships? or not exists?.email)
+    email = if rec.email.includes('@') then rec.email else await @decrypt rec.email
+    if rec.authorships.length is 1
+      rec.author_email_name = 'Dr. ' + rec.authorships[0].author?.display_name
+    else
+      ren = email.split('@')[0].toLowerCase().replace /[^a-z]/g, ''
+      best_initial = ''
+      best_name = ''
+      best_score = 1000000
+      for rn in rec.authorships
+        if ran = rn.author?.display_name
+          lvs = await @levenshtein ren, ran.toLowerCase().replace /[^a-z]/g, ''
+          score = lvs.distance / ran.length
+          if score < best_score
+            best_score = score
+            best_name = ran
+          if best_score > .2 and (ren.endsWith(ran.split(' ').pop().toLowerCase()) or (ran.split(' ')[0].length > 4 and ren.includes ran.split(' ')[0].toLowerCase()))
+            best_score = .1
+            best_name = ran
+          if not best_initial and ren.startsWith (ran.split(' ')[0].slice(0,1) + ran.split(' ').pop().slice(0,1)).toLowerCase()
+            best_initial = ran
+      if best_name and best_score < .7
+        rec.author_email_name = 'Dr. ' + best_name.split(' ').pop()
+      if not rec.author_email_name and best_initial
+        rec.author_email_name = 'Dr. ' + best_initial
+
+  rec.email = await @encrypt(rec.email) if typeof rec.email is 'string' and rec.email.includes '@'
+  return
+
+# Fills in a missing PMCID, PMID, publication types and dates from the PubMed mirror, which is bulk-loaded and never calls PubMed. Returns the PubMed record
+P.report.works.process._pubmed = (rec) ->
+  if not rec.PMCID or not rec.PMID or not rec.pubtype? or not rec.submitted_date or not rec.accepted_date
+    if pubmed = (if rec.PMID then await @src.pubmed(rec.PMID) else if rec.DOI then await @src.pubmed.doi(rec.DOI) else undefined) # pubmed is faster to lookup but can't rely on it being right if no PMC found in it, e.g. 10.1111/nyas.14608
+      rec.PMCID = 'PMC' + pubmed.identifier.pmc.toLowerCase().replace('pmc', '') if not rec.PMCID and pubmed?.identifier?.pmc
+      rec.PMID = pubmed.identifier.pubmed if not rec.PMID and pubmed?.identifier?.pubmed
+      rec.pubtype = pubmed.type # this is a list
+      rec.submitted_date ?= pubmed.dates?.PubMedPubDate_received?.date
+      rec.accepted_date ?= pubmed.dates?.PubMedPubDate_accepted?.date
+  return pubmed
+
+# Asks the permissions service whether the work can be archived and which version, and sets the journal's OA type
+P.report.works.process._permissions = (rec, oadoi, cr) ->
+  return if not rec.DOI or rec.journal_oa_type
+  permissions = await @permissions (await @copy rec), undefined, undefined, oadoi, cr
+  rec.can_archive = permissions?.best_permission?.can_archive
+  rec.can_archive = true if not rec.can_archive? and ((oadoi?.best_oa_location?.license ? '').includes('cc') or oadoi?.journal_is_in_doaj)
+  rec.version = permissions?.best_permission?.version
+  rec.journal_oa_type = await @permissions.journals.oa.type rec.issn, undefined, oadoi, cr # calculate journal oa type separately because it can be different for a journal in general than for what permissions calculates in more specificity
+  rec.journal_oa_type ?= 'unsuccessful'
+  return
+
+# Derives `is_oa`, `has_repository_copy` and the data availability flags from what the earlier stages found
+P.report.works.process._derived = (rec) ->
+  rec.has_repository_copy = true if rec.PMCID or rec.openalx?.open_access?.any_repository_has_fulltext
+  rec.is_oa = rec.oadoi_is_oa or rec.crossref_is_oa or rec.journal_oa_type in ['gold']
+  rec.pmc_has_data_availability_statement = false if rec.PMCID and rec.pmc_has_data_availability_statement isnt true # when there is a PMCID, explicitly default to false if there was no supplement to specify it
+  rec.has_data_availability_statement = true if rec.data_availability_statement # probably unnecessary
+  rec.has_data_availability_statement = true if rec.DOI and (rec.DOI.startsWith('10.1186') or rec.DOI.startsWith('10.12688') or rec.DOI.startsWith('10.1371'))
+  rec.has_data_availability_statement = rec.pmc_has_data_availability_statement if rec.has_data_availability_statement isnt true and rec.pmc_has_data_availability_statement?
+  return
+
+# Lets the organisations' supplement values replace fields the record already has, except for a list of skipped fields. A value of 'NULL' deletes the field
+P.report.works.process._supplementOverrides = (rec) ->
+  for sup in rec.supplements
+    for k of sup
+      if k not in ['_id', 'updated', 'DOI', 'doi', 'email', 'has_open_data', 'is_preprint', 'openalex', 'paid', 'pmc_has_data_availability_statement', 'pmcid', 'publisher_license_crossref', 'publisher_simple']
+        rec[k] = sup[k] if rec[k]?
+        delete rec[k] if rec[k]? and sup[k] is 'NULL'
+  return
+
+# Fetches the work from Europe PMC, unless `_identify` already did, and sets its PMCID, publication types, full-text availability, licence, data availability statement and submitted date. Returns the Europe PMC record
+P.report.works.process._europepmc = (rec, epmc, refresh, everything_asked) ->
+  if rec.DOI or rec.PMCID
+    # pass the year so a 'not in Europe PMC' record is stored with it: without a year the 28-day skip in epmc.doi/pmc never applies.
+    # Not the rebuild's refresh, which is true for almost every rebuild: Europe PMC is asked when the work is due (IE-102), or when everything was asked for
+    if epmc ?= (if rec.PMCID then await @src.epmc.pmc(rec.PMCID, (true if everything_asked), rec.published_year) else await @src.epmc.doi rec.DOI, (true if everything_asked), rec.published_year)
+      rec.PMCID = epmc.pmcid if not rec.PMCID and epmc.pmcid
+      for pt in (epmc.pubTypeList?.pubType ? [])
+        rec.pubtype ?= []
+        rec.pubtype.push(pt) if pt not in rec.pubtype
+
+  rec.has_epmc_fulltext = false # it appears this should default to false in all cases https://github.com/oaworks/discussion/issues/3738#issuecomment-4134013512
+  if epmc?
+    rec.has_epmc_fulltext = epmc.inEPMC is 'Y'
+    delete rec.epmc_licence
+    if rec.has_epmc_fulltext
+      lic = await @src.epmc.licence rec.PMCID, epmc, undefined, refresh
+      rec.epmc_licence = lic?.licence
+    rec.data_availability_statement = await @src.epmc.statement rec.PMCID, epmc, refresh
+    rec.has_data_availability_statement = true if rec.data_availability_statement
+    if rec.data_availability_statement and urlordois = await @src.epmc.statement.url rec.PMCID, epmc, rec.data_availability_statement
+      for dor in urlordois
+        if typeof dor is 'string' and dor.includes 'doi.org/'
+          dord = dor.split('doi.org/')[1].toLowerCase()
+          rec.data_availability_doi ?= []
+          rec.data_availability_doi.push(dord) if dord not in rec.data_availability_doi
+        else
+          rec.data_availability_url ?= []
+          rec.data_availability_url.push(dor) if dor not in rec.data_availability_url
+    rec.submitted_date ?= await @src.epmc.submitted rec.PMCID, epmc
+  return epmc
 
 
 

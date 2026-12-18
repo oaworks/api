@@ -1,0 +1,28 @@
+{
+  "description": "Preprint, which permissions refuses as not a journal article, so can_archive comes from Unpaywall's Creative Commons licence",
+  "rec": {
+    "DOI": "10.1101/2023.05.17.23290105"
+  },
+  "oadoi": {
+    "doi": "10.1101/2023.05.17.23290105",
+    "oa_status": "green",
+    "journal_is_oa": false,
+    "journal_is_in_doaj": false,
+    "journal_issns": null,
+    "best_oa_location": {
+      "url": "https://www.medrxiv.org/content/medrxiv/early/2023/05/24/2023.05.17.23290105.full.pdf",
+      "license": "cc-by-nc-nd"
+    }
+  },
+  "cr": {
+    "DOI": "10.1101/2023.05.17.23290105",
+    "type": "posted-content"
+  },
+  "services": {
+    "permissions": {
+      "body": "DOI is not a journal article",
+      "status": 501
+    },
+    "permissions.journals.oa.type": "not applicable"
+  }
+}

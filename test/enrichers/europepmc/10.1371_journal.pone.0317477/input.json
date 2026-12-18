@@ -1,0 +1,7 @@
+{
+  "description": "DOI only: PMCID comes from Europe PMC, and the data availability statement cites a URL",
+  "rec": {
+    "DOI": "10.1371/journal.pone.0317477"
+  },
+  "refresh": true
+}

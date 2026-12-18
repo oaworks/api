@@ -1,0 +1,493 @@
+{
+  "rec": {
+    "DOI": "10.1016/j.puhe.2023.10.008",
+    "pubtype": [
+      "Journal Article"
+    ],
+    "has_epmc_fulltext": false
+  },
+  "epmc": {
+    "id": "37925838",
+    "source": "MED",
+    "pmid": "37925838",
+    "doi": "10.1016/j.puhe.2023.10.008",
+    "title": "The state of integrated disease surveillance in seven countries: a synthesis report.",
+    "authorString": "Lee ACK, Iversen BG, Lynes S, Rahman-Shepherd A, Erondu NA, Khan MS, Tegnell A, Yelewa M, Arnesen TM, Gudo ES, Macicame I, Cuamba L, Auma VO, Ocom F, Ario AR, Sartaj M, Wilson A, Siddiqua A, Nadon C, MacVinish S, Watson H, Wilburn J, Pyone T.",
+    "authorList": {
+      "author": [
+        {
+          "fullName": "Lee ACK",
+          "lastName": "Lee",
+          "firstName": "A C K",
+          "initials": "ACK",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-9795-3793"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, and the University of Sheffield, UK. Electronic address: andrew.lee@sheffield.ac.uk."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Iversen BG",
+          "lastName": "Iversen",
+          "firstName": "B G",
+          "initials": "BG",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0009-0008-8418-6741"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Norwegian Institute of Public Health, Norway."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Lynes S",
+          "lastName": "Lynes",
+          "firstName": "S",
+          "initials": "S",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "International Association of National Public Health Institutes, Belgium."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Rahman-Shepherd A",
+          "lastName": "Rahman-Shepherd",
+          "firstName": "A",
+          "initials": "A",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "National University of Singapore, Singapore."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Erondu NA",
+          "lastName": "Erondu",
+          "firstName": "N A",
+          "initials": "NA",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Global Institute for Disease Elimination, United Arab Emirates."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Khan MS",
+          "lastName": "Khan",
+          "firstName": "M S",
+          "initials": "MS",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "London School of Hygiene and Tropical Medicine, UK; Aga Khan University, Pakistan."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Tegnell A",
+          "lastName": "Tegnell",
+          "firstName": "A",
+          "initials": "A",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Public Health Agency Sweden, Sweden."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Yelewa M",
+          "lastName": "Yelewa",
+          "firstName": "M",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Public Health Institute of Malawi, Malawi."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Arnesen TM",
+          "lastName": "Arnesen",
+          "firstName": "T M",
+          "initials": "TM",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Norwegian Institute of Public Health, Norway."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Gudo ES",
+          "lastName": "Gudo",
+          "firstName": "E S",
+          "initials": "ES",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "National Institute of Health, Mozambique."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Macicame I",
+          "lastName": "Macicame",
+          "firstName": "I",
+          "initials": "I",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "National Institute of Health, Mozambique."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Cuamba L",
+          "lastName": "Cuamba",
+          "firstName": "L",
+          "initials": "L",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "National Institute of Health, Mozambique."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Auma VO",
+          "lastName": "Auma",
+          "firstName": "V O",
+          "initials": "VO",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Uganda National Institute of Public Health, Uganda."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Ocom F",
+          "lastName": "Ocom",
+          "firstName": "F",
+          "initials": "F",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Uganda National Institute of Public Health, Uganda."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Ario AR",
+          "lastName": "Ario",
+          "firstName": "A R",
+          "initials": "AR",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Uganda National Institute of Public Health, Uganda."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Sartaj M",
+          "lastName": "Sartaj",
+          "firstName": "M",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, Pakistan."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wilson A",
+          "lastName": "Wilson",
+          "firstName": "A",
+          "initials": "A",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, UK."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Siddiqua A",
+          "lastName": "Siddiqua",
+          "firstName": "A",
+          "initials": "A",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Public Health Agency Canada, Canada and McMaster University, Canada."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Nadon C",
+          "lastName": "Nadon",
+          "firstName": "C",
+          "initials": "C",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Public Health Agency Canada, Canada."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "MacVinish S",
+          "lastName": "MacVinish",
+          "firstName": "S",
+          "initials": "S",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, UK."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Watson H",
+          "lastName": "Watson",
+          "firstName": "H",
+          "initials": "H",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, UK."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wilburn J",
+          "lastName": "Wilburn",
+          "firstName": "J",
+          "initials": "J",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "UK Health Security Agency, UK."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Pyone T",
+          "lastName": "Pyone",
+          "firstName": "T",
+          "initials": "T",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-1064-4355"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "World Health Organization, Geneva, Switzerland."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "authorIdList": {
+      "authorId": [
+        {
+          "type": "ORCID",
+          "value": "0000-0002-9795-3793"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-1064-4355"
+        },
+        {
+          "type": "ORCID",
+          "value": "0009-0008-8418-6741"
+        }
+      ]
+    },
+    "dataLinksTagsList": {
+      "dataLinkstag": [
+        "altmetrics"
+      ]
+    },
+    "journalInfo": {
+      "volume": "225",
+      "journalIssueId": 3673702,
+      "dateOfPublication": "2023 Dec",
+      "monthOfPublication": 12,
+      "yearOfPublication": 2023,
+      "journal": {
+        "medlineAbbreviation": "Public Health",
+        "title": "Public health",
+        "essn": "1476-5616",
+        "issn": "0033-3506",
+        "isoabbreviation": "Public Health",
+        "nlmid": "0376507"
+      },
+      "printPublicationDate": "2023-12-01"
+    },
+    "pubYear": "2023",
+    "pageInfo": "141-146",
+    "abstractText": "<h4>Objectives</h4>Integrated disease surveillance (IDS) offers the potential for better use of surveillance data to guide responses to public health threats. However, the extent of IDS implementation worldwide is unknown. This study sought to understand how IDS is operationalized, identify implementation challenges and barriers, and identify opportunities for development.<h4>Study design</h4>Synthesis of qualitative studies undertaken in seven countries.<h4>Methods</h4>Thirty-four focus group discussions and 48 key informant interviews were undertaken in Pakistan, Mozambique, Malawi, Uganda, Sweden, Canada, and England, with data collection led by the respective national public health institutes. Data were thematically analysed using a conceptual framework that covered governance, system and structure, core functions, finance and resourcing requirements. Emerging themes were then synthesised across countries for comparisons.<h4>Results</h4>None of the countries studied had fully integrated surveillance systems. Surveillance was often fragmented, and the conceptualization of integration varied. Barriers and facilitators identified included: 1) the need for clarity of purpose to guide integration activities; 2) challenges arising from unclear or shared ownership; 3) incompatibility of existing IT systems and surveillance infrastructure; 4) workforce and skills requirements; 5) legal environment to facilitate data sharing between agencies; and 6) resourcing to drive integration. In countries dependent on external funding, the focus on single diseases limited integration and created parallel systems.<h4>Conclusions</h4>A plurality of surveillance systems exists globally with varying levels of maturity. While development of an international framework and standards are urgently needed to guide integration efforts, these must be tailored to country contexts and guided by their overarching purpose.",
+    "affiliation": "UK Health Security Agency, and the University of Sheffield, UK. Electronic address: andrew.lee@sheffield.ac.uk.",
+    "publicationStatus": "ppublish",
+    "language": "eng",
+    "pubModel": "Print-Electronic",
+    "pubTypeList": {
+      "pubType": [
+        "Journal Article"
+      ]
+    },
+    "grantsList": {
+      "grant": [
+        {
+          "agency": "World Health Organization",
+          "acronym": "WHO_",
+          "grantId": "001",
+          "orderIn": 0
+        },
+        {
+          "agency": "Bill and Melinda Gates Foundation",
+          "grantId": "INV-037877",
+          "orderIn": 0
+        }
+      ]
+    },
+    "meshHeadingList": {
+      "meshHeading": [
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Humans"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Data Collection"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Focus Groups"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Public Health"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Qualitative Research"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Uganda",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "EP",
+                "qualifierName": "epidemiology"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "keywordList": {
+      "keyword": [
+        "Surveillance",
+        "Communicable Disease Control",
+        "Communicable Diseases",
+        "Population Health Surveillance",
+        "Integrated Disease Surveillance"
+      ]
+    },
+    "subsetList": {
+      "subset": [
+        {
+          "code": "IM",
+          "name": "Index Medicus"
+        }
+      ]
+    },
+    "fullTextUrlList": {
+      "fullTextUrl": [
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "doi",
+          "site": "Unpaywall",
+          "url": "https://doi.org/10.1016/j.puhe.2023.10.008"
+        },
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1016/j.puhe.2023.10.008"
+        }
+      ]
+    },
+    "isOpenAccess": "N",
+    "inEPMC": "N",
+    "inPMC": "N",
+    "citedByCount": 8,
+    "hasReferences": "Y",
+    "hasTextMinedTerms": "Y",
+    "hasDbCrossReferences": "N",
+    "hasPDF": "N",
+    "hasBook": "N",
+    "hasSuppl": "N",
+    "hasLabsLinks": "Y",
+    "hasData": "N",
+    "license": "cc by",
+    "authMan": "N",
+    "epmcAuthMan": "N",
+    "nihAuthMan": "N",
+    "hasTMAccessionNumbers": "N",
+    "dateOfCompletion": "2023-12-05",
+    "dateOfCreation": "2023-11-05",
+    "dateOfRevision": "2025-05-30",
+    "electronicPublicationDate": "2023-11-03",
+    "firstPublicationDate": "2023-11-03",
+    "firstIndexDate": "2023-11-06",
+    "hasEvaluations": "N",
+    "checkedAt": 1792627200000
+  }
+}

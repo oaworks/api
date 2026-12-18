@@ -1,0 +1,6 @@
+{
+  "description": "No DOI, so permissions are not looked up",
+  "rec": {
+    "openalex": "W4410609536"
+  }
+}

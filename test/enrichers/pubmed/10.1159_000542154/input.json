@@ -1,0 +1,11 @@
+{
+  "description": "Found by PMID: the PMCID and accepted date are filled in, publication types are replaced, and an existing submitted date is kept",
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "PMID": "39591949",
+    "pubtype": [
+      "Type from a previous run"
+    ],
+    "submitted_date": "2024-06-01"
+  }
+}

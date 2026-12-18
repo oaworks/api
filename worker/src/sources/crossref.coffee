@@ -22,7 +22,7 @@ P.src.crossref.works.doi = (doi, refresh, save, strict) ->
     doi = doi.split('//')[1] if doi.indexOf('http') is 0
     doi = '10.' + doi.split('/10.')[1] if doi.indexOf('10.') isnt 0 and doi.indexOf('/10.') isnt -1
     if refresh or not found = await @src.crossref.works doi
-      res = await @fetch 'https://api.crossref.org/works/' + doi, {rate: ['crossref', 10], headers: {'User-Agent': (@S.name ? 'OA.Works') + '; mailto:' + (@S.mail?.to ? 'sysadmin@oa.works')}} #, 'Crossref-Plus-API-Token': 'Bearer ' + @S.crossref}}
+      res = await @src.crossref.works._fetch doi
       if res?.message?.DOI?
         found = await @src.crossref.works._format res.message
         await @src.crossref.works(found) if save
@@ -35,6 +35,9 @@ P.src.crossref.works.doi = (doi, refresh, save, strict) ->
         }, 'crossref did not answer'
         throw Object.assign(new Error('crossref did not answer for ' + doi + ': HTTP ' + res.status), unanswered: 'crossref') if strict
   return found
+
+P.src.crossref.works._fetch = (doi) ->
+  return @fetch 'https://api.crossref.org/works/' + doi, {rate: ['crossref', 10], headers: {'User-Agent': (@S.name ? 'OA.Works') + '; mailto:' + (@S.mail?.to ? 'sysadmin@oa.works')}} #, 'Crossref-Plus-API-Token': 'Bearer ' + @S.crossref}}
 
 P.src.crossref.works._format = (rec) ->
   rec.abstract = rec.abstract.replace(/<.*?>/g, '').replace(/^ABSTRACT/, '') if rec.abstract

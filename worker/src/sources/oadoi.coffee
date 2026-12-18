@@ -17,13 +17,15 @@ P.src.oadoi.doi = (doi, refresh) ->
     try
       console.log 'getting from OADOI', doi
       await @sleep 500
-      url = 'https://api.oadoi.org/v2/' + doi + '?email=' + S.mail.to
-      if res = await @fetch url
+      if res = await @src.oadoi._fetch doi
         if res.doi
           ft = await @src.oadoi._format res
           try await @src.oadoi ft
           return ft
   return
+
+P.src.oadoi._fetch = (doi) ->
+  return @fetch 'https://api.oadoi.org/v2/' + doi + '?email=' + S.mail.to
 
 P.src.oadoi.hybrid = (issns) ->
   # there is a concern OADOI sometimes says a journal is closed on a particular 

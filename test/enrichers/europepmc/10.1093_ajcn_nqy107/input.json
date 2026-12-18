@@ -1,0 +1,8 @@
+{
+  "description": "Full text whose licence is only in the XML, which gives non-standard-licence because the XML's licence isn't read",
+  "rec": {
+    "DOI": "10.1093/ajcn/nqy107",
+    "PMCID": "PMC6454526"
+  },
+  "refresh": true
+}

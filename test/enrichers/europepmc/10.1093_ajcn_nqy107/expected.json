@@ -1,0 +1,1695 @@
+{
+  "rec": {
+    "DOI": "10.1093/ajcn/nqy107",
+    "PMCID": "PMC6454526",
+    "pubtype": [
+      "Meta-Analysis",
+      "Research Support, N.I.H., Intramural",
+      "Research Support, Non-U.S. Gov't",
+      "research-article",
+      "Research Support, U.S. Gov't, Non-P.H.S.",
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "has_epmc_fulltext": true,
+    "epmc_licence": "non-standard-licence",
+    "submitted_date": "2017-05-15"
+  },
+  "epmc": {
+    "id": "30535086",
+    "source": "MED",
+    "pmid": "30535086",
+    "pmcid": "PMC6454526",
+    "fullTextIdList": {
+      "fullTextId": [
+        "PMC6454526"
+      ]
+    },
+    "doi": "10.1093/ajcn/nqy107",
+    "title": "Body mass index is negatively associated with telomere length: a collaborative cross-sectional meta-analysis of 87 observational studies.",
+    "authorString": "Gielen M, Hageman GJ, Antoniou EE, Nordfjall K, Mangino M, Balasubramanyam M, de Meyer T, Hendricks AE, Giltay EJ, Hunt SC, Nettleton JA, Salpea KD, Diaz VA, Farzaneh-Far R, Atzmon G, Harris SE, Hou L, Gilley D, Hovatta I, Kark JD, Nassar H, Kurz DJ, Mather KA, Willeit P, Zheng YL, Pavanello S, Demerath EW, Rode L, Bunout D, Steptoe A, Boardman L, Marti A, Needham B, Zheng W, Ramsey-Goldman R, Pellatt AJ, Kaprio J, Hofmann JN, Gieger C, Paolisso G, Hjelmborg JBH, Mirabello L, Seeman T, Wong J, van der Harst P, Broer L, Kronenberg F, Kollerits B, Strandberg T, Eisenberg DTA, Duggan C, Verhoeven JE, Schaakxs R, Zannolli R, Dos Reis RMR, Charchar FJ, Tomaszewski M, Mons U, Demuth I, Iglesias Molli AE, Cheng G, Krasnienkov D, D'Antono B, Kasielski M, McDonnell BJ, Ebstein RP, Sundquist K, Pare G, Chong M, Zeegers MP, TELOMAAS group.",
+    "authorList": {
+      "author": [
+        {
+          "fullName": "Gielen M",
+          "lastName": "Gielen",
+          "firstName": "Marij",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Departments of Complex Genetics."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hageman GJ",
+          "lastName": "Hageman",
+          "firstName": "Geja J",
+          "initials": "GJ",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Toxicology, NUTRIM School of Nutrition and Translational Research in Metabolism, Maastricht University Medical Center, Maastricht University, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Antoniou EE",
+          "lastName": "Antoniou",
+          "firstName": "Evangelia E",
+          "initials": "EE",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Clinical Psychological Science, Faculty of Psychology and Neuroscience, Maastricht University, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Nordfjall K",
+          "lastName": "Nordfjall",
+          "firstName": "Katarina",
+          "initials": "K",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medicine, Östersund Hospital, Östersund, Sweden."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Mangino M",
+          "lastName": "Mangino",
+          "firstName": "Massimo",
+          "initials": "M",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-2167-7470"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Twin Research and Genetic Epidemiology, King's College London, London, United Kingdom."
+              },
+              {
+                "affiliation": "NIHR Biomedical Research Center at Guy's and St. Thomas' Foundation Trust, London, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Balasubramanyam M",
+          "lastName": "Balasubramanyam",
+          "firstName": "Muthuswamy",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Cell and Molecular Biology, Madras Diabetes Research Foundation, Gopalapuram, Chennai, India."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "de Meyer T",
+          "lastName": "de Meyer",
+          "firstName": "Tim",
+          "initials": "T",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-2994-9693"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Mathematical Modeling, Statistics, and Bioinformatics, Ghent University, Ghent, Belgium."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hendricks AE",
+          "lastName": "Hendricks",
+          "firstName": "Audrey E",
+          "initials": "AE",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-7152-0287"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Population Sciences Branch of the National Heart, Lung, and Blood Institute (NHLBI), NIH, NHLBI's Framingham Heart Study, Framingham, MA."
+              },
+              {
+                "affiliation": "Department of Mathematical and Statistical Sciences, University of Colorado-Denver, Denver, CO."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Giltay EJ",
+          "lastName": "Giltay",
+          "firstName": "Erik J",
+          "initials": "EJ",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-8874-2292"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Psychiatry, Leiden University Medical Center, Leiden, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hunt SC",
+          "lastName": "Hunt",
+          "firstName": "Steven C",
+          "initials": "SC",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Cardiovascular Genetics Division, Department of Medicine, University of Utah, Salt Lake City, UT."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Nettleton JA",
+          "lastName": "Nettleton",
+          "firstName": "Jennifer A",
+          "initials": "JA",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Epidemiology, Human Genetics, and Environmental Sciences, University of Texas Health Science Center, Houston, TX."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Salpea KD",
+          "lastName": "Salpea",
+          "firstName": "Klelia D",
+          "initials": "KD",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Molecular Biology and Genetics, BSRC \"Alexander Fleming,\" Athens, Greece."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Diaz VA",
+          "lastName": "Diaz",
+          "firstName": "Vanessa A",
+          "initials": "VA",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Family Medicine, Medical University of South Carolina, Charleston, SC."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Farzaneh-Far R",
+          "lastName": "Farzaneh-Far",
+          "firstName": "Ramin",
+          "initials": "R",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Cardiology, San Francisco General Hospital, San Francisco, CA."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Atzmon G",
+          "lastName": "Atzmon",
+          "firstName": "Gil",
+          "initials": "G",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-6895-3607"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medicine and Genetics, Albert Einstein College of Medicine, Bronx, NY, and Department of Biology, Faculty of Natural Science, University of Haifa, Haifa, Israel."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Harris SE",
+          "lastName": "Harris",
+          "firstName": "Sarah E",
+          "initials": "SE",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Center for Cognitive Aging and Cognitive Epidemiology and Medical Genetics Section and Center for Genomics and Experimental Medicine and MRC Institute of Genetics and Molecular Medicine, University of Edinburgh, Edinburgh, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hou L",
+          "lastName": "Hou",
+          "firstName": "Lifang",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-4877-0031"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Preventive Medicine and Robert H Lurie Comprehensive Cancer Center, Feinberg School of Medicine, Northwestern University, Chicago, IL."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Gilley D",
+          "lastName": "Gilley",
+          "firstName": "David",
+          "initials": "D",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medical and Molecular Genetics, Indiana University School of Medicine, Indianapolis, IN."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hovatta I",
+          "lastName": "Hovatta",
+          "firstName": "Iiris",
+          "initials": "I",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-5990-7892"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Biosciences, University of Helsinki, Helsinki, Finland."
+              },
+              {
+                "affiliation": "Department of Health, National Institute for Health and Welfare, Helsinki, Finland."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kark JD",
+          "lastName": "Kark",
+          "firstName": "Jeremy D",
+          "initials": "JD",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Epidemiology Unit, Hebrew University-Hadassah School of Public Health and Community Medicine, Jerusalem, Israel."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Nassar H",
+          "lastName": "Nassar",
+          "firstName": "Hisham",
+          "initials": "H",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Cardiology, Hadassah University Medical Center, Jerusalem, Israel."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kurz DJ",
+          "lastName": "Kurz",
+          "firstName": "David J",
+          "initials": "DJ",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-3921-6939"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Cardiology, Triemli Hospital, Zurich, Switzerland."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Mather KA",
+          "lastName": "Mather",
+          "firstName": "Karen A",
+          "initials": "KA",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-4143-8941"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Centre for Healthy Brain Ageing, Psychiatry, UNSW Australia, Sydney, Australia."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Willeit P",
+          "lastName": "Willeit",
+          "firstName": "Peter",
+          "initials": "P",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-1866-7159"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Neurology, Medical University Innsbruck, Innsbruck, Austria, and Department of Public Health and Primary Care, University of Cambridge, Cambridge, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Zheng YL",
+          "lastName": "Zheng",
+          "firstName": "Yun-Ling",
+          "initials": "YL",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Oncology, Georgetown University Medical Center, Georgetown University, Washington, DC."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Pavanello S",
+          "lastName": "Pavanello",
+          "firstName": "Sofia",
+          "initials": "S",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-5229-9900"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Cardiac, Thoracic, and Vascular Sciences, Unit of Occupational Medicine, University of Padova, Padova, Italy."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Demerath EW",
+          "lastName": "Demerath",
+          "firstName": "Ellen W",
+          "initials": "EW",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-4585-4064"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Epidemiology and Community Health, University of Minnesota School of Public Health, Minneapolis, MN."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Rode L",
+          "lastName": "Rode",
+          "firstName": "Line",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-9080-3389"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "The Copenhagen General Population Study, Department of Clinical Biochemistry, Copenhagen University Hospital, Herlev and Gentofte Hospital, Copenhagen, Denmark."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Bunout D",
+          "lastName": "Bunout",
+          "firstName": "Daniel",
+          "initials": "D",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Institute of Nutrition and Food Technology University of Chile, Santiago, Chile."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Steptoe A",
+          "lastName": "Steptoe",
+          "firstName": "Andrew",
+          "initials": "A",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Epidemiology and Public Health, University College London, London, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Boardman L",
+          "lastName": "Boardman",
+          "firstName": "Lisa",
+          "initials": "L",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Gastroenterology and Hepatology, Department of Internal Medicine, Mayo Clinic College of Medicine, Rochester, MN."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Marti A",
+          "lastName": "Marti",
+          "firstName": "Amelia",
+          "initials": "A",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-9832-7981"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Nutrition, Food Science, and Physiology, University of Navarra, Pamplona, Spain."
+              },
+              {
+                "affiliation": "Instituto de Investigación Sanitaria de Navarra, Pamplona, Spain."
+              },
+              {
+                "affiliation": "CIBER Fisiopatología de la Obesidad y Nutrición, (CIBERobn), Instituto de Salud Carlos III, Madrid, Spain."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Needham B",
+          "lastName": "Needham",
+          "firstName": "Belinda",
+          "initials": "B",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-5939-2027"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Epidemiology, University of Michigan, Ann Arbor, MI."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Zheng W",
+          "lastName": "Zheng",
+          "firstName": "Wei",
+          "initials": "W",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Epidemiology, Department of Medicine, Vanderbilt Epidemiology Center, Vanderbilt-Ingram Cancer Center, Vanderbilt University Medical Center, Nashville, TN."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Ramsey-Goldman R",
+          "lastName": "Ramsey-Goldman",
+          "firstName": "Rosalind",
+          "initials": "R",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Rheumatology, Northwestern University Feinberg School of Medicine, Chicago, IL."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Pellatt AJ",
+          "lastName": "Pellatt",
+          "firstName": "Andrew J",
+          "initials": "AJ",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-0127-9790"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medicine, University of Utah, Salt Lake City, UT."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kaprio J",
+          "lastName": "Kaprio",
+          "firstName": "Jaakko",
+          "initials": "J",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-3716-2455"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Public Health."
+              },
+              {
+                "affiliation": "Institute for Molecular Medicine, University of Helsinki, Helsinki, Finland."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hofmann JN",
+          "lastName": "Hofmann",
+          "firstName": "Jonathan N",
+          "initials": "JN",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Cancer Epidemiology and Genetics, National Cancer Institute, NIH, Bethesda, MD."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Gieger C",
+          "lastName": "Gieger",
+          "firstName": "Christian",
+          "initials": "C",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Research Unit of Molecular Epidemiology and Institute of Epidemiology II, Helmholtz Zentrum München, German Research Center for Environmental Health, Neuherberg, Germany."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Paolisso G",
+          "lastName": "Paolisso",
+          "firstName": "Giuseppe",
+          "initials": "G",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medical, Surgical, Neurological, Metabolic, and Geriatric Sciences, Second University of Naples, Naples, Italy."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Hjelmborg JBH",
+          "lastName": "Hjelmborg",
+          "firstName": "Jacob B H",
+          "initials": "JBH",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-9630-9149"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Epidemiology, Biostatistics, and Biodemography, Institute of Public Health, University of Southern Denmark, Odense C, Denmark."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Mirabello L",
+          "lastName": "Mirabello",
+          "firstName": "Lisa",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-8485-0106"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medical, Surgical, Neurological, Metabolic, and Geriatric Sciences, Second University of Naples, Naples, Italy."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Seeman T",
+          "lastName": "Seeman",
+          "firstName": "Teresa",
+          "initials": "T",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Medicine, David Geffen School of Medicine at UCLA, Los Angeles, CA."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wong J",
+          "lastName": "Wong",
+          "firstName": "Jason",
+          "initials": "J",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Stanford University School of Medicine, Stanford, CA."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "van der Harst P",
+          "lastName": "van der Harst",
+          "firstName": "Pim",
+          "initials": "P",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-2713-686X"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Cardiology, University Medical Center Groningen, Groningen, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Broer L",
+          "lastName": "Broer",
+          "firstName": "Linda",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-0011-123X"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Internal Medicine, Erasmus MC, Rotterdam, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kronenberg F",
+          "lastName": "Kronenberg",
+          "firstName": "Florian",
+          "initials": "F",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-2229-1120"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Genetic Epidemiology, Department of Medical Genetics, Molecular, and Clinical Pharmacology, Medical University of Innsbruck, Innsbruck, Austria."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kollerits B",
+          "lastName": "Kollerits",
+          "firstName": "Barbara",
+          "initials": "B",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-8889-8315"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Genetic Epidemiology, Department of Medical Genetics, Molecular, and Clinical Pharmacology, Medical University of Innsbruck, Innsbruck, Austria."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Strandberg T",
+          "lastName": "Strandberg",
+          "firstName": "Timo",
+          "initials": "T",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-6299-925X"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "University of Helsinki and Helsinki University Central Hospital, Helsinki, Finland; Center for Life Course Epidemiology, University of Oulu, Oulu, Finland."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Eisenberg DTA",
+          "lastName": "Eisenberg",
+          "firstName": "Dan T A",
+          "initials": "DTA",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Anthropology and Center for Studies in Demography and Ecology, University of Washington, Seattle, WA."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Duggan C",
+          "lastName": "Duggan",
+          "firstName": "Catherine",
+          "initials": "C",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-7369-4021"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "The Fred Hutchinson Cancer Research Center, Seattle, WA."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Verhoeven JE",
+          "lastName": "Verhoeven",
+          "firstName": "Josine E",
+          "initials": "JE",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Psychiatry, VU University Medical Center, Amsterdam Public Health Research Institute, Amsterdam, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Schaakxs R",
+          "lastName": "Schaakxs",
+          "firstName": "Roxanne",
+          "initials": "R",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Psychiatry, VU University Medical Center, Amsterdam Public Health Research Institute, Amsterdam, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Zannolli R",
+          "lastName": "Zannolli",
+          "firstName": "Raffaela",
+          "initials": "R",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Pediatrics Unit, Azienda Ospedaliera Universitaria, Senese/University of Siena, Policlinico Le Scotte, Siena, Italy."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Dos Reis RMR",
+          "lastName": "Dos Reis",
+          "firstName": "Rosana M R",
+          "initials": "RMR",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Gynecology and Obstetrics, Ribeirão Preto Medical School, University of São Paulo, Ribeirão Preto, São Paulo, Brazil."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Charchar FJ",
+          "lastName": "Charchar",
+          "firstName": "Fadi J",
+          "initials": "FJ",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-6164-9941"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "School of Science and Technology, Federation University Australia, Department of Physiology, University of Melbourne, Melbourne, Australia, and Department of Cardiovascular Sciences, University of Leicester, Leicester, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Tomaszewski M",
+          "lastName": "Tomaszewski",
+          "firstName": "Maciej",
+          "initials": "M",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-8215-6567"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Cardiovascular Sciences, Faculty of Medicine, Biology, and Health, University of Manchester, Manchester, United Kingdom."
+              },
+              {
+                "affiliation": "Division of Medicine, Manchester University NHS Foundation Trust, Manchester Academic Health Science Centre, Manchester, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Mons U",
+          "lastName": "Mons",
+          "firstName": "Ute",
+          "initials": "U",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-1764-6783"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Division of Clinical Epidemiology and Aging Research."
+              },
+              {
+                "affiliation": "Cancer Prevention Unit, German Cancer Research Center (DKFZ), Heidelberg, Germany."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Demuth I",
+          "lastName": "Demuth",
+          "firstName": "Ilja",
+          "initials": "I",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-4340-2523"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Charité-Universitätsmedizin Berlin (corporate member of Freie Universität Berlin), Humboldt-Universität zu Berlin, and Berlin Institute of Health, Lipid Clinic at the Interdisciplinary Metabolism Center, Berlin, Germany."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Iglesias Molli AE",
+          "lastName": "Iglesias Molli",
+          "firstName": "Andrea Elena",
+          "initials": "AE",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "CONICET-Universidad de Buenos Aires. Instituto de Inmunología, Genética y Metabolismo (INIGEM). Laboratorio de Diabetes y Metabolismo, Ciudad Autónoma de Buenos Aires, Buenos Aires, Argentina."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Cheng G",
+          "lastName": "Cheng",
+          "firstName": "Guo",
+          "initials": "G",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-0945-5728"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Nutrition, Food Safety, and Toxicology, West China School of Public Health, Sichuan University, Chengdu, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Krasnienkov D",
+          "lastName": "Krasnienkov",
+          "firstName": "Dmytro",
+          "initials": "D",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-0774-637X"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Epigenetics, DF Chebotarev State Institute of Gerontology NAMS of Ukraine, Kyiv, Ukraine."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "D'Antono B",
+          "lastName": "D'Antono",
+          "firstName": "Bianca",
+          "initials": "B",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Research Center, Montreal Heart Institute, and Psychology Department, University of Montreal, Montreal, Quebec, Canada."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Kasielski M",
+          "lastName": "Kasielski",
+          "firstName": "Marek",
+          "initials": "M",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-0108-9815"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Bases of Clinical Medicine Teaching Center, Medical University of Lodz, Lodz, Poland."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "McDonnell BJ",
+          "lastName": "McDonnell",
+          "firstName": "Barry J",
+          "initials": "BJ",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Cardiff School of Sport and Health Sciences, Cardiff Metropolitan University, Cardiff, United Kingdom."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Ebstein RP",
+          "lastName": "Ebstein",
+          "firstName": "Richard Paul",
+          "initials": "RP",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Psychology, National University of Singapore, Singapore."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Sundquist K",
+          "lastName": "Sundquist",
+          "firstName": "Kristina",
+          "initials": "K",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Center for Primary Health Care Research, Lund University, Region Skåne, Lund, Sweden."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Pare G",
+          "lastName": "Pare",
+          "firstName": "Guillaume",
+          "initials": "G",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-6795-4760"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Population Health Research Institute and McMaster University, Hamilton, Canada."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Chong M",
+          "lastName": "Chong",
+          "firstName": "Michael",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Population Health Research Institute and McMaster University, Hamilton, Canada."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Zeegers MP",
+          "lastName": "Zeegers",
+          "firstName": "Maurice P",
+          "initials": "MP",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Departments of Complex Genetics."
+              },
+              {
+                "affiliation": "CAPHRI School for Public Health and Primary Care, Maastricht University, Maastricht, Netherlands."
+              }
+            ]
+          }
+        },
+        {
+          "collectiveName": "TELOMAAS group"
+        }
+      ]
+    },
+    "authorIdList": {
+      "authorId": [
+        {
+          "type": "ORCID",
+          "value": "0000-0001-5939-2027"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-6299-925X"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-6895-3607"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-7369-4021"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-8215-6567"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-8485-0106"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-8874-2292"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-9630-9149"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0001-9832-7981"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-0108-9815"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-0127-9790"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-0462-502X"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-0774-637X"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-0945-5728"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-1866-7159"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-2167-7470"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-2713-686X"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-3716-2455"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-3921-6939"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-4340-2523"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-4585-4064"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-5229-9900"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-5429-5292"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-5990-7892"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-6164-9941"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-6795-4760"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-7152-0287"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-8711-8225"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-8889-8315"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-9080-3389"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-0011-123X"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-1034-0757"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-1764-6783"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-2229-1120"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-2994-9693"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-4143-8941"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-4877-0031"
+        }
+      ]
+    },
+    "dataLinksTagsList": {
+      "dataLinkstag": [
+        "altmetrics",
+        "supporting_data"
+      ]
+    },
+    "journalInfo": {
+      "issue": "3",
+      "volume": "108",
+      "journalIssueId": 2728053,
+      "dateOfPublication": "2018 Sep",
+      "monthOfPublication": 9,
+      "yearOfPublication": 2018,
+      "journal": {
+        "medlineAbbreviation": "Am J Clin Nutr",
+        "title": "The American journal of clinical nutrition",
+        "essn": "1938-3207",
+        "issn": "0002-9165",
+        "isoabbreviation": "Am J Clin Nutr",
+        "nlmid": "0376027"
+      },
+      "printPublicationDate": "2018-09-01"
+    },
+    "pubYear": "2018",
+    "pageInfo": "453-475",
+    "abstractText": "<h4>Background</h4>Even before the onset of age-related diseases, obesity might be a contributing factor to the cumulative burden of oxidative stress and chronic inflammation throughout the life course. Obesity may therefore contribute to accelerated shortening of telomeres. Consequently, obese persons are more likely to have shorter telomeres, but the association between body mass index (BMI) and leukocyte telomere length (TL) might differ across the life span and between ethnicities and sexes.<h4>Objective</h4>A collaborative cross-sectional meta-analysis of observational studies was conducted to investigate the associations between BMI and TL across the life span.<h4>Design</h4>Eighty-seven distinct study samples were included in the meta-analysis capturing data from 146,114 individuals. Study-specific age- and sex-adjusted regression coefficients were combined by using a random-effects model in which absolute [base pairs (bp)] and relative telomere to single-copy gene ratio (T/S ratio) TLs were regressed against BMI. Stratified analysis was performed by 3 age categories (\"young\": 18-60 y; \"middle\": 61-75 y; and \"old\": >75 y), sex, and ethnicity.<h4>Results</h4>Each unit increase in BMI corresponded to a -3.99 bp (95% CI: -5.17, -2.81 bp) difference in TL in the total pooled sample; among young adults, each unit increase in BMI corresponded to a -7.67 bp (95% CI: -10.03, -5.31 bp) difference. Each unit increase in BMI corresponded to a -1.58 × 10(-3) unit T/S ratio (0.16% decrease; 95% CI: -2.14 × 10(-3), -1.01 × 10(-3)) difference in age- and sex-adjusted relative TL in the total pooled sample; among young adults, each unit increase in BMI corresponded to a -2.58 × 10(-3) unit T/S ratio (0.26% decrease; 95% CI: -3.92 × 10(-3), -1.25 × 10(-3)). The associations were predominantly for the white pooled population. No sex differences were observed.<h4>Conclusions</h4>A higher BMI is associated with shorter telomeres, especially in younger individuals. The presently observed difference is not negligible. Meta-analyses of longitudinal studies evaluating change in body weight alongside change in TL are warranted.",
+    "affiliation": "Departments of Complex Genetics.",
+    "publicationStatus": "ppublish",
+    "language": "eng",
+    "pubModel": "Print",
+    "pubTypeList": {
+      "pubType": [
+        "Meta-Analysis",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    "grantsList": {
+      "grant": [
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "N01 HC095165",
+          "orderIn": 0
+        },
+        {
+          "agency": "British Heart Foundation",
+          "acronym": "BHF_",
+          "grantId": "PG/16/49/32176",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIDA NIH HHS",
+          "acronym": "DA",
+          "grantId": "R01 DA012854",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIAMS NIH HHS",
+          "acronym": "AR",
+          "grantId": "T32 AR007611",
+          "orderIn": 0
+        },
+        {
+          "agency": "Intramural NIH HHS",
+          "acronym": "ImNIH",
+          "grantId": "Z01 ES044005",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIAMS NIH HHS",
+          "acronym": "AR",
+          "grantId": "P60 AR030692",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "U01 HL041642",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "U01 HL065520",
+          "orderIn": 0
+        },
+        {
+          "agency": "Biotechnology and Biological Sciences Research Council",
+          "acronym": "BB_",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIA NIH HHS",
+          "acronym": "AG",
+          "grantId": "K01 AG034259",
+          "orderIn": 0
+        },
+        {
+          "agency": "British Heart Foundation",
+          "acronym": "BHF_",
+          "grantId": "PG/12/9/29376",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIDDK NIH HHS",
+          "acronym": "DK",
+          "grantId": "R01 DK091369",
+          "orderIn": 0
+        },
+        {
+          "agency": "NICHD NIH HHS",
+          "acronym": "HD",
+          "grantId": "R01 HD012252",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIA NIH HHS",
+          "acronym": "AG",
+          "grantId": "R03 AG023251",
+          "orderIn": 0
+        },
+        {
+          "agency": "British Heart Foundation",
+          "acronym": "BHF_",
+          "grantId": "RG/10/005/28296",
+          "orderIn": 0
+        },
+        {
+          "agency": "British Heart Foundation",
+          "acronym": "BHF_",
+          "grantId": "RG008/08",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "U01 HL041652",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "U01 HL041654",
+          "orderIn": 0
+        },
+        {
+          "agency": "Medical Research Council",
+          "acronym": "MRC_",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIDDK NIH HHS",
+          "acronym": "DK",
+          "grantId": "K01 DK082729",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "N01 HC095159",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "N01 HC095169",
+          "orderIn": 0
+        },
+        {
+          "agency": "NCI NIH HHS",
+          "acronym": "CA",
+          "grantId": "P30 CA016056",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIAMS NIH HHS",
+          "acronym": "AR",
+          "grantId": "P60 AR064464",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIA NIH HHS",
+          "acronym": "AG",
+          "grantId": "R01 AG033592",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "R21 HL092363",
+          "orderIn": 0
+        },
+        {
+          "agency": "Wellcome Trust",
+          "acronym": "WT_",
+          "orderIn": 0
+        },
+        {
+          "agency": "NCRR NIH HHS",
+          "acronym": "RR",
+          "grantId": "P20 RR020649",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIEHS NIH HHS",
+          "acronym": "ES",
+          "grantId": "P30 ES010126",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIDA NIH HHS",
+          "acronym": "DA",
+          "grantId": "R56 DA012854",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "R01 HL116381",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "U01 HL065521",
+          "orderIn": 0
+        },
+        {
+          "agency": "British Heart Foundation",
+          "acronym": "BHF_",
+          "grantId": "FS/06/053",
+          "orderIn": 0
+        },
+        {
+          "agency": "NIAMS NIH HHS",
+          "acronym": "AR",
+          "grantId": "K24 AR002138",
+          "orderIn": 0
+        },
+        {
+          "agency": "NHLBI NIH HHS",
+          "acronym": "HL",
+          "grantId": "R01 HL076831",
+          "orderIn": 0
+        },
+        {
+          "agency": "NCATS NIH HHS",
+          "acronym": "TR",
+          "grantId": "UL1 TR001105",
+          "orderIn": 0
+        }
+      ]
+    },
+    "meshHeadingList": {
+      "meshHeading": [
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Leukocytes",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "UL",
+                "qualifierName": "ultrastructure"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Telomere",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "Y",
+                "abbreviation": "UL",
+                "qualifierName": "ultrastructure"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Humans"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Obesity",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "PA",
+                "qualifierName": "pathology"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Body Mass Index"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Cross-Sectional Studies"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Age Factors"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Sex Factors"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Adolescent"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Adult"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Aged"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Aged, 80 and over"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Middle Aged"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Male"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Telomere Shortening",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "Y",
+                "abbreviation": "PH",
+                "qualifierName": "physiology"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Ethnicity"
+        }
+      ]
+    },
+    "fullTextUrlList": {
+      "fullTextUrl": [
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "pdf",
+          "site": "Unpaywall",
+          "url": "https://academic.oup.com/ajcn/article-pdf/108/3/453/28886513/nqy107.pdf"
+        },
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1093/ajcn/nqy107"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC6454526"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC6454526?pdf=render"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1093/ajcn/nqy107"
+        }
+      ]
+    },
+    "isOpenAccess": "N",
+    "inEPMC": "Y",
+    "inPMC": "Y",
+    "citedByCount": 140,
+    "hasReferences": "Y",
+    "hasTextMinedTerms": "Y",
+    "hasDbCrossReferences": "N",
+    "hasPDF": "Y",
+    "hasBook": "N",
+    "hasSuppl": "Y",
+    "hasLabsLinks": "Y",
+    "hasData": "Y",
+    "authMan": "N",
+    "epmcAuthMan": "N",
+    "nihAuthMan": "N",
+    "hasTMAccessionNumbers": "Y",
+    "tmAccessionTypeList": {
+      "accessionType": [
+        "doi"
+      ]
+    },
+    "dateOfCompletion": "2019-08-15",
+    "dateOfCreation": "2018-12-12",
+    "dateOfRevision": "2025-05-30",
+    "firstPublicationDate": "2018-09-01",
+    "firstIndexDate": "2018-12-13",
+    "fullTextReceivedDate": "2025-02-05",
+    "embargoDate": "2019-09-01",
+    "hasEvaluations": "N",
+    "checkedAt": 1792627200000,
+    "calculated_licence": {
+      "licence": "non-standard-licence",
+      "source": "epmc_xml_permissions"
+    }
+  }
+}

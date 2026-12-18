@@ -1,0 +1,8 @@
+{
+  "description": "Full text with a licence from the Europe PMC API, and one data availability statement citing a DOI (suspected bug: the statement is duplicated with trailing markup)",
+  "rec": {
+    "DOI": "10.1126/science.adk9893",
+    "PMCID": "PMC11809290"
+  },
+  "refresh": true
+}

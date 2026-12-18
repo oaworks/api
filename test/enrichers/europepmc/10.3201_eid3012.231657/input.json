@@ -1,0 +1,7 @@
+{
+  "description": "Existing work processed again without refresh, which checks the not-in-Europe-PMC record before searching",
+  "rec": {
+    "DOI": "10.3201/eid3012.231657",
+    "PMCID": "PMC11616670"
+  }
+}

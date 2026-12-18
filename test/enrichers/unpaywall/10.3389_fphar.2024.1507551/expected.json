@@ -1,0 +1,145 @@
+{
+  "rec": {
+    "DOI": "10.3389/fphar.2024.1507551",
+    "published_year": 2024,
+    "issn": [
+      "1663-9812"
+    ],
+    "journal": "Frontiers in Pharmacology",
+    "publisher": "Frontiers Media SA",
+    "oadoi": true,
+    "publisher_license": "cc-by",
+    "publisher_url_for_pdf": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+    "publisher_version": "publishedVersion",
+    "best_oa_location_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+    "best_oa_location_url_for_pdf": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+    "oa_status": "gold",
+    "has_repository_copy": false,
+    "has_oa_locations_embargoed": false,
+    "title": "Evaluation of mathematical models for predicting medicine distribution into breastmilk - considering biological heterogeneity",
+    "published_date": "2024-11-29",
+    "oadoi_is_oa": true
+  },
+  "oadoi": {
+    "best_oa_location": {
+      "endpoint_id": null,
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2024-11-29",
+      "pmh_id": null,
+      "repository_institution": null,
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+      "url_for_landing_page": "https://doi.org/10.3389/fphar.2024.1507551",
+      "url_for_pdf": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+      "version": "publishedVersion"
+    },
+    "data_standard": 2,
+    "doi": "10.3389/fphar.2024.1507551",
+    "doi_url": "https://doi.org/10.3389/fphar.2024.1507551",
+    "first_oa_location": {
+      "endpoint_id": null,
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2024-11-29",
+      "pmh_id": null,
+      "repository_institution": null,
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+      "url_for_landing_page": "https://doi.org/10.3389/fphar.2024.1507551",
+      "url_for_pdf": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+      "version": "publishedVersion"
+    },
+    "genre": "journal-article",
+    "has_repository_copy": false,
+    "is_oa": true,
+    "is_paratext": false,
+    "journal_is_in_doaj": true,
+    "journal_is_oa": true,
+    "journal_issn_l": "1663-9812",
+    "journal_issns": "1663-9812",
+    "journal_name": "Frontiers in Pharmacology",
+    "oa_locations": [
+      {
+        "endpoint_id": null,
+        "host_type": "publisher",
+        "is_best": true,
+        "license": "cc-by",
+        "oa_date": "2024-11-29",
+        "pmh_id": null,
+        "repository_institution": null,
+        "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+        "url_for_landing_page": "https://doi.org/10.3389/fphar.2024.1507551",
+        "url_for_pdf": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+        "version": "publishedVersion"
+      }
+    ],
+    "oa_locations_embargoed": [],
+    "oa_status": "gold",
+    "published_date": "2024-11-29",
+    "publisher": "Frontiers Media SA",
+    "title": "Evaluation of mathematical models for predicting medicine distribution into breastmilk - considering biological heterogeneity",
+    "updated": "2026-05-06T13:23:02Z",
+    "year": 2024,
+    "z_authors": [
+      {
+        "author_position": "first",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Department of Analytical, Environmental and Forensic Sciences, King's College London, London, United Kingdom",
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Sumin Heo"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": true,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Andrew S. Butler"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Marina Stamouli Simoncioni"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Sam Moult"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Maria Malamatari"
+      },
+      {
+        "author_position": "middle",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Essam Kerwash"
+      },
+      {
+        "author_position": "last",
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Medicines and Healthcare products Regulatory Agency (MHRA), London, United Kingdom"
+        ],
+        "raw_author_name": "Susan Cole"
+      }
+    ],
+    "_id": "10.3389_fphar.2024.1507551"
+  }
+}

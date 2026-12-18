@@ -1,0 +1,13 @@
+[
+    {
+        "scope": "https://api.oadoi.org:443",
+        "method": "GET",
+        "path": "/v2/10.48550/arxiv.1603.05758?email=tests%40oa.works",
+        "body": "",
+        "status": 404,
+        "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n",
+        "rawHeaders": {
+            "content-type": "text/html; charset=utf-8"
+        }
+    }
+]

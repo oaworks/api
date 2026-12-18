@@ -1,0 +1,35 @@
+{
+  "rec": {
+    "DOI": "10.1038/s44264-024-00039-9",
+    "authorships": [
+      {
+        "author": {
+          "display_name": "John Okoth Omondi"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Mazvita Chiduwa"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Stephen Kyei‐Boahen"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Patricia Masikati"
+        }
+      },
+      {
+        "author": {
+          "display_name": "Isaiah Nyagumbo"
+        }
+      }
+    ],
+    "email": "80639ff7c661e3f84362628d31de",
+    "author_email_name": "Dr. Isaiah Nyagumbo"
+  },
+  "email": "in@example.org"
+}

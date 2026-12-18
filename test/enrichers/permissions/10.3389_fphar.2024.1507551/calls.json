@@ -1,0 +1,60 @@
+[
+  {
+    "call": "permissions",
+    "args": [
+      {
+        "DOI": "10.3389/fphar.2024.1507551",
+        "issn": [
+          "1663-9812"
+        ]
+      },
+      null,
+      null,
+      {
+        "doi": "10.3389/fphar.2024.1507551",
+        "oa_status": "gold",
+        "journal_is_oa": true,
+        "journal_is_in_doaj": true,
+        "journal_issns": "1663-9812",
+        "best_oa_location": {
+          "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+          "license": null
+        }
+      },
+      {
+        "DOI": "10.3389/fphar.2024.1507551",
+        "type": "journal-article",
+        "ISSN": [
+          "1663-9812"
+        ]
+      }
+    ]
+  },
+  {
+    "call": "permissions.journals.oa.type",
+    "args": [
+      [
+        "1663-9812"
+      ],
+      null,
+      {
+        "doi": "10.3389/fphar.2024.1507551",
+        "oa_status": "gold",
+        "journal_is_oa": true,
+        "journal_is_in_doaj": true,
+        "journal_issns": "1663-9812",
+        "best_oa_location": {
+          "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+          "license": null
+        }
+      },
+      {
+        "DOI": "10.3389/fphar.2024.1507551",
+        "type": "journal-article",
+        "ISSN": [
+          "1663-9812"
+        ]
+      }
+    ]
+  }
+]

@@ -44,7 +44,7 @@ const endRun = (testModules, reason = 'failed', unhandledErrors = []) => {
 const moduleWith = (errors) => ({
   moduleId: path.join(dir, 'a.test.js'),
   errors: () => [],
-  children: { allSuites: () => [], allTests: () => [{ fullName: 'a test', result: () => ({ errors }) }] },
+  children: { allSuites: () => [], allTests: () => [{ fullName: 'a test', meta: () => ({}), result: () => ({ errors }) }] },
 })
 
 describe('a failing run', () => {

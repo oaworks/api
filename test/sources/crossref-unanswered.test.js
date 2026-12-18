@@ -1,6 +1,6 @@
 import browserPino from 'pino/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadFragments } from '../support/fragments.js'
+import { bindFunction, loadFragments } from '../support/fragments.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -46,8 +46,8 @@ const load = (answers) => {
       orgs: { supplements: vi.fn(async () => {}) },
     },
   }
-  for (const name of ['doi', '_format', 'published']) crossrefIndex[name] = P.src.crossref.works[name].bind(ctx)
-  ctx.report.works.process = P.report.works.process.bind(ctx)
+  for (const name of ['doi', '_fetch', '_format', 'published']) crossrefIndex[name] = P.src.crossref.works[name].bind(ctx)
+  ctx.report.works.process = bindFunction(ctx, P.report.works.process)
   ctx.report._handle_queue = P.report._handle_queue.bind(ctx)
   ctx.report._handle_processed = P.report._handle_processed.bind(ctx)
   const events = (name) => lines.filter((line) => line['event.name'] === name)
@@ -138,7 +138,7 @@ describe('rebuilding a work when Crossref does not answer', () => {
     // _runqueue starts each work without waiting for it; keep hold of them to wait for both.
     const runs = []
     const processWork = ctx.report.works.process
-    ctx.report.works.process = (...args) => { const run = processWork(...args); runs.push(run); return run }
+    ctx.report.works.process = Object.assign((...args) => { const run = processWork(...args); runs.push(run); return run }, processWork)
     await P.report._runqueue.call(ctx)
     await P.report._runqueue.call(ctx)
     await Promise.all(runs)
@@ -169,7 +169,7 @@ describe('rebuilding a work when Crossref does not answer', () => {
     ctx.report.queue = vi.fn(async (doi) => { store.set(doi, entry(doi)) })
     const runs = []
     const processWork = ctx.report.works.process
-    ctx.report.works.process = (...args) => { const run = processWork(...args); runs.push(run); return run }
+    ctx.report.works.process = Object.assign((...args) => { const run = processWork(...args); runs.push(run); return run }, processWork)
     // The queue process keeps looping; run it well past the 12 tries needed.
     for (let i = 0; i < 30; i++) {
       await P.report._runqueue.call(ctx)

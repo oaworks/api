@@ -1,0 +1,13 @@
+{
+  "description": "Hybrid article with a PMC repository copy: PMCID comes from the repository URL, and no PMID (suspected bug: PMC URLs are parsed as PubMed URLs)",
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "published_year": 2024,
+    "issn": [
+      "1661-7800",
+      "1661-7819"
+    ],
+    "journal": "Neonatology",
+    "publisher": "S. Karger AG"
+  }
+}

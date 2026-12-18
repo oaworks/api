@@ -6,7 +6,8 @@ const passingMarker = '<!-- enricher-tests-passing -->'
 const outputLimit = 6000
 const commentLimit = 65000
 
-const commentTarget = (failure) => failure.testFile
+const commentTarget = (failure) =>
+  failure.caseFile ?? (failure.caseFolder ? `${failure.caseFolder}/input.json` : undefined) ?? failure.testFile
 
 const truncate = (text, limit) => (text.length > limit ? `${text.slice(0, limit)}\n… truncated: see the test run for the rest` : text)
 

@@ -1,0 +1,9 @@
+[
+  {
+    "call": "src.pubmed",
+    "args": [
+      "identifier.doi:\"10.1016/j.envres.2025.122570\"",
+      1
+    ]
+  }
+]

@@ -1,0 +1,759 @@
+[
+  {
+    "call": "src.epmc",
+    "args": [
+      "pmcid:\"PMC11616670\""
+    ]
+  },
+  {
+    "call": "src.epmc.notinepmc",
+    "args": [
+      "PMC11616670"
+    ]
+  },
+  {
+    "call": "src.epmc",
+    "args": [
+      [
+        {
+          "id": "39592391",
+          "source": "MED",
+          "pmid": "39592391",
+          "pmcid": "PMC11616670",
+          "fullTextIdList": {
+            "fullTextId": [
+              "PMC11616670"
+            ]
+          },
+          "doi": "10.3201/eid3012.231657",
+          "title": "Cost-effectiveness Analysis of Japanese Encephalitis Vaccination for Children &lt;15 Years of Age, Bangladesh.",
+          "authorString": "Nguyen A, Sultana R, Vodicka E, Tasnim Z, Mehedi K, Islam MM, Al Murad SMA, Ullah MR, Sultana S, Shirin T, Pecenka C.",
+          "authorList": {
+            "author": [
+              {
+                "fullName": "Nguyen A",
+                "lastName": "Nguyen",
+                "firstName": "An",
+                "initials": "A",
+                "authorId": {
+                  "type": "ORCID",
+                  "value": "0000-0002-6649-9540"
+                }
+              },
+              {
+                "fullName": "Sultana R",
+                "lastName": "Sultana",
+                "firstName": "Rebeca",
+                "initials": "R"
+              },
+              {
+                "fullName": "Vodicka E",
+                "lastName": "Vodicka",
+                "firstName": "Elisabeth",
+                "initials": "E"
+              },
+              {
+                "fullName": "Tasnim Z",
+                "lastName": "Tasnim",
+                "firstName": "Zareen",
+                "initials": "Z"
+              },
+              {
+                "fullName": "Mehedi K",
+                "lastName": "Mehedi",
+                "firstName": "Kamran",
+                "initials": "K"
+              },
+              {
+                "fullName": "Islam MM",
+                "lastName": "Islam",
+                "firstName": "Md Monjurul",
+                "initials": "MM"
+              },
+              {
+                "fullName": "Al Murad SMA",
+                "lastName": "Al Murad",
+                "firstName": "S M Abdullah",
+                "initials": "SMA"
+              },
+              {
+                "fullName": "Ullah MR",
+                "lastName": "Ullah",
+                "firstName": "Md Redowan",
+                "initials": "MR"
+              },
+              {
+                "fullName": "Sultana S",
+                "lastName": "Sultana",
+                "firstName": "Sharmin",
+                "initials": "S"
+              },
+              {
+                "fullName": "Shirin T",
+                "lastName": "Shirin",
+                "firstName": "Tahmina",
+                "initials": "T"
+              },
+              {
+                "fullName": "Pecenka C",
+                "lastName": "Pecenka",
+                "firstName": "Clint",
+                "initials": "C"
+              }
+            ]
+          },
+          "authorIdList": {
+            "authorId": [
+              {
+                "type": "ORCID",
+                "value": "0000-0002-6649-9540"
+              }
+            ]
+          },
+          "dataLinksTagsList": {
+            "dataLinkstag": [
+              "supporting_data"
+            ]
+          },
+          "journalInfo": {
+            "issue": "12",
+            "volume": "30",
+            "journalIssueId": 3860147,
+            "dateOfPublication": "2024 Dec",
+            "monthOfPublication": 12,
+            "yearOfPublication": 2024,
+            "journal": {
+              "medlineAbbreviation": "Emerg Infect Dis",
+              "title": "Emerging infectious diseases",
+              "essn": "1080-6059",
+              "issn": "1080-6040",
+              "nlmid": "9508155",
+              "isoabbreviation": "Emerg Infect Dis"
+            },
+            "printPublicationDate": "2024-12-01"
+          },
+          "pubYear": "2024",
+          "pageInfo": "2593-2603",
+          "abstractText": "Japanese encephalitis (JE) is preventable using the affordable, effective, and safe live attenuated SA 14-14-2 JE vaccine (CD-JEV). We used a Markov model to evaluate the cost-effectiveness of 1 dose of CD-JEV compared with no vaccination in 3 vaccination strategies in Bangladesh: subnational campaign and routine immunization, subnational campaign and national routine immunization, and national routine immunization alone. For input parameters, we gathered information from a cost-of-illness study, medical literature, government documents, and expert opinions. The base-case analysis estimated that a subnational campaign for children <15 years of age and routine immunization over 20 birth cohorts in Rajshahi, Rangpur, and Chattogram yielded (in 2021 US dollars) a cost of $82.2 million, $981/disability-adjusted life years averted, $9,964/case averted, and $49,819/death averted (societal perspective). We projected CD-JEV vaccination would be cost-effective across cost perspectives and vaccination strategies in Bangladesh, yielding an incremental cost-effectiveness ratio of approximately one third of per capita national gross domestic product.",
+          "publicationStatus": "ppublish",
+          "language": "eng",
+          "pubModel": "Print",
+          "pubTypeList": {
+            "pubType": [
+              "research-article",
+              "Journal Article"
+            ]
+          },
+          "grantsList": {
+            "grant": [
+              {
+                "agency": "FIC NIH HHS",
+                "acronym": "TW",
+                "grantId": "D43 TW010540",
+                "orderIn": 0
+              }
+            ]
+          },
+          "meshHeadingList": {
+            "meshHeading": [
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Humans"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Encephalitis Virus, Japanese",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "IM",
+                      "qualifierName": "immunology"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Encephalitis, Japanese",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EC",
+                      "qualifierName": "economics"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EP",
+                      "qualifierName": "epidemiology"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "PC",
+                      "qualifierName": "prevention & control"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Japanese Encephalitis Vaccines",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "AD",
+                      "qualifierName": "administration & dosage"
+                    },
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EC",
+                      "qualifierName": "economics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Vaccination",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EC",
+                      "qualifierName": "economics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Markov Chains"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Adolescent"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Child"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Child, Preschool"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Infant"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Immunization Programs",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EC",
+                      "qualifierName": "economics"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "Y",
+                "descriptorName": "Cost-Benefit Analysis"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Bangladesh",
+                "meshQualifierList": {
+                  "meshQualifier": [
+                    {
+                      "majorTopic_YN": "N",
+                      "abbreviation": "EP",
+                      "qualifierName": "epidemiology"
+                    }
+                  ]
+                }
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Female"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Male"
+              },
+              {
+                "majorTopic_YN": "N",
+                "descriptorName": "Cost-Effectiveness Analysis"
+              }
+            ]
+          },
+          "keywordList": {
+            "keyword": [
+              "Japanese encephalitis virus",
+              "Viruses",
+              "Arboviruses",
+              "Bangladesh",
+              "Zoonoses",
+              "Cost-effectiveness Analysis",
+              "Vector-borne Infections",
+              "Cost Analysis",
+              "Japanese Encephalitis Vaccines",
+              "Meningitis/encephalitis"
+            ]
+          },
+          "chemicalList": {
+            "chemical": [
+              {
+                "name": "Japanese Encephalitis Vaccines",
+                "registryNumber": "0"
+              }
+            ]
+          },
+          "subsetList": {
+            "subset": [
+              {
+                "code": "IM",
+                "name": "Index Medicus"
+              }
+            ]
+          },
+          "fullTextUrlList": {
+            "fullTextUrl": [
+              {
+                "availability": "Subscription required",
+                "availabilityCode": "S",
+                "documentStyle": "doi",
+                "site": "DOI",
+                "url": "https://doi.org/10.3201/eid3012.231657"
+              },
+              {
+                "availability": "Open access",
+                "availabilityCode": "OA",
+                "documentStyle": "html",
+                "site": "Europe_PMC",
+                "url": "https://europepmc.org/articles/PMC11616670"
+              },
+              {
+                "availability": "Open access",
+                "availabilityCode": "OA",
+                "documentStyle": "pdf",
+                "site": "Europe_PMC",
+                "url": "https://europepmc.org/articles/PMC11616670?pdf=render"
+              }
+            ]
+          },
+          "isOpenAccess": "Y",
+          "inEPMC": "Y",
+          "inPMC": "Y",
+          "citedByCount": 5,
+          "hasReferences": "Y",
+          "hasTextMinedTerms": "Y",
+          "hasDbCrossReferences": "N",
+          "hasPDF": "Y",
+          "hasBook": "N",
+          "hasSuppl": "Y",
+          "hasLabsLinks": "Y",
+          "hasData": "Y",
+          "license": "cc by",
+          "authMan": "N",
+          "epmcAuthMan": "N",
+          "nihAuthMan": "N",
+          "hasTMAccessionNumbers": "Y",
+          "tmAccessionTypeList": {
+            "accessionType": [
+              "doi"
+            ]
+          },
+          "dateOfCompletion": "2024-11-26",
+          "dateOfCreation": "2024-11-26",
+          "dateOfRevision": "2026-09-23",
+          "firstPublicationDate": "2024-12-01",
+          "firstIndexDate": "2024-11-28",
+          "fullTextReceivedDate": "2025-02-05",
+          "hasEvaluations": "N",
+          "checkedAt": 1792627200000,
+          "calculated_licence": {
+            "licence": "cc-by",
+            "source": "epmc_api"
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "call": "src.epmc",
+    "args": [
+      "39592391",
+      {
+        "id": "39592391",
+        "source": "MED",
+        "pmid": "39592391",
+        "pmcid": "PMC11616670",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC11616670"
+          ]
+        },
+        "doi": "10.3201/eid3012.231657",
+        "title": "Cost-effectiveness Analysis of Japanese Encephalitis Vaccination for Children &lt;15 Years of Age, Bangladesh.",
+        "authorString": "Nguyen A, Sultana R, Vodicka E, Tasnim Z, Mehedi K, Islam MM, Al Murad SMA, Ullah MR, Sultana S, Shirin T, Pecenka C.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Nguyen A",
+              "lastName": "Nguyen",
+              "firstName": "An",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6649-9540"
+              }
+            },
+            {
+              "fullName": "Sultana R",
+              "lastName": "Sultana",
+              "firstName": "Rebeca",
+              "initials": "R"
+            },
+            {
+              "fullName": "Vodicka E",
+              "lastName": "Vodicka",
+              "firstName": "Elisabeth",
+              "initials": "E"
+            },
+            {
+              "fullName": "Tasnim Z",
+              "lastName": "Tasnim",
+              "firstName": "Zareen",
+              "initials": "Z"
+            },
+            {
+              "fullName": "Mehedi K",
+              "lastName": "Mehedi",
+              "firstName": "Kamran",
+              "initials": "K"
+            },
+            {
+              "fullName": "Islam MM",
+              "lastName": "Islam",
+              "firstName": "Md Monjurul",
+              "initials": "MM"
+            },
+            {
+              "fullName": "Al Murad SMA",
+              "lastName": "Al Murad",
+              "firstName": "S M Abdullah",
+              "initials": "SMA"
+            },
+            {
+              "fullName": "Ullah MR",
+              "lastName": "Ullah",
+              "firstName": "Md Redowan",
+              "initials": "MR"
+            },
+            {
+              "fullName": "Sultana S",
+              "lastName": "Sultana",
+              "firstName": "Sharmin",
+              "initials": "S"
+            },
+            {
+              "fullName": "Shirin T",
+              "lastName": "Shirin",
+              "firstName": "Tahmina",
+              "initials": "T"
+            },
+            {
+              "fullName": "Pecenka C",
+              "lastName": "Pecenka",
+              "firstName": "Clint",
+              "initials": "C"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6649-9540"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "12",
+          "volume": "30",
+          "journalIssueId": 3860147,
+          "dateOfPublication": "2024 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2024,
+          "journal": {
+            "medlineAbbreviation": "Emerg Infect Dis",
+            "title": "Emerging infectious diseases",
+            "essn": "1080-6059",
+            "issn": "1080-6040",
+            "nlmid": "9508155",
+            "isoabbreviation": "Emerg Infect Dis"
+          },
+          "printPublicationDate": "2024-12-01"
+        },
+        "pubYear": "2024",
+        "pageInfo": "2593-2603",
+        "abstractText": "Japanese encephalitis (JE) is preventable using the affordable, effective, and safe live attenuated SA 14-14-2 JE vaccine (CD-JEV). We used a Markov model to evaluate the cost-effectiveness of 1 dose of CD-JEV compared with no vaccination in 3 vaccination strategies in Bangladesh: subnational campaign and routine immunization, subnational campaign and national routine immunization, and national routine immunization alone. For input parameters, we gathered information from a cost-of-illness study, medical literature, government documents, and expert opinions. The base-case analysis estimated that a subnational campaign for children <15 years of age and routine immunization over 20 birth cohorts in Rajshahi, Rangpur, and Chattogram yielded (in 2021 US dollars) a cost of $82.2 million, $981/disability-adjusted life years averted, $9,964/case averted, and $49,819/death averted (societal perspective). We projected CD-JEV vaccination would be cost-effective across cost perspectives and vaccination strategies in Bangladesh, yielding an incremental cost-effectiveness ratio of approximately one third of per capita national gross domestic product.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "FIC NIH HHS",
+              "acronym": "TW",
+              "grantId": "D43 TW010540",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Encephalitis Virus, Japanese",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Encephalitis, Japanese",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EC",
+                    "qualifierName": "economics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EP",
+                    "qualifierName": "epidemiology"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PC",
+                    "qualifierName": "prevention & control"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Japanese Encephalitis Vaccines",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "AD",
+                    "qualifierName": "administration & dosage"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EC",
+                    "qualifierName": "economics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Vaccination",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EC",
+                    "qualifierName": "economics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Markov Chains"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Adolescent"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Child"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Child, Preschool"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Infant"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Immunization Programs",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EC",
+                    "qualifierName": "economics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Cost-Benefit Analysis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Bangladesh",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EP",
+                    "qualifierName": "epidemiology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cost-Effectiveness Analysis"
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Japanese encephalitis virus",
+            "Viruses",
+            "Arboviruses",
+            "Bangladesh",
+            "Zoonoses",
+            "Cost-effectiveness Analysis",
+            "Vector-borne Infections",
+            "Cost Analysis",
+            "Japanese Encephalitis Vaccines",
+            "Meningitis/encephalitis"
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Japanese Encephalitis Vaccines",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.3201/eid3012.231657"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC11616670"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC11616670?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 5,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "dateOfCompletion": "2024-11-26",
+        "dateOfCreation": "2024-11-26",
+        "dateOfRevision": "2026-09-23",
+        "firstPublicationDate": "2024-12-01",
+        "firstIndexDate": "2024-11-28",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N",
+        "checkedAt": 1792627200000,
+        "calculated_licence": {
+          "licence": "cc-by",
+          "source": "epmc_api"
+        }
+      }
+    ]
+  }
+]

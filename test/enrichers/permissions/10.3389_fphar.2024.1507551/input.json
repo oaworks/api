@@ -1,0 +1,33 @@
+{
+  "description": "No permission found and no Creative Commons licence, but the journal is in DOAJ, so can_archive is true (synthetic Unpaywall flags)",
+  "rec": {
+    "DOI": "10.3389/fphar.2024.1507551",
+    "issn": [
+      "1663-9812"
+    ]
+  },
+  "oadoi": {
+    "doi": "10.3389/fphar.2024.1507551",
+    "oa_status": "gold",
+    "journal_is_oa": true,
+    "journal_is_in_doaj": true,
+    "journal_issns": "1663-9812",
+    "best_oa_location": {
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1507551/pdf",
+      "license": null
+    }
+  },
+  "cr": {
+    "DOI": "10.3389/fphar.2024.1507551",
+    "type": "journal-article",
+    "ISSN": [
+      "1663-9812"
+    ]
+  },
+  "services": {
+    "permissions": {
+      "all_permissions": []
+    },
+    "permissions.journals.oa.type": "gold"
+  }
+}

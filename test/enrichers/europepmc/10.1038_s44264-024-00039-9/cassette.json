@@ -1,0 +1,27 @@
+[
+    {
+        "scope": "https://www.ebi.ac.uk:443",
+        "method": "GET",
+        "path": "/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fs44264-024-00039-9&resulttype=core&format=json",
+        "body": "",
+        "status": 200,
+        "response": {
+            "version": "6.9",
+            "hitCount": 0,
+            "request": {
+                "queryString": "DOI:10.1038/s44264-024-00039-9",
+                "resultType": "core",
+                "cursorMark": "*",
+                "pageSize": 25,
+                "sort": "",
+                "synonym": false
+            },
+            "resultList": {
+                "result": []
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json;charset=UTF-8"
+        }
+    }
+]

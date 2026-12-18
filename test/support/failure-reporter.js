@@ -9,7 +9,7 @@ const describeError = (error) => ({
   diff: error.diff ? plainText(error.diff) : undefined,
 })
 
-// Writes every failure, with its test file, to TEST_FAILURES_FILE for the PR comment step in CI.
+// Writes every failure, with the case files it is about, to TEST_FAILURES_FILE for the PR comment step in CI.
 export default class FailureReporter {
   onInit(vitest) {
     this.root = vitest.config.root
@@ -26,7 +26,8 @@ export default class FailureReporter {
         for (const error of suite.errors()) failures.push({ test: suite.fullName, testFile, errors: [describeError(error)] })
       }
       for (const testCase of testModule.children.allTests('failed')) {
-        failures.push({ test: testCase.fullName, testFile, errors: testCase.result().errors.map(describeError) })
+        const { caseFile, caseFolder } = testCase.meta()
+        failures.push({ test: testCase.fullName, testFile, caseFile, caseFolder, errors: testCase.result().errors.map(describeError) })
       }
     }
     for (const error of unhandledErrors) failures.push({ test: 'Unhandled error', errors: [describeError(error)] })

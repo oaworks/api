@@ -1,0 +1,30 @@
+{
+  "description": "Previous record without refresh: fields the new record lacks are carried over, except orgs_by_query; the greeting name too, as the email matches; and the PMCID",
+  "rec": {
+    "DOI": "10.1126/science.adk9893",
+    "title": "Title from this run",
+    "oa_status": "hybrid",
+    "email": "6e6f742d612d7265616c2d656d61696c",
+    "orgs": [],
+    "supplements": []
+  },
+  "exists": {
+    "_id": "10.1126_science.adk9893",
+    "DOI": "10.1126/science.adk9893",
+    "title": "Title from the previous run",
+    "oa_status": "closed",
+    "PMCID": "PMC11809290",
+    "epmc_licence": "cc-by",
+    "journal_oa_type": "hybrid",
+    "publisher_simple": "AAAS",
+    "orgs": [
+      "Gates Foundation"
+    ],
+    "orgs_by_query": [
+      "Gates Foundation"
+    ],
+    "email": "6e6f742d612d7265616c2d656d61696c",
+    "author_email_name": "Dr. Synthetic",
+    "updated": 1792540800000
+  }
+}

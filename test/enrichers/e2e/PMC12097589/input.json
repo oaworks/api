@@ -1,0 +1,214 @@
+{
+  "description": "PMCID, resolved to its DOI through Europe PMC",
+  "ident": "PMC12097589",
+  "services": {
+    "permissions": {
+      "best_permission": {
+        "can_archive": true,
+        "version": "publishedVersion",
+        "versions": [
+          "publishedVersion"
+        ],
+        "licence": "cc-by",
+        "locations": [
+          "institutional repository"
+        ],
+        "embargo_months": 0,
+        "issuer": {
+          "type": "Journal",
+          "has_policy": "yes",
+          "id": [
+            "1932-6203"
+          ],
+          "journal_oa_type": "gold"
+        },
+        "meta": {
+          "creator": "joe+doaj@oa.works",
+          "contributors": [
+            "joe+doaj@oa.works"
+          ],
+          "monitoring": "Automatic"
+        },
+        "licences": [
+          {
+            "type": "CC BY"
+          }
+        ],
+        "provenance": {
+          "oa_evidence": "In DOAJ"
+        },
+        "score": 2200
+      },
+      "all_permissions": [
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "publishedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "institutional repository"
+          ],
+          "embargo_months": 0,
+          "issuer": {
+            "type": "Journal",
+            "has_policy": "yes",
+            "id": [
+              "1932-6203"
+            ],
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "creator": "joe+doaj@oa.works",
+            "contributors": [
+              "joe+doaj@oa.works"
+            ],
+            "monitoring": "Automatic"
+          },
+          "licences": [
+            {
+              "type": "CC BY"
+            }
+          ],
+          "provenance": {
+            "oa_evidence": "In DOAJ"
+          },
+          "score": 2200
+        },
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "publishedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository"
+          ],
+          "copyright_owner": "Authors",
+          "copyright_name": "Chukwunalu Okolie Ossai et al",
+          "copyright_year": "2025",
+          "issuer": {
+            "id": [
+              "Public Library of Science"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Manual",
+            "contributors": [
+              "joe@openaccessbutton.org",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "joe@openaccessbutton.org"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "17/06/2021 00:00:00",
+            "updated": "05/03/2022 13:44:40"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://plos.org/about/",
+            "archiving_policy": [
+              "https://perma.cc/W5S7-8JSN"
+            ]
+          },
+          "score": 1199,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "publishedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository"
+          ],
+          "copyright_owner": "Authors",
+          "copyright_name": "Chukwunalu Okolie Ossai et al",
+          "copyright_year": "2025",
+          "issuer": {
+            "id": [
+              "Public Library of Science"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "monitoring": "Manual",
+            "contributors": [
+              "joe@openaccessbutton.org",
+              "natalia@oa.works"
+            ],
+            "creator": [
+              "joe@openaccessbutton.org"
+            ],
+            "reviewer": [
+              "natalia@oa.works"
+            ],
+            "added": "17/06/2021 00:00:00",
+            "updated": "05/03/2022 13:44:40"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://plos.org/about/",
+            "archiving_policy": [
+              "https://perma.cc/W5S7-8JSN"
+            ]
+          },
+          "score": 1199,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "submittedVersion",
+            "acceptedVersion",
+            "publishedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "institutional repository"
+          ],
+          "issuer": {
+            "type": "article",
+            "has_policy": "yes",
+            "id": "10.1371/journal.pone.0317477",
+            "journal_oa_type": "gold"
+          },
+          "meta": {
+            "creator": "support@unpaywall.org",
+            "contributors": [
+              "support@unpaywall.org"
+            ],
+            "monitoring": "Automatic"
+          },
+          "provenance": {},
+          "score": 1197,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        }
+      ]
+    },
+    "permissions.journals.oa.type": "gold"
+  }
+}

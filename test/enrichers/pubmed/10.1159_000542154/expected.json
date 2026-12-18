@@ -1,0 +1,539 @@
+{
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "PMID": "39591949",
+    "pubtype": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+    ],
+    "submitted_date": "2024-06-01",
+    "PMCID": "PMC11875417",
+    "accepted_date": "2024-10-17"
+  },
+  "pubmed": {
+    "PMID": "39591949",
+    "dates": {
+      "DateCompleted": {
+        "year": "2025",
+        "day": "02",
+        "month": "03",
+        "date": "2025-03-02",
+        "timestamp": 1740873600000
+      },
+      "DateRevised": {
+        "year": "2025",
+        "day": "11",
+        "month": "07",
+        "date": "2025-07-11",
+        "timestamp": 1752192000000
+      },
+      "PubDate": {
+        "year": "2025",
+        "day": "01",
+        "month": "01",
+        "date": "2025-01-01",
+        "timestamp": 1735689600000
+      },
+      "ArticleDate": {
+        "year": "2024",
+        "day": "26",
+        "month": "11",
+        "date": "2024-11-26",
+        "timestamp": 1732579200000
+      },
+      "PubMedPubDate_received": {
+        "year": "2024",
+        "day": "13",
+        "month": "06",
+        "pubstatus": "received",
+        "date": "2024-06-13",
+        "timestamp": 1718236800000
+      },
+      "PubMedPubDate_accepted": {
+        "year": "2024",
+        "day": "17",
+        "month": "10",
+        "pubstatus": "accepted",
+        "date": "2024-10-17",
+        "timestamp": 1729123200000
+      },
+      "PubMedPubDate_medline": {
+        "year": "2025",
+        "day": "03",
+        "month": "03",
+        "pubstatus": "medline",
+        "date": "2025-03-03",
+        "timestamp": 1740960000000
+      },
+      "PubMedPubDate_pubmed": {
+        "year": "2024",
+        "day": "27",
+        "month": "11",
+        "pubstatus": "pubmed",
+        "date": "2024-11-27",
+        "timestamp": 1732665600000
+      },
+      "PubMedPubDate_entrez": {
+        "year": "2024",
+        "day": "26",
+        "month": "11",
+        "pubstatus": "entrez",
+        "date": "2024-11-26",
+        "timestamp": 1732579200000
+      }
+    },
+    "ISSN": [
+      "1661-7819",
+      "1661-7800"
+    ],
+    "volume": "122",
+    "issue": "Suppl 1",
+    "journal": "Neonatology",
+    "iso": "Neonatology",
+    "title": "Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries.",
+    "pages": "209 to 223",
+    "abstract": "Preterm and low birth weight (LBW) infants are at an increased risk of morbidity and mortality compared with their term counterparts, with more than 20 million LBW infants born each year, the majority in lower middle-income countries (LMICs). Given the increased vulnerability and higher nutritional needs of these infants, optimizing feeding strategies may play a crucial role in improving their health outcomes.",
+    "copyright": "© 2024 The Author(s). Published by S. Karger AG, Basel.",
+    "author": [
+      {
+        "lastname": "Azhar",
+        "firstname": "Maha",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Yasin",
+        "firstname": "Rahima",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Hanif",
+        "firstname": "Sawera",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Bughio",
+        "firstname": "Sharib Afzal",
+        "affiliation": "Institute for Global Health and Development, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Das",
+        "firstname": "Jai K",
+        "affiliation": "Division of Women and Child Health, The Aga Khan University, Karachi, Pakistan."
+      },
+      {
+        "lastname": "Bhutta",
+        "firstname": "Zulfiqar A",
+        "affiliation": "Center for Global Child Health, Hospital for Sick Children, Toronto, Ontario, Canada."
+      }
+    ],
+    "language": "eng",
+    "grant": [
+      {
+        "id": "D43 TW011625",
+        "acronym": "TW",
+        "agency": "FIC NIH HHS",
+        "country": "United States"
+      }
+    ],
+    "type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+    ],
+    "country": "Switzerland",
+    "NLMID": "101286577",
+    "references": [
+      {
+        "author": [
+          {
+            "name": "<CitationSubset>IM</CitationSubset>"
+          }
+        ]
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2005 Mar 5-11;365(9462):891-900</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2017 Dec 17;388(10063):3027-3035</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Nutr"
+          }
+        ],
+        "title": "2021 Aug;40(8):4948-4955</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Vaccine"
+          }
+        ],
+        "title": "2017 Dec 4;35(48 Pt A):6492-6500</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Br J Prev Soc Med"
+          }
+        ],
+        "title": "1972 Feb;26(1):1-9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Ethiop J Health Sci"
+          }
+        ],
+        "title": "2019 Nov;29(6):677-688</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Niger Postgrad Med J"
+          }
+        ],
+        "title": "2021 Jan-Mar;28(1):62-67</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Eur J Clin Nutr"
+          }
+        ],
+        "title": "2007 Dec;61(12):1380-5</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2015 Jan 08;7(1):423-42</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Front Nutr"
+          }
+        ],
+        "title": "2017 May 26;4:20</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Aug 12;8:CD002972</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Neonatology"
+          }
+        ],
+        "title": "2025;122(Suppl 1):5-12</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatr Res"
+          }
+        ],
+        "title": "2020 Apr;87(5):872-878</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "2014 Jul 26;384(9940):347-70</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cureus"
+          }
+        ],
+        "title": "2023 Aug 9;15(8):e43202</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>N Engl J Med"
+          }
+        ],
+        "title": "2008 Jul 3;359(1):61-73</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2018 Dec;142(6):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Neonatology"
+          }
+        ],
+        "title": "2022;119(2):164-175</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Jul 19;7:CD002971</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2001 Aug;108(2):E35</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>J Pediatr (Rio J)"
+          }
+        ],
+        "title": "2024 Mar-Apr;100 Suppl 1:S4-S9</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Arch Dis Child Fetal Neonatal Ed"
+          }
+        ],
+        "title": "1999 May;80(3):F188-91</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Pediatrics"
+          }
+        ],
+        "title": "2022 Aug 1;150(Suppl 1):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Clin Exp Pediatr"
+          }
+        ],
+        "title": "2022 Jul;65(7):337-343</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet Glob Health"
+          }
+        ],
+        "title": "2019 Jul;7(7):e849-e860</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2020 Jun 03;6:CD000343</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Lancet"
+          }
+        ],
+        "title": "1992 Feb 1;339(8788):261-4</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2020 Mar 10;12(3):</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Cochrane Database Syst Rev"
+          }
+        ],
+        "title": "2019 Jul 17;7:CD004204</Citation>"
+      },
+      {
+        "author": [
+          {
+            "name": "<Citation>Nutrients"
+          }
+        ],
+        "title": "2023 Nov 01;15(21):</Citation>"
+      }
+    ],
+    "mesh": [
+      {
+        "description": "Humans",
+        "descriptionID": "D006801"
+      },
+      {
+        "description": "Infant, Low Birth Weight",
+        "descriptionID": "D007230",
+        "qualifier": [
+          {
+            "name": "growth & development",
+            "id": "Q000254"
+          }
+        ]
+      },
+      {
+        "description": "Infant, Newborn",
+        "descriptionID": "D007231"
+      },
+      {
+        "description": "Developing Countries",
+        "descriptionID": "D003906"
+      },
+      {
+        "description": "Infant, Premature",
+        "descriptionID": "D007234",
+        "qualifier": [
+          {
+            "name": "growth & development",
+            "id": "Q000254"
+          }
+        ]
+      },
+      {
+        "description": "Breast Feeding",
+        "descriptionID": "D001942"
+      },
+      {
+        "description": "Infant Mortality",
+        "descriptionID": "D007226"
+      },
+      {
+        "description": "Infant Nutritional Physiological Phenomena",
+        "descriptionID": "D007227"
+      },
+      {
+        "description": "Enteral Nutrition",
+        "descriptionID": "D004750"
+      },
+      {
+        "description": "Infant",
+        "descriptionID": "D007223"
+      },
+      {
+        "description": "Infant Formula",
+        "descriptionID": "D041943"
+      },
+      {
+        "description": "Dietary Supplements",
+        "descriptionID": "D019587"
+      }
+    ],
+    "status": "ppublish",
+    "identifier": {
+      "pubmed": "39591949",
+      "pii": "000542154",
+      "doi": "10.1159/000542154",
+      "pmc": "PMC11875417"
+    },
+    "srcfile": "https://ftp.ncbi.nlm.nih.gov/pubmed/updatefiles/pubmed25n1493.xml.gz",
+    "_id": "39591949"
+  }
+}

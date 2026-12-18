@@ -1,0 +1,28 @@
+[
+    {
+        "scope": "https://www.ebi.ac.uk:443",
+        "method": "GET",
+        "path": "/europepmc/webservices/rest/search?query=PMCID%3APMC9706431&resulttype=core&format=json",
+        "body": "",
+        "status": 200,
+        "response": {
+            "version": "6.9",
+            "hitCount": 0,
+            "request": {
+                "queryString": "PMCID:PMC9706431",
+                "internalQuery": "PMCID:PMC9706431",
+                "resultType": "CORE",
+                "cursorMark": "*",
+                "pageSize": 25,
+                "sort": "",
+                "synonym": false
+            },
+            "resultList": {
+                "result": []
+            }
+        },
+        "rawHeaders": {
+            "content-type": "application/json;charset=UTF-8"
+        }
+    }
+]

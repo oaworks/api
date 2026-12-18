@@ -1,0 +1,62 @@
+[
+  {
+    "call": "permissions",
+    "args": [
+      {
+        "DOI": "10.1097/phh.0000000000001400",
+        "issn": [
+          "1078-4659"
+        ]
+      },
+      null,
+      null,
+      {
+        "doi": "10.1097/phh.0000000000001400",
+        "oa_status": "closed",
+        "journal_is_oa": false,
+        "journal_is_in_doaj": false,
+        "journal_issns": "1078-4659,1550-5022",
+        "best_oa_location": {
+          "url": null,
+          "license": null
+        }
+      },
+      {
+        "DOI": "10.1097/phh.0000000000001400",
+        "type": "journal-article",
+        "ISSN": [
+          "1078-4659",
+          "1550-5022"
+        ]
+      }
+    ]
+  },
+  {
+    "call": "permissions.journals.oa.type",
+    "args": [
+      [
+        "1078-4659"
+      ],
+      null,
+      {
+        "doi": "10.1097/phh.0000000000001400",
+        "oa_status": "closed",
+        "journal_is_oa": false,
+        "journal_is_in_doaj": false,
+        "journal_issns": "1078-4659,1550-5022",
+        "best_oa_location": {
+          "url": null,
+          "license": null
+        }
+      },
+      {
+        "DOI": "10.1097/phh.0000000000001400",
+        "type": "journal-article",
+        "ISSN": [
+          "1078-4659",
+          "1550-5022"
+        ]
+      }
+    ]
+  }
+]

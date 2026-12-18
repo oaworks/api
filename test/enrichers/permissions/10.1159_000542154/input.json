@@ -1,0 +1,13 @@
+{
+  "description": "Journal OA type already set, for example from the previous record, so permissions are not looked up",
+  "rec": {
+    "DOI": "10.1159/000542154",
+    "issn": [
+      "1661-7800",
+      "1661-7819"
+    ],
+    "journal_oa_type": "hybrid",
+    "can_archive": true,
+    "version": "publishedVersion"
+  }
+}

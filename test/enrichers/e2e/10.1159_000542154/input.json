@@ -1,0 +1,394 @@
+{
+  "description": "DOI with a previous record newer than Crossref's and OpenAlex's, whose values are carried over, including the journal OA type, so permissions are not looked up",
+  "ident": "10.1159/000542154",
+  "indexes": {
+    "report.works": [
+      {
+        "_id": "10.1159_000542154",
+        "DOI": "10.1159/000542154",
+        "updated": 1793000000000,
+        "PMCID": "PMC11875417",
+        "journal_oa_type": "hybrid",
+        "can_archive": true,
+        "version": "publishedVersion",
+        "publisher_simple": "Karger",
+        "orgs": [
+          "Gates Foundation"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "permissions": {
+      "best_permission": {
+        "can_archive": true,
+        "version": "publishedVersion",
+        "versions": [
+          "submittedVersion",
+          "acceptedVersion",
+          "publishedVersion"
+        ],
+        "licence": "cc-by-nc",
+        "locations": [
+          "institutional repository"
+        ],
+        "issuer": {
+          "type": "article",
+          "has_policy": "yes",
+          "id": "10.1159/000542154",
+          "journal_oa_type": "hybrid"
+        },
+        "meta": {
+          "creator": "support@unpaywall.org",
+          "contributors": [
+            "support@unpaywall.org"
+          ],
+          "monitoring": "Automatic"
+        },
+        "provenance": {},
+        "score": 1197,
+        "licences": [
+          {
+            "type": "cc-by-nc"
+          }
+        ]
+      },
+      "all_permissions": [
+        {
+          "can_archive": true,
+          "version": "publishedVersion",
+          "versions": [
+            "submittedVersion",
+            "acceptedVersion",
+            "publishedVersion"
+          ],
+          "licence": "cc-by-nc",
+          "locations": [
+            "institutional repository"
+          ],
+          "issuer": {
+            "type": "article",
+            "has_policy": "yes",
+            "id": "10.1159/000542154",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "creator": "support@unpaywall.org",
+            "contributors": [
+              "support@unpaywall.org"
+            ],
+            "monitoring": "Automatic"
+          },
+          "provenance": {},
+          "score": 1197,
+          "licences": [
+            {
+              "type": "cc-by-nc"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository"
+          ],
+          "deposit_statement": "This is the accepted manuscript version of an article published by S. Karger AG in [Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries. Neonatology 122, Suppl 1 p1-15 (2024)] and available on www.karger.com/Article/FullText/10.1159/000542154",
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "20/07/2018 00:00:00",
+            "updated": "18/05/2022 21:33:55"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/Services/RightsPermissions",
+            "example": "10.1159/000520673",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "score": 1104,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository"
+          ],
+          "deposit_statement": "This is the accepted manuscript version of an article published by S. Karger AG in [Nutritional Management of Low Birth Weight and Preterm Infants in Low- and Low Middle-Income Countries. Neonatology 122, Suppl 1 p1-15 (2024)] and available on www.karger.com/Article/FullText/10.1159/000542154",
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "libraryrepository@pobox.upenn.edu",
+              "natalia@oa.works",
+              " sarah@oa.works"
+            ],
+            "creator": [
+              "libraryrepository@pobox.upenn.edu"
+            ],
+            "reviewer": [
+              "natalia@oa.works",
+              "sarah@oa.works"
+            ],
+            "added": "20/07/2018 00:00:00",
+            "updated": "18/05/2022 21:33:55"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/Services/RightsPermissions",
+            "example": "10.1159/000520673",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "score": 1104,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "submittedVersion",
+          "versions": [
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is a preprint manuscript of an article published by S. Karger AG in Neonatology 2024 122 Suppl 1  including DOI and available on www.karger.com/Article/FullText/10.1159/000542154",
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "sarah@oa.works"
+            ],
+            "creator": [
+              "sarah@oa.works"
+            ],
+            "added": "18/05/2022 21:17:10",
+            "updated": "18/05/2022 21:33:58"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/Services/RightsPermissions",
+            "example": "10.1159/000520673",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "score": 1004,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "submittedVersion",
+          "versions": [
+            "submittedVersion"
+          ],
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository",
+            " Preprint Server"
+          ],
+          "deposit_statement": "This is a preprint manuscript of an article published by S. Karger AG in Neonatology 2024 122 Suppl 1  including DOI and available on www.karger.com/Article/FullText/10.1159/000542154",
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "sarah@oa.works"
+            ],
+            "creator": [
+              "sarah@oa.works"
+            ],
+            "added": "18/05/2022 21:17:10",
+            "updated": "18/05/2022 21:33:58"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/Services/RightsPermissions",
+            "example": "10.1159/000520673",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "score": 1004,
+          "licences": []
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository"
+          ],
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "sarah@oa.works"
+            ],
+            "creator": [
+              "sarah@oa.works"
+            ],
+            "added": "18/05/2022 21:30:33",
+            "updated": "18/05/2022 21:33:59"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/open-access#faqs",
+            "example": "10.1159/000520673",
+            "misc_source": "https://perma.cc/P2YJ-A86L",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "requirements": {
+            "funder": [
+              "Plan S",
+              "UKRI"
+            ]
+          },
+          "score": 989,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        },
+        {
+          "can_archive": true,
+          "version": "acceptedVersion",
+          "versions": [
+            "acceptedVersion"
+          ],
+          "licence": "cc-by",
+          "locations": [
+            "Institutional Repository",
+            "Non-commercial Subject Repository",
+            " Funder Designated Repository"
+          ],
+          "copyright_owner": "Publisher",
+          "copyright_name": "S. Karger AG",
+          "copyright_year": "2024",
+          "issuer": {
+            "id": [
+              "S. Karger AG"
+            ],
+            "has_policy": "Yes",
+            "type": "Publisher",
+            "journal_oa_type": "hybrid"
+          },
+          "meta": {
+            "monitoring": "Automatic",
+            "contributors": [
+              "sarah@oa.works"
+            ],
+            "creator": [
+              "sarah@oa.works"
+            ],
+            "added": "18/05/2022 21:30:33",
+            "updated": "18/05/2022 21:33:59"
+          },
+          "provenance": {
+            "archiving_policy_unarchived": "https://www.karger.com/open-access#faqs",
+            "example": "10.1159/000520673",
+            "misc_source": "https://perma.cc/P2YJ-A86L",
+            "archiving_policy": [
+              "https://perma.cc/5MXE-4FBE"
+            ]
+          },
+          "requirements": {
+            "funder": [
+              "Plan S",
+              "UKRI"
+            ]
+          },
+          "score": 989,
+          "licences": [
+            {
+              "type": "cc-by"
+            }
+          ]
+        }
+      ]
+    },
+    "permissions.journals.oa.type": "hybrid"
+  }
+}

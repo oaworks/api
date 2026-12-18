@@ -1,0 +1,265 @@
+{
+  "rec": {
+    "crossref": {
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            5
+          ]
+        ],
+        "date-time": "2023-10-05T03:15:51Z",
+        "timestamp": 1696475751000
+      }
+    },
+    "DOI": "10.12688/wellcomeopenres.18598.2",
+    "published_year": "2023",
+    "published_date": "2023-09-19",
+    "issn": [
+      "2398-502X"
+    ],
+    "subject": [],
+    "subtitle": [],
+    "volume": "8",
+    "publisher": "F1000 Research Ltd",
+    "funder": [
+      {
+        "DOI": "10.13039/501100000265",
+        "name": "Medical Research Council",
+        "award": [
+          "MR/T002816/1"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "MR/T002816/1"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000265",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000865",
+        "name": "Bill and Melinda Gates Foundation",
+        "award": [
+          "OPP1017641"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "OPP1017641"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000865",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000027",
+        "name": "National Institute on Alcohol Abuse and Alcoholism",
+        "award": [
+          "R21AA023887"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R21AA023887"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000027",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000027",
+        "name": "National Institute on Alcohol Abuse and Alcoholism",
+        "award": [
+          "R01AA026834-01"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R01AA026834-01"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000027",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100004440",
+        "name": "Wellcome",
+        "award": [
+          "221372"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "221372"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100004440",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "name": "University of Bristol Pro Vice-Chancellor (PVC) -Research and Enterprise Strategic Research Fund"
+      },
+      {
+        "name": "Academy of Medical Sciences Newton Advanced Fellowship",
+        "award": [
+          "NAF002/1001"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "NAF002/1001"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SA Medical Research Council"
+      },
+      {
+        "DOI": "10.13039/501100001321",
+        "name": "National Research Foundation",
+        "id": [
+          {
+            "id": "10.13039/501100001321",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "name": "US Brain and Behaviour Foundation Independent Investigator Grant",
+        "award": [
+          "24467"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "24467"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "University of Bristol Quality-related Research Global Challenges Research Fund (QRGCRF) Strategy funded by Research England"
+      }
+    ],
+    "assertion": [
+      {
+        "value": "Indexed",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#article-reports",
+        "order": 0,
+        "name": "referee-status",
+        "label": "Referee status",
+        "group": {
+          "name": "current-referee-status",
+          "label": "Current Referee Status"
+        }
+      },
+      {
+        "value": "10.21956/wellcomeopenres.22162.r67293, Kathy Sanders-Phillips, Department of Pediatrics and Child Health, Howard University, Washington, District of Columbia, 27 Sep 2023, version 2, indexed",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#referee-response-67293",
+        "order": 0,
+        "name": "referee-response-67293",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "10.21956/wellcomeopenres.20623.r61608, Helen Minnis, School of Health and Wellbeing, Clarice Pears Building, University of Glasgow, Glasgow, 20 Jul 2023, version 1, 1 approved, 1 not approved",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v1#referee-response-61608",
+        "order": 1,
+        "name": "referee-response-61608",
+        "label": "Referee Report",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "<b>lucinda tsunga</b>; \n<i>Posted: 03 Sep 2023</i>; Thank you very much for your very helpful comments on our descriptive paper. We have update the manuscript as follows:  Percentages have been added to the figure to highlight that 67% of the eligible participants were included.  We have also included in the description of the sociodemographic data that the 203 children have similar sociodemographic characteristics to the rest of the cohort.  We have added the suggested alternative explanations for the pattern of decrease in domestic violence exposure in the discussion. Indeed, histograms would have added another comparative element through visualisation, however we feel that the tables are better for our purposes of describing exposure patterns as frequencies are clearly presented in the tabular format.",
+        "URL": "https://wellcomeopenresearch.org/articles/8-36/v2#referee-comment-5428",
+        "order": 2,
+        "name": "referee-comment-5428",
+        "label": "Referee Comment",
+        "group": {
+          "name": "article-reports",
+          "label": "Article Reports"
+        }
+      },
+      {
+        "value": "The study was funded by the Bill and Melinda Gates Foundation (OPP 1017641). Additional funding was provided by the SA Medical Research Council, National Research Foundation, Academy of Medical Sciences Newton Advanced Fellowship (NAF002/1001) funded by the UK Government’s Newton Fund, by the National Institute on Alcohol Abuse and Alcoholism (NIAAA) via (R21AA023887, R01 AA026834-01), by a US Brain and Behaviour Foundation Independent Investigator grant (24467),\r\n\r\nLT was supported by the University of Bristol’s (i) Pro Vice-Chancellor (PVC)-Research and Enterprise Strategic Research Fund and (ii) The Quality-related Research Global Challenges Research Fund (QRGCRF) Strategy funded by Research England. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+        "order": 3,
+        "name": "grant-information",
+        "label": "Grant Information"
+      },
+      {
+        "value": "This is an open access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+        "order": 0,
+        "name": "copyright-info",
+        "label": "Copyright"
+      }
+    ],
+    "relation": {
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.21956/wellcomeopenres.22162.r67293",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.21956/wellcomeopenres.22162.r67293",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "title": "Early Childhood Violence Exposure Patterns in The Drakenstein Child Health Study (DCHS)",
+    "journal": "Wellcome Open Research",
+    "reference-count": 57,
+    "crossref_license_url_tdm": "http://creativecommons.org/licenses/by/4.0/",
+    "publisher_license_crossref": "http://creativecommons.org/licenses/by/4.0/",
+    "crossref_is_oa": true,
+    "replaces": [
+      {
+        "DOI": "10.12688/wellcomeopenres.18598.1",
+        "type": "new_version",
+        "updated": 1695081600000
+      }
+    ]
+  }
+}
