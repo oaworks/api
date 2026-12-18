@@ -88,7 +88,7 @@ ansible-playbook -i inventory.live.yml site.yml
 ansible-playbook -i inventory.live.yml verify.yml
 ```
 
-On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw.
+On a Droplet, the API reaches OpenSearch at `http://127.0.0.1:9200`, as production's does, and `site.yml` writes that into `worker/secrets/settings.json` as `index.url`, before building. nginx passes those requests on to the managed cluster (see "Serving the API"). The cloud firewall replaces ufw. Every host also has `doctl`, DigitalOcean's CLI.
 
 `tofu apply` can be run again. With the same settings it changes nothing.
 - Changing `opensearch_size`, `opensearch_node_count`, `opensearch_storage_gib`, `opensearch_version` or `region` changes the cluster in place.
