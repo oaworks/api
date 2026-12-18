@@ -21,7 +21,7 @@
     "preview": "node dist/server.min.js"
   },
   "devDependencies": {
-    "webpack": "^5.82.0",
+    "webpack": "5.113.0",
     "webpack-cli": "^5.0.2"
   },
   "dependencies": {
