@@ -304,7 +304,7 @@ The repository must be public, and its URL HTTPS. A run also moves an existing c
 
 ## Running the API, and deploying a new version
 
-Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev`, `live` or `staging`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs).
+Every host runs the API under pm2 as `oaw`, with production's process names and memory caps, and `pm2 startup` brings the processes back after a reboot. With `api_env` `dev`, `live` or `staging`, there are seven: the main process, and six background ones that each listen on the port of the `server.json` setting they serve. Local hosts have `api_env: local`, and only the main process runs. Each process loads `~/json-logs.cjs` before the API, so that every line in pm2's log files is JSON: see [Reading logs](../docs/logging.md#reading-logs). logrotate rotates those files daily, keeping `api_logs_kept` days, and has pm2 reopen them, so no line is lost.
 
 On a Droplet (`api_releases`), each run of `site.yml`:
 1. Fetches `api_repo` into `~oaw/repo.git` and finds the commit at `api_ref`.
@@ -360,14 +360,32 @@ nginx logs each request to `/var/log/nginx/access.json.log` as a line of JSON, w
 - `cloudflare.ray_id`, the ID Cloudflare gives the request, for finding it in Cloudflare's logs.
 - `nginx.request_id`, which nginx also sends to the API in the `X-Request-ID` header, and gives back in the response's `X-Request-ID`, so that people can quote it. If the API sets its own `X-Request-ID`, the response has the API's instead.
 - `nginx.upstream.response_time`, how long the API took in seconds, or `null` when nginx served the request itself.
+- `trace_id` and `span_id`, nginx's span for the request, with the Collector installed (see "Logs, traces and metrics in SigNoz"). They're empty when nginx didn't record it.
 
-The API reads credentials and email addresses from the query string, so `url.query` has the values of `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token` replaced with `REDACTED`, as OpenTelemetry recommends, and is `REDACTED` as a whole if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
+The API reads credentials and email addresses from the query string, so `url.query` has the values of the parameters in `api_query_secrets`, `apikey`, `auth`, `email`, `notify`, `orgkey`, `password` and `token`, replaced with `REDACTED`, as OpenTelemetry recommends, and is `REDACTED` as a whole if one of them is given more than once. To read the log: `sudo tail -f /var/log/nginx/access.json.log | jq`.
 
 Cloudflare's free certificate only covers names directly under its zone. With a domain such as `dev.example.net` in the zone `example.net`, put the names directly under the zone, in `tofu/live/terraform.tfvars`:
 
 ```hcl
 hostnames = { backend = "bg-api-dev.example.net", static = "static-dev.example.net", index = "idx-dev.example.net" }
 ```
+
+## Logs, traces and metrics in SigNoz
+
+On a Droplet, an OpenTelemetry Collector on the host sends to [SigNoz Cloud](https://signoz.io/). Set `otelcol_install: false` to send nothing.
+
+It sends:
+- **Logs:** pm2's log files, and nginx's JSON logs. Lines from `opensearch.json.log` have `oaworks.opensearch: true`.
+- **Traces:** nginx traces each request and passes its trace on to the API, whose processes trace the requests they serve and make, with `fetch` or `node-fetch`. Log lines written during a traced request carry its `trace_id` and `span_id`, so SigNoz links them to the trace.
+- **Metrics:** the host's CPU, memory, disks, filesystems, network, load and processes; nginx's connections; and each API process's event loop, heap and garbage collection.
+
+Put the account's ingestion key, from SigNoz's Settings, Ingestion, in the 1Password item as the field `ingestion_key` in a section `signoz` (`otelcol_signoz_key`). Without it, the run stops before it installs the Collector.
+
+The Collector listens only on `127.0.0.1`. It keeps what it hasn't sent on disk, in `/var/lib/otelcol-contrib`, and keeps trying until SigNoz takes it, so a restart or short outage loses nothing. An outage that fills that queue (`otelcol_queue_batches`) stops it reading the logs, which it picks up where it stopped once SigNoz is back, unless logrotate has compressed them by then; traces and metrics sent to it meanwhile are lost. systemd stops it using more than `otelcol_memory_max_mib`, and it refuses data before then: the host has run out of memory before. To see what it's doing: `sudo journalctl -u otelcol-contrib`, and `curl 127.0.0.1:13133` for its health.
+
+Most of the API's spans are its requests to OpenSearch, through nginx at `127.0.0.1:9200`. The Collector tags them, and nginx's spans for them, with `oaworks.opensearch: true`, to filter out in SigNoz, or drops them, and their log lines, with `otelcol_drop_opensearch: true`. It redacts the values of the parameters in `api_query_secrets`, and in `otelcol_outbound_secrets`, which carry the API's credentials for third parties, in spans' URLs.
+
+nginx records every request (`nginx_otel_sample_percent`), and a request that arrives in a trace, such as from the Worker, follows that trace's choice. The API's processes record whatever nginx does, and every request they start themselves. Requests the API makes, to third parties too, carry its trace in a `traceparent` header. Tracing adds a few megabytes to each API process, which is small beside their heaps.
 
 ## The Worker
 
@@ -526,11 +544,22 @@ The files don't include `secrets/construct.json`, since every build would then d
 | `opensearch_heap` | half the memory, 1g to 31g | JVM heap. |
 | `opensearch_data_dir` | packaged default | Separate data directory for a new install. A run that would move an existing install's data directory fails instead. |
 | `nginx_install` | `true` on Droplets | Serve the API with nginx. |
-| `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run. |
+| `nginx_version` | `1.30.6` | The nginx.org release to install. Changing it installs that release on the next run, and restarts nginx. |
 | `nginx_resolver` | `127.0.0.53` | The DNS server nginx looks the OpenSearch cluster up with: systemd-resolved's, on Ubuntu. |
 | `nginx_index_logins` | `op://<vault>/<item>/nginx.htpasswd` | The 1Password section whose fields are the logins for `idx.<domain>`, by username: password fields are hashed for you, text fields are htpasswd hashes used as they are. |
 | `nginx_opensearch_port` | `9200` | The local port where nginx passes requests on to the managed OpenSearch cluster. |
 | `nginx_acme_server` | Let's Encrypt's | The ACME server certbot gets `test`'s certificate from. CI uses a stand-in. |
+| `nginx_otel_sample_percent` | `100` | The percentage of requests that nginx starts a trace for, with the Collector installed. |
+| `nginx_status_port` | `8080` | The port on `127.0.0.1` where nginx reports its connections to the Collector. |
+| `otelcol_install` | `true` on Droplets | Send the host's logs, traces and metrics through the OpenTelemetry Collector (see "Logs, traces and metrics in SigNoz"). |
+| `otelcol_signoz_region` | `us2` | The SigNoz Cloud account's region, as in the ingestion URL SigNoz shows under Settings, Ingestion: `ingest.<region>.signoz.cloud`. |
+| `otelcol_signoz_key` | `op://<vault>/<item>/signoz/ingestion_key` | The 1Password reference to SigNoz's ingestion key. |
+| `otelcol_drop_opensearch` | `false` | Drop the API's requests to OpenSearch from traces and logs, rather than tag them. |
+| `otelcol_memory_max_mib` | `512` | The most memory, in MiB, that the Collector may use. |
+| `otelcol_version` | `0.166.0` | The `otelcol-contrib` release to install. Changing it installs that release on the next run. |
+| `api_query_secrets` | `apikey`, `auth`, `email`, `notify`, `orgkey`, `password`, `token` | The query string parameters whose values nginx's log and the traces redact. |
+| `otelcol_outbound_secrets` | `access_token`, `api_key`, `key` | The query string parameters of the API's requests to third parties whose values the traces redact. |
+| `api_logs_kept` | `14` | How many days of pm2's logs to keep. |
 | `base_ssh_disable_root`, `base_ssh_disable_password`, `base_ufw`, `base_unattended_upgrades` | `true` | The prompts `configure_vm.sh` used to ask. |
 
 ## Fixtures
@@ -578,6 +607,7 @@ It then checks what could break a host, lose data or break production's Worker, 
 - A Worker that doesn't exist isn't created by deploying to it.
 - `idx.<domain>` refuses requests without a valid login.
 - nginx takes the visitor's address from `CF-Connecting-IP` only on requests from Cloudflare, for which the runner's `127.0.0.1` stands in, redacts credentials in the query strings it logs, and gives back the request ID it logs.
+- A request through nginx reaches a stand-in for SigNoz Cloud, a second Collector that takes only the stand-in ingestion key, as nginx's span, the API's span beneath it and nginx's log line, all in one trace and redacted, along with the API's log lines and the host's and nginx's metrics. Requests to OpenSearch are tagged.
 - `test.api.<domain>` serves the API with the certificate certbot got, limits a visitor who changes `CF-Connecting-IP` with each request, and serves a renewed certificate once certbot renews it.
 - The server uses the host's own index, and runs no scheduled jobs.
 - The Worker gets the release's settings and system token, once per release.

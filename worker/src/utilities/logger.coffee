@@ -14,7 +14,7 @@ _logRedact = [
 ]
 
 _logFields = () ->
-  fields = 'service.name': 'oaworks.api', 'deployment.environment.name': (if S.dev then 'dev' else 'live')
+  fields = 'service.name': 'oaworks.api', 'deployment.environment.name': S.environment ? (if S.dev then 'dev' else 'live')
   try fields['service.instance.id'] = process.env.name if process.env.name
   return fields
 

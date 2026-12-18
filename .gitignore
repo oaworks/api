@@ -1,5 +1,7 @@
 *node_modules*
 *package-lock*
+# Pins the API's OpenTelemetry packages on hosts.
+!deploy/ansible/roles/api/files/tracing/package-lock.json
 *secrets*
 server/dist/
 worker/dist/

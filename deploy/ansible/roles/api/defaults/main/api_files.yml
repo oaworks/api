@@ -8,6 +8,8 @@
 # sections fills the file of the same name, or settings.json's encrypt.
 api_files_shared:
   worker/secrets/settings.json:
+    # What the API's log lines call the environment, the Worker's included. Staging's settings are otherwise live's.
+    environment: "{{ api_env }}"
     index:
       url: "{{ api_worker_index_url }}"
     root:
